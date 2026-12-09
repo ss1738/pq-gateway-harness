@@ -78,7 +78,33 @@ probe fails for the same reason. A config with no explicit list starts on those 
 verdict `IMAGE_CAPABILITY_MISSING` plus `CLASSICAL_FALLBACK_PRESERVED`: it works, just without hybrid.
 `nginx:1.29` (OpenSSL 3.5.5) negotiates hybrid.
 
-## 5. Started is not the same as negotiating
+## 5. Group order: nginx follows the client by default, HAProxy follows the server
+
+Reordering the server's group list so classical groups come first (`classical-first`) has a different
+effect on the two gateways, **measured** on 2026-12-09 (arm64 Docker host) against:
+
+- `nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea` (nginx 1.29.8, OpenSSL 3.5.5)
+- `haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f` (HAProxy 3.2.28, OpenSSL 3.5.9)
+- client: `pqgh-client:0.1`, OpenSSL 3.5.10, profile `browser-like` (offers `X25519MLKEM768` first)
+
+| Config | `browser-like` negotiates, baseline | after `classical-first` |
+|---|---|---|
+| nginx, default | `X25519MLKEM768` | `X25519MLKEM768` (no change) |
+| nginx, `ssl_prefer_server_ciphers on;` | `X25519MLKEM768` | `X25519` (changed) |
+| HAProxy, default | `X25519MLKEM768` | `X25519` (changed) |
+| HAProxy, `ssl-default-bind-options prefer-client-ciphers` | `X25519MLKEM768` | `X25519MLKEM768` (no change) |
+
+nginx follows the client's group order unless it is told to prefer the server's; HAProxy follows the
+server's order unless it is told to prefer the client's. Both flips were observed, so the mechanism
+is measured, not inferred. Consequence: on a default nginx, listing a classical group before the PQ
+group does **not** stop a hybrid-capable client from getting hybrid, and the harness reports that
+cell as `NOT_DETECTED`. It is a statement about the config as written, not about nginx in general.
+
+**Caveat: one client.** Every result above used a single client (OpenSSL 3.5.10) that offers the
+hybrid group first. A client that offers a classical group first would behave differently under
+client preference. These tests are in `tests/integration/test_mutation_scopes.py`.
+
+## 6. Started is not the same as negotiating
 
 The harness separates the two on purpose: the syntax check, the start, and each client's handshake
 are separate steps with separate verdicts. Examples in the bundle:

@@ -113,7 +113,7 @@ A harness-quality metric, not a security score. Schema: `src/pq_gateway_harness/
   `not_applicable_by_reason`, `detection_rate` (`null` when nothing was applicable).
 - `cells[]`: `config_id`, `config_sha256`, `image_ref`, `mutation`, `state` (`DETECTED`, `NOT_DETECTED`,
   `NOT_APPLICABLE`), `not_applicable_reason` (`NOT_APPLIED`, `NO_PQ_TO_LOSE`, `BASELINE_NOT_STARTED`,
-  `MUTATED_NOT_STARTED`, `SHADOWED`, `OTHER`, or null), `detail`.
+  `MUTATED_NOT_STARTED`, `SHADOWED`, `NO_OBSERVABLE_BASELINE`, `OTHER`, or null), `detail`.
 - `profile_effects[]`: `config_id`, `image_ref`, `mutation`, `profile`, `changed`, `via`
   (`client_behaviour` or `config_start_failed`), `baseline`, `mutated`.
 

@@ -15,6 +15,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 ### Changed (diff)
 - `diff` collapses coverage cells present in only one run into one summary line per side; `--verbose` lists each cell.
 
+### Changed (coverage)
+- `classical-first` that was not detected on a baseline that negotiated no hybrid is now `NOT_APPLICABLE` / `NO_PQ_TO_LOSE`. A baseline that did negotiate hybrid stays `NOT_DETECTED`.
+- New reason `NO_OBSERVABLE_BASELINE`: a non-breaking mutation that was not detected, where no client profile completed a baseline handshake. Measured to be a visibility gap, not a no-op: the mutation is detected once a `tls12-only` client is added.
+- known-issues: measured nginx-vs-HAProxy `classical-first` difference.
+
 ### Fixed (mutations)
 - `invalid-group` now edits every existing group list. Previously, a config with a `server`-level list and no PQ group got an `http`-level insert that the server list overrode, and the cell was a false `NOT_DETECTED`.
 - Mutations find directives anywhere on a line, not only at the start, so single-line `server { ... }` blocks are covered.

@@ -75,9 +75,10 @@ For each mutation and each result (config on image) there is one **cell**, in ex
 | Reason | When |
 |---|---|
 | `NOT_APPLIED` | The mutation could not be applied (for example no PQ group in the list to remove). |
-| `NO_PQ_TO_LOSE` | `hybrid-removal` only: the baseline started but negotiated no hybrid group, so there was no PQ protection to remove. |
+| `NO_PQ_TO_LOSE` | `hybrid-removal`, and `classical-first` when it was not detected: the baseline started but negotiated no hybrid group, so there was no PQ group to remove or demote. Never used for the other mutations. A `classical-first` baseline that **did** negotiate hybrid stays `NOT_DETECTED`. |
 | `BASELINE_NOT_STARTED` | The baseline did not start, so there is nothing to compare with. |
 | `MUTATED_NOT_STARTED` | A mutation that is not meant to break the config produced one that does not start. |
+| `NO_OBSERVABLE_BASELINE` | No client profile completed a baseline handshake (for example a TLS 1.2-only config tested with TLS 1.3 clients), so no outcome could change. Applies to non-breaking mutations that were not detected. |
 | `SHADOWED` | The change is applied but another setting in the config overrides it (see below), and the harness saw no effect. |
 
 So for `hybrid-removal` the denominator is exactly the configs whose baseline actually negotiated
@@ -126,15 +127,29 @@ Audit of every mutation:
 The checks are static, on the config text. A directive pulled in through an `include` file that the
 harness is not given is not visible, so a shadow from there is still reported as `NOT_DETECTED`.
 
-### Why `classical-first` is only 3/7 on the synthetic set
+### Why `classical-first` is mostly `NOT_DETECTED` on nginx
 
-All three detections are HAProxy; all four misses are nginx. **Measured**: nginx 1.29 follows the
-*client's* group order by default, and the `browser-like` client lists the hybrid group first, so
-reordering the server's list changes nothing. With `ssl_prefer_server_ciphers on` the same mutation
-changes the outcome and is `DETECTED` on nginx. HAProxy applies the server's order by default, so the
-reorder is visible. It is a real behavioural difference between the gateways, not a harness fault, and
-it means `classical-first` on nginx is a statement about configs that set server preference. It is
-tested in `tests/integration/test_mutation_scopes.py`. The measurement used one client (OpenSSL 3.5).
+Measured, one client (OpenSSL 3.5.10): which gateway "wins" a group choice depends on server preference.
+
+| Setting | nginx 1.29.8 | HAProxy 3.2.28 |
+|---|---|---|
+| default | follows the client's order: `classical-first` has no effect (`NOT_DETECTED`) | follows the server's order: `classical-first` changes the result (`DETECTED`) |
+| other mode | `ssl_prefer_server_ciphers on`: `DETECTED` | `ssl-default-bind-options prefer-client-ciphers`: `NOT_DETECTED` |
+
+So in the synthetic set the three `NOT_DETECTED` cells (nginx `hybrid-explicit`, `hybrid-default`,
+`tls13-only`) are genuine: their baselines negotiated hybrid and reordering did not change that. The
+fourth nginx cell (`tls12-only-no-pq`) negotiated no hybrid, so there was no PQ group to demote: it is
+`NOT_APPLICABLE` / `NO_PQ_TO_LOSE`. Details and digests: [known-issues.md](known-issues.md).
+
+### `NO_OBSERVABLE_BASELINE`: a mutation that works but cannot be seen
+
+`no-classical-fallback` on the TLS 1.2-only config had no observable effect with the three TLS 1.3
+profiles (`pq-only`, `browser-like`, `classical-only`), because none of them can complete a handshake
+with a config that only accepts TLS 1.2. **Measured**: adding the `tls12-only` profile, the same
+mutation is detected (TLS 1.2 / `X25519` becomes TLS 1.2 / no group). So the mutation was neither a
+no-op nor shadowed; the run just had no client that could see it. The reason is `NO_OBSERVABLE_BASELINE`
+and the fix is a profile the config accepts. The library default is five profiles (including
+`tls12-only`); the project file written by `init` pins three TLS 1.3 profiles, which is where this arose.
 
 ## Adding a mutation
 
