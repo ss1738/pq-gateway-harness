@@ -35,7 +35,7 @@
       "properties": {"started": {"type": "boolean"}, "phase": {"enum": [null, "precheck", "check", "start", "environment"]},
         "failure": {"type": ["object", "null"], "properties": {"category": {"type": "string"}, "summary": {"type": "string"}, "hint": {"type": "string"}}},
         "diagnosis": {"type": ["object", "null"], "required": ["category", "owner", "confidence", "explanation", "suggested_action", "error_lines", "evidence", "expected_in_official_image"],
-          "properties": {"category": {"type": "string"}, "owner": {"enum": ["CONFIG", "PACKAGING_DIVERGENCE", "ENVIRONMENT", "TLS_LIBRARY", "UNKNOWN"]}, "pattern_category": {"type": "string"}, "stderr_path": {"type": ["string", "null"]}, "measured": {"type": "array", "items": {"type": "string"}}, "confidence": {"enum": ["HIGH", "MEDIUM", "LOW"]},
+          "properties": {"category": {"type": "string", "description": "Derived alias of pattern_category plus the evidence; not an independent classification."}, "owner": {"enum": ["CONFIG", "PACKAGING_DIVERGENCE", "ENVIRONMENT", "TLS_LIBRARY", "UNKNOWN"]}, "pattern_category": {"type": "string", "description": "Canonical category: the classifier name from docker/classify.py."}, "stderr_path": {"type": ["string", "null"]}, "measured": {"type": "array", "items": {"type": "string"}}, "confidence": {"enum": ["HIGH", "MEDIUM", "LOW"]},
             "explanation": {"type": "string"}, "suggested_action": {"type": "string"}, "subject": {"type": ["string", "null"]},
             "error_lines": {"type": "array"}, "evidence": {"type": "array"}, "verified": {"type": "array"},
             "expected_in_official_image": {"type": "object"}, "location": {"type": ["object", "null"]}}}}},

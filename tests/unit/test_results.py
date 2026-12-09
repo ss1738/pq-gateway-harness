@@ -89,3 +89,25 @@ def test_redact_removes_configs_and_marks_the_manifest(tmp_path: Path) -> None:
     assert doc["run"]["redacted"] is True
     validate_manifest(doc)
     assert (run / "configs" / "a.conf").exists()  # the original bundle is untouched
+
+
+def test_schema_1_0_bundle_without_diagnosis_still_loads_and_renders() -> None:
+    from pq_gateway_harness.reporting.summary import render_terminal
+
+    doc = manifest()
+    assert doc["schema_version"] == "1.0" and "environment" not in doc
+    validate_manifest(doc)
+    assert render_terminal(doc) and render_markdown(doc)
+    assert "Startup failures" not in render_markdown(doc)  # no diagnosis section for old bundles
+
+
+def test_diagnosis_category_alias_is_derived_from_the_pattern_category() -> None:
+    from pq_gateway_harness.diagnostics.model import CATEGORIES
+
+    schema = json.loads(
+        (Path(__file__).parents[2] / "src/pq_gateway_harness/results/manifest.schema.json").read_text()
+    )
+    props = schema["$defs"]["start"]["properties"]["diagnosis"]["properties"]
+    assert "Derived alias" in props["category"]["description"]
+    assert "Canonical" in props["pattern_category"]["description"]
+    assert "UNKNOWN_STARTUP_FAILURE" in CATEGORIES

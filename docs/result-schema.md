@@ -121,6 +121,26 @@ ids with a SHA-256 of the catalog source, and the result schema version.
 
 When the diagnosis is `LOW`, `verdict_details.uncertainty` says so and no capability verdict is added.
 
+### One category, and its alias
+
+`pattern_category` is the **canonical** category: the classifier's lower-case name
+(`missing_errorfile`, `unknown_directive`, ..., `unclassified`). It is what the terminal output
+shows and what `start.failure.category` has always held, so schema 1.0 bundles and 1.1 bundles agree.
+
+`category` (upper case, for example `MISSING_ERRORFILE`) is a **derived alias**, kept so that tools
+reading the first 1.1 manifests keep working. It is computed from `pattern_category` and the evidence
+and carries no information of its own except where the evidence refines the name:
+
+| `pattern_category` | `category` |
+|---|---|
+| `unclassified` | `UNKNOWN_STARTUP_FAILURE` |
+| a file category whose path could not be read from the gateway's message | `UNKNOWN_STARTUP_FAILURE` |
+| `tls_library_limitation` where the rejected name is not a known group (a typo) | `CONFIG_ERROR` (owner `CONFIG`) |
+| `tls_library_limitation` where a capability probe shows the image can negotiate the group | `UNKNOWN_STARTUP_FAILURE` (owner `UNKNOWN`, LOW) |
+
+Read `pattern_category` and `owner`; do not branch on `category`. A schema 1.0 bundle has neither
+`diagnosis` nor `environment`; it validates, and `report` and `diff` read it unchanged.
+
 ## Failure categories (pattern layer)
 
 `missing_include`, `missing_certificate`, `missing_dhparam`, `missing_lua`, `missing_errorfile`,
