@@ -69,4 +69,6 @@ class Docker:
         return info
 
     def image_exists(self, ref: str) -> bool:
-        return self.run(["image", "inspect", ref]).returncode == 0
+        # `docker inspect --type image`, not `docker image inspect`: on Docker Desktop 4.45 (containerd
+        # image store) the latter failed to resolve short names that `docker run` accepted.
+        return self.run(["inspect", "--type", "image", ref]).returncode == 0

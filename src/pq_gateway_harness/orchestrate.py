@@ -288,7 +288,7 @@ def build_manifest(
     results: list[dict[str, Any]],
 ) -> dict[str, Any]:
     versions = docker.versions()
-    client = docker.run(["image", "inspect", opts.client_image])
+    client = docker.run(["inspect", "--type", "image", opts.client_image])
     client_meta = json.loads(client.stdout)[0] if client.returncode == 0 else {}
     images = []
     for ref, info in image_infos.items():

@@ -84,7 +84,7 @@ def parse_gateway_version(gateway: str, text: str) -> str | None:
 
 def inspect_image(docker: Docker, gateway_name: str, ref: str, gateway: Any) -> ImageInfo:
     info = ImageInfo(ref=ref, gateway=gateway_name, present=False)
-    done = docker.run(["image", "inspect", ref])
+    done = docker.run(["inspect", "--type", "image", ref])
     if done.returncode != 0:
         return info
     meta = json.loads(done.stdout)[0]
