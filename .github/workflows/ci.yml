@@ -34,5 +34,5 @@ jobs:
           docker pull "$NGINX" && docker tag "$NGINX" nginx:1.29
           docker pull "$HAPROXY" && docker tag "$HAPROXY" haproxy:3.2
       - run: pq-gateway-harness init
-      - run: pytest -q tests/integration
+      - run: pytest -v -rs tests/integration
       - run: make demo BIN=$(dirname $(which pq-gateway-harness))

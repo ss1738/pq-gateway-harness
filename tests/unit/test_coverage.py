@@ -180,3 +180,21 @@ def test_diff_shows_coverage_changes_between_runs() -> None:
     assert by["d on nginx:1.29: hybrid-removal"]["from"] == "NOT_APPLICABLE (BASELINE_NOT_STARTED)"
     assert by["overall"]["from"] == "1/2" and by["overall"]["to"] == "3/3"
     assert diff_coverage(a, a) == []
+
+
+def test_shadowed_is_not_applicable_never_a_miss_and_outside_the_denominator() -> None:
+    shadowed = mutation("hybrid-removal", "MUTATION_INVALID", profiles=HYBRID)
+    shadowed["shadowed"] = "ssl_conf_command Groups overrides it"
+    m = manifest([
+        result("a", True, HYBRID, [mutation("hybrid-removal", "MUTATION_DETECTED", profiles=LOST, via="client_behaviour")]),
+        result("s", True, HYBRID, [shadowed]),
+    ])  # fmt: skip
+    cov = compute_coverage(m)
+    validate_coverage(cov)
+    c = cell(cov, "s")
+    assert (c["state"], c["not_applicable_reason"]) == ("NOT_APPLICABLE", "SHADOWED")
+    hr = cov["mutations"][0]
+    assert (hr["applicable"], hr["detected"], hr["not_detected"]) == (1, 1, 0)
+    assert hr["not_applicable_by_reason"] == {"SHADOWED": 1}
+    assert not [e for e in cov["profile_effects"] if e["config_id"] == "s"]
+    assert "SHADOWED" in "\n".join(render_markdown_coverage(cov))

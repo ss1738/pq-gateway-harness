@@ -120,9 +120,36 @@ def baseline_verdicts(
 
 
 def mutation_verdict(
+    mutation: Mutation,
+    baseline: ConfigRun,
+    mutated: ConfigRun | None,
+    applied: bool,
+    note: str,
+    shadowed: str | None = None,
+) -> dict[str, Any]:
+    """Compare a mutated run against the baseline and decide what the mutation showed.
+
+    `shadowed` is a known reason the change may not reach the effective setting. It only matters when
+    the harness saw no effect: that is then not a miss but MUTATION_INVALID with `shadowed` set
+    (reported as NOT_APPLICABLE / SHADOWED in coverage). A mutation that was detected took effect.
+    """
+    verdict = _mutation_verdict(mutation, baseline, mutated, applied, note)
+    if shadowed:
+        if verdict["verdict"] == "MUTATION_NOT_DETECTED":
+            verdict.update(
+                verdict="MUTATION_INVALID",
+                detected_via=None,
+                shadowed=shadowed,
+                reason=f"the change is shadowed: {shadowed}",
+            )
+        elif verdict["verdict"] == "MUTATION_DETECTED":
+            verdict["shadow_note"] = shadowed  # it took effect anyway
+    return verdict
+
+
+def _mutation_verdict(
     mutation: Mutation, baseline: ConfigRun, mutated: ConfigRun | None, applied: bool, note: str
 ) -> dict[str, Any]:
-    """Compare a mutated run against the baseline and decide what the mutation showed."""
     base = {"mutation": mutation.id, "description": mutation.description, "applied": applied}
     if not baseline.start.started:
         return {

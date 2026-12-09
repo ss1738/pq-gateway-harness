@@ -25,6 +25,7 @@ NOT_APPLICABLE_REASONS = {
     "NOT_APPLIED": "the mutation could not be applied to this config",
     "NO_PQ_TO_LOSE": "the baseline negotiated no hybrid group, so there was no PQ protection to remove",
     "BASELINE_NOT_STARTED": "the baseline config did not start, so there is nothing to compare with",
+    "SHADOWED": "the change is overridden by another setting in the config, so it cannot take effect",
     "MUTATED_NOT_STARTED": "the mutated config did not start although it was not meant to break",
     "OTHER": "the mutation produced no comparable result",
 }
@@ -33,6 +34,8 @@ NOT_APPLICABLE_REASONS = {
 def _cell_state(result: dict[str, Any], m: dict[str, Any]) -> tuple[str, str | None, str]:
     """(state, not-applicable reason code, detail) for one result x mutation."""
     verdict = m["verdict"]
+    if m.get("shadowed") and verdict == "MUTATION_INVALID" and result["baseline"]["start"]["started"]:
+        return "NOT_APPLICABLE", "SHADOWED", m["shadowed"]
     if verdict == "MUTATION_DETECTED":
         return "DETECTED", None, m.get("reason", "")
     if verdict == "MUTATION_NOT_DETECTED":

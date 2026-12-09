@@ -78,6 +78,7 @@ For each mutation and each result (config on image) there is one **cell**, in ex
 | `NO_PQ_TO_LOSE` | `hybrid-removal` only: the baseline started but negotiated no hybrid group, so there was no PQ protection to remove. |
 | `BASELINE_NOT_STARTED` | The baseline did not start, so there is nothing to compare with. |
 | `MUTATED_NOT_STARTED` | A mutation that is not meant to break the config produced one that does not start. |
+| `SHADOWED` | The change is applied but another setting in the config overrides it (see below), and the harness saw no effect. |
 
 So for `hybrid-removal` the denominator is exactly the configs whose baseline actually negotiated
 hybrid. `detection_rate` is `null` (shown as `n/a`), not `0`, when nothing was applicable.
@@ -97,13 +98,43 @@ hybrid-removal         6/6                  0  7 (5 baseline not started, 1 not 
 invalid-group          7/8                  1  5 (5 baseline not started)
 ```
 
-### Known limitation: a mutation can be shadowed
+### Shadowing: a change must reach the setting in force
 
-`invalid-group` is `NOT_DETECTED` on `nginx-classical-only`. The config has no PQ group, so the mutation
-inserts `ssl_ecdh_curve X25519MLKEM_INVALID:X25519;` at `http` level, but the config's own `server`-level
-`ssl_ecdh_curve` overrides it and nginx accepts the file. The harness reports this honestly as not
-detected; it means the mutation did not reach the effective setting, not that nginx tolerates invalid
-groups.
+A mutation that edits one setting while another one wins would look like "the harness missed it". It
+did not miss anything: the config never changed in effect. So:
+
+- Group-list mutations edit **every** existing group list (`ssl_ecdh_curve` in `http` and in every
+  `server`; HAProxy `ssl-default-bind-curves` and every `bind ... curves`). Directives are found
+  anywhere on a line, not only at its start.
+- `invalid-group` puts the invalid name in every list: it replaces the PQ group where there is one and
+  prepends the name where there is none. Before this, a config with a `server`-level list and no PQ
+  group got an `http`-level insert that the server list overrode, and the cell was `NOT_DETECTED`.
+- If the config also uses a setting that overrides the edited one, and the harness saw **no effect**,
+  the cell is `NOT_APPLICABLE` with reason `SHADOWED` and the verdict is `MUTATION_INVALID` with a
+  `shadowed` field. If the mutation was detected anyway, it stays `DETECTED` (with a `shadow_note`).
+
+Audit of every mutation:
+
+| Mutation | Can be shadowed by | Handled |
+|---|---|---|
+| `hybrid-removal`, `classical-first`, `no-classical-fallback` | nginx `ssl_conf_command Groups` or `Curves` | `SHADOWED`. **Measured** on nginx 1.29: with `ssl_conf_command Groups X25519MLKEM768:X25519`, removing the group from `ssl_ecdh_curve` changes nothing. |
+| `invalid-group` | nothing found. **Measured**: nginx still rejects the invalid name when `ssl_conf_command Groups` is set, because `ssl_ecdh_curve` is parsed first. | edits every list |
+| `no-tls13` | nginx `ssl_conf_command Protocol`, `MinProtocol`, `MaxProtocol`, `Options`; a HAProxy bind line that already had `ssl-max-ver TLSv1.3` (the old code skipped it, so the cap survived) | `SHADOWED` for nginx; HAProxy now rewrites the existing value |
+| `remove-cert` | a second certificate reference that remains | `SHADOWED` when no effect was seen |
+| `unsupported-directive` | nothing: an unknown directive is always parsed | n/a |
+
+The checks are static, on the config text. A directive pulled in through an `include` file that the
+harness is not given is not visible, so a shadow from there is still reported as `NOT_DETECTED`.
+
+### Why `classical-first` is only 3/7 on the synthetic set
+
+All three detections are HAProxy; all four misses are nginx. **Measured**: nginx 1.29 follows the
+*client's* group order by default, and the `browser-like` client lists the hybrid group first, so
+reordering the server's list changes nothing. With `ssl_prefer_server_ciphers on` the same mutation
+changes the outcome and is `DETECTED` on nginx. HAProxy applies the server's order by default, so the
+reorder is visible. It is a real behavioural difference between the gateways, not a harness fault, and
+it means `classical-first` on nginx is a statement about configs that set server preference. It is
+tested in `tests/integration/test_mutation_scopes.py`. The measurement used one client (OpenSSL 3.5).
 
 ## Adding a mutation
 

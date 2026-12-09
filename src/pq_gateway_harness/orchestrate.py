@@ -386,7 +386,12 @@ def _run_pair(
                 mutated = harness.run_config(
                     f"{key}.{mutation.id}", gateway, ref, entry, outcome.text, profiles
                 )
-        verdict = mutation_verdict(mutation, base, mutated, outcome.applied, outcome.note)
+        shadowed = (
+            mutation.shadow_reason(gateway, entry.text, outcome.text)
+            if outcome.applied and outcome.text is not None
+            else None
+        )
+        verdict = mutation_verdict(mutation, base, mutated, outcome.applied, outcome.note, shadowed)
         mutated_start = mutated.start.to_dict() if mutated else None
         if mutated and mutated_start is not None and outcome.text is not None:
             mutated_start["diagnosis"] = diagnoser.diagnose(

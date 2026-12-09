@@ -9,6 +9,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 - Verdict `NO_PQ_CAPABILITY_IN_IMAGE` renamed `IMAGE_CAPABILITY_MISSING`.
 - Public wording: clients are "deterministic TLS client profiles and real TLS handshakes"; recorded-ClientHello replay is not implemented and is a roadmap item.
 
+### Fixed (mutations)
+- `invalid-group` now edits every existing group list. Previously, a config with a `server`-level list and no PQ group got an `http`-level insert that the server list overrode, and the cell was a false `NOT_DETECTED`.
+- Mutations find directives anywhere on a line, not only at the start, so single-line `server { ... }` blocks are covered.
+- `no-tls13` on HAProxy rewrites an existing `ssl-max-ver` instead of skipping the bind line.
+- New coverage reason `SHADOWED` (`MUTATION_INVALID` with a `shadowed` field) when another setting such as nginx `ssl_conf_command Groups` overrides the change and no effect was seen.
+- CI prints test names and skip reasons (`pytest -v -rs`).
+
 ### Added (coverage)
 - Mutation coverage report: `coverage.json` (schema-validated), a table in `summary.md`, a terminal block, `report` support and coverage changes in `diff`. Per mutation: applicable, detected, not detected, and not applicable with a reason (`NOT_APPLIED`, `NO_PQ_TO_LOSE`, `BASELINE_NOT_STARTED`, `MUTATED_NOT_STARTED`). Not applicable is never a pass or a miss. Labelled a harness-quality metric, not a security score.
 - `make demo` has a 19th check: the `hybrid-removal` coverage denominator contains only configs whose baseline negotiated hybrid.

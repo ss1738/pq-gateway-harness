@@ -118,3 +118,19 @@ def test_a_refused_classical_handshake_is_not_preserved_not_untested() -> None:
     reset = ProbeOutcome("classical-only", False, None, connected=True)
     assert baseline_verdicts(started(*HYBRID[:2], refused), None)[0][-1] == "CLASSICAL_FALLBACK_NOT_PRESERVED"
     assert baseline_verdicts(started(*HYBRID[:2], reset), None)[0][-1] == "CLASSICAL_FALLBACK_NOT_PRESERVED"
+
+
+def test_a_shadowed_mutation_with_no_effect_is_invalid_not_a_miss() -> None:
+    m = MUTATIONS["hybrid-removal"]
+    base = started(*HYBRID)
+    out = mutation_verdict(m, base, base, True, "", "ssl_conf_command Groups overrides it")
+    assert out["verdict"] == "MUTATION_INVALID" and out["shadowed"] and "shadowed" in out["reason"]
+    assert mutation_verdict(m, base, base, True, "", None)["verdict"] == "MUTATION_NOT_DETECTED"
+
+
+def test_a_shadowed_mutation_that_was_detected_anyway_stays_detected() -> None:
+    m = MUTATIONS["hybrid-removal"]
+    base = started(*HYBRID)
+    lost = started(probe("pq-only", ok=False), probe("browser-like"), probe("classical-only"))
+    out = mutation_verdict(m, base, lost, True, "", "something overrides it")
+    assert out["verdict"] == "MUTATION_DETECTED" and out["shadow_note"] == "something overrides it"

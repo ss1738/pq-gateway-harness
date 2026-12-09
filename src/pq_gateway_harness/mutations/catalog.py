@@ -9,6 +9,7 @@ from pq_gateway_harness.mutations.base import (
     Detection,
     Mutation,
     MutationOutcome,
+    conf_command_override,
     finish,
     group_directive,
     insert_directive,
@@ -25,6 +26,9 @@ class HybridRemoval(Mutation):
         "Remove every PQ/hybrid group from the explicit group lists. If the config sets no "
         "list, insert a classical-only list."
     )
+
+    def shadow_reason(self, gateway: Gateway, original: str, mutated: str) -> str | None:
+        return conf_command_override(gateway, mutated, ("Groups", "Curves"))
 
     def apply(self, gateway: Gateway, text: str) -> MutationOutcome:
         def fn(groups: list[str]) -> list[str]:
@@ -59,6 +63,9 @@ class ClassicalFirst(Mutation):
     id = "classical-first"
     description = "Reorder group lists so classical groups come before the PQ group."
 
+    def shadow_reason(self, gateway: Gateway, original: str, mutated: str) -> str | None:
+        return conf_command_override(gateway, mutated, ("Groups", "Curves"))
+
     def apply(self, gateway: Gateway, text: str) -> MutationOutcome:
         def fn(groups: list[str]) -> list[str]:
             return [g for g in groups if not is_pq_group(g)] + [g for g in groups if is_pq_group(g)]
@@ -81,6 +88,9 @@ class ClassicalFirst(Mutation):
 class NoClassicalFallback(Mutation):
     id = "no-classical-fallback"
     description = "Leave only the PQ group in the group lists, removing every classical group."
+
+    def shadow_reason(self, gateway: Gateway, original: str, mutated: str) -> str | None:
+        return conf_command_override(gateway, mutated, ("Groups", "Curves"))
 
     def apply(self, gateway: Gateway, text: str) -> MutationOutcome:
         def fn(groups: list[str]) -> list[str]:
@@ -105,9 +115,12 @@ class NoTls13(Mutation):
     id = "no-tls13"
     description = "Cap the protocol at TLS 1.2, which removes TLS 1.3 and with it every PQ group."
 
+    def shadow_reason(self, gateway: Gateway, original: str, mutated: str) -> str | None:
+        return conf_command_override(gateway, mutated, ("Protocol", "MinProtocol", "MaxProtocol", "Options"))
+
     def apply(self, gateway: Gateway, text: str) -> MutationOutcome:
         if gateway.name == "nginx":
-            new, count = re.subn(r"^(\s*ssl_protocols\s+)[^;]+;", r"\1TLSv1.2;", text, flags=re.M)
+            new, count = re.subn(r"(\bssl_protocols\s+)[^;{}]+;", r"\1TLSv1.2;", text)
             if count:
                 return finish(gateway, self.id, text, new, f"set ssl_protocols to TLSv1.2 ({count}x)")
             return finish(
@@ -120,7 +133,11 @@ class NoTls13(Mutation):
         lines = text.splitlines(keepends=True)
         count = 0
         for i, line in enumerate(lines):
-            if not re.match(r"^\s*bind\b", line) or "ssl-max-ver" in line:
+            if not re.match(r"^\s*bind\b", line):
+                continue
+            if "ssl-max-ver" in line:  # an existing cap would survive: replace its value
+                lines[i], n = re.subn(r"(ssl-max-ver\s+)\S+", r"\1TLSv1.2", line)
+                count += n
                 continue
             # 'ssl' as a whole token, not the 'ssl' inside 'ssl-min-ver' or 'ssl-default'.
             lines[i], n = re.subn(r"(?<![\w-])ssl(?![\w-])", "ssl ssl-max-ver TLSv1.2", line, count=1)
@@ -141,11 +158,17 @@ class InvalidGroup(Mutation):
 
     def apply(self, gateway: Gateway, text: str) -> MutationOutcome:
         def fn(groups: list[str]) -> list[str]:
-            return [INVALID_GROUP if is_pq_group(g) else g for g in groups]
+            # Every list gets the invalid name, whichever scope ends up in force: the PQ group is
+            # replaced where there is one, and the name is prepended where there is none.
+            if any(is_pq_group(g) for g in groups):
+                return [INVALID_GROUP if is_pq_group(g) else g for g in groups]
+            return [INVALID_GROUP, *groups]
 
         new, found, changed = transform_group_lists(gateway, text, fn)
         if found and changed:
-            return finish(gateway, self.id, text, new, f"replaced the PQ group in {changed} list(s)")
+            return finish(
+                gateway, self.id, text, new, f"put an invalid group in all {changed} existing group list(s)"
+            )
         n, h = group_directive(gateway, f"{INVALID_GROUP}:X25519")
         return finish(
             gateway,
@@ -161,9 +184,21 @@ class RemoveCertificate(Mutation):
     description = "Delete the first certificate reference."
     breaks_config = True
 
+    def shadow_reason(self, gateway: Gateway, original: str, mutated: str) -> str | None:
+        live = [ln for ln in mutated.splitlines() if not ln.lstrip().startswith("#")]
+        if gateway.name == "nginx":
+            remaining = sum(len(re.findall(r"\bssl_certificate\s", ln)) for ln in live)
+        else:
+            remaining = sum(len(re.findall(r"\bcrt\s", ln)) for ln in live if re.match(r"\s*bind\b", ln))
+        return (
+            "another certificate reference remains, so the config may still be complete"
+            if remaining
+            else None
+        )
+
     def apply(self, gateway: Gateway, text: str) -> MutationOutcome:
         if gateway.name == "nginx":
-            new, count = re.subn(r"^[ \t]*ssl_certificate\s+[^;]+;[^\n]*\n", "", text, count=1, flags=re.M)
+            new, count = re.subn(r"[ \t]*\bssl_certificate\s+[^;{}]+;[ \t]*\n?", "", text, count=1)
         else:
             new, count = re.subn(r"(\bbind\b[^\n]*?)\s+crt\s+\S+", r"\1", text, count=1)
         return finish(gateway, self.id, text, new if count else None, "removed the certificate reference")
