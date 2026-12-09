@@ -46,17 +46,18 @@ def raw_manifest(capable: bool = True) -> dict[str, Any]:
         "images": [
             {
                 "ref": "nginx@sha256:aa",
+                "id": "sha256:img",
                 "gateway_version": "1.29.8",
                 "tls_library": {"name": "OpenSSL", "version": "3.5.5"},
                 "pq_capability": {"capable": capable, "evidence": "probe said no"},
             }
         ],
-        "configs": [{"id": "c", "gateway": "nginx", "sha256": "0" * 64}],
+        "configs": [{"id": "c", "content_id": "c", "path": "c.conf", "gateway": "nginx", "sha256": "0" * 64}],
         "results": [
             {
                 "config_id": "c",
                 "image_ref": "nginx@sha256:aa",
-                "baseline": {"profiles": base},
+                "baseline": {"profiles": base, "start": {"started": True}, "verdicts": []},
                 "mutations": [
                     {
                         "mutation": "hybrid-removal",
@@ -77,6 +78,7 @@ def manifest(capable: bool = True) -> dict[str, Any]:
 def with_policy(m: dict[str, Any]) -> dict[str, Any]:
     for r in m["results"]:
         r["baseline"]["start"] = {"started": True}
+        r["baseline"].setdefault("verdicts", [])
         r["policy"] = evaluate_result([load_policies()["web-default"]], r)
     return m
 
@@ -98,7 +100,7 @@ def test_a_demo_manifest_without_policy_results_fails_the_policy_check() -> None
 def test_expected_behaviour_passes_every_check() -> None:
     report = evaluate(manifest(), Path("/b"))
     assert report.checks and not report.failed
-    assert "all 11 checks passed" in report.text and "does not show" in report.text
+    assert "all 12 checks passed" in report.text and "does not show" in report.text
 
 
 def test_undetected_mutation_fails() -> None:
@@ -163,3 +165,15 @@ def test_demo_checks_that_hybrid_removal_coverage_ignores_configs_without_hybrid
         "MUTATION_INVALID"  # now not applicable although hybrid was negotiated
     )
     assert any("coverage" in c.name for c in evaluate(m, Path("/b")).failed)
+
+
+def test_the_demo_checks_that_the_mutation_flips_web_default_and_the_gate_flags_it() -> None:
+    report = evaluate(manifest(), Path("/b"))
+    flip = [c for c in report.checks if "flips web-default to DOES_NOT_MATCH" in c.name]
+    assert len(flip) == 1 and flip[0].ok and "gate findings: 1" in flip[0].detail
+
+
+def test_the_flip_check_fails_when_the_mutation_leaves_web_default_matching() -> None:
+    m = manifest()
+    m["results"][0]["mutations"][0]["profiles"][0] = p("browser-like", "X25519MLKEM768", True)
+    assert any("flips web-default" in c.name for c in evaluate(m, Path("/b")).failed)

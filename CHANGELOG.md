@@ -23,6 +23,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
   its handshake.
 - `make demo` has a 20th and 21st check: each config's `browser-like` handshake matches `web-default`.
 
+- **Policy gate**: `run --baseline` and `diff` flag a config whose policy went from `MATCHES` to
+  `DOES_NOT_MATCH` as a regression (exit 1); `--fail-on policy:<id>:<matches|does-not-match|not-evaluated>`
+  gates a run, and is refused (exit 2) if the policy is not selected. `diff` pairs an edited config with its
+  earlier self by file name for policy changes.
+- `cnsa-kex` results say whether a pure (`MLKEM1024`) or hybrid (`SecP384r1MLKEM1024`) ML-KEM-1024 exchange
+  was seen; reports count the kinds seen per policy.
+- `make demo` has two more checks: `hybrid-removal` flips `web-default` to `DOES_NOT_MATCH`, and the baseline
+  gate flags it (23 checks).
+
+### Fixed
+- A TLS-library rejection of a group list no longer reports group `None`. The diagnostic names every
+  unrecognised entry, or the whole list when the gateway names none; an obsolete draft group in such a list
+  is a LOW-confidence candidate, not a finding.
+
 ### Changed
 - The parser names `MLKEM512`, `MLKEM768` and `MLKEM1024` canonically.
 

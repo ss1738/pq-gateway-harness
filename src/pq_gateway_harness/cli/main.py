@@ -23,6 +23,7 @@ from pq_gateway_harness.mutations.catalog import ALIASES, MUTATIONS
 from pq_gateway_harness.orchestrate import RunError, RunOptions, execute_run
 from pq_gateway_harness.policies.spec import PolicyError, load_policies
 from pq_gateway_harness.reporting.diff import diff_runs, render_diff
+from pq_gateway_harness.reporting.gate import GateError, check_gates_can_fire, policy_hits, split_fail_on
 from pq_gateway_harness.reporting.redact import redact_bundle
 from pq_gateway_harness.reporting.regress import compare
 from pq_gateway_harness.reporting.regress import render as render_regressions
@@ -123,6 +124,15 @@ def cmd_run(args: argparse.Namespace) -> int:
             reason = str(exc).removeprefix("error: ")
             print(f"error: unusable baseline {args.baseline}: {reason}", file=sys.stderr)
             return 2
+    try:
+        wanted, gates = split_fail_on(args.fail_on)
+        selected = args.policy if args.policy is not None else settings.policies
+        if gates:
+            known = set(load_policies([Path(p) for p in [*settings.policy_dirs, *(args.policies_dir or [])]]))
+            check_gates_can_fire(gates, known, set(selected))
+    except (GateError, PolicyError) as exc:  # before a long run, and exit 2 like an unusable baseline
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     opts = RunOptions(
         inputs=[Path(p) for p in args.paths],
         images=images,
@@ -155,12 +165,17 @@ def cmd_run(args: argparse.Namespace) -> int:
         comparison = compare(base, manifest)
         print("\n" + render_regressions(comparison, args.baseline))
         regressed = bool(comparison.regressions)
-    wanted = set(args.fail_on or [])
     seen = {v for r in manifest["results"] for v in r["baseline"]["verdicts"]}
     seen |= {m["verdict"] for r in manifest["results"] for m in r["mutations"]}
     hit = sorted(wanted & seen)
     if hit:
         print(f"exiting 1: found {', '.join(hit)} (--fail-on)", file=sys.stderr)
+        return 1
+    gate_hits = policy_hits(manifest, gates)
+    if gate_hits:
+        print("exiting 1: --fail-on policy gate matched:", file=sys.stderr)
+        for line in gate_hits:
+            print(f"  {line}", file=sys.stderr)
         return 1
     if regressed:
         print("exiting 1: regressions against the baseline (--baseline)", file=sys.stderr)
@@ -239,6 +254,9 @@ def cmd_diff(args: argparse.Namespace) -> int:
         print(json.dumps(changes, indent=2))
     else:
         print(render_diff(changes))
+    if any(c.get("policy_regression") for c in changes):
+        print("exiting 1: a policy went from MATCHES to DOES_NOT_MATCH", file=sys.stderr)
+        return 1
     return 1 if changes and args.fail_on_change else 0
 
 
@@ -357,7 +375,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--fail-on",
         action="append",
         metavar="VERDICT",
-        help="exit 1 if this verdict appears, e.g. MUTATION_NOT_DETECTED",
+        help="exit 1 if this verdict appears, e.g. MUTATION_NOT_DETECTED, or if a policy reaches a state: "
+        "policy:<policy-id>:<matches|does-not-match|not-evaluated>, e.g. policy:cnsa-kex:does-not-match "
+        "(the policy must be selected with --policy)",
     )
     s.add_argument(
         "--baseline",

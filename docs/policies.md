@@ -91,6 +91,37 @@ run with policies is not directly comparable with one without.
 
 In `.pq-gateway-harness.yaml`: `policies: [web-default]` and `policy_dirs: [./policies]`.
 
+## Gating CI on a policy
+
+A policy that stops matching is a regression, the same as a lost hybrid handshake.
+
+```bash
+# fail the run if any config does not match cnsa-kex
+pq-gateway-harness run ./configs --policy cnsa-kex --fail-on policy:cnsa-kex:does-not-match
+
+# fail if a config that matched web-default in the known-good run no longer does
+pq-gateway-harness run ./configs --policy web-default --baseline baselines/known-good
+
+pq-gateway-harness diff results/<run-a> results/<run-b>   # exit 1 on a policy regression
+```
+
+- `--fail-on policy:<policy-id>:<state>`, with state `matches`, `does-not-match` or `not-evaluated`. It
+  can sit beside ordinary verdicts: `--fail-on MUTATION_NOT_DETECTED --fail-on policy:cnsa-kex:does-not-match`.
+  The policy must also be selected with `--policy`, otherwise the gate could never fire and would pass
+  silently: that is an error (exit 2) raised before any container starts. So is a malformed gate or an
+  unknown policy id.
+- `--baseline` and `diff` treat `MATCHES` to `DOES_NOT_MATCH` as a regression. `DOES_NOT_MATCH` to
+  `MATCHES` is an improvement. A change that leaves nothing observed (`NOT_EVALUATED`, or a policy not run
+  this time) is reported as information, not a regression; a config that stops starting is already a
+  regression for its own reason. If the policy file's `version` changed between the runs, the finding says so.
+- `run --baseline` pairs configs by explicit id or file name, so an edited config is compared with its
+  earlier self. `diff` matches by content hash for everything else, so an edited config shows as present
+  in only one run; policy changes are still paired by the same id or file name and reported as
+  "config edited between the runs".
+- `diff` exits 1 on a policy regression even without `--fail-on-change`; other changes still need that flag.
+- The demo checks the same code path: after `hybrid-removal`, the mutated handshakes are re-judged and
+  `run --baseline`'s comparison must flag `web-default` as a regression.
+
 ## Writing your own
 
 ```yaml
@@ -122,4 +153,5 @@ Bundles from before 1.3 have no policy block; they load, validate and report as 
 
 - Policies judge the first server reply only: no certificates, signatures, authentication or QUIC.
 - Group names and the "ML-KEM-1024" reading are the harness's own; check them against the document you care about.
-- `diff` does not compare policy results yet.
+- Policy gates read baseline handshakes. A mutation is not evaluated by a policy in a real run; only the demo
+  re-judges the mutated handshakes, to check the gate.

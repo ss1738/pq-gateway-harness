@@ -10,6 +10,8 @@ from dataclasses import dataclass, field
 from pathlib import PurePath
 from typing import Any
 
+from pq_gateway_harness.reporting.gate import policy_changes
+
 HYBRID = "PQ_HYBRID_NEGOTIATED"
 FALLBACK = "CLASSICAL_FALLBACK_PRESERVED"
 FAILED = {"CONFIG_VALIDATION_ERROR", "CONFIG_START_FAILED", "TEST_ENVIRONMENT_ERROR"}
@@ -74,6 +76,7 @@ def compare(baseline: dict[str, Any], current: dict[str, Any]) -> Comparison:
             out.findings.append(Finding("info", subject, "new: not in the baseline, nothing to compare"))
             continue
         _compare_result(out, subject, old[key], new[key])
+        _compare_policies(out, subject, old[key], new[key])
     _compare_environment(out, baseline, current)
     return out
 
@@ -114,6 +117,31 @@ def _compare_result(out: Comparison, subject: str, a: dict[str, Any], b: dict[st
             )
         elif was != "MUTATION_DETECTED" and now == "MUTATION_DETECTED":
             out.findings.append(Finding("improvement", subject, f"mutation {name}: now detected"))
+
+
+def _compare_policies(out: Comparison, subject: str, a: dict[str, Any], b: dict[str, Any]) -> None:
+    """MATCHES -> DOES_NOT_MATCH is a regression. Anything that leaves nothing observed is not."""
+    for c in policy_changes(a, b):
+        pid, was, now = c["policy"], c["from"], c["to"]
+        if c["regression"]:
+            same = c["versions"][0] == c["versions"][1]
+            note = "" if same else f" (policy definition changed: v{c['versions'][0]} -> v{c['versions'][1]})"
+            msg = f"policy {pid}: the observed handshake matched before and now does not: {c['reason']}{note}"
+            out.findings.append(Finding("regression", subject, msg))
+        elif was == "DOES_NOT_MATCH" and now == "MATCHES":
+            out.findings.append(Finding("improvement", subject, f"policy {pid}: now matches"))
+        elif was is None:
+            out.findings.append(Finding("info", subject, f"policy {pid}: newly evaluated ({now})"))
+        elif now is None:
+            out.findings.append(
+                Finding("info", subject, f"policy {pid}: evaluated in the baseline, not in this run")
+            )
+        elif now == "NOT_EVALUATED" or was == "NOT_EVALUATED":
+            out.findings.append(
+                Finding("info", subject, f"policy {pid}: {was} -> {now} (nothing was observed)")
+            )
+        elif was != now:
+            out.findings.append(Finding("info", subject, f"policy {pid}: {was} -> {now}"))
 
 
 def _compare_environment(out: Comparison, a: dict[str, Any], b: dict[str, Any]) -> None:

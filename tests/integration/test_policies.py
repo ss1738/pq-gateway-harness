@@ -152,3 +152,50 @@ def test_the_policy_report_counts_the_kinds_seen(policy_run: dict[str, Any]) -> 
         cnsa["kinds_seen"]["pure ML-KEM-1024"] == 2 and cnsa["kinds_seen"]["hybrid P-384 + ML-KEM-1024"] == 2
     )
     assert "hybrid X25519 + ML-KEM-768" in cnsa["kinds_seen"]  # the 768 results are named too
+
+
+# ---- the policy gate against real gateways ------------------------------------------------
+
+
+def _gate_run(tmp: Path, name: str, text: str, *extra: str) -> tuple[int, Path]:
+    cfg = tmp / name
+    cfg.mkdir()
+    (cfg / "app.conf").write_text(text)  # same file name in every run, so runs are matched by name
+    out = tmp / f"out-{name}"
+    code = main(
+        ["run", str(cfg), "--image", "nginx:1.29", "--policy", "web-default", "--output", str(out), *extra]
+    )
+    return code, next(out.iterdir())
+
+
+def test_a_config_that_stops_matching_web_default_fails_the_baseline_gate_and_diff(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    gate = "policy:web-default:does-not-match"
+    code, good = _gate_run(tmp_path, "good", NGINX, "--fail-on", gate)
+    assert code == 0, "a config that matches must not trip the gate"
+    # The same config with the hybrid group gone: it still starts and still handshakes, classically.
+    broken_text = NGINX.replace("X25519MLKEM768:X25519:prime256v1:secp384r1", "X25519:prime256v1:secp384r1")
+    capsys.readouterr()
+    code, bad = _gate_run(tmp_path, "bad", broken_text, "--baseline", str(good))
+    err_out = capsys.readouterr()
+    assert code == 1  # baseline regression alone is enough
+    assert "policy web-default: the observed handshake matched before and now does not" in err_out.out
+    assert "exiting 1: regressions against the baseline" in err_out.err
+    code, _ = _gate_run(tmp_path, "bad-fail-on", broken_text, "--fail-on", gate)
+    assert code == 1 and "web-default DOES_NOT_MATCH" in capsys.readouterr().err
+    assert main(["diff", str(good), str(bad)]) == 1
+    assert "[POLICY REGRESSION]" in capsys.readouterr().out
+    assert main(["diff", str(bad), str(good)]) == 0  # recovering is not a regression
+
+
+def test_a_gate_on_a_policy_that_is_not_selected_is_refused_before_any_container_starts(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    cfg = tmp_path / "c"
+    cfg.mkdir()
+    (cfg / "app.conf").write_text(NGINX)
+    code = main(["run", str(cfg), "--image", "nginx:1.29", "--fail-on", "policy:cnsa-kex:does-not-match",
+                 "--output", str(tmp_path / "o")])  # fmt: skip
+    assert code == 2 and "add --policy cnsa-kex" in capsys.readouterr().err
+    assert not (tmp_path / "o").exists()

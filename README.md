@@ -61,7 +61,8 @@ named key-exchange parameters, using client profiles that offer each group (`X25
 key-exchange parameters of `<policy>`" or "does not match". **It is not a compliance or certification
 result**: it says one generated client negotiated one group, nothing about the deployment, and the
 harness never calls a config compliant. A config that lists the obsolete 0x6399 draft group first is
-flagged. See [docs/policies.md](docs/policies.md).
+flagged. `--fail-on policy:cnsa-kex:does-not-match` and `--baseline` turn a policy that stopped matching into a
+failing exit code; `diff` flags it too. See [docs/policies.md](docs/policies.md).
 
 ## Startup failures are diagnosed
 
@@ -90,7 +91,7 @@ make demo         # pulls two digest-pinned images if missing, then runs offline
 ```
 
 `make demo` tests one nginx and one HAProxy config with four client profiles, applies the
-`hybrid-removal` mutation, and checks 21 expectations. Real output (images pinned in
+`hybrid-removal` mutation, and checks 23 expectations. Real output (images pinned in
 [`images.lock.json`](images.lock.json)):
 
 ```text
@@ -107,7 +108,7 @@ nginx-hybrid   [nginx 1.29.8, OpenSSL 3.5.5]
   classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
   tls12-only      X25519 (TLSv1.2)              X25519 (TLSv1.2)
   mutation verdict: MUTATION_DETECTED
-  mutation diff:    results/20261209T195844Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
+  mutation diff:    results/20261209T201426Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
 
 haproxy-hybrid   [haproxy 3.2.28-4a1fa39, OpenSSL 3.5.9]
   config sha256 d1158098f1fe5799...   image haproxy@sha256:1333a4043a1ede2...
@@ -117,7 +118,7 @@ haproxy-hybrid   [haproxy 3.2.28-4a1fa39, OpenSSL 3.5.9]
   classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
   tls12-only      X25519 (TLSv1.2)              X25519 (TLSv1.2)
   mutation verdict: MUTATION_DETECTED
-  mutation diff:    results/20261209T195844Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
+  mutation diff:    results/20261209T201426Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
 
 Mutation coverage (harness-quality metric, not a security score):
   hybrid-removal: 2/2 applicable detected
@@ -133,6 +134,7 @@ Required checks:
   [PASS] nginx-hybrid: every client offer was verified in the ClientHello
   [PASS] nginx-hybrid: classical-only unaffected by mutation
   [PASS] nginx-hybrid: observed handshake matches the key-exchange parameters of web-default
+  [PASS] nginx-hybrid: hybrid-removal flips web-default to DOES_NOT_MATCH and the baseline gate flags it
   [PASS] haproxy-hybrid: browser-like negotiates hybrid
   [PASS] haproxy-hybrid: pq-only negotiates hybrid
   [PASS] haproxy-hybrid: classical-only keeps a classical handshake
@@ -143,9 +145,10 @@ Required checks:
   [PASS] haproxy-hybrid: every client offer was verified in the ClientHello
   [PASS] haproxy-hybrid: classical-only unaffected by mutation
   [PASS] haproxy-hybrid: observed handshake matches the key-exchange parameters of web-default
+  [PASS] haproxy-hybrid: hybrid-removal flips web-default to DOES_NOT_MATCH and the baseline gate flags it
   [PASS] coverage: hybrid-removal counts only configs whose baseline negotiated hybrid
 
-RESULT: all 21 checks passed
+RESULT: all 23 checks passed
 
 What this shows: with the config as written, a browser-like client got a hybrid post-quantum
 group; after the hybrid-removal edit it did not, and the harness noticed. A classical-only
@@ -155,8 +158,8 @@ Each profile's offer was checked against the ClientHello that was actually sent.
 What this does not show: that either config is secure, that real browsers, CDNs or upstream
 hops behave the same, or anything about certificates or authentication.
 
-Evidence bundle (raw transcripts, configs, diffs, manifest): results/20261209T195844Z
-Read: results/20261209T195844Z/summary.md
+Evidence bundle (raw transcripts, configs, diffs, manifest): results/20261209T201426Z
+Read: results/20261209T201426Z/summary.md
 ```
 
 For a broader run over all 13 synthetic configs, including deliberately broken ones, use `make run-demo`.

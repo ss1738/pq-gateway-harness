@@ -87,6 +87,35 @@ def _policy_check(cid: str, result: dict[str, Any]) -> Check:
     return Check(name, found["state"] == "MATCHES", f"{found['state']}: {found['reason']}")
 
 
+def _policy_flip_check(
+    manifest: dict[str, Any], result: dict[str, Any], mutation: dict[str, Any] | None
+) -> Check:
+    """Does the baseline gate see the mutation as a policy regression?
+
+    The mutated run's handshakes stand in for a later run of the same config: they are re-judged by
+    web-default and the two runs are compared with the same code `run --baseline` and `diff` use.
+    """
+    import copy
+
+    from pq_gateway_harness.policies.evaluate import evaluate_policy
+    from pq_gateway_harness.policies.spec import load_policies
+    from pq_gateway_harness.reporting.regress import compare
+
+    cid, ref = result["config_id"], result["image_ref"]
+    name = f"{cid}: {DEMO_MUTATION} flips {DEMO_POLICY} to DOES_NOT_MATCH and the baseline gate flags it"
+    if not mutation or not mutation.get("profiles"):
+        return Check(name, False, "the mutation produced no handshakes to judge")
+    later = copy.deepcopy(manifest)
+    r = next(x for x in later["results"] if x["config_id"] == cid and x["image_ref"] == ref)
+    r["baseline"]["profiles"] = copy.deepcopy(mutation["profiles"])
+    evaluation = evaluate_policy(load_policies()[DEMO_POLICY], r)
+    r["policy"] = {"evaluations": [evaluation], "obsolete_groups": {"configured": [], "observed": []}}
+    flagged = [f for f in compare(manifest, later).regressions if f"policy {DEMO_POLICY}" in f.message]
+    state = evaluation["state"]
+    detail = f"{DEMO_POLICY} after mutation: {state}; gate findings: {len(flagged)}"
+    return Check(name, state == "DOES_NOT_MATCH" and bool(flagged), detail)
+
+
 def evaluate(manifest: dict[str, Any], bundle: Path) -> DemoReport:
     images = {i["ref"]: i for i in manifest["images"]}
     configs = {c["id"]: c for c in manifest["configs"]}
@@ -164,6 +193,7 @@ def evaluate(manifest: dict[str, Any], bundle: Path) -> DemoReport:
                 _cell(after.get("classical-only")),
             ),
             _policy_check(cid, r),
+            _policy_flip_check(manifest, r, mut),
         ]
     from pq_gateway_harness.reporting.coverage import LABEL, compute_coverage
 

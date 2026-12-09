@@ -18,8 +18,7 @@ Evidence quality. Done:
 - Done (step 1, local): one-group client profiles for the four hybrid groups, measured on the client
   image; named key-exchange policies (`web-default`, `fips-hybrid`, `cnsa-kex`) with the observed-handshake
   wording; obsolete 0x6399 flag; schema 1.3. See [policies.md](policies.md).
-- Next: `diff` and `run --baseline` for policy results (a config that stopped matching a policy is a
-  regression); policy results in the regression exit code; `--fail-on` for a policy state.
+- Done (step 2, local): policy gate in `run --baseline`, `diff` and `--fail-on policy:<id>:<state>`.
 
 ## Later in v0.3
 
