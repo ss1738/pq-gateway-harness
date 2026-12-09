@@ -2,6 +2,30 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [Unreleased] (v0.3 in progress)
+
+### Added
+- **Group matrix**: client profiles `kex-x25519mlkem768`, `kex-secp256r1mlkem768`,
+  `kex-secp384r1mlkem1024` and `kex-mlkem1024`, one per hybrid group, each with a key share and checked
+  against the ClientHello that was sent. Measured on the shipped client image (OpenSSL 3.5.10): all four
+  are listed, offered, and served by nginx 1.29 and HAProxy 3.2 (`docs/known-issues.md` section 7). The
+  `openssl list -tls-groups` output is recorded there; nothing assumes which OpenSSL release added which group.
+- **Named key-exchange policies** (`--policy`, `policies` command, `docs/policies.md`): `web-default`,
+  `fips-hybrid`, `cnsa-kex`, as declarative YAML (`--policies-dir`, `policies:` / `policy_dirs:` in the project
+  file). Evaluated against observed baseline handshakes only. Wording: "observed handshake matches the
+  key-exchange parameters of <policy>"; never compliant or certified. A 768-class result fails `cnsa-kex`.
+  Client profiles `fips-hybrid-offer` and `cnsa-kex-offer` support them; a policy's profile is added to the
+  run if missing.
+- Config flag for a list that prefers or lists the obsolete 0x6399 `X25519Kyber768Draft00` (and 0x639A);
+  an observed-handshake flag for the same groups (unit-tested only: the client cannot offer them).
+- Manifest schema `1.3`: `results[].policy`, top-level `policies`, `policies.json` (schema-validated).
+  Older bundles still load. `verify` checks `policies.json` against the manifest and each state against
+  its handshake.
+- `make demo` has a 20th and 21st check: each config's `browser-like` handshake matches `web-default`.
+
+### Changed
+- The parser names `MLKEM512`, `MLKEM768` and `MLKEM1024` canonically.
+
 ## [0.2.0] - unreleased (prepared 2026-12-10, not tagged)
 
 `0.1.0` was the development version of the first public commit and was never tagged or released, so

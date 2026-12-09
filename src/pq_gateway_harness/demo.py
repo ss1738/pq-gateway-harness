@@ -72,6 +72,21 @@ def _unverified(*groups: dict[str, dict[str, Any]]) -> str:
     return "offer not verified for: " + ", ".join(bad) if bad else ""
 
 
+DEMO_POLICY = "web-default"
+
+
+def _policy_check(cid: str, result: dict[str, Any]) -> Check:
+    from pq_gateway_harness.policies.evaluate import STATEMENT
+
+    name = f"{cid}: " + STATEMENT.format(policy=DEMO_POLICY)
+    found = next(
+        (e for e in (result.get("policy") or {}).get("evaluations", []) if e["policy"] == DEMO_POLICY), None
+    )
+    if found is None:
+        return Check(name, False, f"{DEMO_POLICY} was not evaluated")
+    return Check(name, found["state"] == "MATCHES", f"{found['state']}: {found['reason']}")
+
+
 def evaluate(manifest: dict[str, Any], bundle: Path) -> DemoReport:
     images = {i["ref"]: i for i in manifest["images"]}
     configs = {c["id"]: c for c in manifest["configs"]}
@@ -148,6 +163,7 @@ def evaluate(manifest: dict[str, Any], bundle: Path) -> DemoReport:
                 _is_classical(after.get("classical-only")),
                 _cell(after.get("classical-only")),
             ),
+            _policy_check(cid, r),
         ]
     from pq_gateway_harness.reporting.coverage import LABEL, compute_coverage
 

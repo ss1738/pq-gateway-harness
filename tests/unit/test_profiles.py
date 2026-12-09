@@ -17,7 +17,13 @@ def doc(**over: Any) -> dict[str, Any]:
 
 
 def test_builtin_profiles_match_the_documented_offers() -> None:
-    assert set(DEFAULT_PROFILES) == set(PROFILES)
+    # The default matrix is the five general-purpose profiles; the group probes and the two policy
+    # offers are built in but are only run when asked for (--client-profile, or by a --policy).
+    assert set(PROFILES) - set(DEFAULT_PROFILES) == {
+        "kex-x25519mlkem768", "kex-secp256r1mlkem768", "kex-secp384r1mlkem1024", "kex-mlkem1024",
+        "fips-hybrid-offer", "cnsa-kex-offer",
+    }  # fmt: skip
+    assert set(DEFAULT_PROFILES) <= set(PROFILES)
     b = PROFILES["browser-like"]
     assert (b.tls_versions, b.groups, b.key_shares) == (
         ("TLS1.3",), ("X25519MLKEM768", "X25519", "P-256", "P-384"), ("X25519MLKEM768", "X25519"),

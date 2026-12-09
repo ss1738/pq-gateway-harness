@@ -5,6 +5,8 @@ from typing import Any
 
 from pq_gateway_harness.demo import evaluate, load_lock
 from pq_gateway_harness.orchestrate import _short_ref
+from pq_gateway_harness.policies.evaluate import evaluate_result
+from pq_gateway_harness.policies.spec import load_policies
 
 
 def p(name: str, group: str | None, hybrid: bool = False, alert: int | None = None) -> dict[str, Any]:
@@ -26,7 +28,7 @@ def tls12(group: str | None, alert: int | None = None) -> dict[str, Any]:
     return d
 
 
-def manifest(capable: bool = True) -> dict[str, Any]:
+def raw_manifest(capable: bool = True) -> dict[str, Any]:
     base = [
         p("browser-like", "X25519MLKEM768", True),
         p("classical-only", "X25519"),
@@ -68,10 +70,35 @@ def manifest(capable: bool = True) -> dict[str, Any]:
     }
 
 
+def manifest(capable: bool = True) -> dict[str, Any]:
+    return with_policy(raw_manifest(capable))
+
+
+def with_policy(m: dict[str, Any]) -> dict[str, Any]:
+    for r in m["results"]:
+        r["baseline"]["start"] = {"started": True}
+        r["policy"] = evaluate_result([load_policies()["web-default"]], r)
+    return m
+
+
+def test_the_demo_checks_the_web_default_policy_with_the_agreed_wording() -> None:
+    m = manifest()
+    ok = [c for c in evaluate(m, Path("/b")).checks if "key-exchange parameters of web-default" in c.name]
+    assert len(ok) == 1 and ok[0].ok
+    assert ok[0].name == "c: observed handshake matches the key-exchange parameters of web-default"
+    m["results"][0]["baseline"]["profiles"][0] = p("browser-like", "X25519")
+    m["results"][0]["policy"] = evaluate_result([load_policies()["web-default"]], m["results"][0])
+    assert any("web-default" in c.name for c in evaluate(m, Path("/b")).failed)
+
+
+def test_a_demo_manifest_without_policy_results_fails_the_policy_check() -> None:
+    assert any("web-default" in c.name for c in evaluate(raw_manifest(), Path("/b")).failed)
+
+
 def test_expected_behaviour_passes_every_check() -> None:
     report = evaluate(manifest(), Path("/b"))
     assert report.checks and not report.failed
-    assert "all 10 checks passed" in report.text and "does not show" in report.text
+    assert "all 11 checks passed" in report.text and "does not show" in report.text
 
 
 def test_undetected_mutation_fails() -> None:

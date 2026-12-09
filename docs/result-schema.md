@@ -2,15 +2,16 @@
 
 Every run writes `results/<run-id>/`. `manifest.json` is validated against
 [`manifest.schema.json`](../src/pq_gateway_harness/results/manifest.schema.json) before it is written,
-and `schema_version` is `1.2`. Schema versions:
+and `schema_version` is `1.3`. Schema versions:
 
 | Version | Added |
 |---|---|
 | `1.0` | the original manifest |
 | `1.1` | `start.diagnosis`, `environment` and `coverage` summary (`diagnostics/`, `environment.json`, `coverage.json`) |
 | `1.2` | `coverage_state` and `coverage_reason` on every mutation record |
+| `1.3` | `results[].policy` (policy evaluations and obsolete-group flags), top-level `policies`, and `policies.json`; see [policies.md](policies.md) |
 
-The schema accepts all three, so bundles written by older versions still load, validate, `report`,
+The schema accepts all four, so bundles written by older versions still load, validate, `report`,
 `diff` and `verify`. Fields they lack are recomputed where possible (coverage) or absent (diagnosis,
 environment).
 
@@ -26,6 +27,7 @@ results/<run-id>/
   logs/              gateway syntax-check output, gateway logs, harness.jsonl (event log)
   diagnostics/       one JSON per failed start: category, owner, confidence, evidence
   verdicts/          one JSON per config and image
+  policies.json      key-exchange policy results (only when --policy was used)
   coverage.json      mutation coverage (a harness-quality metric, not a security score)
   environment.json   where the bundle came from: harness commit, host, Docker, image digests
 ```

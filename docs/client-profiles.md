@@ -20,6 +20,24 @@ The `source` field exists so the two can never be confused in a result.
 | `tls12-only` | 1.2 | `X25519`, `P-256` | none (TLS 1.3 notion) | Does the gateway accept or refuse TLS 1.2? Hybrid groups do not exist in TLS 1.2, so this profile never supports a PQ verdict. |
 | `legacy` | 1.2 | `P-256`, `P-384`; cipher `ECDHE-RSA-AES128-GCM-SHA256` | none | A conservative old client. |
 
+Built in but not in the default matrix (run them with `--client-profile`, or they are added by a
+`--policy`). The four `kex-*` profiles each offer exactly one group, with a key share for it, so a
+handshake shows whether a gateway can serve that group at all. Each was offer-verified and served by
+nginx 1.29 and HAProxy 3.2 on 2026-12-10 (`docs/known-issues.md` section 7). The two `*-offer` profiles
+belong to [policies](policies.md).
+
+| Profile | Groups offered, in order | Key shares |
+|---|---|---|
+| `kex-x25519mlkem768` | `X25519MLKEM768` | `X25519MLKEM768` |
+| `kex-secp256r1mlkem768` | `SecP256r1MLKEM768` | `SecP256r1MLKEM768` |
+| `kex-secp384r1mlkem1024` | `SecP384r1MLKEM1024` | `SecP384r1MLKEM1024` |
+| `kex-mlkem1024` | `MLKEM1024` | `MLKEM1024` |
+| `fips-hybrid-offer` | `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, `X25519MLKEM768`, `secp256r1`, `secp384r1` | the first two |
+| `cnsa-kex-offer` | `MLKEM1024`, `SecP384r1MLKEM1024`, `X25519MLKEM768`, `SecP256r1MLKEM768`, `secp384r1` | the first two |
+
+A group the client build cannot offer gets no profile. All four the shipped client image lists were
+verified; if you rebuild the client on another OpenSSL, run `openssl list -tls-groups` in it first.
+
 `pq-only` and `browser-like` both offer a hybrid group; only the first demands it. That difference is
 what lets the harness tell "the gateway cannot negotiate hybrid" from "the gateway chose classical
 although hybrid was offered".

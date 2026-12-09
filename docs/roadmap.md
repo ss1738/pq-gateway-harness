@@ -13,7 +13,15 @@ Evidence quality. Done:
 - Mutation coverage, with explicit not-applicable reasons, shadow detection and `coverage_state` in the manifest.
 - `verify`: re-reads a bundle and checks schemas, hashes, referenced files and manifest/coverage agreement.
 
-## Next (v0.3)
+## v0.3 in progress
+
+- Done (step 1, local): one-group client profiles for the four hybrid groups, measured on the client
+  image; named key-exchange policies (`web-default`, `fips-hybrid`, `cnsa-kex`) with the observed-handshake
+  wording; obsolete 0x6399 flag; schema 1.3. See [policies.md](policies.md).
+- Next: `diff` and `run --baseline` for policy results (a config that stopped matching a policy is a
+  regression); policy results in the regression exit code; `--fail-on` for a policy state.
+
+## Later in v0.3
 
 - A packet capture per probe (a `pcap` of the ClientHello and ServerHello) alongside the transcript.
 - More failure classes seen in real configs; a larger regression corpus for the classifier.
