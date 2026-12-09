@@ -227,26 +227,38 @@ def render_markdown_coverage(cov: dict[str, Any]) -> list[str]:
     return lines
 
 
-def diff_coverage(a: dict[str, Any], b: dict[str, Any]) -> list[dict[str, Any]]:
-    """Coverage changes between two runs, per config x image x mutation, joined on the config hash."""
+def diff_coverage(a: dict[str, Any], b: dict[str, Any], verbose: bool = False) -> list[dict[str, Any]]:
+    """Coverage changes between two runs, per config x image x mutation, joined on the config hash.
+
+    Cells present in only one run (a different mutation set or config set) are one summary line per
+    side unless `verbose`, which lists each."""
 
     def index(cov: dict[str, Any]) -> dict[tuple[str, str, str], dict[str, Any]]:
         return {(c["config_sha256"], c["image_ref"], c["mutation"]): c for c in cov["cells"]}
 
     ia, ib = index(a), index(b)
     changes: list[dict[str, Any]] = []
+    only: dict[str, list[str]] = {"A": [], "B": []}  # mutation ids of cells present in one run only
     for key in sorted(set(ia) | set(ib), key=str):
         ca, cb = ia.get(key), ib.get(key)
         label = f"{(cb or ca)['config_id']} on {key[1]}: {key[2]}"  # type: ignore[index]
         if ca is None or cb is None:
-            changes.append(
-                {"subject": label, "change": "coverage cell only in " + ("run B" if cb else "run A")}
-            )
+            side = "B" if cb else "A"
+            if verbose:
+                changes.append({"subject": label, "change": f"coverage cell only in run {side}"})
+            else:
+                only[side].append(key[2])
             continue
         sa = ca["state"] + (f" ({ca['not_applicable_reason']})" if ca["not_applicable_reason"] else "")
         sb = cb["state"] + (f" ({cb['not_applicable_reason']})" if cb["not_applicable_reason"] else "")
         if sa != sb:
             changes.append({"subject": label, "change": "mutation coverage", "from": sa, "to": sb})
+    for side, mutations in only.items():
+        if mutations:
+            changes.append(
+                {"subject": f"{len(mutations)} coverage cells", "change": f"present only in run {side}",
+                 "detail": f"mutations: {', '.join(sorted(set(mutations)))}. Use --verbose to list cells."}
+            )  # fmt: skip
     ta, tb = a["totals"], b["totals"]
     if (ta["detected"], ta["applicable"]) != (tb["detected"], tb["applicable"]):
         changes.append(

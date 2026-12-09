@@ -21,7 +21,7 @@ def _profile_view(result: dict[str, Any]) -> dict[str, str]:
     }
 
 
-def diff_runs(a: dict[str, Any], b: dict[str, Any]) -> list[dict[str, Any]]:
+def diff_runs(a: dict[str, Any], b: dict[str, Any], verbose: bool = False) -> list[dict[str, Any]]:
     """Changes from run a to run b, keyed by config content hash and image reference."""
     ia, ib = _index(a), _index(b)
     changes: list[dict[str, Any]] = []
@@ -76,7 +76,7 @@ def diff_runs(a: dict[str, Any], b: dict[str, Any]) -> list[dict[str, Any]]:
                     "to": image["id"],
                 }
             )
-    changes += diff_coverage(compute_coverage(a), compute_coverage(b))
+    changes += diff_coverage(compute_coverage(a), compute_coverage(b), verbose)
     return changes
 
 
@@ -85,6 +85,9 @@ def render_diff(changes: list[dict[str, Any]]) -> str:
         return "No behavioural differences between the two runs."
     lines = []
     for c in changes:
-        detail = f": {c['from']} -> {c['to']}" if "from" in c else ""
+        if c.get("detail"):
+            detail = f": {c['detail']}"
+        else:
+            detail = f": {c['from']} -> {c['to']}" if "from" in c else ""
         lines.append(f"- {c['subject']}: {c['change']}{detail}")
     return "\n".join(lines)

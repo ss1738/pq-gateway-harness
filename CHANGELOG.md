@@ -9,6 +9,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 - Verdict `NO_PQ_CAPABILITY_IN_IMAGE` renamed `IMAGE_CAPABILITY_MISSING`.
 - Public wording: clients are "deterministic TLS client profiles and real TLS handshakes"; recorded-ClientHello replay is not implemented and is a roadmap item.
 
+### Changed (diff)
+- `diff` collapses coverage cells present in only one run into one summary line per side; `--verbose` lists each cell.
+
 ### Fixed (mutations)
 - `invalid-group` now edits every existing group list. Previously, a config with a `server`-level list and no PQ group got an `http`-level insert that the server list overrode, and the cell was a false `NOT_DETECTED`.
 - Mutations find directives anywhere on a line, not only at the start, so single-line `server { ... }` blocks are covered.

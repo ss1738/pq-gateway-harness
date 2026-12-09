@@ -198,3 +198,27 @@ def test_shadowed_is_not_applicable_never_a_miss_and_outside_the_denominator() -
     assert hr["not_applicable_by_reason"] == {"SHADOWED": 1}
     assert not [e for e in cov["profile_effects"] if e["config_id"] == "s"]
     assert "SHADOWED" in "\n".join(render_markdown_coverage(cov))
+
+
+def test_diff_collapses_cells_present_in_only_one_run_unless_verbose() -> None:
+    from pq_gateway_harness.reporting.diff import render_diff
+
+    full = scenario()
+    small = manifest([full["results"][0]])  # run B has only config a; run A has a..f
+    a, b = compute_coverage(full), compute_coverage(small)
+    summary = diff_coverage(a, b)
+    only_a = [c for c in summary if c["change"] == "present only in run A"]
+    assert len(only_a) == 1 and only_a[0]["subject"] == "5 coverage cells"
+    assert "hybrid-removal" in only_a[0]["detail"] and "--verbose" in only_a[0]["detail"]
+    assert not [c for c in summary if "only in run" in c["change"] and c["change"] != "present only in run A"]
+    verbose = diff_coverage(a, b, verbose=True)
+    assert len([c for c in verbose if c["change"] == "coverage cell only in run A"]) == 5
+    assert not any(c["change"] == "present only in run A" for c in verbose)
+    text = render_diff(summary)
+    assert "5 coverage cells: present only in run A: mutations: hybrid-removal" in text
+    assert text.count("only in run A") == 1
+
+
+def test_diff_with_nothing_missing_has_no_collapsed_line() -> None:
+    a = compute_coverage(scenario())
+    assert not [c for c in diff_coverage(a, a) if "only in run" in c["change"]]

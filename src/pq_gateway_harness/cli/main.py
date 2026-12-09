@@ -213,7 +213,7 @@ def cmd_report(args: argparse.Namespace) -> int:
 
 
 def cmd_diff(args: argparse.Namespace) -> int:
-    changes = diff_runs(_load_manifest(Path(args.a)), _load_manifest(Path(args.b)))
+    changes = diff_runs(_load_manifest(Path(args.a)), _load_manifest(Path(args.b)), args.verbose)
     if args.json:
         print(json.dumps(changes, indent=2))
     else:
@@ -332,6 +332,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("b")
     s.add_argument("--json", action="store_true")
     s.add_argument("--fail-on-change", action="store_true")
+    s.add_argument("--verbose", action="store_true", help="list each coverage cell present in one run only")
     s.set_defaults(fn=cmd_diff)
 
     s = sub.add_parser("redact", help="write a best-effort redacted copy of a results bundle")
