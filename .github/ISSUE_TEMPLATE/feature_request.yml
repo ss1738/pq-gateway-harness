@@ -1,0 +1,11 @@
+name: Feature request
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes: {label: What are you trying to verify, and why can't you today?}
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes: {label: Proposed behaviour}

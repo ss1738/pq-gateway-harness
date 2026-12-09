@@ -1,0 +1,268 @@
+"""Command-line interface."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+from pq_gateway_harness import __version__
+from pq_gateway_harness.clients.profiles import DEFAULT_PROFILES, PROFILES
+from pq_gateway_harness.config.discovery import DiscoveryError, discover
+from pq_gateway_harness.config.project import DEFAULT_TEMPLATE, PROJECT_FILE, Settings
+from pq_gateway_harness.docker.client_image import build_client_image
+from pq_gateway_harness.docker.runner import Docker, DockerUnavailable
+from pq_gateway_harness.gateways.base import is_pq_group, template_marker
+from pq_gateway_harness.gateways.registry import get_gateway
+from pq_gateway_harness.mutations.catalog import MUTATIONS
+from pq_gateway_harness.orchestrate import RunError, RunOptions, execute_run
+from pq_gateway_harness.reporting.diff import diff_runs, render_diff
+from pq_gateway_harness.reporting.redact import redact_bundle
+from pq_gateway_harness.reporting.summary import render_markdown, render_terminal
+
+
+def _load_manifest(path: Path) -> dict[str, Any]:
+    target = path / "manifest.json" if path.is_dir() else path
+    if not target.is_file():
+        raise SystemExit(f"error: no manifest.json at {path}")
+    doc: dict[str, Any] = json.loads(target.read_text("utf-8"))
+    return doc
+
+
+def cmd_init(args: argparse.Namespace) -> int:
+    settings = Settings.load()
+    docker = Docker()
+    try:
+        docker.require()
+    except DockerUnavailable as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if not Path(PROJECT_FILE).exists():
+        Path(PROJECT_FILE).write_text(DEFAULT_TEMPLATE, encoding="utf-8")
+        print(f"wrote {PROJECT_FILE}")
+    if docker.image_exists(settings.client_image) and not args.rebuild:
+        print(f"TLS client image {settings.client_image} already exists")
+    else:
+        print(f"building TLS client image {settings.client_image} (needs network once)...")
+        ok, output = build_client_image(docker, settings.client_image)
+        if not ok:
+            print(output, file=sys.stderr)
+            print("error: could not build the client image", file=sys.stderr)
+            return 2
+    for refs in (settings.images or {"nginx": ["nginx:1.29"], "haproxy": ["haproxy:3.2"]}).values():
+        for ref in refs:
+            if docker.image_exists(ref):
+                print(f"image {ref}: present")
+            elif args.pull:
+                print(f"pulling {ref}...")
+                docker.run(["pull", ref], timeout=900)
+            else:
+                print(f"image {ref}: not present (run 'docker pull {ref}' or 'init --pull')")
+    return 0
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    try:
+        entries = discover([Path(p) for p in args.paths], Path(args.manifest) if args.manifest else None)
+    except DiscoveryError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if not entries:
+        print("no complete nginx or HAProxy configs found", file=sys.stderr)
+        return 2
+    problems = 0
+    for e in entries:
+        gw = get_gateway(e.gateway)
+        issues: list[str] = []
+        marker = template_marker(e.text)
+        if marker:
+            issues.append(f"unrendered template: {marker}")
+        ports = [e.port] if e.port else gw.tls_ports(e.text)
+        if not ports:
+            issues.append("no TLS listener found (set 'port' in the manifest)")
+        elif len(set(ports)) > 1:
+            issues.append(f"several TLS ports {sorted(set(ports))}: set 'port' in the manifest")
+        refs = gw.referenced_groups(e.text)
+        pq = [g for g in refs if is_pq_group(g)]
+        print(
+            f"{e.id}  [{e.gateway}]  sha256={e.sha256[:12]}  tls_port={ports[0] if ports else '-'}  "
+            f"explicit_groups={':'.join(refs) or 'none (gateway defaults)'}  "
+            f"pq_named={'yes' if pq else 'no'}"
+        )
+        for issue in issues:
+            problems += 1
+            print(f"    problem: {issue}")
+    print(
+        f"\n{len(entries)} config(s), {problems} problem(s). 'validate' reads files only; it starts nothing."
+    )
+    return 1 if problems else 0
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    settings = Settings.load(Path(args.config) if args.config else None)
+    images = args.image or [r for refs in settings.images.values() for r in refs]
+    if not images:
+        images = ["nginx:1.29", "haproxy:3.2"]
+    profiles = args.client_profile or settings.clients or list(DEFAULT_PROFILES)
+    mutations = args.mutation if args.mutation is not None else settings.mutations
+    opts = RunOptions(
+        inputs=[Path(p) for p in args.paths],
+        images=images,
+        output_dir=Path(args.output or settings.output_dir),
+        client_image=args.client_image or settings.client_image,
+        manifest=Path(args.manifest) if args.manifest else None,
+        profiles=profiles,
+        mutations=mutations,
+        timeout=args.timeout or settings.timeout_seconds,
+        pull=args.pull,
+        verbose=args.verbose,
+        command_line=["pq-gateway-harness", *sys.argv[1:]],
+    )
+    try:
+        run_dir = execute_run(opts)
+    except (RunError, DiscoveryError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    manifest = _load_manifest(run_dir)
+    print(render_terminal(manifest))
+    print(f"\nevidence bundle: {run_dir}")
+    wanted = set(args.fail_on or [])
+    seen = {v for r in manifest["results"] for v in r["baseline"]["verdicts"]}
+    seen |= {m["verdict"] for r in manifest["results"] for m in r["mutations"]}
+    hit = sorted(wanted & seen)
+    if hit:
+        print(f"exiting 1: found {', '.join(hit)} (--fail-on)", file=sys.stderr)
+        return 1
+    return 0
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    manifest = _load_manifest(Path(args.run))
+    print(render_terminal(manifest))
+    if args.markdown:
+        Path(args.markdown).write_text(render_markdown(manifest), encoding="utf-8")
+        print(f"\nwrote {args.markdown}")
+    return 0
+
+
+def cmd_diff(args: argparse.Namespace) -> int:
+    changes = diff_runs(_load_manifest(Path(args.a)), _load_manifest(Path(args.b)))
+    if args.json:
+        print(json.dumps(changes, indent=2))
+    else:
+        print(render_diff(changes))
+    return 1 if changes and args.fail_on_change else 0
+
+
+def cmd_redact(args: argparse.Namespace) -> int:
+    try:
+        out = redact_bundle(Path(args.run), Path(args.output) if args.output else None)
+    except FileExistsError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(f"redacted copy: {out}\nBest-effort only: read it before sharing. See docs/privacy.md.")
+    return 0
+
+
+def cmd_diagnose(args: argparse.Namespace) -> int:
+    from pq_gateway_harness.diagnose import diagnose
+
+    settings = Settings.load()
+    docker = Docker()
+    try:
+        docker.require()
+    except DockerUnavailable as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    client = args.client_image or settings.client_image
+    if not docker.image_exists(client):
+        print("error: run 'pq-gateway-harness init' first", file=sys.stderr)
+        return 2
+    report = diagnose(docker, client, args.image)
+    text = json.dumps(report, indent=2)
+    if args.output:
+        Path(args.output).write_text(text + "\n", "utf-8")
+    print(text)
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="pq-gateway-harness",
+        description="Reproducible compatibility and mutation testing for post-quantum TLS gateway configs.",
+    )
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    s = sub.add_parser("init", help="write .pq-gateway-harness.yaml and build the TLS client image")
+    s.add_argument("--rebuild", action="store_true", help="rebuild the client image")
+    s.add_argument("--pull", action="store_true", help="pull missing gateway images")
+    s.set_defaults(fn=cmd_init)
+
+    s = sub.add_parser("validate", help="static checks on configs; starts nothing")
+    s.add_argument("paths", nargs="+")
+    s.add_argument("--manifest")
+    s.set_defaults(fn=cmd_validate)
+
+    s = sub.add_parser("run", help="start each config offline, probe it, apply mutations")
+    s.add_argument("paths", nargs="+", help="config files, directories, or a manifest.yaml")
+    s.add_argument("--image", action="append", help="gateway image (repeatable), e.g. nginx:1.29")
+    s.add_argument(
+        "--client-profile",
+        action="append",
+        choices=sorted(PROFILES),
+        help="client profile (repeatable; default: all)",
+    )
+    s.add_argument(
+        "--mutation", action="append", help=f"mutation id (repeatable): all, {', '.join(MUTATIONS)}"
+    )
+    s.add_argument("--output", help="results directory (default: results)")
+    s.add_argument("--manifest")
+    s.add_argument("--config", help=f"project file (default: ./{PROJECT_FILE})")
+    s.add_argument("--client-image")
+    s.add_argument("--timeout", type=int)
+    s.add_argument("--pull", action="store_true", help="pull missing gateway images (never implicit)")
+    s.add_argument(
+        "--fail-on",
+        action="append",
+        metavar="VERDICT",
+        help="exit 1 if this verdict appears, e.g. MUTATION_NOT_DETECTED",
+    )
+    s.add_argument("--verbose", action="store_true")
+    s.set_defaults(fn=cmd_run)
+
+    s = sub.add_parser("report", help="show a run's results")
+    s.add_argument("run", help="results/<run-id> directory or manifest.json")
+    s.add_argument("--markdown", help="also write the Markdown report to this file")
+    s.set_defaults(fn=cmd_report)
+
+    s = sub.add_parser("diff", help="compare two runs")
+    s.add_argument("a")
+    s.add_argument("b")
+    s.add_argument("--json", action="store_true")
+    s.add_argument("--fail-on-change", action="store_true")
+    s.set_defaults(fn=cmd_diff)
+
+    s = sub.add_parser("redact", help="write a best-effort redacted copy of a results bundle")
+    s.add_argument("run")
+    s.add_argument("--output")
+    s.set_defaults(fn=cmd_redact)
+
+    s = sub.add_parser("diagnose", help="measure image facts: paths, directives, PQ capability")
+    s.add_argument("--image", action="append", required=True)
+    s.add_argument("--client-image")
+    s.add_argument("--output")
+    s.set_defaults(fn=cmd_diagnose)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    code: int = args.fn(args)
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

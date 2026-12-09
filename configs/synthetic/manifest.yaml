@@ -1,0 +1,75 @@
+# Every config here is synthetic and released under CC0-1.0.
+configs:
+  - id: nginx-hybrid-explicit
+    path: nginx/nginx-hybrid-explicit.conf
+    gateway: nginx
+    source: synthetic
+    license: CC0-1.0
+    notes: TLS 1.3 with an explicit hybrid group list and classical fallbacks.
+  - id: nginx-hybrid-default
+    path: nginx/nginx-hybrid-default.conf
+    gateway: nginx
+    source: synthetic
+    license: CC0-1.0
+    notes: No group list; relies entirely on the image's TLS library defaults.
+  - id: nginx-classical-only
+    path: nginx/nginx-classical-only.conf
+    gateway: nginx
+    source: synthetic
+    license: CC0-1.0
+    notes: Valid config that deliberately lists no PQ group.
+  - id: nginx-tls12-only-no-pq
+    path: nginx/nginx-tls12-only-no-pq.conf
+    gateway: nginx
+    source: synthetic
+    license: CC0-1.0
+    notes: Starts fine but TLS 1.2 only, so no client can negotiate a PQ group.
+  - id: nginx-missing-certificate
+    path: nginx/nginx-missing-certificate.conf
+    gateway: nginx
+    source: synthetic
+    license: CC0-1.0
+    notes: References certificate files that do not exist. Expected CONFIG_VALIDATION_ERROR.
+  - id: nginx-missing-include
+    path: nginx/nginx-missing-include.conf
+    gateway: nginx
+    source: synthetic
+    license: CC0-1.0
+    notes: Includes a file that does not exist. Expected CONFIG_VALIDATION_ERROR.
+  - id: nginx-unknown-directive
+    path: nginx/nginx-unknown-directive.conf
+    gateway: nginx
+    source: synthetic
+    license: CC0-1.0
+    notes: Uses a directive nginx does not know. Expected CONFIG_VALIDATION_ERROR.
+  - id: haproxy-hybrid-explicit
+    path: haproxy/haproxy-hybrid-explicit.cfg
+    gateway: haproxy
+    source: synthetic
+    license: CC0-1.0
+    notes: Explicit hybrid group list with classical fallbacks.
+  - id: haproxy-errorfile-standard
+    path: haproxy/haproxy-errorfile-standard.cfg
+    gateway: haproxy
+    source: synthetic
+    license: CC0-1.0
+    notes: Uses errorfile paths under /usr/local/etc/haproxy/errors, as in the official image.
+  - id: haproxy-unix-socket
+    path: haproxy/haproxy-unix-socket.cfg
+    gateway: haproxy
+    source: synthetic
+    license: CC0-1.0
+    notes: Stats socket in /run/haproxy, which the official image does not create. Expected CONFIG_START_FAILED.
+  - id: haproxy-unix-socket-tmpfs
+    path: haproxy/haproxy-unix-socket.cfg
+    gateway: haproxy
+    source: synthetic
+    license: CC0-1.0
+    tmpfs: ["/run/haproxy"]
+    notes: Same config with the documented workaround (a tmpfs at /run/haproxy).
+  - id: haproxy-errorfile-debian-path
+    path: haproxy/haproxy-errorfile-debian-path.cfg
+    gateway: haproxy
+    source: synthetic
+    license: CC0-1.0
+    notes: errorfile under /etc/haproxy/errors, absent in the official image. Expected CONFIG_VALIDATION_ERROR (missing_errorfile).

@@ -1,0 +1,84 @@
+# Architecture
+
+Design note for v0.1. The harness is a Python CLI that drives the `docker` command. It has no
+daemon, database or service.
+
+## One config, one image: what happens
+
+```text
+discover -> static pre-checks -> gateway syntax check -> start (no network) -> wait for TLS port
+         -> run each client profile -> parse -> verdicts -> (for each mutation: repeat on a copy)
+```
+
+1. **Discover** (`config/discovery.py`). Files, directories or a `manifest.yaml`. A stable id is
+   `<gateway>-<sha256[:12]>`, or the manifest `id`. Fragments that are not complete gateway configs
+   are skipped.
+2. **Pre-checks** (`docker/session.py`). Unrendered template markers, and exactly one TLS port
+   (auto-detected, or `port:` in the manifest). Failures are `CONFIG_VALIDATION_ERROR`.
+3. **Syntax check.** The gateway's own checker in a throwaway container: `nginx -t`,
+   `haproxy -c`. Failures are `CONFIG_VALIDATION_ERROR` with a root-cause category.
+4. **Start.** A detached container with `--network none`, the config mounted read-only, and a
+   throwaway certificate at `/etc/pqgh/`. If the process exits or never listens, that is
+   `CONFIG_START_FAILED`. The check passing and the start failing are different facts.
+5. **Probe.** For each client profile, a second container joins the gateway's network namespace
+   (`--network container:<gateway>`) and runs `openssl s_client -trace`. Both containers have no
+   route out.
+6. **Parse** (`tls/parse.py`). The client's own report (`Negotiated TLS1.3 group`, or `Peer Temp
+   Key` for TLS 1.2) and the ServerHello `key_share` from the trace, which is the server's actual
+   selection on the wire. If the two disagree the outcome carries a note.
+7. **Verdicts** (`results/verdicts.py`). Pure functions over the parsed outcomes.
+
+## Why a real client
+
+Group negotiation depends on both ends. A config directive does not guarantee a handshake outcome,
+so the harness always completes a real TLS handshake and never infers behaviour from config text.
+The client image is built locally (`init`) from `debian:trixie-slim` plus the `openssl` package,
+which is OpenSSL 3.5 and so can offer `X25519MLKEM768`. Its version is recorded in the manifest.
+
+## Client profiles
+
+| Profile | `openssl s_client` arguments | Purpose |
+|---|---|---|
+| `pq-only` | `-tls1_3 -groups X25519MLKEM768` | Does the server accept hybrid at all? |
+| `browser-like` | `-groups *X25519MLKEM768:*X25519:P-256:P-384` | Hybrid first with a key share, then classical, like a current browser. |
+| `classical-only` | `-groups X25519:P-256:P-384` | Is classical fallback preserved? |
+| `tls12-only` | `-tls1_2` | TLS 1.2 clients. |
+| `legacy` | `-tls1_2 -groups P-256:P-384 -cipher ECDHE-RSA-AES128-GCM-SHA256` | A conservative old client. |
+
+The groups a profile actually sent (supported groups and key shares) are parsed from the trace and
+stored with each outcome, so you can check the client did what the profile says.
+
+## PQ capability probe
+
+Per image, the harness starts a minimal config that explicitly requests `X25519MLKEM768` and
+handshakes with the `pq-only` client. If it works, the image is PQ-capable. If the gateway rejects
+the group (`SSL_CTX_set1_curves_list ... cannot be set`) the image is not. This is measured, not read
+from a version table, so it covers custom builds. When a baseline does not negotiate hybrid on an
+incapable image the verdict is `NO_PQ_CAPABILITY_IN_IMAGE` rather than `PQ_HYBRID_NOT_NEGOTIATED`.
+
+## Direct container exposure vs a reverse-proxy path
+
+v0.1 tests the gateway directly: the client talks to the TLS listener. A realistic reverse-proxy
+path (gateway in front of an upstream) is partly supported by mapping upstream names to 127.0.0.1 with
+`add_hosts:`, which lets a config start, but nothing listens upstream, so only the TLS handshake is
+verified. Testing a full proxy path is on the [roadmap](roadmap.md).
+
+## TLS backends
+
+The probe works for any backend the gateway is built with (OpenSSL, AWS-LC, BoringSSL, LibreSSL).
+Backend and version are detected from `nginx -V`, `openssl version` and `haproxy -vv` and recorded,
+but only OpenSSL images have been exercised so far. Directive spelling for non-OpenSSL builds
+(for example group names) may differ; the classifier will report `tls_library_limitation`.
+
+## Module map
+
+| Module | Responsibility |
+|---|---|
+| `config/` | Discovery, manifest, project file. |
+| `gateways/` | Per-gateway knowledge: paths, check and run commands, port and certificate parsing. |
+| `docker/` | CLI wrapper (records every command), failure classifier, image inspection, session. |
+| `tls/`, `clients/` | Output parser and client profiles. |
+| `mutations/` | Text transformations and detection rules. |
+| `results/` | Verdict logic and the JSON Schema. |
+| `reporting/` | Markdown and terminal reports, `diff`, `redact`. |
+| `orchestrate.py`, `cli/` | The run loop and the command line. |

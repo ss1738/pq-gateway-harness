@@ -1,0 +1,23 @@
+name: Config compatibility report
+description: A config that fails to start, or behaves unexpectedly, on a given image
+labels: [compatibility]
+body:
+  - type: markdown
+    attributes: {value: "Only share configs you wrote or may publish. Remove hostnames, addresses and secrets."}
+  - type: input
+    id: image
+    attributes: {label: Image and digest}
+    validations: {required: true}
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict you got
+      options: [CONFIG_VALIDATION_ERROR, CONFIG_START_FAILED, PQ_HYBRID_NOT_NEGOTIATED, NO_PQ_CAPABILITY_IN_IMAGE, MUTATION_NOT_DETECTED, other]
+    validations: {required: true}
+  - type: textarea
+    id: config
+    attributes: {label: Minimal config that reproduces it}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: What you expected, and how you know}

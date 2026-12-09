@@ -1,0 +1,358 @@
+"""Run orchestration: images -> capability probes -> baseline runs -> mutations -> bundle."""
+
+from __future__ import annotations
+
+import json
+import platform
+import shutil
+import sys
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from pq_gateway_harness import __version__
+from pq_gateway_harness.clients.profiles import DEFAULT_PROFILES, PROFILES, get_profile
+from pq_gateway_harness.config.discovery import discover
+from pq_gateway_harness.config.model import ConfigEntry
+from pq_gateway_harness.docker.client_image import client_openssl_version
+from pq_gateway_harness.docker.images import ImageInfo, inspect_image
+from pq_gateway_harness.docker.runner import Docker
+from pq_gateway_harness.docker.session import ConfigRun, Harness, slug
+from pq_gateway_harness.gateways.registry import gateway_of_image, get_gateway
+from pq_gateway_harness.mutations.catalog import get_mutations
+from pq_gateway_harness.reporting.summary import write_summary
+from pq_gateway_harness.results.schema import validate_manifest
+from pq_gateway_harness.results.verdicts import baseline_verdicts, mutation_verdict
+from pq_gateway_harness.utils.log import RunLog
+
+
+class RunError(Exception):
+    """A problem with the environment or arguments, not with a config under test."""
+
+
+@dataclass
+class RunOptions:
+    inputs: list[Path]
+    images: list[str]
+    output_dir: Path
+    client_image: str
+    manifest: Path | None = None
+    profiles: list[str] = field(default_factory=lambda: list(DEFAULT_PROFILES))
+    mutations: list[str] = field(default_factory=list)
+    timeout: int = 60
+    pull: bool = False
+    verbose: bool = False
+    command_line: list[str] = field(default_factory=list)
+
+
+def now_utc() -> datetime:
+    return datetime.now(UTC).replace(microsecond=0)
+
+
+def capability_probe(
+    harness: Harness, info: ImageInfo, run_dir: Path, certs_note: str = ""
+) -> dict[str, Any]:
+    """Can this image's gateway + TLS library negotiate X25519MLKEM768 at all?
+
+    Answered by starting a minimal config that asks for the hybrid group and handshaking with
+    a client that offers only that group. It is measured, not inferred from version numbers.
+    """
+    gateway = get_gateway(info.gateway)
+    port = 8443
+    entry = ConfigEntry(
+        id=f"capability-{info.gateway}",
+        content_id="capability",
+        path=Path("probe" + gateway.config_suffixes[0]),
+        gateway=info.gateway,
+        sha256="0" * 64,
+        text="",
+    )
+    text = gateway.capability_probe_config(port)
+    run = harness.run_config(
+        f"capability.{slug(info.ref)}",
+        gateway,
+        info.ref,
+        entry,
+        text,
+        [get_profile("pq-only")],
+        port=port,
+    )
+    if run.start.started:
+        outcome = run.profiles[0]
+        if outcome.hybrid_used:
+            return {
+                "capable": True,
+                "evidence": f"pq-only client negotiated {outcome.negotiated_group}",
+                "log": run.profile_logs.get("pq-only"),
+            }
+        seen = (
+            f"failed (alert {outcome.alert})"
+            if not outcome.handshake_ok
+            else f"negotiated {outcome.negotiated_group}"
+        )
+        return {
+            "capable": False,
+            "evidence": f"a config that requests X25519MLKEM768 started, but the pq-only client {seen}",
+            "log": run.profile_logs.get("pq-only"),
+        }
+    failure = run.start.failure
+    if failure and failure.category == "tls_library_limitation":
+        return {
+            "capable": False,
+            "evidence": f"the image rejects the hybrid group: {failure.summary}",
+            "log": run.start.check_log,
+        }
+    return {
+        "capable": None,
+        "evidence": f"capability could not be determined: {failure.category if failure else 'unknown'}: "
+        f"{failure.summary if failure else ''}",
+        "log": run.start.check_log,
+    }
+
+
+def execute_run(opts: RunOptions) -> Path:
+    log_path = None
+    docker = Docker()
+    try:
+        docker.require()
+    except Exception as exc:
+        raise RunError(str(exc)) from exc
+
+    entries = discover(opts.inputs, opts.manifest)
+    if not entries:
+        raise RunError("no gateway configs found in the given paths (see 'pq-gateway-harness validate')")
+    unknown = [p for p in opts.profiles if p not in PROFILES]
+    if unknown:
+        raise RunError(f"unknown client profile(s): {', '.join(unknown)}")
+    profiles = [get_profile(p) for p in opts.profiles]
+    mutations = get_mutations(opts.mutations)
+
+    images_by_gateway: dict[str, list[str]] = {}
+    for ref in opts.images:
+        gateway, image = gateway_of_image(ref)
+        images_by_gateway.setdefault(gateway, []).append(image)
+    needed = {e.gateway for e in entries}
+    missing = sorted(needed - set(images_by_gateway))
+    if missing:
+        raise RunError(f"no image given for: {', '.join(missing)}. Pass --image nginx:1.29 / haproxy:3.2")
+
+    if not docker.image_exists(opts.client_image):
+        raise RunError(
+            f"the TLS client image {opts.client_image!r} does not exist. Run 'pq-gateway-harness init' "
+            "once (needs network to build it)."
+        )
+
+    started = now_utc()
+    run_id = started.strftime("%Y%m%dT%H%M%SZ")
+    run_dir = (opts.output_dir / run_id).resolve()
+    suffix = 1
+    while run_dir.exists():
+        suffix += 1
+        run_dir = (opts.output_dir / f"{run_id}-{suffix}").resolve()
+        run_id = run_dir.name
+    for sub in ("configs", "images", "mutations", "clients", "logs", "verdicts"):
+        (run_dir / sub).mkdir(parents=True)
+    log_path = run_dir / "logs" / "harness.jsonl"
+    docker.log = RunLog(log_path, opts.verbose)
+
+    image_infos: dict[str, ImageInfo] = {}
+    for gateway_name, refs in images_by_gateway.items():
+        for ref in refs:
+            if not docker.image_exists(ref):
+                if not opts.pull:
+                    raise RunError(
+                        f"image {ref!r} is not present locally. Pull it first (docker pull {ref}) or pass "
+                        "--pull. The harness never pulls images implicitly."
+                    )
+                docker.run(["pull", ref], timeout=900)
+            info = inspect_image(docker, gateway_name, ref, get_gateway(gateway_name))
+            if not info.present:
+                raise RunError(f"image {ref!r} could not be inspected")
+            image_infos[ref] = info
+
+    harness = Harness(docker, opts.client_image, run_dir, opts.timeout, run_dir / "work" / "certs")
+    harness.make_certs()
+
+    capabilities: dict[str, dict[str, Any]] = {}
+    for ref, info in image_infos.items():
+        capabilities[ref] = capability_probe(harness, info, run_dir)
+
+    results: list[dict[str, Any]] = []
+    for entry in entries:
+        shutil.copyfile(entry.path, run_dir / "configs" / f"{entry.id}{entry.path.suffix}")
+        for ref in images_by_gateway[entry.gateway]:
+            results.append(_run_pair(harness, entry, ref, capabilities[ref], profiles, mutations, run_dir))
+
+    finished = now_utc()
+    manifest = build_manifest(
+        opts,
+        run_id,
+        started,
+        finished,
+        docker,
+        harness,
+        entries,
+        image_infos,
+        capabilities,
+        results,
+    )
+    validate_manifest(manifest)
+    (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=False) + "\n", "utf-8")
+    write_summary(manifest, run_dir / "summary.md")
+    shutil.rmtree(run_dir / "work", ignore_errors=True)
+    return run_dir
+
+
+def _profile_dicts(run: ConfigRun) -> list[dict[str, Any]]:
+    out = []
+    for p in run.profiles:
+        d = p.to_dict()
+        d["client_log"] = run.profile_logs.get(p.profile)
+        d["command"] = run.profile_commands.get(p.profile)
+        d["exit_code"] = run.profile_exit_codes.get(p.profile)
+        out.append(d)
+    return out
+
+
+def _run_pair(
+    harness: Harness,
+    entry: ConfigEntry,
+    ref: str,
+    capability: dict[str, Any],
+    profiles: list[Any],
+    mutations: list[Any],
+    run_dir: Path,
+) -> dict[str, Any]:
+    gateway = get_gateway(entry.gateway)
+    key = f"{entry.id}.{slug(ref)}"
+    base = harness.run_config(f"{key}.baseline", gateway, ref, entry, entry.text, profiles)
+    verdicts, details = baseline_verdicts(base, capability)
+    record: dict[str, Any] = {
+        "key": key,
+        "config_id": entry.id,
+        "image_ref": ref,
+        "baseline": {
+            "start": base.start.to_dict(),
+            "profiles": _profile_dicts(base),
+            "verdicts": verdicts,
+            "verdict_details": details,
+        },
+        "mutations": [],
+    }
+    for mutation in mutations:
+        outcome = mutation.apply(gateway, entry.text)
+        mutated: ConfigRun | None = None
+        diff_path: str | None = None
+        mutated_path: str | None = None
+        if outcome.applied and outcome.text is not None:
+            diff_file = run_dir / "mutations" / f"{key}.{mutation.id}.diff"
+            diff_file.write_text(outcome.diff, "utf-8")
+            diff_path = str(diff_file.relative_to(run_dir))
+            conf_file = run_dir / "mutations" / f"{key}.{mutation.id}{entry.path.suffix}"
+            conf_file.write_text(outcome.text, "utf-8")
+            mutated_path = str(conf_file.relative_to(run_dir))
+            if base.start.started:
+                mutated = harness.run_config(
+                    f"{key}.{mutation.id}", gateway, ref, entry, outcome.text, profiles
+                )
+        verdict = mutation_verdict(mutation, base, mutated, outcome.applied, outcome.note)
+        verdict.update(
+            note=outcome.note,
+            diff_path=diff_path,
+            config_path=mutated_path,
+            start=mutated.start.to_dict() if mutated else None,
+            profiles=_profile_dicts(mutated) if mutated else [],
+        )
+        record["mutations"].append(verdict)
+    (run_dir / "verdicts" / f"{key}.json").write_text(json.dumps(record, indent=2) + "\n", "utf-8")
+    return record
+
+
+def build_manifest(
+    opts: RunOptions,
+    run_id: str,
+    started: datetime,
+    finished: datetime,
+    docker: Docker,
+    harness: Harness,
+    entries: list[ConfigEntry],
+    image_infos: dict[str, ImageInfo],
+    capabilities: dict[str, dict[str, Any]],
+    results: list[dict[str, Any]],
+) -> dict[str, Any]:
+    versions = docker.versions()
+    client = docker.run(["image", "inspect", opts.client_image])
+    client_meta = json.loads(client.stdout)[0] if client.returncode == 0 else {}
+    images = []
+    for ref, info in image_infos.items():
+        d = info.to_dict()
+        d["pq_capability"] = capabilities[ref]
+        images.append(d)
+        (harness.run_dir / "images" / f"{slug(ref)}.json").write_text(json.dumps(d, indent=2) + "\n", "utf-8")
+
+    hr = {"detected": 0, "not_detected": 0, "invalid": 0, "baseline_not_startable": 0}
+    for r in results:
+        for m in r["mutations"]:
+            if m["mutation"] != "hybrid-removal":
+                continue
+            key = {
+                "MUTATION_DETECTED": "detected",
+                "MUTATION_NOT_DETECTED": "not_detected",
+                "BASELINE_NOT_STARTABLE": "baseline_not_startable",
+            }.get(m["verdict"], "invalid")
+            hr[key] += 1
+    summary = {
+        "configs_run": len(results),
+        "configs_started": sum(1 for r in results if r["baseline"]["start"]["started"]),
+        "baseline_hybrid": sum(1 for r in results if "PQ_HYBRID_NEGOTIATED" in r["baseline"]["verdicts"]),
+        "hybrid_removal": hr,
+    }
+    return {
+        "schema_version": "1.0",
+        "tool": {"name": "pq-gateway-harness", "version": __version__},
+        "run": {
+            "id": run_id,
+            "started_utc": started.isoformat(),
+            "finished_utc": finished.isoformat(),
+            "command_line": opts.command_line or sys.argv,
+            "offline": True,
+            "redacted": False,
+        },
+        "host": {
+            "os": platform.platform(),
+            "arch": platform.machine(),
+            "python": platform.python_version(),
+        },
+        "docker": {
+            "client_version": versions.get("client"),
+            "server_version": versions.get("server"),
+        },
+        "client_image": {
+            "ref": opts.client_image,
+            "id": client_meta.get("Id"),
+            "repo_digests": client_meta.get("RepoDigests") or [],
+            "openssl_version": client_openssl_version(docker, opts.client_image),
+        },
+        "images": images,
+        "configs": [
+            {
+                "id": e.id,
+                "content_id": e.content_id,
+                "path": str(e.path),
+                "sha256": e.sha256,
+                "gateway": e.gateway,
+                "label": e.label,
+                "source": e.source,
+                "license": e.license,
+                "notes": e.notes,
+                "port": e.port,
+            }
+            for e in entries
+        ],
+        "results": results,
+        "summary": summary,
+        "commands": [
+            {"argv": c.argv, "exit_code": c.exit_code, "duration_s": c.duration_s} for c in docker.commands
+        ],
+    }

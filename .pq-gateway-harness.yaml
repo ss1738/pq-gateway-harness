@@ -1,0 +1,17 @@
+images:
+  nginx:
+    - nginx:1.29
+  haproxy:
+    - haproxy:3.2
+
+clients:
+  - pq-only
+  - browser-like
+  - classical-only
+
+mutations:
+  - hybrid-removal
+
+output_dir: results
+offline: true
+timeout_seconds: 60

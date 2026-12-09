@@ -1,0 +1,94 @@
+# Known issues, measured
+
+Everything below was **measured** with `pq-gateway-harness diagnose` (and the synthetic configs) on
+2026-12-09, on an arm64 Docker host, against these official images pulled that day:
+
+| Image | Gateway | TLS library | Digest |
+|---|---|---|---|
+| `nginx:1.25` | 1.25.5 | OpenSSL 3.0.11 | `sha256:a484819eb60211f52...ed7c72af059c` |
+| `nginx:1.27` | 1.27.5 | OpenSSL 3.0.16 | `sha256:6784fb0834aa7dbbe...33d3c1c05f7d` |
+| `nginx:1.29` | 1.29.8 | OpenSSL 3.5.5 | `sha256:1881968aff6f7cdcc...9e93a3ff87ea` |
+| `haproxy:2.8` | 2.8.33 | OpenSSL 3.5.9 | `sha256:542e754c8aa9166...b24ad4e7674d` |
+| `haproxy:3.0` | 3.0.32 | OpenSSL 3.5.9 | `sha256:ed8cd8bb21e0ee0...486e25a65c1c` |
+| `haproxy:3.2` | 3.2.28 | OpenSSL 3.5.9 | `sha256:1333a4043a1ede2...d089ab0dc30f` |
+
+Tags move. Re-run `diagnose` on your own images; do not rely on this page for newer ones.
+
+## 1. HAProxy `errorfile` paths
+
+| Path | 2.8.33 | 3.0.32 | 3.2.28 |
+|---|---|---|---|
+| `/usr/local/etc/haproxy/errors/400.http` | present | present | present |
+| `/etc/haproxy/errors/400.http` | **absent** | **absent** | **absent** |
+
+So a config with `errorfile 400 /usr/local/etc/haproxy/errors/400.http` starts on the official
+images, and one that uses the Debian package path `/etc/haproxy/errors/400.http` fails with
+`missing_errorfile` (the root cause is the absent file, not the config's syntax).
+Tests: `haproxy-errorfile-standard` (starts), `haproxy-errorfile-debian-path` (fails, categorised).
+Workaround: mount the files with `mounts:` in the manifest.
+
+## 2. `/run/haproxy` for UNIX sockets
+
+`/run/haproxy` and `/var/run/haproxy` are **absent** in all three official HAProxy images (the
+Debian package creates `/run/haproxy`; the official image does not). A config with
+`stats socket /run/haproxy/admin.sock` passes `haproxy -c` and then fails at start:
+
+```text
+[ALERT] (1) : Binding [/usr/local/etc/haproxy/haproxy.cfg:3] for frontend GLOBAL: protocol unix_stream:
+cannot bind UNIX socket (No such file or directory) [/run/haproxy/admin.sock].
+```
+
+The harness reports `CONFIG_START_FAILED` with category `unix_socket_runtime_dir`. Workaround, which is
+safe because it is a throwaway in-memory directory in a container with no network: set
+`tmpfs: [/run/haproxy]` in the manifest. Tests: `haproxy-unix-socket` and `haproxy-unix-socket-tmpfs`.
+
+## 3. HAProxy `ssl-default-server-curves`
+
+| Keyword | 2.8.33 | 3.0.32 | 3.2.28 |
+|---|---|---|---|
+| `ssl-default-bind-curves` | accepted | accepted | accepted |
+| `ssl-default-server-curves` | **rejected** | accepted | accepted |
+
+Exact error from `haproxy -c` on `haproxy:2.8` (2.8.33):
+
+```text
+[ALERT] (1) : config : parsing [/t.cfg:2] : unknown keyword 'ssl-default-server-curves' in 'global' section; did you mean 'ssl-default-server-ciphers' maybe ?
+```
+
+Root cause as far as measurement can show it: **this 2.8.33 build does not implement that keyword**
+(the bind variant is implemented, the server variant is not). A project brief stated that the
+directive is documented in 2.8; the build tested here disagrees. A partial read of the published
+2.8 and 3.0 configuration manuals (only about the first 7% of each page was read verbatim; the rest
+was summarised) is consistent with the build, listing the server keyword only for 3.0, but that is
+**not verified**. If you believe a different 2.8 build accepts it, run `diagnose` on that image: the
+harness classifies this as `unknown_directive` and keeps the exact line.
+
+## 4. nginx on OpenSSL 3.0 has no ML-KEM
+
+`nginx:1.25` and `nginx:1.27` link OpenSSL 3.0.x. They reject a config that names the hybrid group:
+
+```text
+nginx: [emerg] SSL_CTX_set1_curves_list("X25519MLKEM768:X25519:prime256v1") failed
+(SSL: error:0A080106:SSL routines::passed invalid argument:group 'X25519MLKEM768' cannot be set)
+```
+
+The harness records this as an **image limitation**: the verdicts are `CONFIG_VALIDATION_ERROR` (with
+category `tls_library_limitation`) together with `NO_PQ_CAPABILITY_IN_IMAGE`, because the capability
+probe fails for the same reason. A config with no explicit list starts on those images, and gets the
+verdict `NO_PQ_CAPABILITY_IN_IMAGE` plus `CLASSICAL_FALLBACK_PRESERVED`: it works, just without hybrid.
+`nginx:1.29` (OpenSSL 3.5.5) negotiates hybrid.
+
+## 5. Started is not the same as negotiating
+
+The harness separates the two on purpose: the syntax check, the start, and each client's handshake
+are separate steps with separate verdicts. Examples in the bundle:
+
+- `nginx-tls12-only-no-pq`: starts, classical fallback works, but `PQ_HYBRID_NOT_NEGOTIATED`
+  because TLS 1.2 cannot carry a hybrid group.
+- `nginx-classical-only`: starts and negotiates, with no PQ group listed.
+- `nginx-hybrid-default`: has no group list at all and still negotiates hybrid on nginx 1.29,
+  because the OpenSSL 3.5 default includes it. A config reader would not predict that.
+
+What is **not** separated yet: client offers versus server policy when a real browser is involved,
+upstream and CDN behaviour, and group-ordering effects across client libraries (see
+[mutations.md](mutations.md)). Those need clients other than OpenSSL and more topology.

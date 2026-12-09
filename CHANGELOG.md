@@ -1,0 +1,16 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
+
+## [0.1.0] - unreleased
+
+### Added
+- nginx and HAProxy support, with images selectable by tag or digest.
+- Offline execution: gateways run with `--network none`; real `openssl s_client` clients join their network namespace.
+- Client profiles `pq-only`, `browser-like`, `classical-only`, `tls12-only`, `legacy`.
+- Per-image PQ capability probe, TLS library detection, image digests recorded.
+- Seven mutations, including `hybrid-removal` with a strict detection rule.
+- Startup-failure classifier with 21 root-cause categories.
+- Evidence bundle (`manifest.json` with JSON Schema, `summary.md`, transcripts, logs, diffs).
+- Commands `init`, `validate`, `run`, `report`, `diff`, `redact`, `diagnose`.
+- Twelve synthetic CC0 configs; unit tests and Docker integration tests; CI.

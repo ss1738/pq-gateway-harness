@@ -1,0 +1,482 @@
+{
+ "schema_version": "1.0",
+ "tool": {
+  "name": "pq-gateway-harness",
+  "version": "0.1.0"
+ },
+ "run": {
+  "id": "20261209T141629Z",
+  "started_utc": "2026-12-09T14:16:29+00:00",
+  "finished_utc": "2026-12-09T14:16:43+00:00",
+  "command_line": [
+   "pq-gateway-harness",
+   "run",
+   "configs/synthetic"
+  ],
+  "offline": true,
+  "redacted": false
+ },
+ "host": {
+  "os": "test-os",
+  "arch": "arm64",
+  "python": "3.12.0"
+ },
+ "docker": {
+  "client_version": "28.3.3",
+  "server_version": "28.3.3"
+ },
+ "client_image": {
+  "ref": "pqgh-client:0.1",
+  "id": "sha256:476079531f196c684be2816ccaa837f3a08608dada9fee4e3062b1d581a09ea4",
+  "repo_digests": [
+   "pqgh-client@sha256:476079531f196c684be2816ccaa837f3a08608dada9fee4e3062b1d581a09ea4"
+  ],
+  "openssl_version": "OpenSSL 3.5.10"
+ },
+ "images": [
+  {
+   "ref": "nginx:1.29",
+   "gateway": "nginx",
+   "id": "sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+   "repo_digests": [
+    "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea"
+   ],
+   "architecture": "arm64",
+   "os": "linux",
+   "created": "2026-05-08T19:21:36.997663985Z",
+   "gateway_version": "1.29.8",
+   "tls_library": {
+    "name": "OpenSSL",
+    "version": "3.5.5",
+    "evidence": "OpenSSL 3.5.5 27 Jan 2026"
+   },
+   "pq_capability": {
+    "capable": true,
+    "evidence": "pq-only client negotiated X25519MLKEM768",
+    "log": "clients/capability.nginx_1.29.pq-only.txt"
+   }
+  },
+  {
+   "ref": "haproxy:3.2",
+   "gateway": "haproxy",
+   "id": "sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+   "repo_digests": [
+    "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f"
+   ],
+   "architecture": "arm64",
+   "os": "linux",
+   "created": "2026-11-30T22:31:31.92641957Z",
+   "gateway_version": "3.2.28-4a1fa39",
+   "tls_library": {
+    "name": "OpenSSL",
+    "version": "3.5.9",
+    "evidence": "OpenSSL 3.5.9 29 Sep 2026"
+   },
+   "pq_capability": {
+    "capable": true,
+    "evidence": "pq-only client negotiated X25519MLKEM768",
+    "log": "clients/capability.haproxy_3.2.pq-only.txt"
+   }
+  }
+ ],
+ "configs": [
+  {
+   "id": "nginx-hybrid-explicit",
+   "content_id": "nginx-d4b706046b3b",
+   "path": "configs/nginx-hybrid-explicit.conf",
+   "sha256": "d4b706046b3bc27d871cd7f67558f00533dfeba9b3ad2a5d5e9afd7ad3945267",
+   "gateway": "nginx",
+   "label": null,
+   "source": "synthetic",
+   "license": "CC0-1.0",
+   "notes": "TLS 1.3 with an explicit hybrid group list and classical fallbacks.",
+   "port": null
+  },
+  {
+   "id": "nginx-missing-include",
+   "content_id": "nginx-da275fb1ee60",
+   "path": "configs/nginx-missing-include.conf",
+   "sha256": "da275fb1ee60a407f253f21d1556cc785d43b0a529e7b823a1caef08f79e721d",
+   "gateway": "nginx",
+   "label": null,
+   "source": "synthetic",
+   "license": "CC0-1.0",
+   "notes": "Includes a file that does not exist. Expected CONFIG_VALIDATION_ERROR.",
+   "port": null
+  },
+  {
+   "id": "haproxy-unix-socket",
+   "content_id": "haproxy-bb8371b14b80",
+   "path": "configs/haproxy-unix-socket.cfg",
+   "sha256": "bb8371b14b807f40644cb5fe2efbd35950967808beb70e5a50ca8dfa9d0c8e42",
+   "gateway": "haproxy",
+   "label": null,
+   "source": "synthetic",
+   "license": "CC0-1.0",
+   "notes": "Stats socket in /run/haproxy, which the official image does not create. Expected CONFIG_START_FAILED.",
+   "port": null
+  }
+ ],
+ "results": [
+  {
+   "key": "nginx-hybrid-explicit.nginx_1.29",
+   "config_id": "nginx-hybrid-explicit",
+   "image_ref": "nginx:1.29",
+   "baseline": {
+    "start": {
+     "started": true,
+     "phase": null,
+     "port": 8443,
+     "check_exit_code": 0,
+     "failure": null,
+     "duration_s": 0.434,
+     "check_log": "logs/nginx-hybrid-explicit.nginx_1.29.baseline.check.log",
+     "gateway_log": "logs/nginx-hybrid-explicit.nginx_1.29.baseline.gateway.log"
+    },
+    "profiles": [
+     {
+      "profile": "pq-only",
+      "handshake_ok": true,
+      "tls_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "negotiated_group": "X25519MLKEM768",
+      "server_hello_group": "X25519MLKEM768",
+      "hybrid_used": true,
+      "classical_fallback": false,
+      "alert": null,
+      "error": null,
+      "alpn": "http/1.1",
+      "client_offered_groups": [
+       "X25519MLKEM768"
+      ],
+      "client_key_shares": [
+       "X25519MLKEM768"
+      ],
+      "certificate_chain": [
+       "0: subject=CN=app.test issuer=CN=app.test"
+      ],
+      "connected": true,
+      "notes": [],
+      "client_log": "clients/nginx-hybrid-explicit.nginx_1.29.baseline.pq-only.txt",
+      "command": null,
+      "exit_code": 0
+     },
+     {
+      "profile": "browser-like",
+      "handshake_ok": true,
+      "tls_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "negotiated_group": "X25519MLKEM768",
+      "server_hello_group": "X25519MLKEM768",
+      "hybrid_used": true,
+      "classical_fallback": false,
+      "alert": null,
+      "error": null,
+      "alpn": "http/1.1",
+      "client_offered_groups": [
+       "X25519MLKEM768",
+       "X25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "client_key_shares": [
+       "X25519MLKEM768",
+       "X25519"
+      ],
+      "certificate_chain": [
+       "0: subject=CN=app.test issuer=CN=app.test"
+      ],
+      "connected": true,
+      "notes": [],
+      "client_log": "clients/nginx-hybrid-explicit.nginx_1.29.baseline.browser-like.txt",
+      "command": null,
+      "exit_code": 0
+     },
+     {
+      "profile": "classical-only",
+      "handshake_ok": true,
+      "tls_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "negotiated_group": "X25519",
+      "server_hello_group": "X25519",
+      "hybrid_used": false,
+      "classical_fallback": false,
+      "alert": null,
+      "error": null,
+      "alpn": "http/1.1",
+      "client_offered_groups": [
+       "X25519",
+       "secp256r1",
+       "secp384r1"
+      ],
+      "client_key_shares": [
+       "X25519"
+      ],
+      "certificate_chain": [
+       "0: subject=CN=app.test issuer=CN=app.test"
+      ],
+      "connected": true,
+      "notes": [],
+      "client_log": "clients/nginx-hybrid-explicit.nginx_1.29.baseline.classical-only.txt",
+      "command": null,
+      "exit_code": 0
+     }
+    ],
+    "verdicts": [
+     "PQ_HYBRID_NEGOTIATED",
+     "CLASSICAL_FALLBACK_PRESERVED"
+    ],
+    "verdict_details": {
+     "hybrid_profiles": [
+      "pq-only",
+      "browser-like"
+     ]
+    }
+   },
+   "mutations": [
+    {
+     "mutation": "hybrid-removal",
+     "description": "Remove every PQ/hybrid group from the explicit group lists. If the config sets no list, insert a classical-only list.",
+     "applied": true,
+     "verdict": "MUTATION_DETECTED",
+     "detected_via": "client_behaviour",
+     "reason": "pq-only lost hybrid (handshake failed)",
+     "note": "removed PQ groups from 1 list(s)",
+     "diff_path": "mutations/nginx-hybrid-explicit.nginx_1.29.hybrid-removal.diff",
+     "config_path": "mutations/nginx-hybrid-explicit.nginx_1.29.hybrid-removal.conf",
+     "start": {
+      "started": true,
+      "phase": null,
+      "port": 8443,
+      "check_exit_code": 0,
+      "failure": null,
+      "duration_s": 0.438,
+      "check_log": "logs/nginx-hybrid-explicit.nginx_1.29.hybrid-removal.check.log",
+      "gateway_log": "logs/nginx-hybrid-explicit.nginx_1.29.hybrid-removal.gateway.log"
+     },
+     "profiles": [
+      {
+       "profile": "pq-only",
+       "handshake_ok": false,
+       "tls_version": null,
+       "cipher": null,
+       "negotiated_group": null,
+       "server_hello_group": null,
+       "hybrid_used": false,
+       "classical_fallback": false,
+       "alert": 40,
+       "error": "ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c",
+       "alpn": null,
+       "client_offered_groups": [
+        "X25519MLKEM768"
+       ],
+       "client_key_shares": [
+        "X25519MLKEM768"
+       ],
+       "certificate_chain": [],
+       "connected": true,
+       "notes": [],
+       "client_log": "clients/nginx-hybrid-explicit.nginx_1.29.hybrid-removal.pq-only.txt",
+       "command": null,
+       "exit_code": 1
+      },
+      {
+       "profile": "browser-like",
+       "handshake_ok": true,
+       "tls_version": "TLSv1.3",
+       "cipher": "TLS_AES_256_GCM_SHA384",
+       "negotiated_group": "X25519",
+       "server_hello_group": "X25519",
+       "hybrid_used": false,
+       "classical_fallback": true,
+       "alert": null,
+       "error": null,
+       "alpn": "http/1.1",
+       "client_offered_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+       ],
+       "client_key_shares": [
+        "X25519MLKEM768",
+        "X25519"
+       ],
+       "certificate_chain": [
+        "0: subject=CN=app.test issuer=CN=app.test"
+       ],
+       "connected": true,
+       "notes": [],
+       "client_log": "clients/nginx-hybrid-explicit.nginx_1.29.hybrid-removal.browser-like.txt",
+       "command": null,
+       "exit_code": 0
+      },
+      {
+       "profile": "classical-only",
+       "handshake_ok": true,
+       "tls_version": "TLSv1.3",
+       "cipher": "TLS_AES_256_GCM_SHA384",
+       "negotiated_group": "X25519",
+       "server_hello_group": "X25519",
+       "hybrid_used": false,
+       "classical_fallback": false,
+       "alert": null,
+       "error": null,
+       "alpn": "http/1.1",
+       "client_offered_groups": [
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+       ],
+       "client_key_shares": [
+        "X25519"
+       ],
+       "certificate_chain": [
+        "0: subject=CN=app.test issuer=CN=app.test"
+       ],
+       "connected": true,
+       "notes": [],
+       "client_log": "clients/nginx-hybrid-explicit.nginx_1.29.hybrid-removal.classical-only.txt",
+       "command": null,
+       "exit_code": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "nginx-missing-include.nginx_1.29",
+   "config_id": "nginx-missing-include",
+   "image_ref": "nginx:1.29",
+   "baseline": {
+    "start": {
+     "started": false,
+     "phase": "check",
+     "port": 8443,
+     "check_exit_code": 1,
+     "failure": {
+      "category": "missing_include",
+      "summary": "2026/12/09 14:16:38 [emerg] 1#1: open() \"/etc/nginx/pqgh-extra/missing.conf\" failed (2: No such file or directory) in /etc/nginx/nginx.conf:8",
+      "hint": "Mount the included files with the manifest 'mounts:' field."
+     },
+     "duration_s": 0.134,
+     "check_log": "logs/nginx-missing-include.nginx_1.29.baseline.check.log",
+     "gateway_log": null
+    },
+    "profiles": [],
+    "verdicts": [
+     "CONFIG_VALIDATION_ERROR"
+    ],
+    "verdict_details": {
+     "failure": {
+      "category": "missing_include",
+      "summary": "2026/12/09 14:16:38 [emerg] 1#1: open() \"/etc/nginx/pqgh-extra/missing.conf\" failed (2: No such file or directory) in /etc/nginx/nginx.conf:8",
+      "hint": "Mount the included files with the manifest 'mounts:' field."
+     }
+    }
+   },
+   "mutations": [
+    {
+     "mutation": "hybrid-removal",
+     "description": "Remove every PQ/hybrid group from the explicit group lists. If the config sets no list, insert a classical-only list.",
+     "applied": true,
+     "verdict": "BASELINE_NOT_STARTABLE",
+     "reason": "the baseline config did not start",
+     "note": "no explicit group list; inserted a classical-only list",
+     "diff_path": "mutations/nginx-missing-include.nginx_1.29.hybrid-removal.diff",
+     "config_path": "mutations/nginx-missing-include.nginx_1.29.hybrid-removal.conf",
+     "start": null,
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "key": "haproxy-unix-socket.haproxy_3.2",
+   "config_id": "haproxy-unix-socket",
+   "image_ref": "haproxy:3.2",
+   "baseline": {
+    "start": {
+     "started": false,
+     "phase": "start",
+     "port": 8443,
+     "check_exit_code": 0,
+     "failure": {
+      "category": "unix_socket_runtime_dir",
+      "summary": "[ALERT]    (1) : Binding [/usr/local/etc/haproxy/haproxy.cfg:3] for frontend GLOBAL: protocol unix_stream: cannot bind UNIX socket (No such file or directory) [/run/haproxy/admin.sock].",
+      "hint": "Add 'tmpfs: [/run/haproxy]' to the manifest entry to create the directory."
+     },
+     "duration_s": 0.302,
+     "check_log": "logs/haproxy-unix-socket.haproxy_3.2.baseline.check.log",
+     "gateway_log": "logs/haproxy-unix-socket.haproxy_3.2.baseline.gateway.log"
+    },
+    "profiles": [],
+    "verdicts": [
+     "CONFIG_START_FAILED"
+    ],
+    "verdict_details": {
+     "failure": {
+      "category": "unix_socket_runtime_dir",
+      "summary": "[ALERT]    (1) : Binding [/usr/local/etc/haproxy/haproxy.cfg:3] for frontend GLOBAL: protocol unix_stream: cannot bind UNIX socket (No such file or directory) [/run/haproxy/admin.sock].",
+      "hint": "Add 'tmpfs: [/run/haproxy]' to the manifest entry to create the directory."
+     }
+    }
+   },
+   "mutations": [
+    {
+     "mutation": "hybrid-removal",
+     "description": "Remove every PQ/hybrid group from the explicit group lists. If the config sets no list, insert a classical-only list.",
+     "applied": true,
+     "verdict": "BASELINE_NOT_STARTABLE",
+     "reason": "the baseline config did not start",
+     "note": "removed PQ groups from 1 list(s)",
+     "diff_path": "mutations/haproxy-unix-socket.haproxy_3.2.hybrid-removal.diff",
+     "config_path": "mutations/haproxy-unix-socket.haproxy_3.2.hybrid-removal.cfg",
+     "start": null,
+     "profiles": []
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "configs_run": 11,
+  "configs_started": 7,
+  "baseline_hybrid": 5,
+  "hybrid_removal": {
+   "detected": 5,
+   "not_detected": 0,
+   "invalid": 6
+  }
+ },
+ "commands": [
+  {
+   "argv": [
+    "docker",
+    "image",
+    "inspect",
+    "pqgh-client:0.1"
+   ],
+   "exit_code": 0,
+   "duration_s": 0.031
+  },
+  {
+   "argv": [
+    "docker",
+    "image",
+    "inspect",
+    "nginx:1.29"
+   ],
+   "exit_code": 0,
+   "duration_s": 0.052
+  },
+  {
+   "argv": [
+    "docker",
+    "image",
+    "inspect",
+    "nginx:1.29"
+   ],
+   "exit_code": 0,
+   "duration_s": 0.031
+  }
+ ]
+}

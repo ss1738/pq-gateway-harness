@@ -1,0 +1,17 @@
+CONFIG                      IMAGE        START                                  PQ / FALLBACK                             MUTATIONS
+nginx-hybrid-explicit       nginx:1.29   started                                HYBRID_NEGOTIATED FALLBACK_PRESERVED      hybrid-removal=DETECTED
+nginx-hybrid-default        nginx:1.29   started                                HYBRID_NEGOTIATED FALLBACK_PRESERVED      hybrid-removal=DETECTED
+nginx-classical-only        nginx:1.29   started                                HYBRID_NOT_NEGOTIATED FALLBACK_PRESERVED  hybrid-removal=INVALID
+nginx-tls12-only-no-pq      nginx:1.29   started                                HYBRID_NOT_NEGOTIATED FALLBACK_PRESERVED  hybrid-removal=INVALID
+nginx-missing-certificate   nginx:1.29   VALIDATION_ERROR: missing_certificate  -                                         hybrid-removal=BASELINE_NOT_STARTABLE
+nginx-missing-include       nginx:1.29   VALIDATION_ERROR: missing_include      -                                         hybrid-removal=BASELINE_NOT_STARTABLE
+nginx-unknown-directive     nginx:1.29   VALIDATION_ERROR: unknown_directive    -                                         hybrid-removal=BASELINE_NOT_STARTABLE
+haproxy-hybrid-explicit     haproxy:3.2  started                                HYBRID_NEGOTIATED FALLBACK_PRESERVED      hybrid-removal=DETECTED
+haproxy-errorfile-standard  haproxy:3.2  started                                HYBRID_NEGOTIATED FALLBACK_PRESERVED      hybrid-removal=DETECTED
+haproxy-unix-socket         haproxy:3.2  START_FAILED: unix_socket_runtime_dir  -                                         hybrid-removal=BASELINE_NOT_STARTABLE
+haproxy-unix-socket-tmpfs   haproxy:3.2  started                                HYBRID_NEGOTIATED FALLBACK_PRESERVED      hybrid-removal=DETECTED
+
+hybrid-removal detected: 5 of 5 (configs whose baseline negotiated hybrid); not applicable: 2; baseline did not start: 4
+These are test verdicts, not a security assessment.
+
+evidence bundle: /Users/satyawansingh/pq-gateway-harness/results/20261209T142252Z
