@@ -68,6 +68,8 @@ def measured_lines(evidence: list[dict[str, Any]]) -> list[str]:
             out.append(f"keyword {e['keyword']}: accepted on {acc}; rejected on {rej}")
         elif kind == "recorded_measurement":
             out.append(f"{e['fact']} in {e['image']} ({e['digest']}), recorded {e['measured_utc']}")
+        elif kind == "official_status":
+            out.append(e["claim"])
         elif kind == "capability_probe":
             out.append(f"capability probe: capable={e['capable']} ({e.get('evidence')})")
     return out
@@ -78,7 +80,7 @@ class Diagnostic:
     key: str  # run key, e.g. "haproxy-07.haproxy-1333a4043a1e.baseline"
     gateway: str
     phase: str | None
-    image: dict[str, Any]  # ref, digest, official_by_name
+    image: dict[str, Any]  # ref, digest, official_status
     gateway_version: str | None
     tls_library: dict[str, Any]
     config: dict[str, Any]  # id, sha256, bundle_path

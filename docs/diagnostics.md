@@ -120,8 +120,17 @@ is rejected by 2.8.33 and accepted by 3.0.32 and 3.2.28; `ssl-default-bind-curve
 three. So a diagnosis says "this keyword is rejected on this version", never that 2.8 lacks all curve
 directives. nginx 1.25 and 1.27 link OpenSSL 3.0 (no ML-KEM); 1.29 links OpenSSL 3.5.
 
-Image identity is by **name**: `nginx`, `haproxy`, `docker.io/library/...` count as official. That is
-a statement about the name; the harness cannot prove a local image was never modified.
+Image identity is by **digest**. An image is treated as official only if its repo digest or image id
+is one recorded in `official_images.json` (`image.official_status = "official"`). If the *name* is an
+official one (`nginx`, `haproxy`, `docker.io/library/...`) but the digest is not recorded
+(`name_matches_digest_differs`), the diagnosis says so, the image is not used as an official baseline,
+and it is compared against the official reference like a custom image. A local reference tag
+(`haproxy:3.2`) is only probed live if its digest matches the recorded one; if the tag has moved, the
+recorded measurement is used instead (MEDIUM confidence) and the evidence says why.
+
+Consequence: when a tag such as `nginx:1.29` moves to a newer patch release, diagnoses on it lose
+HIGH confidence until the facts are re-recorded. CI pulls the digests in `images.lock.json` for this
+reason.
 
 ## Adding a known pattern
 

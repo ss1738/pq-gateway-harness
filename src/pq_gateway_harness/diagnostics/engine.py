@@ -23,7 +23,7 @@ from typing import Any
 from pq_gateway_harness.diagnostics import extract
 from pq_gateway_harness.diagnostics.model import Diagnostic
 from pq_gateway_harness.diagnostics.probe import Probe
-from pq_gateway_harness.knowledge import Knowledge
+from pq_gateway_harness.knowledge import Knowledge, digests_match
 
 _CLASSICAL_GROUPS = {
     "x25519", "x448", "secp256r1", "prime256v1", "p-256", "secp384r1", "p-384", "secp521r1", "p-521",
@@ -53,7 +53,7 @@ class FailureContext:
     image_digest: str | None
     gateway_version: str | None
     tls_library: dict[str, Any]
-    official_by_name: bool
+    official_status: str  # official | name_matches_digest_differs | custom (see Knowledge.official_status)
     config_id: str
     config_sha256: str
     config_text: str  # the text that was actually tested (mutated text for a mutation)
@@ -68,6 +68,10 @@ class FailureContext:
     probe: Probe | None = None
     mount_targets: list[str] = field(default_factory=list)  # container paths the harness supplies
     capability_log: str | None = None
+
+    @property
+    def is_official(self) -> bool:
+        return self.official_status == "official"
 
 
 @dataclass
@@ -95,14 +99,23 @@ def _confidence(verified: list[str], matched: bool = True) -> tuple[str, str]:
 
 def _official_view(ctx: FailureContext, path: str, target_has: bool | None) -> _Official:
     """Does the official image have `path`? Prefer observation over recorded measurement."""
-    if ctx.official_by_name:
+    if ctx.is_official:
         return _Official(
             target_has, "target_is_official", "the target image is the official image, so its behaviour is the official behaviour"
         )  # fmt: skip
     ref = ctx.knowledge.reference_for(ctx.gateway, ctx.gateway_version)
     if ref is None:
         return _Official(None, None, "no official reference image is recorded for this gateway version")
-    if ctx.probe and ctx.probe.image_available(ref.ref):
+    skipped: list[dict[str, Any]] = []
+    live = bool(ctx.probe and ctx.probe.image_available(ref.ref))
+    if live and ctx.probe:
+        local = ctx.probe.image_digests(ref.ref)
+        if not digests_match(local, [ref.digest, ref.image_id]):
+            # The local tag moved or was rebuilt: it is no longer the image the facts describe.
+            live = False
+            skipped.append({"kind": "official_status", "claim": f"local {ref.ref} is not the recorded official image "
+                            f"(local digests {local}, recorded {ref.digest}); not used as the comparison baseline"})  # fmt: skip
+    if live and ctx.probe:
         check = ctx.probe.path(ref.ref, path)
         if check.exists is not None:
             return _Official(
@@ -112,13 +125,13 @@ def _official_view(ctx: FailureContext, path: str, target_has: bool | None) -> _
             )  # fmt: skip
     fact = ref.paths.get(path)
     if fact is None:
-        return _Official(None, None, f"{path} was never measured in the official image {ref.ref}")
+        return _Official(None, None, f"{path} was never measured in the official image {ref.ref}", skipped)
     return _Official(
         fact, "recorded_measurement",
         f"recorded measurement of {ref.ref} ({ref.gateway_version}, {ref.digest}) on {ctx.knowledge.measured_utc}; "
         "the reference image is not available locally to re-check",
         [{"kind": "recorded_measurement", "knowledge_version": ctx.knowledge.version, "image": ref.ref, "digest": ref.digest,
-          "fact": f"{path} {'exists' if fact else 'is absent'}", "measured_utc": ctx.knowledge.measured_utc}],
+          "fact": f"{path} {'exists' if fact else 'is absent'}", "measured_utc": ctx.knowledge.measured_utc}, *skipped],
     )  # fmt: skip
 
 
@@ -131,7 +144,7 @@ def _skeleton(ctx: FailureContext, errs: list[dict[str, Any]]) -> Diagnostic:
         )  # fmt: skip
     return Diagnostic(
         key=ctx.key, gateway=ctx.gateway, phase=ctx.phase,
-        image={"ref": ctx.image_ref, "digest": ctx.image_digest, "official_by_name": ctx.official_by_name},
+        image={"ref": ctx.image_ref, "digest": ctx.image_digest, "official_status": ctx.official_status},
         gateway_version=ctx.gateway_version, tls_library=ctx.tls_library,
         config={"id": ctx.config_id, "sha256": ctx.config_sha256, "bundle_path": ctx.config_bundle_path},
         category="UNKNOWN_STARTUP_FAILURE", responsibility="UNKNOWN", confidence="LOW",
@@ -212,7 +225,7 @@ def _missing_path(
         d.expected_in_official_image = {"status": "unknown", "detail": official.detail}
         return _finish(d, verified, matched=False)
 
-    divergence = official.has is True and not ctx.official_by_name
+    divergence = official.has is True and not ctx.is_official
     if divergence:
         d.responsibility = "IMAGE_PACKAGING_DIVERGENCE"
         verified.append(f"the official reference image has {target} ({official.source})")
@@ -224,7 +237,7 @@ def _missing_path(
                          "packaging difference in the image under test, not a mistake in the config.")  # fmt: skip
         d.suggested_action = (f"Include {target} in the image (copy it from the official image), or point the config "
                               "at a path that exists in the target image.")  # fmt: skip
-    elif official.has is True and ctx.official_by_name:
+    elif official.has is True and ctx.is_official:
         d.responsibility = "UNKNOWN"
         d.expected_in_official_image = {
             "status": "unknown",
@@ -254,7 +267,7 @@ def _missing_path(
                              "image does not ship it, so this is a path-portability limitation, not an image defect.")  # fmt: skip
             d.suggested_action = ("Use a path the official image provides (see docs/known-issues.md), or mount the "
                                   "error files with 'mounts:'.")  # fmt: skip
-    elif official.has is None and not ctx.official_by_name:
+    elif official.has is None and not ctx.is_official:
         # Custom image and no official comparison available: divergence can be neither claimed nor ruled out.
         d.responsibility = "UNKNOWN"
         d.expected_in_official_image = {"status": "unknown", "detail": official.detail}
@@ -345,7 +358,7 @@ def _unknown_directive(ctx: FailureContext, d: Diagnostic) -> Diagnostic:
             if rel["accepted"]:
                 parts.append(f"The related directive '{related}' is accepted on {', '.join(rel['accepted'])}; "
                              f"only the exact name '{name}' is version-specific.")  # fmt: skip
-        status = "yes" if facts["rejected"] and ctx.official_by_name else "unknown"
+        status = "yes" if facts["rejected"] and ctx.is_official else "unknown"
         d.expected_in_official_image = {
             "status": status,
             "detail": ("the official image of this version rejects it too" if status == "yes"
@@ -457,6 +470,18 @@ def _bind(ctx: FailureContext, d: Diagnostic) -> Diagnostic:
 
 
 def diagnose_failure(ctx: FailureContext) -> Diagnostic:
+    d = _diagnose(ctx)
+    if ctx.official_status == "name_matches_digest_differs":
+        note = (
+            f"The image name {ctx.image_ref} is an official image name, but its digest is not one of the recorded "
+            "official digests, so it was not treated as an official image or used as a comparison baseline."
+        )
+        d.explanation = f"{d.explanation} Note: {note}"
+        d.evidence.append({"kind": "official_status", "claim": note, "image_digest": ctx.image_digest})
+    return d
+
+
+def _diagnose(ctx: FailureContext) -> Diagnostic:
     errs = extract.error_lines(ctx.log_text)
     d = _skeleton(ctx, errs)
     legacy = ctx.legacy_category

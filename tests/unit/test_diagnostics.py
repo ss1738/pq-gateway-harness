@@ -27,6 +27,7 @@ class FakeProbe:
         self.present = present or set()
         self.available = available or set()
         self.users: dict[str, bool] = {}
+        self.digests: dict[str, list[str]] = {}
 
     def path(self, image: str, path: str) -> PathCheck:
         return PathCheck(
@@ -38,6 +39,12 @@ class FakeProbe:
 
     def image_available(self, image: str) -> bool:
         return image in self.available
+
+    def image_digests(self, image: str) -> list[str]:
+        if image in self.digests:
+            return self.digests[image]
+        ref = next((i for i in KNOWLEDGE.images if i.ref == image), None)
+        return [ref.digest or ""] if ref else []  # by default the local tag is the recorded image
 
 
 def log(name: str) -> str:
@@ -56,7 +63,7 @@ def ctx(gateway: str, log_name: str, config_text: str, **over: Any) -> FailureCo
         "gateway_config_path": NGINX_CONF if gateway == "nginx" else HAPROXY_CFG,
         "image_ref": "nginx:1.29" if gateway == "nginx" else "haproxy:3.2", "image_digest": "sha256:abc",
         "gateway_version": "1.29.8" if gateway == "nginx" else "3.2.28-4a1fa39",
-        "tls_library": {"name": "OpenSSL", "version": "3.5.5"}, "official_by_name": True,
+        "tls_library": {"name": "OpenSSL", "version": "3.5.5"}, "official_status": "official",
         "config_id": "cfg", "config_sha256": "0" * 64, "config_text": config_text,
         "config_bundle_path": "configs/cfg.conf", "phase": "check", "legacy_category": info.category,
         "legacy_summary": info.summary, "log_path": f"logs/{log_name}", "log_text": text,
@@ -191,7 +198,7 @@ def test_missing_errorfile_on_a_custom_image_is_a_packaging_divergence_when_the_
             "haproxy-errorfile-debian.check.log",
             config("haproxy", "haproxy-errorfile-standard.cfg"),
             image_ref="registry.example/combined:1",
-            official_by_name=False,
+            official_status="custom",
             probe=probe,
             log_text=text,
             legacy_category="missing_errorfile",
@@ -218,7 +225,7 @@ def test_divergence_resting_on_a_recorded_measurement_is_only_medium() -> None:
             "haproxy-errorfile-debian.check.log",
             config("haproxy", "haproxy-errorfile-standard.cfg"),
             image_ref="registry.example/combined:1",
-            official_by_name=False,
+            official_status="custom",
             log_text=text,
             legacy_category="missing_errorfile",
         )  # fmt: skip
@@ -372,7 +379,7 @@ def test_custom_image_with_no_official_comparison_is_low_and_unknown_never_diver
             "haproxy-errorfile-debian.check.log",
             config("haproxy", "haproxy-errorfile-standard.cfg"),
             image_ref="registry.example/combined:1",
-            official_by_name=False,
+            official_status="custom",
             log_text=text,
             legacy_category="missing_errorfile",
             knowledge=empty,
@@ -395,3 +402,60 @@ def test_owner_vocabulary_and_measured_lines_in_the_serialised_diagnosis() -> No
                                image_ref="haproxy:2.8", gateway_version="2.8.33-21143c5")).to_dict()  # fmt: skip
     assert hp28["owner"] == "CONFIG"
     assert any("ssl-default-server-curves" in m and "rejected on 2.8.33" in m for m in hp28["measured"])
+
+
+def test_official_status_is_decided_by_digest_not_name() -> None:
+    k = KNOWLEDGE
+    recorded = next(i for i in k.images if i.ref == "haproxy:3.2")
+    assert k.official_status("haproxy", "haproxy:3.2", [recorded.digest], recorded.image_id) == "official"
+    assert k.official_status("haproxy", "registry.example/mine:1", [recorded.digest], None) == "official"
+    assert k.official_status(
+        "haproxy", "haproxy:3.2", ["haproxy@sha256:" + "0" * 64], "sha256:" + "1" * 64
+    ) == ("name_matches_digest_differs")
+    assert k.official_status("haproxy", "registry.example/mine:1", [], "sha256:" + "1" * 64) == "custom"
+
+
+def test_name_matching_but_digest_differing_is_flagged_and_not_a_baseline() -> None:
+    path = "/usr/local/etc/haproxy/errors/400.http"
+    text = log("haproxy-errorfile-debian.check.log").replace("/etc/haproxy/errors/400.http", path)
+    d = diagnose_failure(
+        hp(
+            "haproxy-errorfile-debian.check.log",
+            config("haproxy", "haproxy-errorfile-standard.cfg"),
+            official_status="name_matches_digest_differs",
+            image_ref="haproxy:3.2-rebuilt",
+            log_text=text,
+            legacy_category="missing_errorfile",
+            probe=FakeProbe(present={("haproxy:3.2", path)}, available={"haproxy:3.2"}),
+        )  # fmt: skip
+    )
+    out = d.to_dict()
+    # not official, so it is compared with the official reference instead of being taken as one
+    assert (
+        out["owner"] == "PACKAGING_DIVERGENCE"
+        and out["image"]["official_status"] == "name_matches_digest_differs"
+    )
+    assert "not one of the recorded official digests" in out["explanation"]
+    assert any("official digests" in m for m in out["measured"])
+
+
+def test_a_moved_local_reference_tag_is_not_used_as_the_comparison_baseline() -> None:
+    path = "/usr/local/etc/haproxy/errors/400.http"
+    text = log("haproxy-errorfile-debian.check.log").replace("/etc/haproxy/errors/400.http", path)
+    probe = FakeProbe(present={("haproxy:3.2", path)}, available={"haproxy:3.2"})
+    probe.digests["haproxy:3.2"] = ["haproxy@sha256:" + "f" * 64]  # the local tag moved
+    d = diagnose_failure(
+        hp(
+            "haproxy-errorfile-debian.check.log",
+            config("haproxy", "haproxy-errorfile-standard.cfg"),
+            official_status="custom",
+            image_ref="registry.example/c:1",
+            log_text=text,
+            legacy_category="missing_errorfile",
+            probe=probe,
+        )  # fmt: skip
+    )
+    out = d.to_dict()
+    assert not any(e.get("image") == "haproxy:3.2" and e["kind"] == "image_probe" for e in out["evidence"])
+    assert any("not used as the comparison baseline" in m for m in out["measured"])
+    assert out["confidence"] == "MEDIUM"  # fell back to the recorded measurement

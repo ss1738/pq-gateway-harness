@@ -23,7 +23,7 @@ from pq_gateway_harness.docker.images import ImageInfo, inspect_image
 from pq_gateway_harness.docker.runner import Docker
 from pq_gateway_harness.docker.session import ConfigRun, Harness, slug
 from pq_gateway_harness.gateways.registry import gateway_of_image, get_gateway
-from pq_gateway_harness.knowledge import is_official_ref, load_knowledge
+from pq_gateway_harness.knowledge import load_knowledge
 from pq_gateway_harness.mutations.catalog import get_mutations
 from pq_gateway_harness.provenance import build_environment
 from pq_gateway_harness.reporting.summary import write_summary
@@ -308,7 +308,9 @@ class Diagnoser:
             image_digest=digest,
             gateway_version=info.gateway_version,
             tls_library=dict(info.tls_library),
-            official_by_name=is_official_ref(gateway.name, info.ref),
+            official_status=self.knowledge.official_status(
+                gateway.name, info.ref, list(info.repo_digests or []), info.id
+            ),
             config_id=entry.id,
             config_sha256=entry.sha256,
             config_text=text,

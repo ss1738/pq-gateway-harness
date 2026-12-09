@@ -26,7 +26,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -e ".[dev]"
-      - run: docker pull nginx:1.29 && docker pull haproxy:3.2
+      # Pull the pinned digests and tag them, so the recorded official-image facts apply to exactly these
+      # images even if the nginx:1.29 / haproxy:3.2 tags have moved.
+      - run: |
+          NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")
+          HAPROXY=$(python -c "import json;print(json.load(open('images.lock.json'))['haproxy'])")
+          docker pull "$NGINX" && docker tag "$NGINX" nginx:1.29
+          docker pull "$HAPROXY" && docker tag "$HAPROXY" haproxy:3.2
       - run: pq-gateway-harness init
       - run: pytest -q tests/integration
       - run: make demo BIN=$(dirname $(which pq-gateway-harness))

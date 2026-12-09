@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from typing import Any, Protocol
 
@@ -32,6 +33,8 @@ class Probe(Protocol):
     def user_exists(self, image: str, user: str) -> bool | None: ...
 
     def image_available(self, image: str) -> bool: ...
+
+    def image_digests(self, image: str) -> list[str]: ...
 
 
 class ImageProbe:
@@ -70,6 +73,17 @@ class ImageProbe:
     def user_exists(self, image: str, user: str) -> bool | None:
         _, code = self._run(image, ["getent", "passwd", user])
         return None if code is None else code == 0
+
+    def image_digests(self, image: str) -> list[str]:
+        """Repo digests and id of a local image, for checking it is the image the facts were measured on."""
+        done = self.docker.run(["inspect", "--type", "image", image])
+        if done.returncode != 0:
+            return []
+        try:
+            doc = json.loads(done.stdout)[0]
+        except (ValueError, IndexError):
+            return []
+        return [*(doc.get("RepoDigests") or []), doc.get("Id") or ""]
 
     def image_available(self, image: str) -> bool:
         if image not in self._available:
