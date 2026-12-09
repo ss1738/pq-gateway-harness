@@ -2,8 +2,9 @@
 
 Reproducible compatibility and mutation testing for post-quantum TLS gateway configurations.
 
-It starts your nginx or HAProxy config in a container with **no network**, connects to it with real
-OpenSSL clients, and records which key-exchange group each client actually negotiated. Then it makes
+It starts your nginx or HAProxy config in a container with **no network**, connects to it with
+deterministic TLS client profiles and real TLS handshakes (OpenSSL 3.5), and records which
+key-exchange group each client actually negotiated. Then it makes
 controlled changes to a copy of the config (for example, removing `X25519MLKEM768`) and checks that
 the change is visible in client behaviour. Everything is saved as an evidence bundle you can re-read,
 diff and share.
@@ -45,7 +46,7 @@ make demo         # pulls two digest-pinned images if missing, then runs offline
 PQ Gateway Harness demo
 =======================
 
-Client: OpenSSL 3.5.10 (real TLS handshakes, no network)
+Client: OpenSSL 3.5.10 (deterministic client profiles, real TLS handshakes, no network)
 
 nginx-hybrid   [nginx 1.29.8, OpenSSL 3.5.5]
   config sha256 d4b706046b3bc27d...   image nginx@sha256:1881968aff6f7cdcc...
@@ -54,7 +55,7 @@ nginx-hybrid   [nginx 1.29.8, OpenSSL 3.5.5]
   classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
   pq-only         X25519MLKEM768 (TLSv1.3)      FAILED (alert 40)
   mutation verdict: MUTATION_DETECTED
-  mutation diff:    results/20261209T151551Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
+  mutation diff:    results/20261209T164206Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
 
 haproxy-hybrid   [haproxy 3.2.28-4a1fa39, OpenSSL 3.5.9]
   config sha256 d1158098f1fe5799...   image haproxy@sha256:1333a4043a1ede2...
@@ -63,7 +64,7 @@ haproxy-hybrid   [haproxy 3.2.28-4a1fa39, OpenSSL 3.5.9]
   classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
   pq-only         X25519MLKEM768 (TLSv1.3)      FAILED (alert 40)
   mutation verdict: MUTATION_DETECTED
-  mutation diff:    results/20261209T151551Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
+  mutation diff:    results/20261209T164206Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
 
 Required checks:
   [PASS] nginx-hybrid: browser-like negotiates hybrid
@@ -89,8 +90,8 @@ client connected either way, so removing the hybrid group did not break old clie
 What this does not show: that either config is secure, that real browsers, CDNs or upstream
 hops behave the same, or anything about certificates or authentication.
 
-Evidence bundle (raw transcripts, configs, diffs, manifest): results/20261209T151551Z
-Read: results/20261209T151551Z/summary.md
+Evidence bundle (raw transcripts, configs, diffs, manifest): results/20261209T164206Z
+Read: results/20261209T164206Z/summary.md
 ```
 
 For a broader run over all 12 synthetic configs, including deliberately broken ones, use `make run-demo`.
@@ -120,8 +121,10 @@ Commands: `init`, `validate`, `run`, `report`, `diff`, `redact`, `diagnose`.
 | `CONFIG_START_FAILED` | The check passed but the process did not run or never listened. | |
 | `PQ_HYBRID_NEGOTIATED` | At least one test client completed a handshake using a hybrid group. | That real clients, CDNs or upstream hops do. |
 | `PQ_HYBRID_NOT_NEGOTIATED` | The config started on a PQ-capable image but no client got hybrid. | That this is a bug; it may be intended. |
-| `NO_PQ_CAPABILITY_IN_IMAGE` | A probe showed this image cannot negotiate X25519MLKEM768 at all. | That the config is at fault. |
+| `IMAGE_CAPABILITY_MISSING` | A probe showed this image cannot negotiate X25519MLKEM768 at all. | That the config is at fault. |
 | `CLASSICAL_FALLBACK_PRESERVED` | The classical-only client completed a handshake. | That every legacy client will. |
+| `CLASSICAL_FALLBACK_NOT_PRESERVED` | The classical-only client reached the gateway and its handshake failed. | |
+| `CLASSICAL_FALLBACK_NOT_TESTED` | The client matrix has no classical-only profile, or that client never reached the gateway. | That fallback works or fails; it was not observed. |
 | `MUTATION_DETECTED` | The change produced a visible difference in client behaviour. | That the config is secure. |
 | `MUTATION_NOT_DETECTED` | No profile behaved differently. | A blind spot, necessarily: it can also mean no client had PQ protection to lose, or that the gateway ignores the change (for example, nginx and group order). |
 | `MUTATION_INVALID` | The mutation did not apply, or produced an unstartable config. | |
@@ -151,8 +154,10 @@ as `INFO` so you can see why results moved. Re-run against pinned image digests 
 
 - Gateways: nginx and HAProxy, from official images by default (`--image nginx:1.29`). Use
   `--image nginx=registry.example/my-nginx:tag` for your own image, or `nginx@sha256:...` to pin.
-- Client profiles (all real `openssl s_client` from OpenSSL 3.5): `pq-only`, `browser-like`,
-  `classical-only`, `tls12-only`, `legacy`. See [docs/architecture.md](docs/architecture.md).
+- Client profiles are deterministic, generated from a declared offer, and complete a real TLS
+  handshake with `openssl s_client` (OpenSSL 3.5): `pq-only`, `browser-like`, `classical-only`,
+  `tls12-only`, `legacy`. They are not recordings of real clients' ClientHello bytes; replaying
+  recorded ClientHellos is on the [roadmap](docs/roadmap.md). See [docs/architecture.md](docs/architecture.md).
 
 ## Offline-first and privacy
 

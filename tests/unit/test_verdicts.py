@@ -12,6 +12,8 @@ def probe(name: str, ok: bool = True, group: str | None = "X25519", hybrid: bool
         "TLSv1.3" if ok else None,
         negotiated_group=group if ok else None,
         hybrid_used=hybrid,
+        alert=None if ok else 40,
+        connected=True,
     )
 
 
@@ -44,7 +46,7 @@ def test_started_but_no_pq() -> None:
 
 def test_image_without_ml_kem() -> None:
     v, _ = baseline_verdicts(started(*CLASSICAL), {"capable": False, "evidence": "OpenSSL 3.0"})
-    assert v[0] == "NO_PQ_CAPABILITY_IN_IMAGE"
+    assert v[0] == "IMAGE_CAPABILITY_MISSING"
 
 
 def test_fallback_lost() -> None:
@@ -63,7 +65,7 @@ def test_start_failures_are_split_by_phase() -> None:
 
 def test_library_limitation_is_reported_as_an_image_limitation() -> None:
     v, d = baseline_verdicts(failed("check", "tls_library_limitation"), {"capable": False, "evidence": "e"})
-    assert v == ["CONFIG_VALIDATION_ERROR", "NO_PQ_CAPABILITY_IN_IMAGE"] and d["capability_evidence"] == "e"
+    assert v == ["CONFIG_VALIDATION_ERROR", "IMAGE_CAPABILITY_MISSING"] and d["capability_evidence"] == "e"
     assert baseline_verdicts(failed("check", "tls_library_limitation"), {"capable": True})[0] == [
         "CONFIG_VALIDATION_ERROR"
     ]
@@ -95,3 +97,23 @@ def test_non_breaking_mutation_that_fails_to_start_is_invalid_not_detected() -> 
     m = MUTATIONS["hybrid-removal"]
     out = mutation_verdict(m, started(*HYBRID), failed("check", "unknown_directive"), True, "")
     assert out["verdict"] == "MUTATION_INVALID"
+
+
+def test_fallback_not_tested_without_a_classical_only_profile() -> None:
+    run = started(probe("browser-like", group="X25519MLKEM768", hybrid=True), probe("tls12-only"))
+    v, d = baseline_verdicts(run, {"capable": True})
+    assert v == ["PQ_HYBRID_NEGOTIATED", "CLASSICAL_FALLBACK_NOT_TESTED"]
+    assert "no classical-only profile" in d["classical_fallback_reason"]
+
+
+def test_fallback_not_tested_when_the_client_never_reached_the_gateway() -> None:
+    unreachable = ProbeOutcome("classical-only", False, None, connected=False)
+    v, d = baseline_verdicts(started(*HYBRID[:2], unreachable), {"capable": True})
+    assert v[-1] == "CLASSICAL_FALLBACK_NOT_TESTED" and "never reached" in d["classical_fallback_reason"]
+
+
+def test_a_refused_classical_handshake_is_not_preserved_not_untested() -> None:
+    refused = ProbeOutcome("classical-only", False, None, alert=40, connected=True)
+    reset = ProbeOutcome("classical-only", False, None, connected=True)
+    assert baseline_verdicts(started(*HYBRID[:2], refused), None)[0][-1] == "CLASSICAL_FALLBACK_NOT_PRESERVED"
+    assert baseline_verdicts(started(*HYBRID[:2], reset), None)[0][-1] == "CLASSICAL_FALLBACK_NOT_PRESERVED"

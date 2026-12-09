@@ -121,3 +121,17 @@ def test_get_mutations() -> None:
     assert len(get_mutations(["all"])) == len(MUTATIONS)
     with pytest.raises(ValueError):
         get_mutations(["nope"])
+
+
+def test_brief_aliases_resolve_to_canonical_ids() -> None:
+    pairs = {
+        "pq-group-reorder": "classical-first",
+        "fallback-removal": "no-classical-fallback",
+        "tls13-removal": "no-tls13",
+        "hybrid-removal": "hybrid-removal",
+    }
+    for alias, canonical in pairs.items():
+        assert [m.id for m in get_mutations([alias])] == [canonical]
+    assert [m.id for m in get_mutations(["pq-group-reorder", "classical-first"])] == ["classical-first"]
+    with pytest.raises(ValueError, match="aliases"):
+        get_mutations(["nope"])

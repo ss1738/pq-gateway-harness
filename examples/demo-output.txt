@@ -1,7 +1,7 @@
 PQ Gateway Harness demo
 =======================
 
-Client: OpenSSL 3.5.10 (real TLS handshakes, no network)
+Client: OpenSSL 3.5.10 (deterministic client profiles, real TLS handshakes, no network)
 
 nginx-hybrid   [nginx 1.29.8, OpenSSL 3.5.5]
   config sha256 d4b706046b3bc27d...   image nginx@sha256:1881968aff6f7cdcc...
@@ -10,7 +10,7 @@ nginx-hybrid   [nginx 1.29.8, OpenSSL 3.5.5]
   classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
   pq-only         X25519MLKEM768 (TLSv1.3)      FAILED (alert 40)
   mutation verdict: MUTATION_DETECTED
-  mutation diff:    results/20261209T151551Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
+  mutation diff:    results/20261209T164206Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
 
 haproxy-hybrid   [haproxy 3.2.28-4a1fa39, OpenSSL 3.5.9]
   config sha256 d1158098f1fe5799...   image haproxy@sha256:1333a4043a1ede2...
@@ -19,7 +19,7 @@ haproxy-hybrid   [haproxy 3.2.28-4a1fa39, OpenSSL 3.5.9]
   classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
   pq-only         X25519MLKEM768 (TLSv1.3)      FAILED (alert 40)
   mutation verdict: MUTATION_DETECTED
-  mutation diff:    results/20261209T151551Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
+  mutation diff:    results/20261209T164206Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
 
 Required checks:
   [PASS] nginx-hybrid: browser-like negotiates hybrid
@@ -45,5 +45,5 @@ client connected either way, so removing the hybrid group did not break old clie
 What this does not show: that either config is secure, that real browsers, CDNs or upstream
 hops behave the same, or anything about certificates or authentication.
 
-Evidence bundle (raw transcripts, configs, diffs, manifest): results/20261209T151551Z
-Read: results/20261209T151551Z/summary.md
+Evidence bundle (raw transcripts, configs, diffs, manifest): results/20261209T164206Z
+Read: results/20261209T164206Z/summary.md

@@ -63,7 +63,8 @@ def evaluate(manifest: dict[str, Any], bundle: Path) -> DemoReport:
     configs = {c["id"]: c for c in manifest["configs"]}
     checks: list[Check] = []
     out: list[str] = ["", "PQ Gateway Harness demo", "=" * 23, ""]
-    out.append(f"Client: {manifest['client_image'].get('openssl_version')} (real TLS handshakes, no network)")
+    client = manifest["client_image"].get("openssl_version")
+    out.append(f"Client: {client} (deterministic client profiles, real TLS handshakes, no network)")
     for r in manifest["results"]:
         image = images[r["image_ref"]]
         cfg = configs[r["config_id"]]

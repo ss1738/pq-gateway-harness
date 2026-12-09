@@ -15,6 +15,18 @@ unified diff and its probe results are saved in the bundle.
 
 The three "breaking" mutations are controls: they check that a broken config is noticed.
 
+## Names
+
+Canonical IDs are what results record. These aliases are accepted on the command line and resolve to
+them, so scripts written from the project brief work:
+
+| Alias | Canonical ID |
+|---|---|
+| `pq-group-reorder` | `classical-first` |
+| `fallback-removal` | `no-classical-fallback` |
+| `tls13-removal` | `no-tls13` |
+| `hybrid-removal` | `hybrid-removal` (same name) |
+
 ## Verdicts
 
 - `MUTATION_DETECTED`: see the table. `detected_via` is `client_behaviour` or `config_start_failed`.

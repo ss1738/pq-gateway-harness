@@ -18,7 +18,7 @@ from pq_gateway_harness.docker.client_image import build_client_image
 from pq_gateway_harness.docker.runner import Docker, DockerUnavailable
 from pq_gateway_harness.gateways.base import is_pq_group, template_marker
 from pq_gateway_harness.gateways.registry import get_gateway
-from pq_gateway_harness.mutations.catalog import MUTATIONS
+from pq_gateway_harness.mutations.catalog import ALIASES, MUTATIONS
 from pq_gateway_harness.orchestrate import RunError, RunOptions, execute_run
 from pq_gateway_harness.reporting.diff import diff_runs, render_diff
 from pq_gateway_harness.reporting.redact import redact_bundle
@@ -240,7 +240,8 @@ def cmd_diagnose(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="pq-gateway-harness",
-        description="Reproducible compatibility and mutation testing for post-quantum TLS gateway configs.",
+        description="Reproducible compatibility and mutation testing for post-quantum TLS gateway configs, "
+        "using deterministic TLS client profiles and real TLS handshakes.",
     )
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
@@ -265,7 +266,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="client profile (repeatable; default: all)",
     )
     s.add_argument(
-        "--mutation", action="append", help=f"mutation id (repeatable): all, {', '.join(MUTATIONS)}"
+        "--mutation",
+        action="append",
+        help=f"mutation id (repeatable): all, {', '.join(MUTATIONS)}; aliases: "
+        + ", ".join(f"{a}={c}" for a, c in ALIASES.items()),
     )
     s.add_argument("--output", help="results directory (default: results)")
     s.add_argument("--manifest")

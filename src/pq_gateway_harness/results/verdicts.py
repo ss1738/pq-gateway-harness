@@ -15,9 +15,10 @@ VERDICTS = [
     "TEST_ENVIRONMENT_ERROR",
     "PQ_HYBRID_NEGOTIATED",
     "PQ_HYBRID_NOT_NEGOTIATED",
-    "NO_PQ_CAPABILITY_IN_IMAGE",
+    "IMAGE_CAPABILITY_MISSING",
     "CLASSICAL_FALLBACK_PRESERVED",
     "CLASSICAL_FALLBACK_NOT_PRESERVED",
+    "CLASSICAL_FALLBACK_NOT_TESTED",
     "MUTATION_DETECTED",
     "MUTATION_NOT_DETECTED",
     "MUTATION_INVALID",
@@ -35,15 +36,32 @@ def start_verdict(run: ConfigRun) -> str | None:
     return "CONFIG_START_FAILED"
 
 
-def fallback_verdict(outcomes: list[ProbeOutcome]) -> str | None:
-    """Classical fallback is judged on the classical-only client when it ran, else on any
-    client that offers no PQ group."""
-    classical = [p for p in outcomes if not PROFILES[p.profile].offers_pq]
+def fallback_verdict(outcomes: list[ProbeOutcome]) -> tuple[str, str]:
+    """Judge classical fallback on the `classical-only` client, and only on it.
+
+    Returns (verdict, reason). NOT_TESTED is for two defined cases: the client matrix has no
+    classical-only profile, or that client never reached the gateway so no TLS exchange happened.
+    A handshake the gateway refused or reset is an observation, so it is NOT_PRESERVED.
+    """
+    classical = [p for p in outcomes if p.profile == "classical-only"]
     if not classical:
-        return None
-    named = [p for p in classical if p.profile == "classical-only"]
-    ok = named[0].handshake_ok if named else any(p.handshake_ok for p in classical)
-    return "CLASSICAL_FALLBACK_PRESERVED" if ok else "CLASSICAL_FALLBACK_NOT_PRESERVED"
+        return (
+            "CLASSICAL_FALLBACK_NOT_TESTED",
+            "the client matrix has no classical-only profile",
+        )
+    probe = classical[0]
+    if probe.handshake_ok:
+        return (
+            "CLASSICAL_FALLBACK_PRESERVED",
+            f"classical-only completed {probe.tls_version} {probe.negotiated_group}",
+        )
+    if not probe.connected and probe.alert is None:
+        return (
+            "CLASSICAL_FALLBACK_NOT_TESTED",
+            "the classical-only client never reached the gateway, so no TLS exchange was observed",
+        )
+    detail = f"alert {probe.alert}" if probe.alert is not None else "connection closed without completing"
+    return "CLASSICAL_FALLBACK_NOT_PRESERVED", f"classical-only handshake failed ({detail})"
 
 
 def baseline_verdicts(run: ConfigRun, capability: dict[str, Any] | None) -> tuple[list[str], dict[str, Any]]:
@@ -55,7 +73,7 @@ def baseline_verdicts(run: ConfigRun, capability: dict[str, Any] | None) -> tupl
         if category == "tls_library_limitation" and capability and capability.get("capable") is False:
             # The config asks for something this image's TLS library cannot do. That is a property
             # of the image, not necessarily a mistake in the config.
-            verdicts.append("NO_PQ_CAPABILITY_IN_IMAGE")
+            verdicts.append("IMAGE_CAPABILITY_MISSING")
             details["capability_evidence"] = capability.get("evidence")
         return verdicts, details
     outcomes = run.profiles
@@ -66,7 +84,7 @@ def baseline_verdicts(run: ConfigRun, capability: dict[str, Any] | None) -> tupl
         verdicts.append("PQ_HYBRID_NEGOTIATED")
         details["hybrid_profiles"] = [p.profile for p in outcomes if p.hybrid_used]
     elif capability is not None and capability.get("capable") is False:
-        verdicts.append("NO_PQ_CAPABILITY_IN_IMAGE")
+        verdicts.append("IMAGE_CAPABILITY_MISSING")
         details["capability_evidence"] = capability.get("evidence")
     elif pq_clients:
         verdicts.append("PQ_HYBRID_NOT_NEGOTIATED")
@@ -78,9 +96,9 @@ def baseline_verdicts(run: ConfigRun, capability: dict[str, Any] | None) -> tupl
             )
             for p in pq_clients
         }
-    fallback = fallback_verdict(outcomes)
-    if fallback:
-        verdicts.append(fallback)
+    fallback, fallback_reason = fallback_verdict(outcomes)
+    verdicts.append(fallback)
+    details["classical_fallback_reason"] = fallback_reason
     return verdicts, details
 
 

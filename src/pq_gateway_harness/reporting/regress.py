@@ -89,7 +89,10 @@ def _compare_result(out: Comparison, subject: str, a: dict[str, Any], b: dict[st
     if va & FAILED and not vb & FAILED:
         out.findings.append(Finding("improvement", subject, "did not start in the baseline, now starts"))
     for verdict, what in ((HYBRID, "hybrid key exchange negotiated"), (FALLBACK, "classical fallback")):
-        if verdict in va and verdict not in vb:
+        if verdict == FALLBACK and verdict in va and "CLASSICAL_FALLBACK_NOT_TESTED" in vb:
+            msg = "classical fallback is no longer tested (client matrix or client changed)"
+            out.findings.append(Finding("info", subject, msg))
+        elif verdict in va and verdict not in vb:
             out.findings.append(Finding("regression", subject, f"lost: {what}"))
         elif verdict in vb and verdict not in va and not va & FAILED:
             out.findings.append(Finding("improvement", subject, f"gained: {what}"))

@@ -51,12 +51,18 @@ become `secp256r1`).
 ## Verdicts
 
 `CONFIG_VALIDATION_ERROR`, `CONFIG_START_FAILED`, `TEST_ENVIRONMENT_ERROR`,
-`PQ_HYBRID_NEGOTIATED`, `PQ_HYBRID_NOT_NEGOTIATED`, `NO_PQ_CAPABILITY_IN_IMAGE`,
-`CLASSICAL_FALLBACK_PRESERVED`, `CLASSICAL_FALLBACK_NOT_PRESERVED`, `MUTATION_DETECTED`,
+`PQ_HYBRID_NEGOTIATED`, `PQ_HYBRID_NOT_NEGOTIATED`, `IMAGE_CAPABILITY_MISSING`,
+`CLASSICAL_FALLBACK_PRESERVED`, `CLASSICAL_FALLBACK_NOT_PRESERVED`, `CLASSICAL_FALLBACK_NOT_TESTED`, `MUTATION_DETECTED`,
 `MUTATION_NOT_DETECTED`, `MUTATION_INVALID`, `BASELINE_NOT_STARTABLE`.
 
-`CLASSICAL_FALLBACK_NOT_PRESERVED` is an addition to the brief's list, so that losing fallback is
-reported as a fact and not only inferred from the absence of the other verdict.
+`CLASSICAL_FALLBACK_NOT_PRESERVED` reports a fallback that was observed to fail (the `classical-only`
+client connected and its handshake was refused or reset). `CLASSICAL_FALLBACK_NOT_TESTED` is for two
+defined cases only: the client matrix has no `classical-only` profile, or that client never reached
+the gateway so no TLS exchange occurred. It is never used merely because a classical handshake was
+not observed: a refusal is an observation. Fallback is judged on `classical-only` alone.
+
+`IMAGE_CAPABILITY_MISSING` was named `NO_PQ_CAPABILITY_IN_IMAGE` before 0.2; manifests written
+before then use the old name.
 
 ## Failure categories
 

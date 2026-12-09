@@ -26,7 +26,7 @@
     "commands": {"type": "array", "items": {"type": "object", "required": ["argv", "exit_code", "duration_s"]}}
   },
   "$defs": {
-    "verdict": {"enum": ["CONFIG_START_FAILED", "CONFIG_VALIDATION_ERROR", "TEST_ENVIRONMENT_ERROR", "PQ_HYBRID_NEGOTIATED", "PQ_HYBRID_NOT_NEGOTIATED", "NO_PQ_CAPABILITY_IN_IMAGE", "CLASSICAL_FALLBACK_PRESERVED", "CLASSICAL_FALLBACK_NOT_PRESERVED", "MUTATION_DETECTED", "MUTATION_NOT_DETECTED", "MUTATION_INVALID", "BASELINE_NOT_STARTABLE"]},
+    "verdict": {"enum": ["CONFIG_START_FAILED", "CONFIG_VALIDATION_ERROR", "TEST_ENVIRONMENT_ERROR", "PQ_HYBRID_NEGOTIATED", "PQ_HYBRID_NOT_NEGOTIATED", "IMAGE_CAPABILITY_MISSING", "CLASSICAL_FALLBACK_PRESERVED", "CLASSICAL_FALLBACK_NOT_PRESERVED", "CLASSICAL_FALLBACK_NOT_TESTED", "MUTATION_DETECTED", "MUTATION_NOT_DETECTED", "MUTATION_INVALID", "BASELINE_NOT_STARTABLE"]},
     "start": {"type": "object", "required": ["started", "phase", "failure"],
       "properties": {"started": {"type": "boolean"}, "phase": {"enum": [null, "precheck", "check", "start", "environment"]},
         "failure": {"type": ["object", "null"], "properties": {"category": {"type": "string"}, "summary": {"type": "string"}, "hint": {"type": "string"}}}}},

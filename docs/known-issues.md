@@ -73,9 +73,9 @@ nginx: [emerg] SSL_CTX_set1_curves_list("X25519MLKEM768:X25519:prime256v1") fail
 ```
 
 The harness records this as an **image limitation**: the verdicts are `CONFIG_VALIDATION_ERROR` (with
-category `tls_library_limitation`) together with `NO_PQ_CAPABILITY_IN_IMAGE`, because the capability
+category `tls_library_limitation`) together with `IMAGE_CAPABILITY_MISSING`, because the capability
 probe fails for the same reason. A config with no explicit list starts on those images, and gets the
-verdict `NO_PQ_CAPABILITY_IN_IMAGE` plus `CLASSICAL_FALLBACK_PRESERVED`: it works, just without hybrid.
+verdict `IMAGE_CAPABILITY_MISSING` plus `CLASSICAL_FALLBACK_PRESERVED`: it works, just without hybrid.
 `nginx:1.29` (OpenSSL 3.5.5) negotiates hybrid.
 
 ## 5. Started is not the same as negotiating

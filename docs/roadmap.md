@@ -15,6 +15,14 @@ Schema; `validate`, `run`, `report`, `diff`, `redact`, `diagnose`; synthetic con
 - ~~`run --baseline`~~ done in v0.1.
 - `redact` improvements, and a `verify` command that re-reads a bundle and checks hashes.
 
+## Later: recorded ClientHello replay
+
+A second client-profile source, `recorded-clienthello`, that replays captured ClientHello bytes from
+real clients (browsers, SDKs) against the gateway. v0.1/v0.2 profiles are `generated-profile` only:
+a declared offer turned into a ClientHello by OpenSSL. Replay needs a raw-socket sender and a
+ServerHello parser that does not depend on OpenSSL, and is not implemented. It will be added as a
+separate, clearly labelled source, never mixed with generated profiles in one verdict.
+
 ## Later: topology
 
 - A reverse-proxy path: gateway in front of a real upstream container, to test origin-leg TLS.

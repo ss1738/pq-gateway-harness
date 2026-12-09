@@ -16,7 +16,7 @@ with these client profiles. They are not a security assessment.
   group. It says nothing about real clients, CDNs, load balancers or upstream hops.
 - `MUTATION_DETECTED` means the harness noticed the change. It does not mean the config is secure.
 - `MUTATION_NOT_DETECTED` can mean a real blind spot, or that no client had PQ protection to lose.
-- `NO_PQ_CAPABILITY_IN_IMAGE` means the gateway image itself cannot negotiate X25519MLKEM768
+- `IMAGE_CAPABILITY_MISSING` means the gateway image itself cannot negotiate X25519MLKEM768
   (measured by a probe), so no config can make it do so.
 - Nothing here certifies a system as secure or "quantum-proof".
 """

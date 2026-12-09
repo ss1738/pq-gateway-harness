@@ -54,7 +54,7 @@ Per image, the harness starts a minimal config that explicitly requests `X25519M
 handshakes with the `pq-only` client. If it works, the image is PQ-capable. If the gateway rejects
 the group (`SSL_CTX_set1_curves_list ... cannot be set`) the image is not. This is measured, not read
 from a version table, so it covers custom builds. When a baseline does not negotiate hybrid on an
-incapable image the verdict is `NO_PQ_CAPABILITY_IN_IMAGE` rather than `PQ_HYBRID_NOT_NEGOTIATED`.
+incapable image the verdict is `IMAGE_CAPABILITY_MISSING` rather than `PQ_HYBRID_NOT_NEGOTIATED`.
 
 ## Direct container exposure vs a reverse-proxy path
 

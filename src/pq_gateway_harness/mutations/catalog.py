@@ -198,15 +198,27 @@ MUTATIONS: dict[str, Mutation] = {
 }
 
 
+# Names used in the project brief and docs, mapped to the canonical IDs the results record.
+ALIASES: dict[str, str] = {
+    "pq-group-reorder": "classical-first",
+    "fallback-removal": "no-classical-fallback",
+    "tls13-removal": "no-tls13",
+}
+
+
 def get_mutations(names: list[str]) -> list[Mutation]:
     selected: list[Mutation] = []
-    for name in names:
+    for raw in names:
+        name = ALIASES.get(raw, raw)
         if name == "all":
             selected += list(MUTATIONS.values())
         elif name in MUTATIONS:
             selected.append(MUTATIONS[name])
         else:
-            raise ValueError(f"unknown mutation {name!r}; known: all, {', '.join(MUTATIONS)}")
+            raise ValueError(
+                f"unknown mutation {raw!r}; known: all, {', '.join(MUTATIONS)} "
+                f"(aliases: {', '.join(f'{a}={c}' for a, c in ALIASES.items())})"
+            )
     unique: dict[str, Mutation] = {}
     for m in selected:
         unique.setdefault(m.id, m)

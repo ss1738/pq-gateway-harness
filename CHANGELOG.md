@@ -4,7 +4,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 
 ## [0.1.0] - unreleased
 
+### Changed
+- Verdict `NO_PQ_CAPABILITY_IN_IMAGE` renamed `IMAGE_CAPABILITY_MISSING`.
+- Public wording: clients are "deterministic TLS client profiles and real TLS handshakes"; recorded-ClientHello replay is not implemented and is a roadmap item.
+
 ### Added
+- Verdict `CLASSICAL_FALLBACK_NOT_TESTED`; classical fallback is now judged on the `classical-only` profile alone.
+- Mutation aliases `pq-group-reorder`, `fallback-removal`, `tls13-removal`.
 - nginx and HAProxy support, with images selectable by tag or digest.
 - Offline execution: gateways run with `--network none`; real `openssl s_client` clients join their network namespace.
 - Client profiles `pq-only`, `browser-like`, `classical-only`, `tls12-only`, `legacy`.

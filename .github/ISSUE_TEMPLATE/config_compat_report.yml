@@ -12,7 +12,7 @@ body:
     id: verdict
     attributes:
       label: Verdict you got
-      options: [CONFIG_VALIDATION_ERROR, CONFIG_START_FAILED, PQ_HYBRID_NOT_NEGOTIATED, NO_PQ_CAPABILITY_IN_IMAGE, MUTATION_NOT_DETECTED, other]
+      options: [CONFIG_VALIDATION_ERROR, CONFIG_START_FAILED, PQ_HYBRID_NOT_NEGOTIATED, IMAGE_CAPABILITY_MISSING, MUTATION_NOT_DETECTED, other]
     validations: {required: true}
   - type: textarea
     id: config
