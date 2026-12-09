@@ -52,7 +52,7 @@ def _refine_not_detected(result: dict[str, Any], m: dict[str, Any]) -> tuple[str
     return None
 
 
-def _cell_state(result: dict[str, Any], m: dict[str, Any]) -> tuple[str, str | None, str]:
+def classify_cell(result: dict[str, Any], m: dict[str, Any]) -> tuple[str, str | None, str]:
     """(state, not-applicable reason code, detail) for one result x mutation."""
     verdict = m["verdict"]
     if m.get("shadowed") and verdict == "MUTATION_INVALID" and result["baseline"]["start"]["started"]:
@@ -112,13 +112,20 @@ def _effects(result: dict[str, Any], m: dict[str, Any], state: str) -> list[dict
 
 def compute_coverage(manifest: dict[str, Any]) -> dict[str, Any]:
     sha = {c["id"]: c["sha256"] for c in manifest["configs"]}
+    recorded = recomputed = 0
     cells: list[dict[str, Any]] = []
     effects: list[dict[str, Any]] = []
     descriptions: dict[str, str] = {}
     for r in manifest["results"]:
         for m in r["mutations"]:
             descriptions.setdefault(m["mutation"], m.get("description", ""))
-            state, reason, detail = _cell_state(r, m)
+            if "coverage_state" in m:  # written at run time; older bundles are recomputed below
+                state, reason = m["coverage_state"], m.get("coverage_reason")
+                detail = m.get("reason", "")
+                recorded += 1
+            else:
+                state, reason, detail = classify_cell(r, m)
+                recomputed += 1
             cells.append(
                 {"config_id": r["config_id"], "config_sha256": sha.get(r["config_id"]),
                  "image_ref": r["image_ref"], "mutation": m["mutation"], "state": state,
@@ -147,6 +154,7 @@ def compute_coverage(manifest: dict[str, Any]) -> dict[str, Any]:
         "coverage_schema_version": COVERAGE_SCHEMA_VERSION,
         "label": LABEL,
         "run_id": manifest.get("run", {}).get("id", ""),
+        "derived_from": "manifest" if not recomputed else ("recomputed" if not recorded else "mixed"),
         "note": "Not applicable cells are never counted as passes or misses and are not in the denominator.",
         "totals": {
             "cells": len(cells),

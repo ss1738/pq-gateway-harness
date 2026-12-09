@@ -8,6 +8,7 @@
     "coverage_schema_version": {"const": "1.0"},
     "label": {"const": "harness-quality metric, not a security score"},
     "run_id": {"type": "string"},
+    "derived_from": {"enum": ["manifest", "recomputed", "mixed"], "description": "manifest: coverage_state/coverage_reason were read from the manifest; recomputed: an older bundle, recomputed from the observations."},
     "note": {"type": "string"},
     "totals": {"$ref": "#/$defs/counts"},
     "mutations": {"type": "array", "items": {"type": "object",

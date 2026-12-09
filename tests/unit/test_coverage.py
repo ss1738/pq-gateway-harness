@@ -289,3 +289,46 @@ def test_markdown_groups_changed_profiles_by_config_and_omits_unchanged_ones() -
     assert "| Config | Image | Profile |" not in md  # the old one-row-per-profile table is gone
     none = "\n".join(render_markdown_coverage(compute_coverage(manifest([scenario()["results"][1]]))))
     assert "No mutation changed any profile's outcome" in none
+
+
+# ---- coverage_state / coverage_reason written into the manifest ---------------------------
+
+
+def test_recorded_coverage_fields_are_used_and_the_verdict_is_left_alone() -> None:
+    m = scenario()
+    rec = m["results"][2]["mutations"][0]  # config c: baseline negotiated no hybrid
+    rec.update(coverage_state="NOT_APPLICABLE", coverage_reason="NO_PQ_TO_LOSE")
+    cov = compute_coverage(m)
+    assert rec["verdict"] == "MUTATION_INVALID"  # unchanged: the observation
+    assert cell(cov, "c")["not_applicable_reason"] == "NO_PQ_TO_LOSE"
+    assert cov["derived_from"] == "mixed"  # only one record carries the fields
+
+
+def test_a_recorded_state_wins_over_recomputation() -> None:
+    m = scenario()
+    m["results"][1]["mutations"][0].update(
+        coverage_state="DETECTED", coverage_reason=None
+    )  # b was NOT_DETECTED
+    assert cell(compute_coverage(m), "b")["state"] == "DETECTED"
+
+
+def test_older_manifests_without_the_fields_are_recomputed() -> None:
+    cov = compute_coverage(scenario())
+    assert cov["derived_from"] == "recomputed" and cell(cov, "c")["not_applicable_reason"] == "NO_PQ_TO_LOSE"
+
+
+def test_classify_cell_is_what_gets_recorded() -> None:
+    from pq_gateway_harness.reporting.coverage import classify_cell
+
+    m = scenario()
+    for r in m["results"]:
+        for mut in r["mutations"]:
+            state, reason, _ = classify_cell(r, mut)
+            mut.update(coverage_state=state, coverage_reason=reason)
+    recorded = compute_coverage(m)
+    assert recorded["derived_from"] == "manifest"
+    assert recorded["cells"] == [{**c} for c in recorded["cells"]]
+    plain = compute_coverage(scenario())
+    assert [(c["state"], c["not_applicable_reason"]) for c in recorded["cells"]] == [
+        (c["state"], c["not_applicable_reason"]) for c in plain["cells"]
+    ]

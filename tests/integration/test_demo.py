@@ -169,7 +169,7 @@ def test_diagnosis_files_are_in_the_bundle(demo: dict[str, Any]) -> None:
 def test_bundle_provenance_is_complete(demo: dict[str, Any]) -> None:
     env = json.loads((Path(demo["_dir"]) / "environment.json").read_text())
     assert demo["environment"] == env
-    assert env["result_schema_version"] == demo["schema_version"] == "1.1"
+    assert env["result_schema_version"] == demo["schema_version"] == "1.2"
     assert env["harness"]["version"] and "dirty" in env["harness"]["git"]
     assert env["host"]["kernel"] and env["host"]["arch"] and env["timestamp_utc"].endswith("+00:00")
     assert env["docker"]["server_version"] and env["docker"]["storage_driver"]
@@ -227,5 +227,37 @@ def test_report_and_summary_show_coverage_and_diff_shows_coverage_changes(
     assert "## Mutation coverage" in summary and "not a security score" in summary
     changed = json.loads(json.dumps(demo))
     cell = next(r for r in changed["results"] if r["config_id"] == "nginx-hybrid-explicit")
-    cell["mutations"][0]["verdict"] = "MUTATION_NOT_DETECTED"
+    cell["mutations"][0].update(verdict="MUTATION_NOT_DETECTED", coverage_state="NOT_DETECTED")
     assert any(c["change"].startswith("mutation coverage") for c in diff_runs(demo, changed))
+
+
+def test_every_mutation_record_carries_coverage_state_and_keeps_its_observed_verdict(
+    demo: dict[str, Any],
+) -> None:
+    from pq_gateway_harness.reporting.coverage import classify_cell
+
+    for r in demo["results"]:
+        for m in r["mutations"]:
+            assert m["coverage_state"] in ("DETECTED", "NOT_DETECTED", "NOT_APPLICABLE")
+            assert (m["coverage_state"] == "NOT_APPLICABLE") == (m["coverage_reason"] is not None)
+            assert classify_cell(r, m)[:2] == (m["coverage_state"], m["coverage_reason"])
+            if m["coverage_reason"] == "NO_PQ_TO_LOSE":
+                assert m["verdict"] == "MUTATION_INVALID"  # hybrid-removal's own verdict, not rewritten
+    cov = json.loads((Path(demo["_dir"]) / "coverage.json").read_text())
+    assert cov["derived_from"] == "manifest"
+
+
+def test_verify_accepts_a_real_bundle_and_catches_tampering(demo: dict[str, Any], tmp_path: Path) -> None:
+    import shutil
+
+    from pq_gateway_harness.cli.main import main
+
+    run_dir = Path(demo["_dir"])
+    assert main(["verify", str(run_dir)]) == 0
+    copy = tmp_path / "copy"
+    shutil.copytree(run_dir, copy)
+    cov = json.loads((copy / "coverage.json").read_text())
+    cell = next(c for c in cov["cells"] if c["state"] == "DETECTED")
+    cell["state"] = "NOT_DETECTED"
+    (copy / "coverage.json").write_text(json.dumps(cov))
+    assert main(["verify", str(copy)]) == 1

@@ -4,7 +4,7 @@
   "type": "object",
   "required": ["schema_version", "tool", "run", "host", "docker", "client_image", "images", "configs", "results", "summary", "commands"],
   "properties": {
-    "schema_version": {"enum": ["1.0", "1.1"]},
+    "schema_version": {"enum": ["1.0", "1.1", "1.2"]},
     "coverage": {"type": "object", "required": ["file", "totals"], "properties": {"file": {"type": "string"}, "label": {"type": "string"}, "totals": {"type": "object"}}},
     "environment": {"type": "object", "required": ["environment_schema_version", "result_schema_version", "timestamp_utc", "harness", "host", "docker", "images", "client_profiles", "mutation_registry"],
       "properties": {"harness": {"type": "object", "required": ["version", "git"]}, "host": {"type": "object", "required": ["os", "kernel", "arch"]},
@@ -56,6 +56,8 @@
             "verdicts": {"type": "array", "items": {"$ref": "#/$defs/verdict"}}}},
         "mutations": {"type": "array", "items": {"type": "object", "required": ["mutation", "verdict", "applied"],
           "properties": {"mutation": {"type": "string"}, "applied": {"type": "boolean"}, "verdict": {"$ref": "#/$defs/verdict"},
-            "reason": {"type": "string"}, "diff_path": {"type": ["string", "null"]}}}}}}
+            "reason": {"type": "string"}, "diff_path": {"type": ["string", "null"]},
+            "coverage_state": {"enum": ["DETECTED", "NOT_DETECTED", "NOT_APPLICABLE"], "description": "Whether this cell counts toward the harness-quality metric. The verdict is what was observed."},
+            "coverage_reason": {"enum": [null, "NOT_APPLIED", "NO_PQ_TO_LOSE", "BASELINE_NOT_STARTED", "MUTATED_NOT_STARTED", "SHADOWED", "NO_OBSERVABLE_BASELINE", "OTHER"]}}}}}}
   }
 }

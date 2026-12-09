@@ -221,6 +221,30 @@ def cmd_diff(args: argparse.Namespace) -> int:
     return 1 if changes and args.fail_on_change else 0
 
 
+def cmd_verify(args: argparse.Namespace) -> int:
+    from pq_gateway_harness.reporting.verify import verify_bundle
+
+    run_dir = Path(args.run)
+    if run_dir.is_file():
+        run_dir = run_dir.parent
+    try:
+        report = verify_bundle(run_dir)
+    except (OSError, ValueError) as exc:
+        print(f"error: cannot read {run_dir}: {exc}", file=sys.stderr)
+        return 2
+    for line in report.passed:
+        print(f"ok       {line}")
+    for line in report.warnings:
+        print(f"warning  {line}")
+    for line in report.errors:
+        print(f"FAIL     {line}")
+    print(
+        f"\n{'bundle is consistent' if report.ok else 'bundle has problems'}: "
+        f"{len(report.passed)} passed, {len(report.warnings)} warning(s), {len(report.errors)} error(s)"
+    )
+    return 0 if report.ok else 1
+
+
 def cmd_redact(args: argparse.Namespace) -> int:
     try:
         out = redact_bundle(Path(args.run), Path(args.output) if args.output else None)
@@ -334,6 +358,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--fail-on-change", action="store_true")
     s.add_argument("--verbose", action="store_true", help="list each coverage cell present in one run only")
     s.set_defaults(fn=cmd_diff)
+
+    s = sub.add_parser("verify", help="check that a results bundle is internally consistent (no re-run)")
+    s.add_argument("run")
+    s.set_defaults(fn=cmd_verify)
 
     s = sub.add_parser("redact", help="write a best-effort redacted copy of a results bundle")
     s.add_argument("run")

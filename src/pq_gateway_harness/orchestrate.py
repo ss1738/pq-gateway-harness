@@ -26,7 +26,7 @@ from pq_gateway_harness.gateways.registry import gateway_of_image, get_gateway
 from pq_gateway_harness.knowledge import load_knowledge
 from pq_gateway_harness.mutations.catalog import get_mutations
 from pq_gateway_harness.provenance import build_environment
-from pq_gateway_harness.reporting.coverage import compute_coverage
+from pq_gateway_harness.reporting.coverage import classify_cell, compute_coverage
 from pq_gateway_harness.reporting.summary import write_summary
 from pq_gateway_harness.results.schema import validate_coverage, validate_manifest
 from pq_gateway_harness.results.verdicts import baseline_verdicts, mutation_verdict
@@ -404,6 +404,9 @@ def _run_pair(
             start=mutated_start,
             profiles=_profile_dicts(mutated, run_dir) if mutated else [],
         )
+        # The verdict says what was observed; coverage_state says whether it counts toward the metric.
+        state, reason, _ = classify_cell(record, verdict)
+        verdict.update(coverage_state=state, coverage_reason=reason)
         record["mutations"].append(verdict)
     (run_dir / "verdicts" / f"{key}.json").write_text(json.dumps(record, indent=2) + "\n", "utf-8")
     return record
@@ -449,7 +452,7 @@ def build_manifest(
         "hybrid_removal": hr,
     }
     return {
-        "schema_version": "1.1",
+        "schema_version": "1.2",
         "tool": {"name": "pq-gateway-harness", "version": __version__},
         "run": {
             "id": run_id,
