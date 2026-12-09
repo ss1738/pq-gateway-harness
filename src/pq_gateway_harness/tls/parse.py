@@ -23,6 +23,9 @@ CANONICAL = {
     "p-521": "secp521r1",
     "ecdh_secp521r1": "secp521r1",
     "x25519mlkem768": "X25519MLKEM768",
+    "mlkem512": "MLKEM512",
+    "mlkem768": "MLKEM768",
+    "mlkem1024": "MLKEM1024",
     "secp256r1mlkem768": "SecP256r1MLKEM768",
     "secp384r1mlkem1024": "SecP384r1MLKEM1024",
 }

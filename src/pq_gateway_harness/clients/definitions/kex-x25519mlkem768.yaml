@@ -1,0 +1,9 @@
+schema_version: 1
+id: kex-x25519mlkem768
+version: 1
+source: generated-profile
+description: "Offers one key-exchange group only, X25519MLKEM768, with a key share for it. A probe for whether a gateway can serve that group; it is not a model of any real client."
+tls_versions: [TLS1.3]
+groups: [X25519MLKEM768]
+key_shares: [X25519MLKEM768]
+alpn: [http/1.1]

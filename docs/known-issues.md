@@ -122,3 +122,38 @@ upstream and CDN behaviour, and group-ordering effects across client libraries (
 The same facts are recorded with image digests in
 `src/pq_gateway_harness/knowledge/official_images.json` (re-measured 2026-12-09 with
 `tools/record_official_image_facts.py`) and are what [diagnostics](diagnostics.md) compares against.
+
+## 7. Which hybrid groups the client image can offer (measured 2026-12-10)
+
+The harness does not assume which OpenSSL release added which group; it asks the build it ships.
+`openssl list -tls-groups` inside the client image `pqgh-client:0.1` (OpenSSL 3.5.10), real output:
+
+```text
+secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024
+```
+
+For contrast, the same command on the development host's own OpenSSL 4.0.3 (not used by the harness)
+lists two more entries, `curveSM2` and `curveSM2MLKEM768`, so the group set differs between builds and
+the client image is the only list that matters for results:
+
+```text
+secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:curveSM2:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024:curveSM2MLKEM768
+```
+
+Listing a group is not offering it. Each group below was offered by a one-group client profile and the
+ClientHello was parsed to check it carried that group and a key share for it (`offer_verified`). Each
+was also served by the gateway images (MEASURED, a handshake that completed with that group in the
+ServerHello `key_share`):
+
+| Group | Client image lists it | ClientHello carried it | nginx 1.29 (OpenSSL 3.5.5) | HAProxy 3.2 (OpenSSL 3.5.9) |
+|---|---|---|---|---|
+| `X25519MLKEM768` | yes | yes | served | served |
+| `SecP256r1MLKEM768` | yes | yes | served | served |
+| `SecP384r1MLKEM1024` | yes | yes | served | served |
+| `MLKEM1024` (pure) | yes | yes | served | served |
+
+What this does not show: other image versions, other TLS libraries (BoringSSL, AWS-LC, wolfSSL), or any
+real client. The obsolete `X25519Kyber768Draft00` (0x6399) is not in the client's list, so the harness
+cannot offer it and has not observed a server negotiating it; policies flag it from the config text and,
+if a server ever returned it, from the ServerHello. That second path is covered by unit tests with a
+constructed outcome, not by a live handshake.
