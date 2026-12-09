@@ -12,7 +12,7 @@ diff and share.
 > **`browser-like` is a deterministic OpenSSL-based client profile. It is not a browser-compatibility
 > certification and is not byte-identical to Chrome, Firefox, Safari, or any other real browser.**
 
-Status: **v0.1, early.** nginx and HAProxy only. Local only.
+Status: **v0.2, early.** nginx and HAProxy only. Local only.
 
 ## What it does not do
 
@@ -29,6 +29,29 @@ Each run reports how many of its controlled changes (mutations) the harness noti
 where the change could be tested. Cases that could not be tested are shown separately as not
 applicable, never as a pass or a miss. **This is a harness-quality metric, not a security score.** See
 [docs/mutations.md](docs/mutations.md#mutation-coverage).
+
+Real output for a run over the 13 synthetic configs on `nginx:1.29` and `haproxy:3.2` with every
+mutation (`pq-gateway-harness run configs/synthetic --image nginx:1.29 --image haproxy:3.2 --mutation all`):
+
+```text
+MUTATION COVERAGE (harness-quality metric, not a security score)
+MUTATION               DETECTED/APPLICABLE  NOT DETECTED  NOT APPLICABLE
+classical-first        3/6                  3  7 (5 baseline not started, 1 not applied, 1 no pq to lose)
+hybrid-removal         6/6                  0  7 (5 baseline not started, 1 not applied, 1 no pq to lose)
+invalid-group          8/8                  0  5 (5 baseline not started)
+no-classical-fallback  7/7                  0  6 (5 baseline not started, 1 no observable baseline)
+no-tls13               7/7                  0  6 (5 baseline not started, 1 not applied)
+remove-cert            8/8                  0  5 (5 baseline not started)
+unsupported-directive  8/8                  0  5 (5 baseline not started)
+overall: 47 detected of 50 applicable; 3 not detected; 41 not applicable (never counted as a pass or a miss).
+```
+
+**Client profiles used: `pq-only`, `browser-like` and `classical-only`.** They came from the `clients:`
+list in `.pq-gateway-harness.yaml`, which `init` writes; `--client-profile` overrides it, and with no
+project file the default is five profiles including `tls12-only` and `legacy`. This matters for
+reading the table: the three profiles are all TLS 1.3, so on a config that only accepts TLS 1.2 no
+baseline handshake completes and `no-classical-fallback` shows `no observable baseline`. Add the
+`tls12-only` profile and that mutation is detected. A different profile list gives a different table.
 
 ## Startup failures are diagnosed
 
@@ -57,7 +80,7 @@ make demo         # pulls two digest-pinned images if missing, then runs offline
 ```
 
 `make demo` tests one nginx and one HAProxy config with four client profiles, applies the
-`hybrid-removal` mutation, and checks 18 expectations. Real output (images pinned in
+`hybrid-removal` mutation, and checks 19 expectations. Real output (images pinned in
 [`images.lock.json`](images.lock.json)):
 
 ```text
@@ -74,7 +97,7 @@ nginx-hybrid   [nginx 1.29.8, OpenSSL 3.5.5]
   classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
   tls12-only      X25519 (TLSv1.2)              X25519 (TLSv1.2)
   mutation verdict: MUTATION_DETECTED
-  mutation diff:    results/20261209T164915Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
+  mutation diff:    results/20261209T192552Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
 
 haproxy-hybrid   [haproxy 3.2.28-4a1fa39, OpenSSL 3.5.9]
   config sha256 d1158098f1fe5799...   image haproxy@sha256:1333a4043a1ede2...
@@ -84,7 +107,10 @@ haproxy-hybrid   [haproxy 3.2.28-4a1fa39, OpenSSL 3.5.9]
   classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
   tls12-only      X25519 (TLSv1.2)              X25519 (TLSv1.2)
   mutation verdict: MUTATION_DETECTED
-  mutation diff:    results/20261209T164915Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
+  mutation diff:    results/20261209T192552Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
+
+Mutation coverage (harness-quality metric, not a security score):
+  hybrid-removal: 2/2 applicable detected
 
 Required checks:
   [PASS] nginx-hybrid: browser-like negotiates hybrid
@@ -105,6 +131,7 @@ Required checks:
   [PASS] haproxy-hybrid: tls12-only handshake is recorded as a TLS 1.2 result
   [PASS] haproxy-hybrid: every client offer was verified in the ClientHello
   [PASS] haproxy-hybrid: classical-only unaffected by mutation
+  [PASS] coverage: hybrid-removal counts only configs whose baseline negotiated hybrid
 
 RESULT: all 19 checks passed
 
@@ -116,8 +143,8 @@ Each profile's offer was checked against the ClientHello that was actually sent.
 What this does not show: that either config is secure, that real browsers, CDNs or upstream
 hops behave the same, or anything about certificates or authentication.
 
-Evidence bundle (raw transcripts, configs, diffs, manifest): results/20261209T164915Z
-Read: results/20261209T164915Z/summary.md
+Evidence bundle (raw transcripts, configs, diffs, manifest): results/20261209T192552Z
+Read: results/20261209T192552Z/summary.md
 ```
 
 For a broader run over all 13 synthetic configs, including deliberately broken ones, use `make run-demo`.
@@ -131,11 +158,12 @@ pq-gateway-harness run ./my-configs --image nginx:1.29 --image haproxy:3.2 \
 pq-gateway-harness report results/<run-id> --markdown report.md
 pq-gateway-harness diff results/<run-a> results/<run-b>   # what changed between two runs
 pq-gateway-harness run ./my-configs --baseline results/<known-good-run>   # exit 1 if anything got worse
+pq-gateway-harness verify results/<run-id>                # check the bundle is internally consistent
 pq-gateway-harness redact results/<run-id>                # best-effort copy for sharing
 pq-gateway-harness diagnose --image haproxy:2.8           # measure image facts (paths, directives, ML-KEM)
 ```
 
-Commands: `init`, `validate`, `run`, `report`, `diff`, `redact`, `diagnose`.
+Commands: `init`, `validate`, `run`, `demo`, `profiles`, `report`, `diff`, `verify`, `redact`, `diagnose`.
 
 ## Interpreting results
 
