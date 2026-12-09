@@ -36,6 +36,8 @@ timeout_seconds: 60
 class Settings:
     images: dict[str, list[str]] = field(default_factory=dict)
     clients: list[str] = field(default_factory=list)
+    policies: list[str] = field(default_factory=list)
+    policy_dirs: list[str] = field(default_factory=list)
     mutations: list[str] = field(default_factory=list)
     output_dir: str = "results"
     offline: bool = True
@@ -52,6 +54,8 @@ class Settings:
         unknown = set(doc) - {
             "images",
             "clients",
+            "policies",
+            "policy_dirs",
             "mutations",
             "output_dir",
             "offline",
@@ -64,6 +68,8 @@ class Settings:
         return cls(
             images={k: list(v) for k, v in (doc.get("images") or {}).items()},
             clients=list(doc.get("clients") or []),
+            policies=list(doc.get("policies") or []),
+            policy_dirs=list(doc.get("policy_dirs") or []),
             mutations=list(doc.get("mutations") or []),
             output_dir=str(doc.get("output_dir", "results")),
             offline=bool(doc.get("offline", True)),

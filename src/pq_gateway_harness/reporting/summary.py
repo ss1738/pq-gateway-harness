@@ -10,6 +10,11 @@ from pq_gateway_harness.reporting.coverage import (
     render_markdown_coverage,
     render_terminal_coverage,
 )
+from pq_gateway_harness.reporting.policies import (
+    compute_policy_report,
+    render_markdown_policies,
+    render_terminal_policies,
+)
 
 INTERPRETING = """\
 ## Interpreting results
@@ -135,6 +140,9 @@ def render_markdown(manifest: dict[str, Any]) -> str:
     coverage = compute_coverage(manifest)
     if coverage["mutations"]:
         lines += render_markdown_coverage(coverage)
+    policy_report = compute_policy_report(manifest)
+    if policy_report["cells"]:
+        lines += render_markdown_policies(policy_report)
     diags = _diagnoses(manifest)
     if diags:
         lines += ["", "## Startup failures", ""]
@@ -241,4 +249,7 @@ def render_terminal(manifest: dict[str, Any]) -> str:
     coverage = compute_coverage(manifest)
     if coverage["mutations"]:
         out += ["", render_terminal_coverage(coverage)]
+    policy_report = compute_policy_report(manifest)
+    if policy_report["cells"]:
+        out += ["", render_terminal_policies(policy_report)]
     return "\n".join(out)

@@ -21,6 +21,7 @@ from pq_gateway_harness.gateways.base import is_pq_group, template_marker
 from pq_gateway_harness.gateways.registry import get_gateway
 from pq_gateway_harness.mutations.catalog import ALIASES, MUTATIONS
 from pq_gateway_harness.orchestrate import RunError, RunOptions, execute_run
+from pq_gateway_harness.policies.spec import PolicyError, load_policies
 from pq_gateway_harness.reporting.diff import diff_runs, render_diff
 from pq_gateway_harness.reporting.redact import redact_bundle
 from pq_gateway_harness.reporting.regress import compare
@@ -129,6 +130,8 @@ def cmd_run(args: argparse.Namespace) -> int:
         client_image=args.client_image or settings.client_image,
         manifest=Path(args.manifest) if args.manifest else None,
         profiles=profiles,
+        policies=args.policy if args.policy is not None else settings.policies,
+        policy_dirs=[Path(p) for p in [*settings.policy_dirs, *(args.policies_dir or [])]],
         mutations=mutations,
         timeout=args.timeout or settings.timeout_seconds,
         pull=args.pull,
@@ -142,6 +145,9 @@ def cmd_run(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     manifest = _load_manifest(run_dir)
+    added = (manifest.get("policies") or {}).get("profiles_added")
+    if added:
+        print(f"note: also ran client profile(s) {', '.join(added)}, which the selected policies need")
     print(render_terminal(manifest))
     print(f"\nevidence bundle: {run_dir}")
     regressed = False
@@ -163,7 +169,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 
 def cmd_demo(args: argparse.Namespace) -> int:
-    from pq_gateway_harness.demo import DEMO_MUTATION, DEMO_PROFILES, evaluate, load_lock
+    from pq_gateway_harness.demo import DEMO_MUTATION, DEMO_POLICY, DEMO_PROFILES, evaluate, load_lock
 
     root = Path(args.root)
     try:
@@ -177,6 +183,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
                 client_image=Settings.load(None).client_image,
                 profiles=DEMO_PROFILES,
                 mutations=[DEMO_MUTATION],
+                policies=[DEMO_POLICY],
                 pull=args.pull,
                 command_line=["pq-gateway-harness", *sys.argv[1:]],
             )
@@ -200,6 +207,20 @@ def cmd_profiles(args: argparse.Namespace) -> int:
         print(f"{p.id:16} v{p.version}  {'/'.join(p.offered_tls_versions):16} {groups}")
         if args.verbose:
             print(f"    {p.description}\n    openssl s_client {' '.join(p.argv())}")
+    return 0
+
+
+def cmd_policies(args: argparse.Namespace) -> int:
+    try:
+        registry = load_policies([Path(p) for p in args.policies_dir or []])
+    except PolicyError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    for p in registry.values():
+        accepts = " | ".join(p.accept_groups)
+        print(f"{p.id:14} v{p.version}  client: {', '.join(p.profiles):18} accepts: {accepts}")
+        if args.verbose:
+            print(f"    {p.description}")
     return 0
 
 
@@ -317,6 +338,17 @@ def build_parser() -> argparse.ArgumentParser:
         action="append",
         help="directory of extra client-profile YAML files (repeatable); see docs/client-profiles.md",
     )
+    s.add_argument(
+        "--policy",
+        action="append",
+        help="evaluate a named key-exchange policy against the observed baseline handshakes "
+        "(repeatable; see 'policies'). Runs the client profiles it needs.",
+    )
+    s.add_argument(
+        "--policies-dir",
+        action="append",
+        help="directory of extra policy YAML files (repeatable); see docs/policies.md",
+    )
     s.add_argument("--config", help=f"project file (default: ./{PROJECT_FILE})")
     s.add_argument("--client-image")
     s.add_argument("--timeout", type=int)
@@ -358,6 +390,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--fail-on-change", action="store_true")
     s.add_argument("--verbose", action="store_true", help="list each coverage cell present in one run only")
     s.set_defaults(fn=cmd_diff)
+
+    s = sub.add_parser("policies", help="list the named key-exchange policies")
+    s.add_argument("--policies-dir", action="append", help="extra policy directory (repeatable)")
+    s.add_argument("--verbose", "-v", action="store_true")
+    s.set_defaults(fn=cmd_policies)
 
     s = sub.add_parser("verify", help="check that a results bundle is internally consistent (no re-run)")
     s.add_argument("run")

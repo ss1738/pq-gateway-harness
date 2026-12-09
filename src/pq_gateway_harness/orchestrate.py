@@ -25,10 +25,14 @@ from pq_gateway_harness.docker.session import ConfigRun, Harness, slug
 from pq_gateway_harness.gateways.registry import gateway_of_image, get_gateway
 from pq_gateway_harness.knowledge import load_knowledge
 from pq_gateway_harness.mutations.catalog import get_mutations
+from pq_gateway_harness.policies.evaluate import evaluate_result
+from pq_gateway_harness.policies.obsolete import find_obsolete_in_config
+from pq_gateway_harness.policies.spec import Policy, PolicyError, load_policies
 from pq_gateway_harness.provenance import build_environment
 from pq_gateway_harness.reporting.coverage import classify_cell, compute_coverage
+from pq_gateway_harness.reporting.policies import compute_policy_report
 from pq_gateway_harness.reporting.summary import write_summary
-from pq_gateway_harness.results.schema import validate_coverage, validate_manifest
+from pq_gateway_harness.results.schema import validate_coverage, validate_manifest, validate_policies
 from pq_gateway_harness.results.verdicts import baseline_verdicts, mutation_verdict
 from pq_gateway_harness.tls.evidence import handshake_record
 from pq_gateway_harness.utils.log import RunLog
@@ -46,6 +50,8 @@ class RunOptions:
     client_image: str
     manifest: Path | None = None
     profiles: list[str] = field(default_factory=lambda: list(DEFAULT_PROFILES))
+    policies: list[str] = field(default_factory=list)
+    policy_dirs: list[Path] = field(default_factory=list)
     mutations: list[str] = field(default_factory=list)
     timeout: int = 60
     pull: bool = False
@@ -140,10 +146,28 @@ def execute_run(opts: RunOptions) -> Path:
         registry = load_profiles(opts.profile_dirs)
     except ProfileError as exc:
         raise RunError(str(exc)) from exc
-    unknown = [p for p in opts.profiles if p not in registry]
+    try:
+        policy_registry = load_policies(opts.policy_dirs)
+    except PolicyError as exc:
+        raise RunError(str(exc)) from exc
+    unknown_policies = [p for p in opts.policies if p not in policy_registry]
+    if unknown_policies:
+        raise RunError(
+            f"unknown policy(ies): {', '.join(unknown_policies)}; known: {', '.join(policy_registry)}"
+        )
+    selected_policies = [policy_registry[p] for p in dict.fromkeys(opts.policies)]
+    # A policy judges a named client profile; run it too if the matrix lacks it, and say so.
+    profile_names = list(opts.profiles)
+    profiles_added = [
+        name
+        for name in dict.fromkeys(n for pol in selected_policies for n in pol.profiles)
+        if name not in profile_names
+    ]
+    profile_names += profiles_added
+    unknown = [p for p in profile_names if p not in registry]
     if unknown:
         raise RunError(f"unknown client profile(s): {', '.join(unknown)}; known: {', '.join(registry)}")
-    profiles = [get_profile(p, registry) for p in opts.profiles]
+    profiles = [get_profile(p, registry) for p in profile_names]
     mutations = get_mutations(opts.mutations)
 
     images_by_gateway: dict[str, list[str]] = {}
@@ -212,6 +236,7 @@ def execute_run(opts: RunOptions) -> Path:
                     run_dir,
                     diagnoser,
                     image_infos[ref],
+                    selected_policies,
                 )
             )
 
@@ -244,6 +269,17 @@ def execute_run(opts: RunOptions) -> Path:
     validate_coverage(coverage)
     (run_dir / "coverage.json").write_text(json.dumps(coverage, indent=2) + "\n", "utf-8")
     manifest["coverage"] = {"file": "coverage.json", "label": coverage["label"], "totals": coverage["totals"]}
+    if selected_policies:
+        manifest["policies"] = {
+            "file": "policies.json",
+            "definitions": [p.to_dict() for p in selected_policies],
+        }
+        if profiles_added:
+            manifest["policies"]["profiles_added"] = profiles_added
+        policy_report = compute_policy_report(manifest)
+        validate_policies(policy_report)
+        (run_dir / "policies.json").write_text(json.dumps(policy_report, indent=2) + "\n", "utf-8")
+        manifest["policies"].update(label=policy_report["label"], totals=policy_report["totals"])
     validate_manifest(manifest)
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=False) + "\n", "utf-8")
     write_summary(manifest, run_dir / "summary.md")
@@ -348,6 +384,7 @@ def _run_pair(
     run_dir: Path,
     diagnoser: Diagnoser,
     info: ImageInfo,
+    policies: list[Policy] | None = None,
 ) -> dict[str, Any]:
     gateway = get_gateway(entry.gateway)
     key = f"{entry.id}.{_short_ref(ref)}"
@@ -370,6 +407,8 @@ def _run_pair(
         },
         "mutations": [],
     }
+    if policies:  # observed baseline handshakes only; never the mutated runs
+        record["policy"] = evaluate_result(policies, record, find_obsolete_in_config(gateway, entry.text))
     for mutation in mutations:
         outcome = mutation.apply(gateway, entry.text)
         mutated: ConfigRun | None = None
@@ -452,7 +491,7 @@ def build_manifest(
         "hybrid_removal": hr,
     }
     return {
-        "schema_version": "1.2",
+        "schema_version": "1.3",
         "tool": {"name": "pq-gateway-harness", "version": __version__},
         "run": {
             "id": run_id,

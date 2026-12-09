@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PQ Gateway Harness policy results (policies.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "label", "run_id", "policies", "cells", "obsolete_groups", "totals"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "label": {"const": "observed key-exchange parameters per policy, not an assessment against any standard"},
+    "run_id": {"type": "string"},
+    "policies": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+      "required": ["id", "version", "description", "profiles", "accept_groups", "matches", "does_not_match", "not_evaluated"],
+      "properties": {"id": {"type": "string"}, "version": {"type": "integer"}, "description": {"type": "string"},
+        "profiles": {"type": "array", "items": {"type": "string"}}, "accept_groups": {"type": "array", "items": {"type": "string"}},
+        "matches": {"type": "integer", "minimum": 0}, "does_not_match": {"type": "integer", "minimum": 0}, "not_evaluated": {"type": "integer", "minimum": 0}}}},
+    "cells": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+      "required": ["config_id", "image_ref", "policy", "policy_version", "state", "not_evaluated_reason", "reason", "statement", "observations"],
+      "properties": {"config_id": {"type": "string"}, "image_ref": {"type": "string"}, "policy": {"type": "string"}, "policy_version": {"type": "integer"},
+        "state": {"enum": ["MATCHES", "DOES_NOT_MATCH", "NOT_EVALUATED"]},
+        "not_evaluated_reason": {"enum": [null, "BASELINE_NOT_STARTED", "PROFILE_NOT_RUN", "OFFER_NOT_VERIFIED"]},
+        "reason": {"type": "string"}, "statement": {"type": "string"}, "observations": {"type": "array", "items": {"type": "object"}}}}},
+    "obsolete_groups": {"type": "array", "items": {"type": "object", "required": ["config_id", "image_ref", "kind", "group"],
+      "properties": {"kind": {"enum": ["configured", "observed"]}, "group": {"type": "string"}}}},
+    "totals": {"type": "object", "additionalProperties": false, "required": ["matches", "does_not_match", "not_evaluated", "obsolete_group_flags"],
+      "properties": {"matches": {"type": "integer"}, "does_not_match": {"type": "integer"}, "not_evaluated": {"type": "integer"}, "obsolete_group_flags": {"type": "integer"}}}
+  }
+}

@@ -1,0 +1,9 @@
+schema_version: 1
+id: cnsa-kex-offer
+version: 1
+source: generated-profile
+description: "Offers the ML-KEM-1024 groups first (MLKEM1024, SecP384r1MLKEM1024), then 768-class hybrids and classical groups, so a gateway that picks a 768-class group shows up as that. A generated offer for the cnsa-kex policy, not a model of any real client."
+tls_versions: [TLS1.3]
+groups: [MLKEM1024, SecP384r1MLKEM1024, X25519MLKEM768, SecP256r1MLKEM768, secp384r1]
+key_shares: [MLKEM1024, SecP384r1MLKEM1024]
+alpn: [http/1.1]

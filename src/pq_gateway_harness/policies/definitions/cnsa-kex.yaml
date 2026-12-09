@@ -1,0 +1,6 @@
+schema_version: 1
+id: cnsa-kex
+version: 1
+description: "A client that prefers ML-KEM-1024 negotiates an ML-KEM-1024 key exchange (MLKEM1024 or SecP384r1MLKEM1024). A result that settles on a 768-class group does not match."
+profiles: [cnsa-kex-offer]
+accept_groups: [MLKEM1024, SecP384r1MLKEM1024]

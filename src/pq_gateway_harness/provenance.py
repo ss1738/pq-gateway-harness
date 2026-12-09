@@ -19,7 +19,7 @@ from pq_gateway_harness.docker.images import ImageInfo
 from pq_gateway_harness.docker.runner import Docker
 
 ENVIRONMENT_SCHEMA_VERSION = "1.0"
-RESULT_SCHEMA_VERSION = "1.2"
+RESULT_SCHEMA_VERSION = "1.3"
 PACKAGE_DIR = Path(__file__).resolve().parent
 
 

@@ -1,0 +1,132 @@
+"""Each group the images can serve, served alone by real nginx and HAProxy, judged by each policy.
+
+One run covers 4 groups x 2 gateways. Every expectation below was first measured (see
+docs/known-issues.md section 7) and is asserted here so a change in either image shows up.
+"""
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from pq_gateway_harness.cli.main import main
+from pq_gateway_harness.config.project import DEFAULT_CLIENT_IMAGE
+from pq_gateway_harness.orchestrate import RunOptions, execute_run
+from tests.integration.conftest import ROOT
+
+NGINX = (ROOT / "configs/synthetic/nginx/nginx-hybrid-explicit.conf").read_text()
+HAPROXY = (ROOT / "configs/synthetic/haproxy/haproxy-hybrid-explicit.cfg").read_text()
+NGINX_LIST = "X25519:prime256v1:secp384r1"  # the synthetic config's own list, replaced below
+HAPROXY_LIST = "X25519MLKEM768:X25519:P-256:P-384"
+
+GROUPS = {
+    "x25519mlkem768": "X25519MLKEM768",
+    "secp256r1mlkem768": "SecP256r1MLKEM768",
+    "secp384r1mlkem1024": "SecP384r1MLKEM1024",
+    "mlkem1024": "MLKEM1024",
+}
+# group served alone -> (web-default, fips-hybrid, cnsa-kex)
+EXPECTED = {
+    "x25519mlkem768": ("MATCHES", "DOES_NOT_MATCH", "DOES_NOT_MATCH"),
+    "secp256r1mlkem768": ("DOES_NOT_MATCH", "MATCHES", "DOES_NOT_MATCH"),
+    "secp384r1mlkem1024": ("DOES_NOT_MATCH", "MATCHES", "MATCHES"),
+    "mlkem1024": ("DOES_NOT_MATCH", "DOES_NOT_MATCH", "MATCHES"),
+}
+PROFILES = ["kex-" + k for k in GROUPS]
+
+
+@pytest.fixture(scope="module")
+def policy_run(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
+    tmp = tmp_path_factory.mktemp("policies")
+    cfg = tmp / "cfg"
+    cfg.mkdir()
+    for key, group in GROUPS.items():
+        assert "ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1:secp384r1" in NGINX
+        (cfg / f"nginx-only-{key}.conf").write_text(
+            NGINX.replace("X25519MLKEM768:X25519:prime256v1:secp384r1", group)
+        )
+        assert HAPROXY_LIST in HAPROXY
+        (cfg / f"haproxy-only-{key}.cfg").write_text(HAPROXY.replace(HAPROXY_LIST, group))
+    draft = NGINX.replace("X25519MLKEM768:X25519:prime256v1:secp384r1", "X25519Kyber768Draft00:X25519")
+    (cfg / "nginx-draft-first.conf").write_text(draft)
+    run_dir = execute_run(
+        RunOptions(
+            inputs=[cfg], images=["nginx:1.29", "haproxy:3.2"], output_dir=tmp / "out",
+            client_image=DEFAULT_CLIENT_IMAGE, profiles=PROFILES,
+            policies=["web-default", "fips-hybrid", "cnsa-kex"],
+        )
+    )  # fmt: skip
+    doc: dict[str, Any] = json.loads((run_dir / "manifest.json").read_text())
+    doc["_dir"] = str(run_dir)
+    doc["_policies"] = json.loads((run_dir / "policies.json").read_text())
+    return doc
+
+
+def by_name(doc: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    names = {c["id"]: Path(c["path"]).name for c in doc["configs"]}
+    return {names[r["config_id"]]: r for r in doc["results"]}
+
+
+def test_policy_profiles_were_added_to_the_matrix_and_recorded(policy_run: dict[str, Any]) -> None:
+    assert policy_run["policies"]["profiles_added"] == ["browser-like", "fips-hybrid-offer", "cnsa-kex-offer"]
+    assert policy_run["schema_version"] == "1.3"
+
+
+@pytest.mark.parametrize("gateway", ["nginx", "haproxy"])
+@pytest.mark.parametrize("key", list(GROUPS))
+def test_each_group_is_offered_verified_and_served_alone(
+    policy_run: dict[str, Any], gateway: str, key: str
+) -> None:
+    ext = "conf" if gateway == "nginx" else "cfg"
+    r = by_name(policy_run)[f"{gateway}-only-{key}.{ext}"]
+    handshakes = {p["profile"]: p for p in r["baseline"]["profiles"]}
+    for kex in PROFILES:
+        p = handshakes[kex]
+        assert p["offer_verified"] is True, (kex, p["client_offered_groups"])  # the ClientHello carried it
+        if kex == f"kex-{key}":
+            assert p["handshake_ok"] and p["negotiated_group"] == GROUPS[key]
+            assert p["server_hello_group"] == GROUPS[key]
+        else:
+            assert not p["handshake_ok"], f"{gateway} served {GROUPS[key]} but also completed with {kex}"
+
+
+@pytest.mark.parametrize("gateway", ["nginx", "haproxy"])
+@pytest.mark.parametrize("key", list(GROUPS))
+def test_policy_states_for_each_group_served_alone(
+    policy_run: dict[str, Any], gateway: str, key: str
+) -> None:
+    ext = "conf" if gateway == "nginx" else "cfg"
+    r = by_name(policy_run)[f"{gateway}-only-{key}.{ext}"]
+    got = tuple(e["state"] for e in r["policy"]["evaluations"])
+    assert got == EXPECTED[key], r["policy"]["evaluations"]
+
+
+def test_a_768_only_result_fails_cnsa_kex_and_says_so(policy_run: dict[str, Any]) -> None:
+    for gateway, ext in (("nginx", "conf"), ("haproxy", "cfg")):
+        r = by_name(policy_run)[f"{gateway}-only-x25519mlkem768.{ext}"]
+        cnsa = next(e for e in r["policy"]["evaluations"] if e["policy"] == "cnsa-kex")
+        assert cnsa["state"] == "DOES_NOT_MATCH"
+        assert "negotiated X25519MLKEM768" in cnsa["reason"] and "got ML-KEM-768" in cnsa["reason"]
+
+
+def test_a_config_that_prefers_the_obsolete_group_is_flagged_whether_or_not_it_starts(
+    policy_run: dict[str, Any],
+) -> None:
+    r = by_name(policy_run)["nginx-draft-first.conf"]
+    flag = r["policy"]["obsolete_groups"]["configured"]
+    assert [(f["group"], f["codepoint"], f["position"]) for f in flag] == [
+        ("X25519Kyber768Draft00", "0x6399", "first")
+    ]
+    assert {e["state"] for e in r["policy"]["evaluations"]} <= {"NOT_EVALUATED", "DOES_NOT_MATCH"}
+
+
+def test_policies_json_and_verify_agree_with_the_manifest(policy_run: dict[str, Any], tmp_path: Path) -> None:
+    run_dir = Path(policy_run["_dir"])
+    assert main(["verify", str(run_dir)]) == 0
+    cells = policy_run["_policies"]["cells"]
+    assert len(cells) == 3 * len(policy_run["results"])
+    text = (run_dir / "summary.md").read_text()
+    assert "## Policy results" in text
+    assert "observed handshake matches the key-exchange parameters of web-default" in text
+    assert "compliant" not in text.lower() and "certified" not in text.lower()

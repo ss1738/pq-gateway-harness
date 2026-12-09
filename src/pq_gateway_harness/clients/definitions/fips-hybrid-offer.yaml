@@ -1,0 +1,9 @@
+schema_version: 1
+id: fips-hybrid-offer
+version: 1
+source: generated-profile
+description: "Offers the two NIST-curve hybrid groups first (SecP256r1MLKEM768, SecP384r1MLKEM1024), then X25519MLKEM768 and classical groups, so the result shows what a gateway picks. A generated offer for the fips-hybrid policy, not a model of any real client."
+tls_versions: [TLS1.3]
+groups: [SecP256r1MLKEM768, SecP384r1MLKEM1024, X25519MLKEM768, secp256r1, secp384r1]
+key_shares: [SecP256r1MLKEM768, SecP384r1MLKEM1024]
+alpn: [http/1.1]

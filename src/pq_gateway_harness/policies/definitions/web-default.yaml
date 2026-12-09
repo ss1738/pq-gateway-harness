@@ -1,0 +1,6 @@
+schema_version: 1
+id: web-default
+version: 1
+description: "A browser-like client negotiates X25519MLKEM768."
+profiles: [browser-like]
+accept_groups: [X25519MLKEM768]

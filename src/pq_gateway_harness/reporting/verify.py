@@ -16,7 +16,8 @@ from typing import Any
 import jsonschema
 
 from pq_gateway_harness.reporting.coverage import classify_cell, compute_coverage
-from pq_gateway_harness.results.schema import validate_coverage, validate_manifest
+from pq_gateway_harness.reporting.policies import compute_policy_report
+from pq_gateway_harness.results.schema import validate_coverage, validate_manifest, validate_policies
 
 
 @dataclass
@@ -81,6 +82,7 @@ def verify_bundle(run_dir: Path) -> VerifyReport:
         report.check(same, "environment.json equals the manifest's environment", "they differ")
 
     verify_coverage(run_dir, manifest, report)
+    verify_policies(run_dir, manifest, report)
     return report
 
 
@@ -125,3 +127,58 @@ def verify_coverage(run_dir: Path, manifest: dict[str, Any], report: VerifyRepor
             f"{len(drift)} recorded coverage_state value(s) differ from today's rules applied to the same "
             f"observations (e.g. {drift[0]}); the bundle may predate a rule change"
         )
+
+
+def verify_policies(run_dir: Path, manifest: dict[str, Any], report: VerifyReport) -> None:
+    """policies.json must equal what the manifest's recorded evaluations add up to."""
+    path = run_dir / "policies.json"
+    if "policies" not in manifest and not path.is_file():
+        return  # a run without policies, or a bundle from before them
+    if not path.is_file():
+        report.errors.append("policies.json: the manifest lists policy results but the file is absent")
+        return
+    stored: dict[str, Any] = json.loads(path.read_text("utf-8"))
+    try:
+        validate_policies(stored)
+        report.passed.append("policies.json matches its schema")
+    except jsonschema.ValidationError as exc:
+        report.errors.append(f"policies.json: does not match its schema: {exc.message[:160]}")
+        return
+    derived = compute_policy_report(manifest)
+    report.check(
+        stored["cells"] == derived["cells"] and stored["obsolete_groups"] == derived["obsolete_groups"],
+        "policies.json cells agree with the manifest",
+        "the evaluations in policies.json differ from those in manifest.json",
+    )
+    report.check(
+        stored["totals"]
+        == derived["totals"]
+        == (manifest.get("policies") or {}).get("totals", derived["totals"]),
+        "policies.json totals agree with the manifest",
+        "the totals differ",
+    )
+    # Re-derive each state from the same record's observed handshakes, as coverage does.
+    from pq_gateway_harness.policies.evaluate import evaluate_policy
+    from pq_gateway_harness.policies.spec import Policy
+
+    defs = {d["id"]: d for d in manifest["policies"]["definitions"]} if "policies" in manifest else {}
+    drift = []
+    for r in manifest["results"]:
+        for e in (r.get("policy") or {}).get("evaluations", []):
+            d = defs.get(e["policy"])
+            if not d:
+                continue
+            policy = Policy(
+                d["id"],
+                d["version"],
+                d.get("description", ""),
+                tuple(d["profiles"]),
+                tuple(d["accept_groups"]),
+            )
+            if evaluate_policy(policy, r)["state"] != e["state"]:
+                drift.append(f"{r['config_id']} on {r['image_ref']}: {e['policy']}")
+    report.check(
+        not drift,
+        "recorded policy states follow from the observed handshakes",
+        f"{len(drift)} differ, e.g. {drift[0] if drift else ''}",
+    )

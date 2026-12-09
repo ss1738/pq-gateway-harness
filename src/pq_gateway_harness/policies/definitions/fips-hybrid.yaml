@@ -1,0 +1,6 @@
+schema_version: 1
+id: fips-hybrid
+version: 1
+description: "A client that prefers the NIST-curve hybrids negotiates SecP256r1MLKEM768 or SecP384r1MLKEM1024."
+profiles: [fips-hybrid-offer]
+accept_groups: [SecP256r1MLKEM768, SecP384r1MLKEM1024]
