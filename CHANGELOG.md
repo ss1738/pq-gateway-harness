@@ -9,6 +9,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 - Verdict `NO_PQ_CAPABILITY_IN_IMAGE` renamed `IMAGE_CAPABILITY_MISSING`.
 - Public wording: clients are "deterministic TLS client profiles and real TLS handshakes"; recorded-ClientHello replay is not implemented and is a roadmap item.
 
+### Added (coverage)
+- Mutation coverage report: `coverage.json` (schema-validated), a table in `summary.md`, a terminal block, `report` support and coverage changes in `diff`. Per mutation: applicable, detected, not detected, and not applicable with a reason (`NOT_APPLIED`, `NO_PQ_TO_LOSE`, `BASELINE_NOT_STARTED`, `MUTATED_NOT_STARTED`). Not applicable is never a pass or a miss. Labelled a harness-quality metric, not a security score.
+- `make demo` has a 19th check: the `hybrid-removal` coverage denominator contains only configs whose baseline negotiated hybrid.
+
 ### Breaking
 - **`diagnose` JSON output changed shape.** It is now an object `{schema_version, knowledge_version, tool, measured_utc, images: [...]}` instead of a bare list, and each image's `directives` list is now the `keywords` mapping (`{keyword: {accepted, exit_code, evidence}}`). Flags, exit codes and `--output` are unchanged. Scripts that read the old list must read `images` instead.
 

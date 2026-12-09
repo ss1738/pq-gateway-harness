@@ -104,6 +104,22 @@ evidence for the run-level verdict, not the verdict itself. See [client-profiles
 losing fallback and not testing it are reported as separate facts. Manifests written before 0.2 use
 `NO_PQ_CAPABILITY_IN_IMAGE` for what is now `IMAGE_CAPABILITY_MISSING`.
 
+## Coverage (`coverage.json`)
+
+A harness-quality metric, not a security score. Schema: `src/pq_gateway_harness/results/coverage.schema.json`
+(`coverage_schema_version` `1.0`). The manifest has `coverage: {file, label, totals}`.
+
+- `totals` and `mutations[]`: `cells`, `applicable`, `detected`, `not_detected`, `not_applicable`,
+  `not_applicable_by_reason`, `detection_rate` (`null` when nothing was applicable).
+- `cells[]`: `config_id`, `config_sha256`, `image_ref`, `mutation`, `state` (`DETECTED`, `NOT_DETECTED`,
+  `NOT_APPLICABLE`), `not_applicable_reason` (`NOT_APPLIED`, `NO_PQ_TO_LOSE`, `BASELINE_NOT_STARTED`,
+  `MUTATED_NOT_STARTED`, `OTHER`, or null), `detail`.
+- `profile_effects[]`: `config_id`, `image_ref`, `mutation`, `profile`, `changed`, `via`
+  (`client_behaviour` or `config_start_failed`), `baseline`, `mutated`.
+
+See [mutations.md](mutations.md#mutation-coverage) for the rules. Bundles written before this release
+have no `coverage.json`; `report` and `diff` compute it from the manifest.
+
 ## Diagnosis and provenance (schema 1.1)
 
 `start.diagnosis` (null when the config started) has `category`, `pattern_category` (the classifier's lower-case name), `owner` (`CONFIG`, `PACKAGING_DIVERGENCE`, `ENVIRONMENT`, `TLS_LIBRARY`, `UNKNOWN`), `confidence`,

@@ -52,6 +52,59 @@ With the list reordered classical-first (`X25519:prime256v1:secp384r1:X25519MLKE
 `MUTATION_NOT_DETECTED` on nginx and `MUTATION_DETECTED` on HAProxy for these synthetic configs. This was
 measured with one client (OpenSSL 3.5) and should not be read as general nginx behaviour.
 
+## Mutation coverage
+
+> **Coverage is a harness-quality metric, not a security score.** It says how well this harness
+> noticed the changes it made. A high number does not mean a config is secure, and a low one does not
+> mean it is insecure.
+
+Every run writes `coverage.json` (schema-validated, `results/coverage.schema.json`), a table in
+`summary.md`, and a block in the terminal output. `pq-gateway-harness report <run>` prints it for any
+bundle, including older ones (it is computed from the manifest), and `diff` lists coverage changes.
+
+For each mutation and each result (config on image) there is one **cell**, in exactly one state:
+
+| State | Meaning | In the denominator? |
+|---|---|---|
+| `DETECTED` | The mutation applied, the baseline started, and the harness noticed. | yes |
+| `NOT_DETECTED` | It applied and could be compared, and nothing observable changed. | yes |
+| `NOT_APPLICABLE` | It could not be tested. Never a pass and never a miss. | **no** |
+
+`NOT_APPLICABLE` always carries a reason:
+
+| Reason | When |
+|---|---|
+| `NOT_APPLIED` | The mutation could not be applied (for example no PQ group in the list to remove). |
+| `NO_PQ_TO_LOSE` | `hybrid-removal` only: the baseline started but negotiated no hybrid group, so there was no PQ protection to remove. |
+| `BASELINE_NOT_STARTED` | The baseline did not start, so there is nothing to compare with. |
+| `MUTATED_NOT_STARTED` | A mutation that is not meant to break the config produced one that does not start. |
+
+So for `hybrid-removal` the denominator is exactly the configs whose baseline actually negotiated
+hybrid. `detection_rate` is `null` (shown as `n/a`), not `0`, when nothing was applicable.
+
+`profile_effects` lists, per config on image and per client profile, whether a mutation **changed the
+observed outcome** (handshake result, negotiated group or TLS version), with the before and after. For
+the three config-breaking mutations every profile changes via `config_start_failed`. A `NOT_DETECTED`
+cell has no changed profile.
+
+Example (13 synthetic configs, nginx 1.29 and HAProxy 3.2, all seven mutations):
+
+```text
+MUTATION COVERAGE (harness-quality metric, not a security score)
+MUTATION               DETECTED/APPLICABLE  NOT DETECTED  NOT APPLICABLE
+classical-first        3/7                  4  6 (5 baseline not started, 1 not applied)
+hybrid-removal         6/6                  0  7 (5 baseline not started, 1 not applied, 1 no pq to lose)
+invalid-group          7/8                  1  5 (5 baseline not started)
+```
+
+### Known limitation: a mutation can be shadowed
+
+`invalid-group` is `NOT_DETECTED` on `nginx-classical-only`. The config has no PQ group, so the mutation
+inserts `ssl_ecdh_curve X25519MLKEM_INVALID:X25519;` at `http` level, but the config's own `server`-level
+`ssl_ecdh_curve` overrides it and nginx accepts the file. The harness reports this honestly as not
+detected; it means the mutation did not reach the effective setting, not that nginx tolerates invalid
+groups.
+
 ## Adding a mutation
 
 1. Subclass `Mutation` in `src/pq_gateway_harness/mutations/catalog.py`: set `id`, `description`,
