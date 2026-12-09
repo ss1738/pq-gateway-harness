@@ -178,3 +178,23 @@ def test_bundle_provenance_is_complete(demo: dict[str, Any]) -> None:
     for image in env["images"]:
         assert image["digest"] and image["gateway_version"] and image["tls_library"]["version"], image["ref"]
         assert image["build_flags"]["text"], image["ref"]
+
+
+def test_diagnose_writes_the_same_versioned_facts_format_as_the_recorder_tool() -> None:
+    from pq_gateway_harness.config.project import DEFAULT_CLIENT_IMAGE
+    from pq_gateway_harness.diagnose import diagnose
+    from pq_gateway_harness.docker.runner import Docker
+    from pq_gateway_harness.knowledge import Knowledge, load_knowledge
+
+    docker = Docker()
+    doc = diagnose(docker, DEFAULT_CLIENT_IMAGE, ["haproxy:3.2"])
+    assert doc["schema_version"] == 1 and doc["tool"] == "pq-gateway-harness diagnose"
+    entry = doc["images"][0]
+    assert entry["present"] and "pq_capability" in entry and entry["tls_library"]["version"]
+    recorded = next(i for i in load_knowledge().images if i.ref == "haproxy:3.2")
+    # the same facts as the committed ones, measured by the same code
+    assert entry["paths"]["/usr/local/etc/haproxy/errors/400.http"] is True
+    assert entry["paths"]["/run/haproxy"] is False
+    assert entry["keywords"]["ssl-default-server-curves"]["accepted"] is True
+    assert recorded.paths["/run/haproxy"] is False and recorded.digest == entry["digest"]
+    assert Knowledge(doc).images[0].gateway == "haproxy"  # loadable as knowledge

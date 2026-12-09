@@ -110,11 +110,16 @@ Images (path presence, whether a keyword is accepted), with image digests and th
 Regenerate it with:
 
 ```bash
-python3 tools/record_official_image_facts.py nginx:1.25 nginx:1.27 nginx:1.29 haproxy:2.8 haproxy:3.0 haproxy:3.2 \
+# the same measurement code as `pq-gateway-harness diagnose`; run with the harness's Python
+.venv/bin/python tools/record_official_image_facts.py nginx:1.25 nginx:1.27 nginx:1.29 haproxy:2.8 haproxy:3.0 haproxy:3.2 \
   > src/pq_gateway_harness/knowledge/official_images.json
 ```
 
-Verified there (2026-12-09): HAProxy 2.8.33, 3.0.32 and 3.2.28 all have `/usr/local/etc/haproxy/errors/`
+`pq-gateway-harness diagnose --image <ref>` writes the same format (adding the capability probe), so
+its output for an official image is a valid input for this file. Both use
+`src/pq_gateway_harness/knowledge/measure.py`.
+
+Verified there (2026-12-09; re-recorded with the merged code, identical facts): HAProxy 2.8.33, 3.0.32 and 3.2.28 all have `/usr/local/etc/haproxy/errors/`
 and lack `/etc/haproxy/errors/`, `/run/haproxy` and `/var/run/haproxy`. `ssl-default-server-curves`
 is rejected by 2.8.33 and accepted by 3.0.32 and 3.2.28; `ssl-default-bind-curves` is accepted by all
 three. So a diagnosis says "this keyword is rejected on this version", never that 2.8 lacks all curve
