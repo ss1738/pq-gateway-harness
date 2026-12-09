@@ -46,6 +46,12 @@ class RunOptions:
     command_line: list[str] = field(default_factory=list)
 
 
+def _short_ref(ref: str) -> str:
+    """File-name-friendly image label: a pinned digest is shortened to 12 hex characters."""
+    name, sep, digest = ref.partition("@sha256:")
+    return f"{slug(name)}-{digest[:12]}" if sep else slug(ref)
+
+
 def now_utc() -> datetime:
     return datetime.now(UTC).replace(microsecond=0)
 
@@ -225,7 +231,7 @@ def _run_pair(
     run_dir: Path,
 ) -> dict[str, Any]:
     gateway = get_gateway(entry.gateway)
-    key = f"{entry.id}.{slug(ref)}"
+    key = f"{entry.id}.{_short_ref(ref)}"
     base = harness.run_config(f"{key}.baseline", gateway, ref, entry, entry.text, profiles)
     verdicts, details = baseline_verdicts(base, capability)
     record: dict[str, Any] = {

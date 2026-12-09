@@ -1,0 +1,98 @@
+import copy
+import json
+from pathlib import Path
+from typing import Any
+
+from pq_gateway_harness.demo import evaluate, load_lock
+from pq_gateway_harness.orchestrate import _short_ref
+
+
+def p(name: str, group: str | None, hybrid: bool = False, alert: int | None = None) -> dict[str, Any]:
+    ok = group is not None
+    return {
+        "profile": name,
+        "handshake_ok": ok,
+        "tls_version": "TLSv1.3" if ok else None,
+        "negotiated_group": group,
+        "hybrid_used": hybrid,
+        "alert": alert,
+    }
+
+
+def manifest(capable: bool = True) -> dict[str, Any]:
+    base = [
+        p("browser-like", "X25519MLKEM768", True),
+        p("classical-only", "X25519"),
+        p("pq-only", "X25519MLKEM768", True),
+    ]
+    after = [p("browser-like", "X25519"), p("classical-only", "X25519"), p("pq-only", None, alert=40)]
+    return {
+        "client_image": {"openssl_version": "OpenSSL 3.5.10"},
+        "images": [
+            {
+                "ref": "nginx@sha256:aa",
+                "gateway_version": "1.29.8",
+                "tls_library": {"name": "OpenSSL", "version": "3.5.5"},
+                "pq_capability": {"capable": capable, "evidence": "probe said no"},
+            }
+        ],
+        "configs": [{"id": "c", "gateway": "nginx", "sha256": "0" * 64}],
+        "results": [
+            {
+                "config_id": "c",
+                "image_ref": "nginx@sha256:aa",
+                "baseline": {"profiles": base},
+                "mutations": [
+                    {
+                        "mutation": "hybrid-removal",
+                        "verdict": "MUTATION_DETECTED",
+                        "diff_path": "mutations/c.diff",
+                        "profiles": after,
+                    }
+                ],
+            }
+        ],
+    }
+
+
+def test_expected_behaviour_passes_every_check() -> None:
+    report = evaluate(manifest(), Path("/b"))
+    assert report.checks and not report.failed
+    assert "all 7 checks passed" in report.text and "does not show" in report.text
+
+
+def test_undetected_mutation_fails() -> None:
+    m = manifest()
+    m["results"][0]["mutations"][0]["verdict"] = "MUTATION_NOT_DETECTED"
+    assert any("detected" in c.name for c in evaluate(m, Path("/b")).failed)
+
+
+def test_browser_still_hybrid_after_mutation_fails() -> None:
+    m = manifest()
+    m["results"][0]["mutations"][0]["profiles"][0] = p("browser-like", "X25519MLKEM768", True)
+    assert any("falls back" in c.name for c in evaluate(m, Path("/b")).failed)
+
+
+def test_broken_classical_client_fails() -> None:
+    m = copy.deepcopy(manifest())
+    m["results"][0]["baseline"]["profiles"][1] = p("classical-only", None, alert=40)
+    assert any("classical-only keeps" in c.name for c in evaluate(m, Path("/b")).failed)
+
+
+def test_image_without_pq_is_stated_plainly_and_fails() -> None:
+    report = evaluate(manifest(capable=False), Path("/b"))
+    assert "CANNOT TEST" in report.text and "probe said no" in report.text
+    assert len(report.failed) == 1
+
+
+def test_lock_file_and_short_refs(tmp_path: Path) -> None:
+    f = tmp_path / "images.lock.json"
+    f.write_text(json.dumps({"_comment": "x", "nginx": "nginx@sha256:" + "a" * 64}))
+    assert load_lock(f) == {"nginx": "nginx@sha256:" + "a" * 64}
+    assert _short_ref("nginx@sha256:" + "ab" * 32) == "nginx-abababababab"
+    assert _short_ref("nginx:1.29") == "nginx_1.29"
+
+
+def test_repo_lock_file_pins_digests() -> None:
+    lock = load_lock(Path(__file__).parents[2] / "images.lock.json")
+    assert set(lock) == {"nginx", "haproxy"} and all("@sha256:" in v for v in lock.values())

@@ -160,6 +160,33 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_demo(args: argparse.Namespace) -> int:
+    from pq_gateway_harness.demo import DEMO_MUTATION, DEMO_PROFILES, evaluate, load_lock
+
+    root = Path(args.root)
+    try:
+        lock = load_lock(root / "images.lock.json")
+        corpus = root / "configs" / "demo"
+        run_dir = execute_run(
+            RunOptions(
+                inputs=[corpus],
+                images=[lock["nginx"], lock["haproxy"]],
+                output_dir=Path(args.output),
+                client_image=Settings.load(None).client_image,
+                profiles=DEMO_PROFILES,
+                mutations=[DEMO_MUTATION],
+                pull=args.pull,
+                command_line=["pq-gateway-harness", *sys.argv[1:]],
+            )
+        )
+    except (RunError, DiscoveryError, ValueError, OSError, KeyError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    report = evaluate(_load_manifest(run_dir), run_dir)
+    print(report.text)
+    return 1 if report.failed else 0
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     manifest = _load_manifest(Path(args.run))
     print(render_terminal(manifest))
@@ -259,6 +286,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     s.add_argument("--verbose", action="store_true")
     s.set_defaults(fn=cmd_run)
+
+    s = sub.add_parser("demo", help="run the flagship demo on pinned images and check the results")
+    s.add_argument("--root", default=".", help="repository root holding images.lock.json and configs/demo")
+    s.add_argument("--output", default="results")
+    s.add_argument("--pull", action="store_true", help="pull the pinned images if missing")
+    s.set_defaults(fn=cmd_demo)
 
     s = sub.add_parser("report", help="show a run's results")
     s.add_argument("run", help="results/<run-id> directory or manifest.json")

@@ -1,0 +1,15 @@
+# Flagship demo corpus: one nginx and one HAProxy config, both synthetic (CC0-1.0).
+# The files live in configs/synthetic/ so there is a single copy of each.
+configs:
+  - id: nginx-hybrid
+    path: ../synthetic/nginx/nginx-hybrid-explicit.conf
+    gateway: nginx
+    source: synthetic
+    license: CC0-1.0
+    notes: TLS 1.3, explicit group list with X25519MLKEM768 first and classical fallbacks.
+  - id: haproxy-hybrid
+    path: ../synthetic/haproxy/haproxy-hybrid-explicit.cfg
+    gateway: haproxy
+    source: synthetic
+    license: CC0-1.0
+    notes: Same policy expressed with ssl-default-bind-curves.

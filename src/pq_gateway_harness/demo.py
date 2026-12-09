@@ -1,0 +1,145 @@
+"""The flagship demo: a small pinned corpus, a narrated summary, and hard assertions.
+
+Every line of narration is derived from the manifest the run produced, and every expectation is
+checked against it. If an image cannot do hybrid key exchange the demo says so and fails; it never
+substitutes an expected result.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+DEMO_PROFILES = ["browser-like", "classical-only", "pq-only"]
+DEMO_MUTATION = "hybrid-removal"
+
+
+@dataclass
+class Check:
+    name: str
+    ok: bool
+    detail: str = ""
+
+
+@dataclass
+class DemoReport:
+    text: str
+    checks: list[Check] = field(default_factory=list)
+
+    @property
+    def failed(self) -> list[Check]:
+        return [c for c in self.checks if not c.ok]
+
+
+def load_lock(path: Path) -> dict[str, str]:
+    doc = json.loads(path.read_text("utf-8"))
+    return {k: v for k, v in doc.items() if not k.startswith("_")}
+
+
+def _by_profile(profiles: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    return {p["profile"]: p for p in profiles}
+
+
+def _cell(p: dict[str, Any] | None) -> str:
+    if p is None:
+        return "not run"
+    if not p["handshake_ok"]:
+        return f"FAILED (alert {p['alert']})" if p.get("alert") else "FAILED"
+    return f"{p['negotiated_group']} ({p['tls_version']})"
+
+
+def _is_hybrid(p: dict[str, Any] | None) -> bool:
+    return bool(p and p["handshake_ok"] and p.get("hybrid_used"))
+
+
+def _is_classical(p: dict[str, Any] | None) -> bool:
+    return bool(p and p["handshake_ok"] and not p.get("hybrid_used"))
+
+
+def evaluate(manifest: dict[str, Any], bundle: Path) -> DemoReport:
+    images = {i["ref"]: i for i in manifest["images"]}
+    configs = {c["id"]: c for c in manifest["configs"]}
+    checks: list[Check] = []
+    out: list[str] = ["", "PQ Gateway Harness demo", "=" * 23, ""]
+    out.append(f"Client: {manifest['client_image'].get('openssl_version')} (real TLS handshakes, no network)")
+    for r in manifest["results"]:
+        image = images[r["image_ref"]]
+        cfg = configs[r["config_id"]]
+        cap = image["pq_capability"]
+        tls = image["tls_library"]
+        out += [
+            "",
+            f"{r['config_id']}   [{cfg['gateway']} {image['gateway_version']}, "
+            f"{tls['name']} {tls['version']}]",
+            f"  config sha256 {cfg['sha256'][:16]}...   image {r['image_ref'][:30]}...",
+        ]
+        if cap.get("capable") is not True:
+            reason = cap.get("evidence") or "capability probe did not confirm hybrid support"
+            out.append(f"  CANNOT TEST: this image does not negotiate X25519MLKEM768. {reason}")
+            checks.append(Check(f"{r['config_id']}: image supports hybrid", False, str(reason)))
+            continue
+        base = _by_profile(r["baseline"]["profiles"])
+        mut = next((m for m in r["mutations"] if m["mutation"] == DEMO_MUTATION), None)
+        after = _by_profile(mut["profiles"]) if mut and mut.get("profiles") else {}
+        out.append(f"  {'client profile':<16}{'baseline':<30}after {DEMO_MUTATION}")
+        for name in DEMO_PROFILES:
+            out.append(f"  {name:<16}{_cell(base.get(name)):<30}{_cell(after.get(name))}")
+        verdict = mut["verdict"] if mut else "not run"
+        out.append(f"  mutation verdict: {verdict}")
+        if mut and mut.get("diff_path"):
+            out.append(f"  mutation diff:    {bundle / mut['diff_path']}")
+        cid = r["config_id"]
+        checks += [
+            Check(
+                f"{cid}: browser-like negotiates hybrid",
+                _is_hybrid(base.get("browser-like")),
+                _cell(base.get("browser-like")),
+            ),
+            Check(
+                f"{cid}: pq-only negotiates hybrid",
+                _is_hybrid(base.get("pq-only")),
+                _cell(base.get("pq-only")),
+            ),
+            Check(
+                f"{cid}: classical-only keeps a classical handshake",
+                _is_classical(base.get("classical-only")),
+                _cell(base.get("classical-only")),
+            ),
+            Check(f"{cid}: mutation applied and was detected", verdict == "MUTATION_DETECTED", verdict),
+            Check(
+                f"{cid}: browser-like falls back to classical after mutation",
+                _is_classical(after.get("browser-like")),
+                _cell(after.get("browser-like")),
+            ),
+            Check(
+                f"{cid}: pq-only no longer connects after mutation",
+                bool(after.get("pq-only")) and not after["pq-only"]["handshake_ok"],
+                _cell(after.get("pq-only")),
+            ),
+            Check(
+                f"{cid}: classical-only unaffected by mutation",
+                _is_classical(after.get("classical-only")),
+                _cell(after.get("classical-only")),
+            ),
+        ]
+    out += ["", "Required checks:"]
+    for c in checks:
+        out.append(f"  [{'PASS' if c.ok else 'FAIL'}] {c.name}" + ("" if c.ok else f"  -> {c.detail}"))
+    n_fail = sum(not c.ok for c in checks)
+    result = f"all {len(checks)} checks passed" if not n_fail else f"{n_fail} check(s) FAILED"
+    out += [
+        "",
+        f"RESULT: {result}",
+        "",
+        "What this shows: with the config as written, a browser-like client got a hybrid post-quantum",
+        f"group; after the {DEMO_MUTATION} edit it did not, and the harness noticed. A classical-only",
+        "client connected either way, so removing the hybrid group did not break old clients.",
+        "What this does not show: that either config is secure, that real browsers, CDNs or upstream",
+        "hops behave the same, or anything about certificates or authentication.",
+        "",
+        f"Evidence bundle (raw transcripts, configs, diffs, manifest): {bundle}",
+        f"Read: {bundle / 'summary.md'}",
+    ]
+    return DemoReport("\n".join(out), checks)

@@ -33,31 +33,67 @@ Needs Docker and Python 3.11+.
 
 ```bash
 git clone https://github.com/ss1738/pq-gateway-harness && cd pq-gateway-harness
-docker pull nginx:1.29 && docker pull haproxy:3.2     # the harness never pulls implicitly
 make setup        # venv, install, build the local TLS client image (needs network once)
-make run-demo     # about 15 seconds, fully offline
+make demo         # pulls two digest-pinned images if missing, then runs offline; exits 1 if a check fails
 ```
 
-Example output (real, from the bundled synthetic configs):
+`make demo` tests one nginx and one HAProxy config with three client profiles, applies the
+`hybrid-removal` mutation, and checks 14 expectations. Real output (images pinned in
+[`images.lock.json`](images.lock.json)):
 
 ```text
-CONFIG                         IMAGE        START                                  PQ / FALLBACK                             MUTATIONS
-nginx-hybrid-explicit          nginx:1.29   started                                HYBRID_NEGOTIATED FALLBACK_PRESERVED      hybrid-removal=DETECTED
-nginx-hybrid-default           nginx:1.29   started                                HYBRID_NEGOTIATED FALLBACK_PRESERVED      hybrid-removal=DETECTED
-nginx-classical-only           nginx:1.29   started                                HYBRID_NOT_NEGOTIATED FALLBACK_PRESERVED  hybrid-removal=INVALID
-nginx-tls12-only-no-pq         nginx:1.29   started                                HYBRID_NOT_NEGOTIATED FALLBACK_PRESERVED  hybrid-removal=INVALID
-nginx-missing-certificate      nginx:1.29   VALIDATION_ERROR: missing_certificate  -                                         hybrid-removal=BASELINE_NOT_STARTABLE
-nginx-missing-include          nginx:1.29   VALIDATION_ERROR: missing_include      -                                         hybrid-removal=BASELINE_NOT_STARTABLE
-nginx-unknown-directive        nginx:1.29   VALIDATION_ERROR: unknown_directive    -                                         hybrid-removal=BASELINE_NOT_STARTABLE
-haproxy-hybrid-explicit        haproxy:3.2  started                                HYBRID_NEGOTIATED FALLBACK_PRESERVED      hybrid-removal=DETECTED
-haproxy-errorfile-standard     haproxy:3.2  started                                HYBRID_NEGOTIATED FALLBACK_PRESERVED      hybrid-removal=DETECTED
-haproxy-unix-socket            haproxy:3.2  START_FAILED: unix_socket_runtime_dir  -                                         hybrid-removal=BASELINE_NOT_STARTABLE
-haproxy-unix-socket-tmpfs      haproxy:3.2  started                                HYBRID_NEGOTIATED FALLBACK_PRESERVED      hybrid-removal=DETECTED
-haproxy-errorfile-debian-path  haproxy:3.2  VALIDATION_ERROR: missing_errorfile    -                                         hybrid-removal=BASELINE_NOT_STARTABLE
+PQ Gateway Harness demo
+=======================
 
-hybrid-removal detected: 5 of 5 (configs whose baseline negotiated hybrid); not applicable: 2; baseline did not start: 5
-These are test verdicts, not a security assessment.
+Client: OpenSSL 3.5.10 (real TLS handshakes, no network)
+
+nginx-hybrid   [nginx 1.29.8, OpenSSL 3.5.5]
+  config sha256 d4b706046b3bc27d...   image nginx@sha256:1881968aff6f7cdcc...
+  client profile  baseline                      after hybrid-removal
+  browser-like    X25519MLKEM768 (TLSv1.3)      X25519 (TLSv1.3)
+  classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
+  pq-only         X25519MLKEM768 (TLSv1.3)      FAILED (alert 40)
+  mutation verdict: MUTATION_DETECTED
+  mutation diff:    results/20261209T151551Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
+
+haproxy-hybrid   [haproxy 3.2.28-4a1fa39, OpenSSL 3.5.9]
+  config sha256 d1158098f1fe5799...   image haproxy@sha256:1333a4043a1ede2...
+  client profile  baseline                      after hybrid-removal
+  browser-like    X25519MLKEM768 (TLSv1.3)      X25519 (TLSv1.3)
+  classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
+  pq-only         X25519MLKEM768 (TLSv1.3)      FAILED (alert 40)
+  mutation verdict: MUTATION_DETECTED
+  mutation diff:    results/20261209T151551Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
+
+Required checks:
+  [PASS] nginx-hybrid: browser-like negotiates hybrid
+  [PASS] nginx-hybrid: pq-only negotiates hybrid
+  [PASS] nginx-hybrid: classical-only keeps a classical handshake
+  [PASS] nginx-hybrid: mutation applied and was detected
+  [PASS] nginx-hybrid: browser-like falls back to classical after mutation
+  [PASS] nginx-hybrid: pq-only no longer connects after mutation
+  [PASS] nginx-hybrid: classical-only unaffected by mutation
+  [PASS] haproxy-hybrid: browser-like negotiates hybrid
+  [PASS] haproxy-hybrid: pq-only negotiates hybrid
+  [PASS] haproxy-hybrid: classical-only keeps a classical handshake
+  [PASS] haproxy-hybrid: mutation applied and was detected
+  [PASS] haproxy-hybrid: browser-like falls back to classical after mutation
+  [PASS] haproxy-hybrid: pq-only no longer connects after mutation
+  [PASS] haproxy-hybrid: classical-only unaffected by mutation
+
+RESULT: all 14 checks passed
+
+What this shows: with the config as written, a browser-like client got a hybrid post-quantum
+group; after the hybrid-removal edit it did not, and the harness noticed. A classical-only
+client connected either way, so removing the hybrid group did not break old clients.
+What this does not show: that either config is secure, that real browsers, CDNs or upstream
+hops behave the same, or anything about certificates or authentication.
+
+Evidence bundle (raw transcripts, configs, diffs, manifest): results/20261209T151551Z
+Read: results/20261209T151551Z/summary.md
 ```
+
+For a broader run over all 12 synthetic configs, including deliberately broken ones, use `make run-demo`.
 
 Your own configs:
 

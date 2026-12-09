@@ -2,7 +2,7 @@ VENV ?= .venv
 PY := $(VENV)/bin/python
 BIN := $(VENV)/bin
 
-.PHONY: setup test lint run-demo clean
+.PHONY: setup test lint demo run-demo clean
 
 setup:
 	python3 -m venv $(VENV)
@@ -18,6 +18,11 @@ lint:
 	$(BIN)/ruff format --check src tests
 	$(BIN)/mypy src
 
+# One command: pulls the digest-pinned images if missing, runs the demo, exits non-zero if a check fails.
+demo:
+	$(BIN)/pq-gateway-harness demo --pull
+
+# Broader run over every synthetic config (includes deliberately broken ones).
 run-demo:
 	$(BIN)/pq-gateway-harness run configs/synthetic \
 	  --image nginx:1.29 --image haproxy:3.2 \
