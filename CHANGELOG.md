@@ -9,6 +9,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 - Verdict `NO_PQ_CAPABILITY_IN_IMAGE` renamed `IMAGE_CAPABILITY_MISSING`.
 - Public wording: clients are "deterministic TLS client profiles and real TLS handshakes"; recorded-ClientHello replay is not implemented and is a roadmap item.
 
+### Changed (summary.md)
+- The coverage section of `summary.md` groups changed profiles by config (one small table per config) and lists only profiles whose outcome changed.
+
 ### Changed (diff)
 - `diff` collapses coverage cells present in only one run into one summary line per side; `--verbose` lists each cell.
 

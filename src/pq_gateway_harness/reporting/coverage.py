@@ -209,21 +209,26 @@ def render_markdown_coverage(cov: dict[str, Any]) -> list[str]:
     if reasons:
         lines += ["", "Not applicable reasons:", ""]
         lines += [f"- `{r}`: {NOT_APPLICABLE_REASONS[r]}" for r in reasons]
-    lines += [
-        "",
-        "### Which mutations changed an observed outcome",
-        "",
-        "| Config | Image | Profile | Mutation | Baseline | Mutated |",
-        "|---|---|---|---|---|---|",
-    ]
-    changed = [e for e in cov["profile_effects"] if e["changed"]]
-    for e in changed:
-        lines.append(
-            f"| {e['config_id']} | `{e['image_ref']}` | {e['profile']} | `{e['mutation']}` | "
-            f"{e['baseline']} | {e['mutated']} |"
-        )
-    if not changed:
-        lines.append("| (none) | | | | | |")
+    lines += ["", "### Which mutations changed an observed outcome", ""]
+    lines.append(
+        "Only client profiles whose outcome changed are listed, grouped by config. A config with no entry "
+        "had no mutation that changed any profile."
+    )
+    grouped: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for e in cov["profile_effects"]:
+        if e["changed"]:
+            grouped.setdefault((e["config_id"], e["image_ref"]), []).append(e)
+    for (cid, image), rows in grouped.items():
+        lines += [
+            "",
+            f"**{cid}** on `{image}`",
+            "",
+            "| Mutation | Profile | Baseline | Mutated |",
+            "|---|---|---|---|",
+        ]
+        lines += [f"| `{e['mutation']}` | {e['profile']} | {e['baseline']} | {e['mutated']} |" for e in rows]
+    if not grouped:
+        lines += ["", "_No mutation changed any profile's outcome._"]
     return lines
 
 

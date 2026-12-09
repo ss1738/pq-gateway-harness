@@ -222,3 +222,14 @@ def test_diff_collapses_cells_present_in_only_one_run_unless_verbose() -> None:
 def test_diff_with_nothing_missing_has_no_collapsed_line() -> None:
     a = compute_coverage(scenario())
     assert not [c for c in diff_coverage(a, a) if "only in run" in c["change"]]
+
+
+def test_markdown_groups_changed_profiles_by_config_and_omits_unchanged_ones() -> None:
+    md = "\n".join(render_markdown_coverage(compute_coverage(scenario())))
+    assert "**a** on `nginx:1.29`" in md and md.count("**a** on") == 1  # one block per config
+    block = md.split("**a** on `nginx:1.29`")[1].split("**")[0]
+    assert "browser-like" in block and "classical-only" not in block  # only the changed profile
+    assert "**b** on" not in md and "**c** on" not in md  # no changed profile, so no block
+    assert "| Config | Image | Profile |" not in md  # the old one-row-per-profile table is gone
+    none = "\n".join(render_markdown_coverage(compute_coverage(manifest([scenario()["results"][1]]))))
+    assert "No mutation changed any profile's outcome" in none
