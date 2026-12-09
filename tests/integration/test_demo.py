@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from typing import Any
 
@@ -87,3 +88,53 @@ def test_a_run_has_no_regressions_against_itself(demo: dict[str, Any]) -> None:
 
     doc = {k: v for k, v in demo.items() if k != "_dir"}
     assert compare(doc, doc).findings == []
+
+
+def _probe(r: dict[str, Any], profile: str, where: str = "baseline") -> dict[str, Any]:
+    section = (
+        r["baseline"] if where == "baseline" else next(m for m in r["mutations"] if m["mutation"] == where)
+    )
+    found: dict[str, Any] = next(p for p in section["profiles"] if p["profile"] == profile)
+    return found
+
+
+def test_tls12_only_client_is_accepted_or_refused_and_both_are_recorded(demo: dict[str, Any]) -> None:
+    accepted = _probe(result(demo, "nginx-hybrid-explicit"), "tls12-only")
+    assert accepted["handshake_ok"] and accepted["tls_version"] == "TLSv1.2"
+    assert accepted["supports"] == [] and "nothing about post-quantum" in accepted["explanation"]
+    refused = _probe(result(demo, "nginx-tls13-only"), "tls12-only")
+    assert not refused["handshake_ok"] and refused["alert"] == 70  # protocol_version
+    assert "refused" in refused["explanation"] and "TLS 1.2 clients cannot connect" in refused["explanation"]
+
+
+def test_every_client_offer_in_every_handshake_matches_its_client_hello(demo: dict[str, Any]) -> None:
+    checked = 0
+    for r in demo["results"]:
+        sections = [r["baseline"], *[m for m in r["mutations"] if m.get("profiles")]]
+        for section in sections:
+            for p in section["profiles"]:
+                assert p["offer_verified"] is True, (r["config_id"], p["profile"], p["offer_problems"])
+                checked += 1
+    assert checked > 50
+
+
+def test_pq_only_fails_clearly_when_hybrid_is_removed_and_classical_stays_classical(
+    demo: dict[str, Any],
+) -> None:
+    r = result(demo, "nginx-hybrid-explicit")
+    base, after = _probe(r, "pq-only"), _probe(r, "pq-only", "hybrid-removal")
+    assert base["hybrid_used"] and base["supports"] == ["PQ_HYBRID_NEGOTIATED"]
+    assert not after["handshake_ok"] and after["alert"] == 40 and "alert 40" in after["explanation"]
+    classical = _probe(r, "classical-only", "hybrid-removal")
+    assert classical["handshake_ok"] and classical["supports"] == ["CLASSICAL_FALLBACK_PRESERVED"]
+
+
+def test_handshake_records_are_written_to_the_bundle(demo: dict[str, Any]) -> None:
+    run_dir = Path(demo["_dir"])
+    p = _probe(result(demo, "nginx-hybrid-explicit"), "browser-like")
+    record = json.loads((run_dir / p["handshake_record"]).read_text())
+    assert record["client_profile"]["groups"] == ["X25519MLKEM768", "X25519", "P-256", "P-384"]
+    assert record["observed"]["client_sent"]["groups"][0] == "X25519MLKEM768"
+    assert record["observed"]["server_selected_group"] == "X25519MLKEM768"
+    assert (run_dir / record["evidence"]["client_transcript"]).is_file()
+    assert (run_dir / record["evidence"]["gateway_log"]).is_file()

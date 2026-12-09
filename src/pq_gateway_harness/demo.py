@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-DEMO_PROFILES = ["browser-like", "classical-only", "pq-only"]
+DEMO_PROFILES = ["browser-like", "pq-only", "classical-only", "tls12-only"]
 DEMO_MUTATION = "hybrid-removal"
 
 
@@ -56,6 +56,20 @@ def _is_hybrid(p: dict[str, Any] | None) -> bool:
 
 def _is_classical(p: dict[str, Any] | None) -> bool:
     return bool(p and p["handshake_ok"] and not p.get("hybrid_used"))
+
+
+def _is_tls12_result(p: dict[str, Any] | None) -> bool:
+    """tls12-only either completed TLS 1.2 with a non-hybrid group, or was refused with an alert."""
+    if p is None:
+        return False
+    if p["handshake_ok"]:
+        return p["tls_version"] == "TLSv1.2" and not p.get("hybrid_used")
+    return p.get("alert") is not None
+
+
+def _unverified(*groups: dict[str, dict[str, Any]]) -> str:
+    bad = [p["profile"] for g in groups for p in g.values() if p.get("offer_verified") is not True]
+    return "offer not verified for: " + ", ".join(bad) if bad else ""
 
 
 def evaluate(manifest: dict[str, Any], bundle: Path) -> DemoReport:
@@ -120,6 +134,16 @@ def evaluate(manifest: dict[str, Any], bundle: Path) -> DemoReport:
                 _cell(after.get("pq-only")),
             ),
             Check(
+                f"{cid}: tls12-only handshake is recorded as a TLS 1.2 result",
+                _is_tls12_result(base.get("tls12-only")),
+                _cell(base.get("tls12-only")),
+            ),
+            Check(
+                f"{cid}: every client offer was verified in the ClientHello",
+                all(p.get("offer_verified") is True for p in [*base.values(), *after.values()]),
+                _unverified(base, after),
+            ),
+            Check(
                 f"{cid}: classical-only unaffected by mutation",
                 _is_classical(after.get("classical-only")),
                 _cell(after.get("classical-only")),
@@ -136,7 +160,9 @@ def evaluate(manifest: dict[str, Any], bundle: Path) -> DemoReport:
         "",
         "What this shows: with the config as written, a browser-like client got a hybrid post-quantum",
         f"group; after the {DEMO_MUTATION} edit it did not, and the harness noticed. A classical-only",
-        "client connected either way, so removing the hybrid group did not break old clients.",
+        "client connected either way, so removing the hybrid group did not break old clients. The",
+        "TLS 1.2-only client completed TLS 1.2 with a classical group: hybrid groups do not exist there.",
+        "Each profile's offer was checked against the ClientHello that was actually sent.",
         "What this does not show: that either config is secure, that real browsers, CDNs or upstream",
         "hops behave the same, or anything about certificates or authentication.",
         "",

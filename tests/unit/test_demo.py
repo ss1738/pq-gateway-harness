@@ -16,7 +16,14 @@ def p(name: str, group: str | None, hybrid: bool = False, alert: int | None = No
         "negotiated_group": group,
         "hybrid_used": hybrid,
         "alert": alert,
+        "offer_verified": True,
     }
+
+
+def tls12(group: str | None, alert: int | None = None) -> dict[str, Any]:
+    d = p("tls12-only", group, alert=alert)
+    d["tls_version"] = "TLSv1.2" if group else None
+    return d
 
 
 def manifest(capable: bool = True) -> dict[str, Any]:
@@ -24,8 +31,14 @@ def manifest(capable: bool = True) -> dict[str, Any]:
         p("browser-like", "X25519MLKEM768", True),
         p("classical-only", "X25519"),
         p("pq-only", "X25519MLKEM768", True),
+        tls12("X25519"),
     ]
-    after = [p("browser-like", "X25519"), p("classical-only", "X25519"), p("pq-only", None, alert=40)]
+    after = [
+        p("browser-like", "X25519"),
+        p("classical-only", "X25519"),
+        p("pq-only", None, alert=40),
+        tls12("X25519"),
+    ]
     return {
         "client_image": {"openssl_version": "OpenSSL 3.5.10"},
         "images": [
@@ -58,7 +71,7 @@ def manifest(capable: bool = True) -> dict[str, Any]:
 def test_expected_behaviour_passes_every_check() -> None:
     report = evaluate(manifest(), Path("/b"))
     assert report.checks and not report.failed
-    assert "all 7 checks passed" in report.text and "does not show" in report.text
+    assert "all 9 checks passed" in report.text and "does not show" in report.text
 
 
 def test_undetected_mutation_fails() -> None:
@@ -96,3 +109,20 @@ def test_lock_file_and_short_refs(tmp_path: Path) -> None:
 def test_repo_lock_file_pins_digests() -> None:
     lock = load_lock(Path(__file__).parents[2] / "images.lock.json")
     assert set(lock) == {"nginx", "haproxy"} and all("@sha256:" in v for v in lock.values())
+
+
+def test_unverified_client_offer_fails_the_demo() -> None:
+    m = manifest()
+    m["results"][0]["baseline"]["profiles"][0]["offer_verified"] = False
+    failed = evaluate(m, Path("/b")).failed
+    assert [c.name for c in failed] == ["c: every client offer was verified in the ClientHello"]
+    assert "browser-like" in failed[0].detail
+
+
+def test_tls12_result_may_be_a_refusal_but_never_a_hybrid_handshake() -> None:
+    refused = manifest()
+    refused["results"][0]["baseline"]["profiles"][3] = tls12(None, alert=70)
+    assert not any("tls12-only" in c.name for c in evaluate(refused, Path("/b")).failed)
+    bogus = manifest()
+    bogus["results"][0]["baseline"]["profiles"][3] = {**tls12("X25519MLKEM768"), "hybrid_used": True}
+    assert any("tls12-only" in c.name for c in evaluate(bogus, Path("/b")).failed)
