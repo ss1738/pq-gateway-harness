@@ -89,7 +89,7 @@ def test_not_applicable_reasons_are_distinguished_and_never_pass_or_miss() -> No
     assert cell(cov, "a")["not_applicable_reason"] is None
 
 
-def test_no_pq_to_lose_applies_only_to_hybrid_removal() -> None:
+def test_classical_first_without_a_hybrid_baseline_is_no_pq_to_lose() -> None:
     m = manifest(
         [
             result(
@@ -100,7 +100,63 @@ def test_no_pq_to_lose_applies_only_to_hybrid_removal() -> None:
             )
         ]
     )
-    assert cell(compute_coverage(m), "c", "classical-first")["state"] == "NOT_DETECTED"
+    c = cell(compute_coverage(m), "c", "classical-first")
+    assert (c["state"], c["not_applicable_reason"]) == ("NOT_APPLICABLE", "NO_PQ_TO_LOSE")
+
+
+def test_classical_first_that_did_negotiate_hybrid_stays_a_genuine_miss() -> None:
+    m = manifest(
+        [result("h", True, HYBRID, [mutation("classical-first", "MUTATION_NOT_DETECTED", profiles=HYBRID)])]
+    )
+    c = cell(compute_coverage(m), "h", "classical-first")
+    assert (c["state"], c["not_applicable_reason"]) == ("NOT_DETECTED", None)
+
+
+def test_classical_first_that_changed_something_is_still_detected_without_a_hybrid_baseline() -> None:
+    changed = [prof("browser-like", "X25519"), prof("classical-only", None)]
+    m = manifest(
+        [result("c", True, CLASSICAL, [mutation("classical-first", "MUTATION_DETECTED", profiles=changed)])]
+    )
+    assert cell(compute_coverage(m), "c", "classical-first")["state"] == "DETECTED"
+
+
+def test_no_classical_fallback_never_uses_no_pq_to_lose() -> None:
+    nothing = [prof("browser-like", None), prof("classical-only", None)]  # every baseline handshake failed
+    m = manifest([
+        result("t", True, nothing, [mutation("no-classical-fallback", "MUTATION_NOT_DETECTED", profiles=nothing)]),
+        result("n", True, CLASSICAL, [mutation("no-classical-fallback", "MUTATION_NOT_DETECTED", profiles=CLASSICAL)]),
+    ])  # fmt: skip
+    cov = compute_coverage(m)
+    t = cell(cov, "t", "no-classical-fallback")
+    assert (t["state"], t["not_applicable_reason"]) == ("NOT_APPLICABLE", "NO_OBSERVABLE_BASELINE")
+    n = cell(cov, "n", "no-classical-fallback")  # handshakes completed and nothing changed: a real miss
+    assert (n["state"], n["not_applicable_reason"]) == ("NOT_DETECTED", None)
+    assert "NO_PQ_TO_LOSE" not in {
+        c["not_applicable_reason"] for c in cov["cells"] if c["mutation"] == "no-classical-fallback"
+    }
+
+
+def test_no_observable_baseline_does_not_hide_a_detection_or_a_breaking_mutation() -> None:
+    nothing = [prof("browser-like", None), prof("classical-only", None)]
+    seen = [prof("browser-like", None), prof("classical-only", "X25519")]  # a handshake now completes
+    m = manifest([
+        result("d", True, nothing, [mutation("no-classical-fallback", "MUTATION_DETECTED", profiles=seen)]),
+        result("b", True, nothing, [mutation("invalid-group", "MUTATION_NOT_DETECTED", profiles=nothing)]),
+    ])  # fmt: skip
+    cov = compute_coverage(m)
+    assert cell(cov, "d", "no-classical-fallback")["state"] == "DETECTED"
+    assert cell(cov, "b", "invalid-group")["state"] == "NOT_DETECTED"  # breaking: judged on rejection
+
+
+def test_new_reason_is_schema_valid_and_outside_the_denominator() -> None:
+    nothing = [prof("browser-like", None)]
+    m = manifest(
+        [result("t", True, nothing, [mutation("no-tls13", "MUTATION_NOT_DETECTED", profiles=nothing)])]
+    )
+    cov = compute_coverage(m)
+    validate_coverage(cov)
+    row = cov["mutations"][0]
+    assert row["applicable"] == 0 and row["not_applicable_by_reason"] == {"NO_OBSERVABLE_BASELINE": 1}
 
 
 def test_a_mutation_with_nothing_applicable_has_no_rate_not_zero() -> None:

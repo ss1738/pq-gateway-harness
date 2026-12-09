@@ -18,6 +18,8 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any
 
+from pq_gateway_harness.mutations.catalog import MUTATIONS
+
 COVERAGE_SCHEMA_VERSION = "1.0"
 LABEL = "harness-quality metric, not a security score"
 
@@ -25,10 +27,29 @@ NOT_APPLICABLE_REASONS = {
     "NOT_APPLIED": "the mutation could not be applied to this config",
     "NO_PQ_TO_LOSE": "the baseline negotiated no hybrid group, so there was no PQ protection to remove",
     "BASELINE_NOT_STARTED": "the baseline config did not start, so there is nothing to compare with",
+    "NO_OBSERVABLE_BASELINE": (
+        "no client profile completed a baseline handshake, so no outcome could change; "
+        "add a client profile the config accepts (for example tls12-only for a TLS 1.2-only config)"
+    ),
     "SHADOWED": "the change is overridden by another setting in the config, so it cannot take effect",
     "MUTATED_NOT_STARTED": "the mutated config did not start although it was not meant to break",
     "OTHER": "the mutation produced no comparable result",
 }
+
+
+def _refine_not_detected(result: dict[str, Any], m: dict[str, Any]) -> tuple[str, str, str] | None:
+    """A NOT_DETECTED that was never observable is not a miss. Applies only to non-breaking mutations,
+    and only when the baseline gives the mutation nothing to change."""
+    profiles = result["baseline"]["profiles"]
+    if m["mutation"] == "classical-first" and not any(p.get("hybrid_used") for p in profiles):
+        # Reordering demotes the PQ group; a baseline that negotiated no hybrid had none to demote.
+        # A baseline that DID negotiate hybrid stays NOT_DETECTED: that is a genuine miss.
+        return "NOT_APPLICABLE", "NO_PQ_TO_LOSE", "the baseline negotiated no hybrid group to demote"
+    registered = MUTATIONS.get(m["mutation"])
+    breaks_config = registered.breaks_config if registered else False  # judged on rejection, not handshakes
+    if not breaks_config and not any(p.get("handshake_ok") for p in profiles):
+        return "NOT_APPLICABLE", "NO_OBSERVABLE_BASELINE", "no profile completed a baseline handshake"
+    return None
 
 
 def _cell_state(result: dict[str, Any], m: dict[str, Any]) -> tuple[str, str | None, str]:
@@ -39,7 +60,8 @@ def _cell_state(result: dict[str, Any], m: dict[str, Any]) -> tuple[str, str | N
     if verdict == "MUTATION_DETECTED":
         return "DETECTED", None, m.get("reason", "")
     if verdict == "MUTATION_NOT_DETECTED":
-        return "NOT_DETECTED", None, m.get("reason", "")
+        refined = _refine_not_detected(result, m)
+        return refined or ("NOT_DETECTED", None, m.get("reason", ""))
     if verdict == "BASELINE_NOT_STARTABLE" or not result["baseline"]["start"]["started"]:
         return "NOT_APPLICABLE", "BASELINE_NOT_STARTED", m.get("reason", "")
     if not m.get("applied"):
