@@ -8,6 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 0.2.0 is the first tagged release. "Breaking" below means breaking relative to that first commit.
 
 ### Breaking
+- 0.1.0 was never tagged or published, so these changes affect only people who built from main.
 - **`diagnose` JSON output changed shape.** It is now an object
   `{schema_version, knowledge_version, tool, measured_utc, images: [...]}` instead of a bare list, and each
   image's `directives` list is now the `keywords` mapping (`{keyword: {accepted, exit_code, evidence}}`).
