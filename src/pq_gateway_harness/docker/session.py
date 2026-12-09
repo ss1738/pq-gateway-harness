@@ -122,6 +122,16 @@ class Harness:
             args += ["--tmpfs", path]
         return args
 
+    def supplied_paths(self, gateway: Gateway, entry: ConfigEntry) -> list[str]:
+        """Container paths the harness itself provides, mirroring `_container_args`. Used to say, with
+        evidence, that a missing file was not something the harness supplied."""
+        paths = [gateway.config_path, *(f"/etc/pqgh/{name}" for name in CERT_FILES.values())]
+        paths += [m.split(":")[1] for m in entry.mounts if ":" in m]
+        paths += list(entry.tmpfs)
+        if entry.provision_certs:
+            paths += [ref.path for ref in gateway.cert_refs(entry.text)]
+        return paths
+
     def _client_probe(self, container: str, port: int, profile_args: list[str]) -> Any:
         return self.docker.run(
             [

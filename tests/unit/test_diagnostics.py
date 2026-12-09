@@ -1,0 +1,361 @@
+"""Diagnosis tests. The gateway logs are real output captured from the official images."""
+
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from pq_gateway_harness.diagnostics import CATEGORIES, RESPONSIBILITIES, FailureContext, diagnose_failure
+from pq_gateway_harness.diagnostics.model import CONFIDENCE_LEVELS
+from pq_gateway_harness.diagnostics.probe import PathCheck
+from pq_gateway_harness.docker.classify import classify_failure
+from pq_gateway_harness.knowledge import load_knowledge
+
+ROOT = Path(__file__).parents[2]
+LOGS = ROOT / "tests" / "fixtures" / "gateway_logs"
+KNOWLEDGE = load_knowledge()
+NGINX_CONF = "/etc/nginx/nginx.conf"
+HAPROXY_CFG = "/usr/local/etc/haproxy/haproxy.cfg"
+
+
+class FakeProbe:
+    """Stands in for Docker: `present` maps (image, path) -> exists; anything else is 'absent'."""
+
+    def __init__(
+        self, present: set[tuple[str, str]] | None = None, available: set[str] | None = None
+    ) -> None:
+        self.present = present or set()
+        self.available = available or set()
+        self.users: dict[str, bool] = {}
+
+    def path(self, image: str, path: str) -> PathCheck:
+        return PathCheck(
+            image, path, (image, path) in self.present, ["docker", "run", image, "test", "-e", path], 0
+        )
+
+    def user_exists(self, image: str, user: str) -> bool | None:
+        return self.users.get(user)
+
+    def image_available(self, image: str) -> bool:
+        return image in self.available
+
+
+def log(name: str) -> str:
+    return (LOGS / name).read_text()
+
+
+def config(gateway: str, name: str) -> str:
+    return (ROOT / "configs" / "synthetic" / gateway / name).read_text()
+
+
+def ctx(gateway: str, log_name: str, config_text: str, **over: Any) -> FailureContext:
+    text = log(log_name)
+    info = classify_failure(gateway, text)
+    base: dict[str, Any] = {
+        "key": "cfg.img.baseline", "gateway": gateway,
+        "gateway_config_path": NGINX_CONF if gateway == "nginx" else HAPROXY_CFG,
+        "image_ref": "nginx:1.29" if gateway == "nginx" else "haproxy:3.2", "image_digest": "sha256:abc",
+        "gateway_version": "1.29.8" if gateway == "nginx" else "3.2.28-4a1fa39",
+        "tls_library": {"name": "OpenSSL", "version": "3.5.5"}, "official_by_name": True,
+        "config_id": "cfg", "config_sha256": "0" * 64, "config_text": config_text,
+        "config_bundle_path": "configs/cfg.conf", "phase": "check", "legacy_category": info.category,
+        "legacy_summary": info.summary, "log_path": f"logs/{log_name}", "log_text": text,
+        "capability": {"capable": True}, "knowledge": KNOWLEDGE, "probe": FakeProbe(),
+    }  # fmt: skip
+    base.update(over)
+    return FailureContext(**base)
+
+
+def test_vocabularies_match_the_spec() -> None:
+    assert len(CATEGORIES) == 16 and "UNKNOWN_STARTUP_FAILURE" in CATEGORIES
+    assert "ENVIRONMENT_LIMITATION" in RESPONSIBILITIES and CONFIDENCE_LEVELS == ("HIGH", "MEDIUM", "LOW")
+
+
+# ---- nginx --------------------------------------------------------------------------------
+
+
+def test_nginx_missing_include() -> None:
+    d = diagnose_failure(
+        ctx("nginx", "nginx-missing-include.check.log", config("nginx", "nginx-missing-include.conf"))
+    )
+    assert (d.category, d.responsibility, d.confidence) == ("MISSING_FILE", "CONFIG_ERROR", "HIGH")
+    assert d.subject == "/etc/nginx/pqgh-extra/missing.conf"
+    assert d.location and d.location["line"] == 8 and d.location["source"] == "gateway_error"
+    assert d.location["directive"] == "include"
+    assert any("absent in the target image" in v for v in d.verified)
+    assert d.error_lines[0]["log_line"] == 1 and len(d.error_lines) == 1  # the duplicate line is collapsed
+
+
+def test_nginx_missing_certificate_line_comes_from_a_unique_config_search() -> None:
+    d = diagnose_failure(
+        ctx("nginx", "nginx-missing-certificate.check.log", config("nginx", "nginx-missing-certificate.conf"))
+    )
+    assert (d.category, d.responsibility) == ("MISSING_CERTIFICATE_OR_KEY", "CONFIG_ERROR")
+    assert d.subject == "/etc/pqgh/does-not-exist.crt"
+    assert (
+        d.location
+        and d.location["source"] == "config_search"
+        and d.location["directive"] == "ssl_certificate"
+    )
+
+
+def test_nginx_unknown_directive() -> None:
+    d = diagnose_failure(
+        ctx("nginx", "nginx-unknown-directive.check.log", config("nginx", "nginx-unknown-directive.conf"))
+    )
+    assert (d.category, d.responsibility, d.confidence) == ("UNKNOWN_DIRECTIVE", "CONFIG_ERROR", "HIGH")
+    assert d.subject == "pqgh_not_a_real_directive" and d.location and d.location["line"] == 8
+    assert "does not recognise" in d.explanation
+
+
+def test_nginx_invalid_group_name_is_a_config_error_not_a_tls_limitation() -> None:
+    d = diagnose_failure(
+        ctx("nginx", "nginx-1.29-invalid-group.check.log", config("nginx", "nginx-hybrid-explicit.conf"))
+    )
+    assert (d.category, d.responsibility) == ("CONFIG_ERROR", "CONFIG_ERROR")
+    assert d.subject == "X25519MLKEM_INVALID" and d.confidence == "MEDIUM"
+    assert "not a recognised key-exchange group" in d.explanation
+
+
+def test_the_same_invalid_name_on_an_old_image_is_still_a_config_error() -> None:
+    old = {
+        "gateway_version": "1.25.5",
+        "tls_library": {"name": "OpenSSL", "version": "3.0.11"},
+        "capability": {"capable": False},
+    }
+    d = diagnose_failure(
+        ctx(
+            "nginx",
+            "nginx-1.25-invalid-group.check.log",
+            config("nginx", "nginx-hybrid-explicit.conf"),
+            **old,
+        )
+    )
+    assert d.category == "CONFIG_ERROR"  # a typo is a typo whatever the image can do
+
+
+def test_nginx_tls_library_capability_limitation() -> None:
+    old = {
+        "image_ref": "nginx:1.25", "gateway_version": "1.25.5", "tls_library": {"name": "OpenSSL", "version": "3.0.11"},
+        "capability": {"capable": False, "evidence": "the image rejects the hybrid group"}, "capability_log": "logs/cap.log",
+    }  # fmt: skip
+    d = diagnose_failure(
+        ctx("nginx", "nginx-1.25-mlkem.check.log", config("nginx", "nginx-hybrid-explicit.conf"), **old)
+    )
+    assert (d.category, d.responsibility, d.confidence) == (
+        "TLS_LIBRARY_CAPABILITY_LIMITATION", "TLS_LIBRARY_CAPABILITY_LIMITATION", "HIGH"
+    )  # fmt: skip
+    assert d.subject == "X25519MLKEM768" and "OpenSSL 3.0.11" in d.explanation and "3.5" in d.explanation
+    assert any(e["kind"] == "capability_probe" and e["capable"] is False for e in d.evidence)
+    assert d.expected_in_official_image["status"] == "yes"
+
+
+def test_tls_rejection_on_an_image_that_probed_capable_is_not_blamed_on_the_library() -> None:
+    d = diagnose_failure(
+        ctx("nginx", "nginx-1.25-mlkem.check.log", config("nginx", "nginx-hybrid-explicit.conf"))
+    )
+    assert d.category == "UNKNOWN_STARTUP_FAILURE" and d.confidence == "LOW"
+
+
+# ---- HAProxy ------------------------------------------------------------------------------
+
+
+def hp(log_name: str, text: str, **over: Any) -> FailureContext:
+    return ctx("haproxy", log_name, text, **over)
+
+
+def test_haproxy_missing_errorfile_debian_path_is_an_environment_limitation() -> None:
+    """/etc/haproxy/errors is a Debian path; the official image lacks it too: not a divergence."""
+    d = diagnose_failure(
+        hp("haproxy-errorfile-debian.check.log", config("haproxy", "haproxy-errorfile-debian-path.cfg"))
+    )
+    assert (d.category, d.responsibility, d.confidence) == (
+        "MISSING_ERRORFILE",
+        "ENVIRONMENT_LIMITATION",
+        "HIGH",
+    )
+    assert d.subject == "/etc/haproxy/errors/400.http"
+    assert d.location and d.location["line"] == 10 and d.location["directive"] == "errorfile"
+    assert d.expected_in_official_image["status"] == "yes"
+    assert "path-portability" in d.explanation
+
+
+def test_missing_errorfile_on_a_custom_image_is_a_packaging_divergence_when_the_official_image_has_it() -> (
+    None
+):
+    path = "/usr/local/etc/haproxy/errors/400.http"
+    text = log("haproxy-errorfile-debian.check.log").replace("/etc/haproxy/errors/400.http", path)
+    probe = FakeProbe(present={("haproxy:3.2", path)}, available={"haproxy:3.2"})
+    d = diagnose_failure(
+        hp(
+            "haproxy-errorfile-debian.check.log",
+            config("haproxy", "haproxy-errorfile-standard.cfg"),
+            image_ref="registry.example/combined:1",
+            official_by_name=False,
+            probe=probe,
+            log_text=text,
+            legacy_category="missing_errorfile",
+        )  # fmt: skip
+    )
+    assert (d.category, d.responsibility, d.confidence) == (
+        "MISSING_ERRORFILE",
+        "IMAGE_PACKAGING_DIVERGENCE",
+        "HIGH",
+    )
+    assert (
+        d.expected_in_official_image["status"] == "no" and "ships" in d.expected_in_official_image["detail"]
+    )
+    assert any(
+        e.get("image") == "haproxy:3.2" and "exists" in e["claim"] for e in d.evidence
+    )  # live comparison
+
+
+def test_divergence_resting_on_a_recorded_measurement_is_only_medium() -> None:
+    path = "/usr/local/etc/haproxy/errors/400.http"
+    text = log("haproxy-errorfile-debian.check.log").replace("/etc/haproxy/errors/400.http", path)
+    d = diagnose_failure(
+        hp(
+            "haproxy-errorfile-debian.check.log",
+            config("haproxy", "haproxy-errorfile-standard.cfg"),
+            image_ref="registry.example/combined:1",
+            official_by_name=False,
+            log_text=text,
+            legacy_category="missing_errorfile",
+        )  # fmt: skip
+    )
+    assert d.responsibility == "IMAGE_PACKAGING_DIVERGENCE" and d.confidence == "MEDIUM"
+    assert "recorded measurement" in d.confidence_reason
+    assert any(e["kind"] == "recorded_measurement" for e in d.evidence)
+
+
+def test_haproxy_missing_run_haproxy_is_an_environment_limitation() -> None:
+    d = diagnose_failure(
+        hp("haproxy-unix-socket.gateway.log", config("haproxy", "haproxy-unix-socket.cfg"), phase="start")
+    )
+    assert (d.category, d.responsibility, d.confidence) == (
+        "MISSING_RUNTIME_DIRECTORY",
+        "ENVIRONMENT_LIMITATION",
+        "HIGH",
+    )
+    assert d.subject == "/run/haproxy" and "tmpfs" in d.suggested_action
+    assert d.expected_in_official_image["status"] == "yes"
+    assert d.location and d.location["line"] == 3
+
+
+def test_haproxy_28_rejects_ssl_default_server_curves() -> None:
+    text = config("haproxy", "haproxy-hybrid-explicit.cfg").replace(
+        "global\n", "global\n    ssl-default-server-curves X25519:prime256v1\n", 1
+    )
+    d = diagnose_failure(
+        hp(
+            "haproxy-2.8-server-curves.check.log",
+            text,
+            image_ref="haproxy:2.8",
+            gateway_version="2.8.33-21143c5",
+        )
+    )
+    assert (d.category, d.responsibility, d.confidence) == ("UNKNOWN_DIRECTIVE", "CONFIG_ERROR", "HIGH")
+    assert d.subject == "ssl-default-server-curves" and d.location and d.location["line"] == 3
+    for fact in ("3.0.32", "3.2.28", "2.8.33", "ssl-default-bind-curves", "version-specific"):
+        assert fact in d.explanation, fact
+    assert "all curve" not in d.explanation.lower()  # never claims 2.8 lacks every curve directive
+    assert d.expected_in_official_image["status"] == "yes"
+
+
+# ---- knowledge layer ----------------------------------------------------------------------
+
+
+def test_recorded_official_image_facts() -> None:
+    k = KNOWLEDGE
+    for v in ("2.8.33", "3.0.32", "3.2.28"):
+        assert k.path_fact("haproxy", v, "/usr/local/etc/haproxy/errors/400.http") is True
+        assert k.path_fact("haproxy", v, "/etc/haproxy/errors/400.http") is False
+        assert k.path_fact("haproxy", v, "/run/haproxy") is False
+        assert k.keyword_facts("haproxy", "ssl-default-bind-curves")["accepted"].count(v) == 1
+    assert k.keyword_facts("haproxy", "ssl-default-server-curves") == {
+        "accepted": ["3.0.32", "3.2.28"], "rejected": ["2.8.33"],
+    }  # fmt: skip
+    assert k.path_fact("haproxy", "3.2.28", "/never/measured") is None
+    assert k.reference_for("haproxy", "3.2.28-4a1fa39").ref == "haproxy:3.2"
+    assert k.reference_for("haproxy", "9.9.9") is None
+
+
+# ---- confidence, fallback and other categories ---------------------------------------------
+
+
+def test_confidence_is_decided_by_verification_not_plausibility() -> None:
+    cfg = config("nginx", "nginx-missing-include.conf")
+    verified = diagnose_failure(ctx("nginx", "nginx-missing-include.check.log", cfg))
+    # no probe: the exact error is there but nothing in the image was checked, but the mount analysis still verifies
+    unprobed = diagnose_failure(ctx("nginx", "nginx-missing-include.check.log", cfg, probe=None))
+    assert verified.confidence == "HIGH" and unprobed.confidence in ("HIGH", "MEDIUM")
+    covered = diagnose_failure(ctx("nginx", "nginx-missing-include.check.log", cfg, probe=None,
+                                   mount_targets=["/etc/nginx/pqgh-extra"]))  # fmt: skip
+    assert covered.confidence == "MEDIUM" and covered.verified == []
+
+
+def test_probe_that_finds_the_file_makes_the_diagnosis_low_and_unknown() -> None:
+    cfg = config("nginx", "nginx-missing-include.conf")
+    probe = FakeProbe(present={("nginx:1.29", "/etc/nginx/pqgh-extra/missing.conf")})
+    d = diagnose_failure(ctx("nginx", "nginx-missing-include.check.log", cfg, probe=probe))
+    assert (d.responsibility, d.confidence) == ("UNKNOWN", "LOW") and "permission" in d.explanation
+
+
+def test_unrecognised_failure_is_unknown_startup_failure_and_low() -> None:
+    d = diagnose_failure(ctx("nginx", "nginx-missing-include.check.log", "events {}",
+                             legacy_category="unclassified", legacy_summary="something odd"))  # fmt: skip
+    assert (d.category, d.responsibility, d.confidence) == ("UNKNOWN_STARTUP_FAILURE", "UNKNOWN", "LOW")
+    assert d.error_lines and d.suggested_action
+
+
+def test_environment_and_template_and_precheck_failures() -> None:
+    env = diagnose_failure(ctx("nginx", "nginx-missing-include.check.log", "x", phase="environment",
+                               legacy_category="unclassified", legacy_summary="docker: Error"))  # fmt: skip
+    assert (env.category, env.responsibility) == ("TEST_ENVIRONMENT_ERROR", "TEST_ENVIRONMENT_ERROR")
+    tpl = diagnose_failure(ctx("nginx", "nginx-missing-include.check.log", "listen {{ port }};\n", phase="precheck",
+                               legacy_category="unrendered_template",
+                               legacy_summary="template placeholder '{{ port }}' found"))  # fmt: skip
+    assert tpl.category == "INVALID_TEMPLATE_OR_UNRENDERED_VARIABLE" and tpl.responsibility == "CONFIG_ERROR"
+    assert tpl.location and tpl.location["line"] == 1
+
+
+def test_port_bind_duplicate_in_the_config_is_a_config_error_otherwise_environment() -> None:
+    base = {"legacy_category": "bind_conflict", "legacy_summary": "Address already in use"}
+    dup = diagnose_failure(
+        ctx("nginx", "nginx-missing-include.check.log", "listen 8443 ssl;\nlisten 8443 ssl;\n", **base)
+    )
+    assert (
+        dup.category == "PORT_BIND_FAILURE"
+        and dup.responsibility == "CONFIG_ERROR"
+        and dup.confidence == "HIGH"
+    )
+    other = diagnose_failure(ctx("nginx", "nginx-missing-include.check.log", "listen 8443 ssl;\n", **base))
+    assert other.responsibility == "ENVIRONMENT_LIMITATION" and other.confidence == "MEDIUM"
+
+
+def test_missing_runtime_user_is_verified_by_a_probe() -> None:
+    probe = FakeProbe()
+    probe.users["www-data"] = False
+    text = 'nginx: [emerg] getpwnam("www-data") failed in /etc/nginx/nginx.conf:1\n'
+    c = ctx("nginx", "nginx-missing-include.check.log", "user www-data;\n", log_text=text, probe=probe,
+            legacy_category="missing_runtime_user", legacy_summary=text)  # fmt: skip
+    d = diagnose_failure(c)
+    assert (
+        d.subject == "www-data"
+        and d.confidence == "HIGH"
+        and "does not exist in the target image" in d.verified[0]
+    )
+
+
+@pytest.mark.parametrize("name", sorted(p.name for p in LOGS.glob("*.log")))
+def test_every_captured_failure_gets_a_classified_diagnosis_or_an_explicit_unknown(name: str) -> None:
+    gateway = "haproxy" if name.startswith("haproxy") else "nginx"
+    d = diagnose_failure(ctx(gateway, name, "# config\n"))
+    assert (
+        d.category in CATEGORIES
+        and d.responsibility in RESPONSIBILITIES
+        and d.confidence in CONFIDENCE_LEVELS
+    )
+    assert d.explanation and d.suggested_action and d.error_lines and d.confidence_reason
+    assert d.evidence and d.evidence[0]["kind"] == "gateway_output"
+    assert d.to_dict()["expected_in_official_image"]["status"] in ("yes", "no", "unknown", "not_applicable")

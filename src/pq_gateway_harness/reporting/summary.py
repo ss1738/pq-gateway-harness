@@ -126,6 +126,13 @@ def render_markdown(manifest: dict[str, Any]) -> str:
             f"{_group(r, 'classical-only')} | {hr['verdict'] if hr else '-'} |"
         )
     lines += _handshake_sections(manifest)
+    diags = _diagnoses(manifest)
+    if diags:
+        lines += ["", "## Startup failures", ""]
+        for label, d in diags:
+            lines += [f"### {label}: {d['category']} ({d['confidence']})", "", "```text"]
+            lines += _diagnosis_lines(label, d)[1:]
+            lines += ["```", ""]
     hr = s["hybrid_removal"]
     denominator = hr["detected"] + hr["not_detected"]
     lines += [
@@ -156,6 +163,45 @@ def write_summary(manifest: dict[str, Any], path: Path) -> None:
     path.write_text(render_markdown(manifest), encoding="utf-8")
 
 
+def _diagnoses(manifest: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    """(label, diagnosis) for every baseline and mutated run that failed to start."""
+    found: list[tuple[str, dict[str, Any]]] = []
+    for r in manifest["results"]:
+        diag = r["baseline"]["start"].get("diagnosis")
+        if diag:
+            found.append((r["config_id"], diag))
+        for m in r["mutations"]:
+            diag = (m.get("start") or {}).get("diagnosis")
+            if diag:
+                found.append((f"{r['config_id']} [{m['mutation']}]", diag))
+    return found
+
+
+def _diagnosis_lines(label: str, d: dict[str, Any]) -> list[str]:
+    loc = d.get("location") or {}
+    out = [
+        f"{label}  START_FAILED  {d['category']}  {d['confidence']}  (responsibility: {d['responsibility']})"
+    ]
+    if d.get("subject"):
+        out.append(f"  Subject:  {d['subject']}")
+    if d["error_lines"]:
+        out.append(f"  Error:    {d['error_lines'][0]['text']}")
+    if loc.get("line"):
+        out.append(f"  Config:   line {loc['line']} ({loc['source']}): {loc.get('text') or ''}")
+    off = d["expected_in_official_image"]
+    out.append(
+        f"  Official: {off['status']}: {off['detail']}" if off["detail"] else f"  Official: {off['status']}"
+    )
+    out.append(f"  Why:      {d['explanation']}")
+    out.append(f"  Action:   {d['suggested_action']}")
+    out.append(f"  Evidence: {d.get('path') or 'diagnostics/'} ({d['confidence_reason']})")
+    if d["confidence"] == "LOW":
+        out.append(
+            "  Note:     LOW confidence: the cause is not established; treat this as a lead, not a finding."
+        )
+    return out
+
+
 def render_terminal(manifest: dict[str, Any]) -> str:
     rows = [("CONFIG", "IMAGE", "START", "PQ / FALLBACK", "MUTATIONS")]
     for r in manifest["results"]:
@@ -177,4 +223,6 @@ def render_terminal(manifest: dict[str, Any]) -> str:
         f"baseline did not start: {hr.get('baseline_not_startable', 0)}",
         "These are test verdicts, not a security assessment.",
     ]
+    for label, d in _diagnoses(manifest):
+        out += ["", *_diagnosis_lines(label, d)]
     return "\n".join(out)

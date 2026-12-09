@@ -16,11 +16,14 @@ from pq_gateway_harness.clients.profiles import DEFAULT_PROFILES, get_profile, l
 from pq_gateway_harness.clients.spec import ProfileError
 from pq_gateway_harness.config.discovery import discover
 from pq_gateway_harness.config.model import ConfigEntry
+from pq_gateway_harness.diagnostics import FailureContext, diagnose_failure
+from pq_gateway_harness.diagnostics.probe import ImageProbe
 from pq_gateway_harness.docker.client_image import client_openssl_version
 from pq_gateway_harness.docker.images import ImageInfo, inspect_image
 from pq_gateway_harness.docker.runner import Docker
 from pq_gateway_harness.docker.session import ConfigRun, Harness, slug
 from pq_gateway_harness.gateways.registry import gateway_of_image, get_gateway
+from pq_gateway_harness.knowledge import is_official_ref, load_knowledge
 from pq_gateway_harness.mutations.catalog import get_mutations
 from pq_gateway_harness.reporting.summary import write_summary
 from pq_gateway_harness.results.schema import validate_manifest
@@ -164,7 +167,7 @@ def execute_run(opts: RunOptions) -> Path:
         suffix += 1
         run_dir = (opts.output_dir / f"{run_id}-{suffix}").resolve()
         run_id = run_dir.name
-    for sub in ("configs", "images", "mutations", "clients", "handshakes", "logs", "verdicts"):
+    for sub in ("configs", "images", "mutations", "clients", "handshakes", "diagnostics", "logs", "verdicts"):
         (run_dir / sub).mkdir(parents=True)
     log_path = run_dir / "logs" / "harness.jsonl"
     docker.log = RunLog(log_path, opts.verbose)
@@ -191,11 +194,24 @@ def execute_run(opts: RunOptions) -> Path:
     for ref, info in image_infos.items():
         capabilities[ref] = capability_probe(harness, info, run_dir)
 
+    diagnoser = Diagnoser(harness)
     results: list[dict[str, Any]] = []
     for entry in entries:
         shutil.copyfile(entry.path, run_dir / "configs" / f"{entry.id}{entry.path.suffix}")
         for ref in images_by_gateway[entry.gateway]:
-            results.append(_run_pair(harness, entry, ref, capabilities[ref], profiles, mutations, run_dir))
+            results.append(
+                _run_pair(
+                    harness,
+                    entry,
+                    ref,
+                    capabilities[ref],
+                    profiles,
+                    mutations,
+                    run_dir,
+                    diagnoser,
+                    image_infos[ref],
+                )
+            )
 
     finished = now_utc()
     manifest = build_manifest(
@@ -246,6 +262,62 @@ def _profile_dicts(run: ConfigRun, run_dir: Path) -> list[dict[str, Any]]:
     return out
 
 
+class Diagnoser:
+    """Builds and stores a diagnosis for every config run that did not start."""
+
+    def __init__(self, harness: Harness) -> None:
+        self.harness = harness
+        self.probe = ImageProbe(harness.docker)
+        self.knowledge = load_knowledge()
+
+    def diagnose(
+        self,
+        run: ConfigRun,
+        entry: ConfigEntry,
+        info: ImageInfo,
+        gateway: Any,
+        text: str,
+        config_path: str | None,
+        capability: dict[str, Any] | None,
+    ) -> dict[str, Any] | None:
+        start = run.start
+        if start.started or start.failure is None:
+            return None
+        run_dir = self.harness.run_dir
+        log_rel = start.check_log if start.phase == "check" else start.gateway_log
+        log_text = (run_dir / log_rel).read_text("utf-8", errors="replace") if log_rel else ""
+        digest = (info.repo_digests or [info.id or ""])[0] or None
+        ctx = FailureContext(
+            key=run.key,
+            gateway=gateway.name,
+            gateway_config_path=gateway.config_path,
+            image_ref=info.ref,
+            image_digest=digest,
+            gateway_version=info.gateway_version,
+            tls_library=dict(info.tls_library),
+            official_by_name=is_official_ref(gateway.name, info.ref),
+            config_id=entry.id,
+            config_sha256=entry.sha256,
+            config_text=text,
+            config_bundle_path=config_path,
+            phase=start.phase,
+            legacy_category=start.failure.category,
+            legacy_summary=start.failure.summary,
+            log_path=log_rel,
+            log_text=log_text,
+            capability=capability,
+            knowledge=self.knowledge,
+            probe=self.probe,
+            mount_targets=self.harness.supplied_paths(gateway, entry),
+            capability_log=(capability or {}).get("log"),
+        )
+        diagnostic = diagnose_failure(ctx).to_dict()
+        path = run_dir / "diagnostics" / f"{run.key}.json"
+        path.write_text(json.dumps(diagnostic, indent=2) + "\n", "utf-8")
+        diagnostic["path"] = str(path.relative_to(run_dir))
+        return diagnostic
+
+
 def _run_pair(
     harness: Harness,
     entry: ConfigEntry,
@@ -254,17 +326,24 @@ def _run_pair(
     profiles: list[Any],
     mutations: list[Any],
     run_dir: Path,
+    diagnoser: Diagnoser,
+    info: ImageInfo,
 ) -> dict[str, Any]:
     gateway = get_gateway(entry.gateway)
     key = f"{entry.id}.{_short_ref(ref)}"
     base = harness.run_config(f"{key}.baseline", gateway, ref, entry, entry.text, profiles)
-    verdicts, details = baseline_verdicts(base, capability)
+    base_diagnosis = diagnoser.diagnose(
+        base, entry, info, gateway, entry.text, f"configs/{entry.id}{entry.path.suffix}", capability
+    )
+    verdicts, details = baseline_verdicts(base, capability, base_diagnosis)
+    base_start = base.start.to_dict()
+    base_start["diagnosis"] = base_diagnosis
     record: dict[str, Any] = {
         "key": key,
         "config_id": entry.id,
         "image_ref": ref,
         "baseline": {
-            "start": base.start.to_dict(),
+            "start": base_start,
             "profiles": _profile_dicts(base, run_dir),
             "verdicts": verdicts,
             "verdict_details": details,
@@ -288,11 +367,16 @@ def _run_pair(
                     f"{key}.{mutation.id}", gateway, ref, entry, outcome.text, profiles
                 )
         verdict = mutation_verdict(mutation, base, mutated, outcome.applied, outcome.note)
+        mutated_start = mutated.start.to_dict() if mutated else None
+        if mutated and mutated_start is not None and outcome.text is not None:
+            mutated_start["diagnosis"] = diagnoser.diagnose(
+                mutated, entry, info, gateway, outcome.text, mutated_path, capability
+            )
         verdict.update(
             note=outcome.note,
             diff_path=diff_path,
             config_path=mutated_path,
-            start=mutated.start.to_dict() if mutated else None,
+            start=mutated_start,
             profiles=_profile_dicts(mutated, run_dir) if mutated else [],
         )
         record["mutations"].append(verdict)
@@ -340,7 +424,7 @@ def build_manifest(
         "hybrid_removal": hr,
     }
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "tool": {"name": "pq-gateway-harness", "version": __version__},
         "run": {
             "id": run_id,

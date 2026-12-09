@@ -1,0 +1,3 @@
+2026/12/09 17:04:40 [emerg] 1#1: SSL_CTX_set1_curves_list("X25519MLKEM_INVALID:X25519:prime256v1:secp384r1") failed
+nginx: [emerg] SSL_CTX_set1_curves_list("X25519MLKEM_INVALID:X25519:prime256v1:secp384r1") failed
+nginx: configuration file /etc/nginx/nginx.conf test failed

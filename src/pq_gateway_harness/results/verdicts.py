@@ -63,17 +63,35 @@ def fallback_verdict(outcomes: list[ProbeOutcome]) -> tuple[str, str]:
     return "CLASSICAL_FALLBACK_NOT_PRESERVED", f"classical-only handshake failed ({detail})"
 
 
-def baseline_verdicts(run: ConfigRun, capability: dict[str, Any] | None) -> tuple[list[str], dict[str, Any]]:
+def baseline_verdicts(
+    run: ConfigRun, capability: dict[str, Any] | None, diagnosis: dict[str, Any] | None = None
+) -> tuple[list[str], dict[str, Any]]:
     failed = start_verdict(run)
     if failed:
         verdicts = [failed]
         details: dict[str, Any] = {"failure": run.start.failure.to_dict() if run.start.failure else None}
-        category = run.start.failure.category if run.start.failure else None
-        if category == "tls_library_limitation" and capability and capability.get("capable") is False:
-            # The config asks for something this image's TLS library cannot do. That is a property
-            # of the image, not necessarily a mistake in the config.
-            verdicts.append("IMAGE_CAPABILITY_MISSING")
-            details["capability_evidence"] = capability.get("evidence")
+        capable = capability.get("capable") if capability else None
+        if diagnosis is not None:
+            details["diagnosis"] = {
+                "category": diagnosis["category"],
+                "responsibility": diagnosis["responsibility"],
+                "confidence": diagnosis["confidence"],
+            }
+            if diagnosis["confidence"] == "LOW":
+                # A low-confidence diagnosis may inform the reader but never adds a verdict.
+                details["uncertainty"] = (
+                    "the cause is not established (LOW confidence); no capability verdict was added"
+                )
+            elif diagnosis["category"] == "TLS_LIBRARY_CAPABILITY_LIMITATION" and capable is False:
+                # The config asks for something this image's TLS library cannot do: a property of the
+                # image, not a mistake in the config.
+                verdicts.append("IMAGE_CAPABILITY_MISSING")
+                details["capability_evidence"] = capability.get("evidence") if capability else None
+        else:
+            category = run.start.failure.category if run.start.failure else None
+            if category == "tls_library_limitation" and capable is False:
+                verdicts.append("IMAGE_CAPABILITY_MISSING")
+                details["capability_evidence"] = capability.get("evidence") if capability else None
         return verdicts, details
     outcomes = run.profiles
     verdicts = []

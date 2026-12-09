@@ -22,7 +22,7 @@ pq-gateway-harness = "pq_gateway_harness.cli.main:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-pq_gateway_harness = ["results/*.json", "clients/definitions/*.yaml"]
+pq_gateway_harness = ["results/*.json", "clients/definitions/*.yaml", "knowledge/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -44,3 +44,4 @@ check_untyped_defs = true
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E501", "B011"]
 "src/pq_gateway_harness/docker/classify.py" = ["E501"]
+"src/pq_gateway_harness/diagnostics/engine.py" = ["E501"]

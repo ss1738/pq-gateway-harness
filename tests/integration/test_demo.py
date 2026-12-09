@@ -138,3 +138,29 @@ def test_handshake_records_are_written_to_the_bundle(demo: dict[str, Any]) -> No
     assert record["observed"]["server_selected_group"] == "X25519MLKEM768"
     assert (run_dir / record["evidence"]["client_transcript"]).is_file()
     assert (run_dir / record["evidence"]["gateway_log"]).is_file()
+
+
+def test_real_failures_carry_evidence_backed_diagnoses(demo: dict[str, Any]) -> None:
+    """Diagnoses come from real nginx and HAProxy failures, with verified conditions and stored evidence."""
+    expected = {
+        "nginx-missing-include": ("MISSING_FILE", "CONFIG_ERROR", 8),
+        "nginx-unknown-directive": ("UNKNOWN_DIRECTIVE", "CONFIG_ERROR", 8),
+        "nginx-missing-certificate": ("MISSING_CERTIFICATE_OR_KEY", "CONFIG_ERROR", None),
+        "haproxy-unix-socket": ("MISSING_RUNTIME_DIRECTORY", "ENVIRONMENT_LIMITATION", 3),
+        "haproxy-errorfile-debian-path": ("MISSING_ERRORFILE", "ENVIRONMENT_LIMITATION", 10),
+    }
+    for cid, (category, responsibility, line) in expected.items():
+        diag = result(demo, cid)["baseline"]["start"]["diagnosis"]
+        assert (diag["category"], diag["responsibility"]) == (category, responsibility), cid
+        assert diag["confidence"] == "HIGH" and diag["verified"], cid
+        assert diag["error_lines"] and diag["explanation"] and diag["suggested_action"], cid
+        if line is not None:
+            assert diag["location"]["line"] == line, cid
+        assert diag["evidence"][0]["kind"] == "gateway_output", cid
+
+
+def test_diagnosis_files_are_in_the_bundle(demo: dict[str, Any]) -> None:
+    run_dir = Path(demo["_dir"])
+    diag = result(demo, "nginx-missing-include")["baseline"]["start"]["diagnosis"]
+    assert diag["path"].startswith("diagnostics/")
+    assert (run_dir / diag["path"]).is_file()

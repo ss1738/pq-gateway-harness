@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "knowledge_version": 1,
+  "tool": "tools/record_official_image_facts.py",
+  "measured_utc": "2026-12-09T17:01:14+00:00",
+  "images": [
+    {
+      "ref": "nginx:1.25",
+      "gateway": "nginx",
+      "gateway_version": "1.25.5",
+      "id": "sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+      "digest": "nginx@sha256:a484819eb60211f5299034ac80f6a681b06f89e65866ce91f356ed7c72af059c",
+      "arch": "arm64",
+      "paths": {
+        "/etc/nginx/nginx.conf": true,
+        "/etc/nginx/conf.d": true,
+        "/etc/nginx/mime.types": true,
+        "/etc/nginx/snippets": false,
+        "/etc/nginx/modules": true,
+        "/usr/share/nginx/html/index.html": true
+      }
+    },
+    {
+      "ref": "nginx:1.27",
+      "gateway": "nginx",
+      "gateway_version": "1.27.5",
+      "id": "sha256:6784fb0834aa7dbbe12e3d7471e69c290df3e6ba810dc38b34ae33d3c1c05f7d",
+      "digest": "nginx@sha256:6784fb0834aa7dbbe12e3d7471e69c290df3e6ba810dc38b34ae33d3c1c05f7d",
+      "arch": "arm64",
+      "paths": {
+        "/etc/nginx/nginx.conf": true,
+        "/etc/nginx/conf.d": true,
+        "/etc/nginx/mime.types": true,
+        "/etc/nginx/snippets": false,
+        "/etc/nginx/modules": true,
+        "/usr/share/nginx/html/index.html": true
+      }
+    },
+    {
+      "ref": "nginx:1.29",
+      "gateway": "nginx",
+      "gateway_version": "1.29.8",
+      "id": "sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+      "digest": "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+      "arch": "arm64",
+      "paths": {
+        "/etc/nginx/nginx.conf": true,
+        "/etc/nginx/conf.d": true,
+        "/etc/nginx/mime.types": true,
+        "/etc/nginx/snippets": false,
+        "/etc/nginx/modules": true,
+        "/usr/share/nginx/html/index.html": true
+      }
+    },
+    {
+      "ref": "haproxy:2.8",
+      "gateway": "haproxy",
+      "gateway_version": "2.8.33-21143c5",
+      "id": "sha256:542e754c8aa91667456f5389791e9511fb8874b01917ac0fd061b24ad4e7674d",
+      "digest": "haproxy@sha256:542e754c8aa91667456f5389791e9511fb8874b01917ac0fd061b24ad4e7674d",
+      "arch": "arm64",
+      "paths": {
+        "/usr/local/etc/haproxy/errors": true,
+        "/usr/local/etc/haproxy/errors/400.http": true,
+        "/etc/haproxy/errors": false,
+        "/etc/haproxy/errors/400.http": false,
+        "/run/haproxy": false,
+        "/var/run/haproxy": false
+      },
+      "keywords": {
+        "ssl-default-bind-curves": {
+          "accepted": true,
+          "evidence": null
+        },
+        "ssl-default-server-curves": {
+          "accepted": false,
+          "evidence": "[ALERT]    (8) : config : parsing [/tmp/t.cfg:2] : unknown keyword 'ssl-default-server-curves' in 'global' section; did you mean 'ssl-default-server-ciphers' maybe ?"
+        }
+      }
+    },
+    {
+      "ref": "haproxy:3.0",
+      "gateway": "haproxy",
+      "gateway_version": "3.0.32-58451b5",
+      "id": "sha256:ed8cd8bb21e0ee0a5196aa97c5c3077f57a9213a4fd2d3a1b196486e25a65c1c",
+      "digest": "haproxy@sha256:ed8cd8bb21e0ee0a5196aa97c5c3077f57a9213a4fd2d3a1b196486e25a65c1c",
+      "arch": "arm64",
+      "paths": {
+        "/usr/local/etc/haproxy/errors": true,
+        "/usr/local/etc/haproxy/errors/400.http": true,
+        "/etc/haproxy/errors": false,
+        "/etc/haproxy/errors/400.http": false,
+        "/run/haproxy": false,
+        "/var/run/haproxy": false
+      },
+      "keywords": {
+        "ssl-default-bind-curves": {
+          "accepted": true,
+          "evidence": null
+        },
+        "ssl-default-server-curves": {
+          "accepted": true,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "ref": "haproxy:3.2",
+      "gateway": "haproxy",
+      "gateway_version": "3.2.28-4a1fa39",
+      "id": "sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+      "digest": "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+      "arch": "arm64",
+      "paths": {
+        "/usr/local/etc/haproxy/errors": true,
+        "/usr/local/etc/haproxy/errors/400.http": true,
+        "/etc/haproxy/errors": false,
+        "/etc/haproxy/errors/400.http": false,
+        "/run/haproxy": false,
+        "/var/run/haproxy": false
+      },
+      "keywords": {
+        "ssl-default-bind-curves": {
+          "accepted": true,
+          "evidence": null
+        },
+        "ssl-default-server-curves": {
+          "accepted": true,
+          "evidence": null
+        }
+      }
+    }
+  ]
+}
