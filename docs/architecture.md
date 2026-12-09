@@ -37,16 +37,10 @@ which is OpenSSL 3.5 and so can offer `X25519MLKEM768`. Its version is recorded 
 
 ## Client profiles
 
-| Profile | `openssl s_client` arguments | Purpose |
-|---|---|---|
-| `pq-only` | `-tls1_3 -groups X25519MLKEM768` | Does the server accept hybrid at all? |
-| `browser-like` | `-groups *X25519MLKEM768:*X25519:P-256:P-384` | Hybrid first with a key share, then classical, like a current browser. |
-| `classical-only` | `-groups X25519:P-256:P-384` | Is classical fallback preserved? |
-| `tls12-only` | `-tls1_2` | TLS 1.2 clients. |
-| `legacy` | `-tls1_2 -groups P-256:P-384 -cipher ECDHE-RSA-AES128-GCM-SHA256` | A conservative old client. |
-
-The groups a profile actually sent (supported groups and key shares) are parsed from the trace and
-stored with each outcome, so you can check the client did what the profile says.
+Profiles are declarative YAML files (schema version 1), generated into `openssl s_client` commands, and
+verified against the ClientHello that was actually sent. They are deterministic generated profiles, not
+recordings of real clients. See [client-profiles.md](client-profiles.md) for the five built-in profiles,
+the format, how to add one, and the per-handshake evidence.
 
 ## PQ capability probe
 

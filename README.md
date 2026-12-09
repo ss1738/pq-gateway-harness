@@ -38,8 +38,8 @@ make setup        # venv, install, build the local TLS client image (needs netwo
 make demo         # pulls two digest-pinned images if missing, then runs offline; exits 1 if a check fails
 ```
 
-`make demo` tests one nginx and one HAProxy config with three client profiles, applies the
-`hybrid-removal` mutation, and checks 14 expectations. Real output (images pinned in
+`make demo` tests one nginx and one HAProxy config with four client profiles, applies the
+`hybrid-removal` mutation, and checks 18 expectations. Real output (images pinned in
 [`images.lock.json`](images.lock.json)):
 
 ```text
@@ -52,19 +52,21 @@ nginx-hybrid   [nginx 1.29.8, OpenSSL 3.5.5]
   config sha256 d4b706046b3bc27d...   image nginx@sha256:1881968aff6f7cdcc...
   client profile  baseline                      after hybrid-removal
   browser-like    X25519MLKEM768 (TLSv1.3)      X25519 (TLSv1.3)
-  classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
   pq-only         X25519MLKEM768 (TLSv1.3)      FAILED (alert 40)
+  classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
+  tls12-only      X25519 (TLSv1.2)              X25519 (TLSv1.2)
   mutation verdict: MUTATION_DETECTED
-  mutation diff:    results/20261209T164206Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
+  mutation diff:    results/20261209T164915Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
 
 haproxy-hybrid   [haproxy 3.2.28-4a1fa39, OpenSSL 3.5.9]
   config sha256 d1158098f1fe5799...   image haproxy@sha256:1333a4043a1ede2...
   client profile  baseline                      after hybrid-removal
   browser-like    X25519MLKEM768 (TLSv1.3)      X25519 (TLSv1.3)
-  classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
   pq-only         X25519MLKEM768 (TLSv1.3)      FAILED (alert 40)
+  classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
+  tls12-only      X25519 (TLSv1.2)              X25519 (TLSv1.2)
   mutation verdict: MUTATION_DETECTED
-  mutation diff:    results/20261209T164206Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
+  mutation diff:    results/20261209T164915Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
 
 Required checks:
   [PASS] nginx-hybrid: browser-like negotiates hybrid
@@ -73,6 +75,8 @@ Required checks:
   [PASS] nginx-hybrid: mutation applied and was detected
   [PASS] nginx-hybrid: browser-like falls back to classical after mutation
   [PASS] nginx-hybrid: pq-only no longer connects after mutation
+  [PASS] nginx-hybrid: tls12-only handshake is recorded as a TLS 1.2 result
+  [PASS] nginx-hybrid: every client offer was verified in the ClientHello
   [PASS] nginx-hybrid: classical-only unaffected by mutation
   [PASS] haproxy-hybrid: browser-like negotiates hybrid
   [PASS] haproxy-hybrid: pq-only negotiates hybrid
@@ -80,21 +84,25 @@ Required checks:
   [PASS] haproxy-hybrid: mutation applied and was detected
   [PASS] haproxy-hybrid: browser-like falls back to classical after mutation
   [PASS] haproxy-hybrid: pq-only no longer connects after mutation
+  [PASS] haproxy-hybrid: tls12-only handshake is recorded as a TLS 1.2 result
+  [PASS] haproxy-hybrid: every client offer was verified in the ClientHello
   [PASS] haproxy-hybrid: classical-only unaffected by mutation
 
-RESULT: all 14 checks passed
+RESULT: all 18 checks passed
 
 What this shows: with the config as written, a browser-like client got a hybrid post-quantum
 group; after the hybrid-removal edit it did not, and the harness noticed. A classical-only
-client connected either way, so removing the hybrid group did not break old clients.
+client connected either way, so removing the hybrid group did not break old clients. The
+TLS 1.2-only client completed TLS 1.2 with a classical group: hybrid groups do not exist there.
+Each profile's offer was checked against the ClientHello that was actually sent.
 What this does not show: that either config is secure, that real browsers, CDNs or upstream
 hops behave the same, or anything about certificates or authentication.
 
-Evidence bundle (raw transcripts, configs, diffs, manifest): results/20261209T164206Z
-Read: results/20261209T164206Z/summary.md
+Evidence bundle (raw transcripts, configs, diffs, manifest): results/20261209T164915Z
+Read: results/20261209T164915Z/summary.md
 ```
 
-For a broader run over all 12 synthetic configs, including deliberately broken ones, use `make run-demo`.
+For a broader run over all 13 synthetic configs, including deliberately broken ones, use `make run-demo`.
 
 Your own configs:
 
@@ -154,10 +162,12 @@ as `INFO` so you can see why results moved. Re-run against pinned image digests 
 
 - Gateways: nginx and HAProxy, from official images by default (`--image nginx:1.29`). Use
   `--image nginx=registry.example/my-nginx:tag` for your own image, or `nginx@sha256:...` to pin.
-- Client profiles are deterministic, generated from a declared offer, and complete a real TLS
-  handshake with `openssl s_client` (OpenSSL 3.5): `pq-only`, `browser-like`, `classical-only`,
-  `tls12-only`, `legacy`. They are not recordings of real clients' ClientHello bytes; replaying
-  recorded ClientHellos is on the [roadmap](docs/roadmap.md). See [docs/architecture.md](docs/architecture.md).
+- Client profiles are declarative YAML files, deterministic, and generated from a declared offer:
+  `browser-like`, `pq-only`, `classical-only`, `tls12-only`, `legacy`. Each completes a real TLS
+  handshake with `openssl s_client` (OpenSSL 3.5), and the harness checks the ClientHello that was
+  actually sent against the declaration. They are not recordings of real clients' ClientHello bytes;
+  replaying recorded ClientHellos is on the [roadmap](docs/roadmap.md). Add your own without code
+  changes: see [docs/client-profiles.md](docs/client-profiles.md).
 
 ## Offline-first and privacy
 

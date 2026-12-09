@@ -5,10 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 ## [0.1.0] - unreleased
 
 ### Changed
+- Images are resolved with `docker inspect --type image`; `docker image inspect` failed on short names on Docker Desktop 4.45.
 - Verdict `NO_PQ_CAPABILITY_IN_IMAGE` renamed `IMAGE_CAPABILITY_MISSING`.
 - Public wording: clients are "deterministic TLS client profiles and real TLS handshakes"; recorded-ClientHello replay is not implemented and is a roadmap item.
 
 ### Added
+- Declarative, versioned client profiles (YAML, schema version 1) with strict validation; `profiles` command and `--profiles-dir`; five built-in profiles. `browser-like` and `classical-only` are now TLS 1.3 only and `tls12-only` offers `X25519`, `P-256`, as specified.
+- Per-handshake evidence: the exact offer, the ClientHello actually sent (`offer_verified`), the server-selected group, an explanation and `supports`; written to `handshakes/` and the manifest.
+- `nginx-tls13-only` synthetic config, which refuses a `tls12-only` client (alert 70); demo now covers four profiles with 18 checks.
 - Verdict `CLASSICAL_FALLBACK_NOT_TESTED`; classical fallback is now judged on the `classical-only` profile alone.
 - Mutation aliases `pq-group-reorder`, `fallback-removal`, `tls13-removal`.
 - nginx and HAProxy support, with images selectable by tag or digest.
@@ -21,4 +25,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 - Commands `init`, `validate`, `run`, `report`, `diff`, `redact`, `diagnose`.
 - `make demo` / `pq-gateway-harness demo`: digest-pinned (`images.lock.json`) two-config demo with 14 hard checks; exits 1 on failure and says so plainly when an image cannot do hybrid.
 - `run --baseline <run>`: compare against an earlier run and exit 1 on regressions (exit 2 for an unusable baseline).
-- Twelve synthetic CC0 configs; unit tests and Docker integration tests; CI.
+- Thirteen synthetic CC0 configs; unit tests and Docker integration tests; CI.

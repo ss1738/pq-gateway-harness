@@ -12,6 +12,7 @@ results/<run-id>/
   images/            one JSON per image: digest, versions, TLS library, PQ capability
   mutations/         mutated copies and their unified diffs
   clients/           raw `openssl s_client -trace` output for every probe
+  handshakes/        one JSON per handshake: exact offer, observation, explanation, evidence paths
   logs/              gateway syntax-check output, gateway logs, harness.jsonl (event log)
   verdicts/          one JSON per config and image
 ```
@@ -35,7 +36,11 @@ results/<run-id>/
 ```text
 baseline.start       started, phase (null | precheck | check | start | environment), port,
                      failure {category, summary, hint}, check_log, gateway_log, duration_s
-baseline.profiles[]  profile, handshake_ok, tls_version, cipher, negotiated_group,
+baseline.profiles[]  (per handshake; also in handshakes/*.json)
+                     client_profile {profile_id, profile_version, source, tls_versions, groups,
+                     key_shares, argv}, offer_verified, offer_problems, explanation, supports,
+                     handshake_record, client_offered_versions, offers_pq, profile, handshake_ok,
+                     tls_version, cipher, negotiated_group,
                      server_hello_group, hybrid_used, classical_fallback, alert, error, alpn,
                      client_offered_groups, client_key_shares, certificate_chain, client_log,
                      command, exit_code
@@ -50,19 +55,54 @@ become `secp256r1`).
 
 ## Verdicts
 
-`CONFIG_VALIDATION_ERROR`, `CONFIG_START_FAILED`, `TEST_ENVIRONMENT_ERROR`,
-`PQ_HYBRID_NEGOTIATED`, `PQ_HYBRID_NOT_NEGOTIATED`, `IMAGE_CAPABILITY_MISSING`,
-`CLASSICAL_FALLBACK_PRESERVED`, `CLASSICAL_FALLBACK_NOT_PRESERVED`, `CLASSICAL_FALLBACK_NOT_TESTED`, `MUTATION_DETECTED`,
-`MUTATION_NOT_DETECTED`, `MUTATION_INVALID`, `BASELINE_NOT_STARTABLE`.
+Run-level verdicts are decided in `results/verdicts.py` from observed handshakes. Each baseline result
+lists one or more; `verdict_details` records why.
 
-`CLASSICAL_FALLBACK_NOT_PRESERVED` reports a fallback that was observed to fail (the `classical-only`
-client connected and its handshake was refused or reset). `CLASSICAL_FALLBACK_NOT_TESTED` is for two
-defined cases only: the client matrix has no `classical-only` profile, or that client never reached
-the gateway so no TLS exchange occurred. It is never used merely because a classical handshake was
-not observed: a refusal is an observation. Fallback is judged on `classical-only` alone.
+### Start and environment
 
-`IMAGE_CAPABILITY_MISSING` was named `NO_PQ_CAPABILITY_IN_IMAGE` before 0.2; manifests written
-before then use the old name.
+| Verdict | Means | Does not mean |
+|---|---|---|
+| `CONFIG_VALIDATION_ERROR` | A pre-check (unrendered template, no unambiguous TLS port) or the gateway's own syntax check (`nginx -t`, `haproxy -c`) rejected the config. `start.failure` has the root-cause category and the exact line. | The config is wrong in production: it may need files or modules the test did not have. |
+| `CONFIG_START_FAILED` | The syntax check passed but the gateway exited or never listened. | |
+| `TEST_ENVIRONMENT_ERROR` | The harness or Docker failed before a verdict was possible. | Anything about the config. |
+| `IMAGE_CAPABILITY_MISSING` | The capability probe showed this image's gateway and TLS library cannot negotiate `X25519MLKEM768`, and either the config was rejected for that reason, or no hybrid was negotiated. Named `NO_PQ_CAPABILITY_IN_IMAGE` before 0.2. | The config is at fault. A correct config on this image still cannot do hybrid. |
+
+### Post-quantum
+
+| Verdict | Means |
+|---|---|
+| `PQ_HYBRID_NEGOTIATED` | At least one client **completed a handshake whose negotiated group is a hybrid group** (observed, not inferred from config). `verdict_details.hybrid_profiles` names the clients. |
+| `PQ_HYBRID_NOT_NEGOTIATED` | The config started, the image is not known to be incapable, at least one profile offered a hybrid group, and none ended with one. A config that merely contains a PQ group never earns `PQ_HYBRID_NEGOTIATED`. |
+
+If no profile that offers a hybrid group ran, no PQ verdict is issued.
+
+### Classical fallback
+
+Judged on the `classical-only` profile alone.
+
+| Verdict | Means |
+|---|---|
+| `CLASSICAL_FALLBACK_PRESERVED` | `classical-only` completed a handshake. |
+| `CLASSICAL_FALLBACK_NOT_PRESERVED` | `classical-only` reached the gateway and its handshake failed (alert, or closed without completing). An observed failure. |
+| `CLASSICAL_FALLBACK_NOT_TESTED` | There was no `classical-only` profile in the client matrix, or that client never reached the gateway so no TLS exchange occurred. Never used merely because a classical handshake was not seen. `verdict_details.classical_fallback_reason` says which. |
+
+### Mutations
+
+| Verdict | Means |
+|---|---|
+| `MUTATION_DETECTED` | The change produced the defined observable effect (`detected_via`: `client_behaviour`, or `config_start_failed` for the controls that are meant to break the config). |
+| `MUTATION_NOT_DETECTED` | No observable difference. **Never read this as "the config is secure"**: it can be a real blind spot, or the gateway ignores the change (nginx follows client group order). |
+| `MUTATION_INVALID` | The mutation did not apply, or the baseline had nothing for it to change (for `hybrid-removal`: no hybrid negotiated in the baseline), or a non-breaking mutation produced an unstartable config. Counted separately, never as a missed detection. |
+| `BASELINE_NOT_STARTABLE` | The baseline did not start, so there is nothing to compare against. |
+
+### Not a verdict: per-handshake `supports`
+
+Each handshake record carries `supports`, the verdicts that single handshake is evidence for. It is
+evidence for the run-level verdict, not the verdict itself. See [client-profiles.md](client-profiles.md).
+
+`CLASSICAL_FALLBACK_NOT_PRESERVED` and `CLASSICAL_FALLBACK_NOT_TESTED` extend the original vocabulary:
+losing fallback and not testing it are reported as separate facts. Manifests written before 0.2 use
+`NO_PQ_CAPABILITY_IN_IMAGE` for what is now `IMAGE_CAPABILITY_MISSING`.
 
 ## Failure categories
 
