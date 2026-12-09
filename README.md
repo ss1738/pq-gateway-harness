@@ -32,7 +32,7 @@ library for every run, and measures per image whether hybrid is possible at all.
 Needs Docker and Python 3.11+.
 
 ```bash
-git clone <this repo> && cd pq-gateway-harness
+git clone https://github.com/ss1738/pq-gateway-harness && cd pq-gateway-harness
 docker pull nginx:1.29 && docker pull haproxy:3.2     # the harness never pulls implicitly
 make setup        # venv, install, build the local TLS client image (needs network once)
 make run-demo     # about 15 seconds, fully offline
