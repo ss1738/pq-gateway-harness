@@ -179,25 +179,29 @@ def _diagnoses(manifest: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
 
 def _diagnosis_lines(label: str, d: dict[str, Any]) -> list[str]:
     loc = d.get("location") or {}
-    out = [
-        f"{label}  START_FAILED  {d['category']}  {d['confidence']}  (responsibility: {d['responsibility']})"
-    ]
-    if d.get("subject"):
-        out.append(f"  Subject:  {d['subject']}")
-    if d["error_lines"]:
-        out.append(f"  Error:    {d['error_lines'][0]['text']}")
+    category = "unclassified" if d["category"] == "UNKNOWN_STARTUP_FAILURE" else d["pattern_category"]
+    out = [f"{label}  START_FAILED  {category}  owner={d['owner']}  {d['confidence']}"]
     if loc.get("line"):
-        out.append(f"  Config:   line {loc['line']} ({loc['source']}): {loc.get('text') or ''}")
+        directive = loc.get("directive") or d.get("subject") or ""
+        out.append(f"  {Path(loc['file']).name}:{loc['line']}  {directive}")
+    elif d.get("subject"):
+        out.append(f"  {d['subject']}")
+    if d["error_lines"]:
+        out.append(f"  Error: {d['error_lines'][0]['text']}")
+    for line in d.get("measured", []):
+        out.append(f"  Measured: {line}")
+    if not d.get("verified"):
+        out.append("  Verified: nothing independently verified (not verified)")
     off = d["expected_in_official_image"]
-    out.append(
-        f"  Official: {off['status']}: {off['detail']}" if off["detail"] else f"  Official: {off['status']}"
-    )
-    out.append(f"  Why:      {d['explanation']}")
-    out.append(f"  Action:   {d['suggested_action']}")
-    out.append(f"  Evidence: {d.get('path') or 'diagnostics/'} ({d['confidence_reason']})")
+    if off["detail"]:
+        out.append(f"  Official image: {off['status']}: {off['detail']}")
+    prefix = "Likely: " if d["confidence"] == "LOW" else ""
+    out.append(f"  Why: {prefix}{d['explanation']}")
+    out.append(f"  Next: {d['suggested_action']}")
+    out.append(f"  Evidence: {d.get('stderr_path') or '-'}  ({d.get('path') or 'diagnostics/'})")
     if d["confidence"] == "LOW":
         out.append(
-            "  Note:     LOW confidence: the cause is not established; treat this as a lead, not a finding."
+            "  Uncertain: LOW confidence; the cause is not established. Treat as a lead, not a finding."
         )
     return out
 

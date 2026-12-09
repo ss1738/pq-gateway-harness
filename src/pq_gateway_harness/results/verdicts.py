@@ -74,7 +74,7 @@ def baseline_verdicts(
         if diagnosis is not None:
             details["diagnosis"] = {
                 "category": diagnosis["category"],
-                "responsibility": diagnosis["responsibility"],
+                "owner": diagnosis["owner"],
                 "confidence": diagnosis["confidence"],
             }
             if diagnosis["confidence"] == "LOW":

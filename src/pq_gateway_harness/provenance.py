@@ -97,6 +97,34 @@ def docker_environment(docker: Docker) -> dict[str, Any]:
     }
 
 
+_NULL_REASONS = {
+    "harness.git.commit": "the harness is not running from a git checkout",
+    "harness.git.dirty": "the harness is not running from a git checkout",
+    "harness.git.diff_sha256": "the working tree is clean, or the harness is not in a git checkout",
+    "docker.storage_driver": "`docker info` did not report a storage driver",
+    "docker.server_version": "`docker version` did not report a server version",
+}
+
+
+def null_reasons(doc: dict[str, Any]) -> dict[str, str]:
+    """A reason for every null in the record, so nothing is omitted silently."""
+    found: dict[str, str] = {}
+
+    def walk(node: Any, path: str) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                walk(value, f"{path}.{key}" if path else key)
+        elif isinstance(node, list):
+            for i, value in enumerate(node):
+                walk(value, f"{path}[{i}]")
+        elif node is None:
+            generic = re.sub(r"\[\d+\]", "", path)
+            found[path] = _NULL_REASONS.get(generic, "the tool that supplies this value did not report it")
+
+    walk(doc, "")
+    return found
+
+
 def build_environment(
     *,
     run_id: str,
@@ -122,7 +150,7 @@ def build_environment(
                 "can_negotiate_hybrid": capabilities.get(ref, {}).get("capable"),
             }
         )
-    return {
+    record = {
         "environment_schema_version": ENVIRONMENT_SCHEMA_VERSION,
         "result_schema_version": RESULT_SCHEMA_VERSION,
         "run_id": run_id,
@@ -142,3 +170,5 @@ def build_environment(
         "client_profiles": [{"id": p.id, "version": p.version, "source": p.source} for p in profiles],
         "mutation_registry": mutation_registry(mutations),
     }
+    record["null_reasons"] = null_reasons(record)
+    return record

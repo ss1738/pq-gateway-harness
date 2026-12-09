@@ -143,15 +143,15 @@ def test_handshake_records_are_written_to_the_bundle(demo: dict[str, Any]) -> No
 def test_real_failures_carry_evidence_backed_diagnoses(demo: dict[str, Any]) -> None:
     """Diagnoses come from real nginx and HAProxy failures, with verified conditions and stored evidence."""
     expected = {
-        "nginx-missing-include": ("MISSING_FILE", "CONFIG_ERROR", 8),
-        "nginx-unknown-directive": ("UNKNOWN_DIRECTIVE", "CONFIG_ERROR", 8),
-        "nginx-missing-certificate": ("MISSING_CERTIFICATE_OR_KEY", "CONFIG_ERROR", None),
-        "haproxy-unix-socket": ("MISSING_RUNTIME_DIRECTORY", "ENVIRONMENT_LIMITATION", 3),
-        "haproxy-errorfile-debian-path": ("MISSING_ERRORFILE", "ENVIRONMENT_LIMITATION", 10),
+        "nginx-missing-include": ("MISSING_FILE", "CONFIG", 8),
+        "nginx-unknown-directive": ("UNKNOWN_DIRECTIVE", "CONFIG", 8),
+        "nginx-missing-certificate": ("MISSING_CERTIFICATE_OR_KEY", "CONFIG", None),
+        "haproxy-unix-socket": ("MISSING_RUNTIME_DIRECTORY", "ENVIRONMENT", 3),
+        "haproxy-errorfile-debian-path": ("MISSING_ERRORFILE", "ENVIRONMENT", 10),
     }
     for cid, (category, responsibility, line) in expected.items():
         diag = result(demo, cid)["baseline"]["start"]["diagnosis"]
-        assert (diag["category"], diag["responsibility"]) == (category, responsibility), cid
+        assert (diag["category"], diag["owner"]) == (category, responsibility), cid
         assert diag["confidence"] == "HIGH" and diag["verified"], cid
         assert diag["error_lines"] and diag["explanation"] and diag["suggested_action"], cid
         if line is not None:

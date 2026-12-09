@@ -1,39 +1,55 @@
 # Startup-failure diagnostics
 
+## What this adds on top of the existing classifier
+
+`docker/classify.py` keeps its lower-case categories (`missing_errorfile`, `unknown_directive`, ...,
+and `unclassified` as the honest fallback); they are reported as `pattern_category`. On top of them:
+
+1. an **owner** (`CONFIG`, `PACKAGING_DIVERGENCE`, `ENVIRONMENT`, `TLS_LIBRARY`, `UNKNOWN`), decided by
+   comparing the tested image with the official image of the same gateway version;
+2. a **confidence** (`HIGH`, `MEDIUM`, `LOW`) that follows from what was verified;
+3. **location and evidence**: config file and line, directive, subject path, exact stderr lines, the
+   saved stderr path and the measurements used;
+4. a **suggested action** per category and owner;
+5. bundle **provenance** (`environment.json`).
+
+
 When a config does not start, the harness writes a **diagnosis**: what failed, whose problem it is,
 how sure the harness is, and the evidence. It is stored in three places: `diagnostics/<key>.json`,
 `start.diagnosis` in `manifest.json` (for the baseline and for each mutated run), and the
 "Startup failures" section of `summary.md` and the terminal output.
 
 ```text
-haproxy-b01  START_FAILED  MISSING_ERRORFILE  HIGH  (responsibility: ENVIRONMENT_LIMITATION)
-  Subject:  /etc/haproxy/errors/400.http
-  Error:    [ALERT] (1) : config : parsing [/usr/local/etc/haproxy/haproxy.cfg:10] : errorfile : error opening file ...
-  Config:   line 10 (gateway_error): errorfile 400 /etc/haproxy/errors/400.http
-  Official: yes: the official image lacks /etc/haproxy/errors/400.http too; ...
-  Why:      ... a distribution (Debian-style) location. The official image does not ship it ...
-  Action:   Use a path the official image provides, or mount the error files with 'mounts:'.
-  Evidence: diagnostics/<key>.json
+haproxy-07  START_FAILED  unknown_directive  owner=CONFIG  HIGH
+  haproxy.cfg:3  ssl-default-server-curves
+  Error: [ALERT]    (1) : config : parsing [/usr/local/etc/haproxy/haproxy.cfg:3] : unknown keyword 'ssl-default-server-curves' in 'global' section; did you mean 'ssl-default-server-ciphers' maybe ?
+  Measured: keyword ssl-default-server-curves: accepted on 3.0.32, 3.2.28; rejected on 2.8.33
+  Official image: yes: the official image of this version rejects it too
+  Why: haproxy 2.8.33-21143c5 does not recognise the directive 'ssl-default-server-curves'. It was measured as accepted on 3.0.32, 3.2.28. It was measured as rejected on 2.8.33. The related directive 'ssl-default-bind-cu
+  Next: Use an image from a version that accepts 'ssl-default-server-curves' (3.0.32, 3.2.28), or replace it with an alternative supported on this version after verifying its behaviour.
+  Evidence: logs/haproxy-07.haproxy_2.8.baseline.check.log  (diagnostics/haproxy-07.haproxy_2.8.baseline.json)
 ```
+
+(Real output: HAProxy 2.8.33 on a config using `ssl-default-server-curves`.)
 
 Every failed config gets a diagnosis. If nothing matches, it is `UNKNOWN_STARTUP_FAILURE` with `LOW`
 confidence and the gateway's last output; the harness never forces a category.
 
-## Two levels: category and responsibility
+## Two levels: category and owner
 
-`category` says **what** failed. `responsibility` says **whose** problem it is. The same category can
-have different responsibilities, so they are separate fields.
+`category` says **what** failed (`pattern_category` is the lower-case classifier name). `owner` says **whose** problem it is. The same category can
+have different owners, so they are separate fields.
 
-| Responsibility | Meaning | Example |
+| Owner | Meaning | Example |
 |---|---|---|
-| `CONFIG_ERROR` | The config is invalid, references a file the user did not provide, or uses a directive this version rejects. | `include /etc/nginx/pqgh-extra/missing.conf;` that nobody supplied. |
-| `IMAGE_PACKAGING_DIVERGENCE` | The image under test lacks something the **official image ships**. Never reported merely because a path is absent in the official image. | A custom HAProxy image without `/usr/local/etc/haproxy/errors/`. |
-| `ENVIRONMENT_LIMITATION` | The official image behaves the same way; the runtime lacks a resource or permission. | `/run/haproxy` does not exist; a UNIX socket cannot be bound. A Debian-style path (`/etc/haproxy/errors/...`) that the official image does not have either. |
-| `TLS_LIBRARY_CAPABILITY_LIMITATION` | The TLS library the image links cannot do what the config asks. | nginx 1.25 (OpenSSL 3.0) rejecting `X25519MLKEM768`. |
-| `TEST_ENVIRONMENT_ERROR` | The harness could not run the test (Docker, container creation). | Docker not running. |
+| `CONFIG` | The config is invalid, references a file the user did not provide, or uses a directive this version rejects. | `include /etc/nginx/pqgh-extra/missing.conf;` that nobody supplied. |
+| `PACKAGING_DIVERGENCE` | The image under test lacks something the **official image ships**. Never reported merely because a path is absent in the official image. | A custom HAProxy image without `/usr/local/etc/haproxy/errors/`. |
+| `ENVIRONMENT` | The official image behaves the same way; the runtime lacks a resource or permission. | `/run/haproxy` does not exist; a UNIX socket cannot be bound. A Debian-style path (`/etc/haproxy/errors/...`) that the official image does not have either. |
+| `TLS_LIBRARY` | The TLS library the image links cannot do what the config asks. | nginx 1.25 (OpenSSL 3.0) rejecting `X25519MLKEM768`. |
+| `ENVIRONMENT` | (category `TEST_ENVIRONMENT_ERROR`) The harness could not run the test. | Docker not running. |
 | `UNKNOWN` | Not established. | Unmatched output. |
 
-An unrecognised group name (a misspelling) is a `CONFIG_ERROR`, not a library limitation, even on an
+An unrecognised group name (a misspelling) is owned by `CONFIG`, not `TLS_LIBRARY`, even on an
 image that also lacks ML-KEM.
 
 ## Categories
@@ -44,8 +60,10 @@ image that also lacks ML-KEM.
 `INVALID_TEMPLATE_OR_UNRENDERED_VARIABLE`, `TLS_LIBRARY_CAPABILITY_LIMITATION`,
 `IMAGE_PACKAGING_DIVERGENCE`, `TEST_ENVIRONMENT_ERROR`, `UNKNOWN_STARTUP_FAILURE`.
 
-`IMAGE_PACKAGING_DIVERGENCE` appears as a `responsibility` on a file-type category (for example
-`MISSING_ERRORFILE` with responsibility `IMAGE_PACKAGING_DIVERGENCE`). `UNKNOWN_STARTUP_FAILURE` is
+`PACKAGING_DIVERGENCE` appears as an `owner` on a file-type category (for example
+`MISSING_ERRORFILE` with owner `PACKAGING_DIVERGENCE`), and **only** when the official image was
+measured to have the path and the tested image measured not to. If the official image cannot be
+checked, a missing path in a custom image is `owner=UNKNOWN`, `LOW`, and says so. `UNKNOWN_STARTUP_FAILURE` is
 always `LOW`.
 
 ## Confidence

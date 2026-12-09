@@ -92,3 +92,7 @@ are separate steps with separate verdicts. Examples in the bundle:
 What is **not** separated yet: client offers versus server policy when a real browser is involved,
 upstream and CDN behaviour, and group-ordering effects across client libraries (see
 [mutations.md](mutations.md)). Those need clients other than OpenSSL and more topology.
+
+The same facts are recorded with image digests in
+`src/pq_gateway_harness/knowledge/official_images.json` (re-measured 2026-12-09 with
+`tools/record_official_image_facts.py`) and are what [diagnostics](diagnostics.md) compares against.

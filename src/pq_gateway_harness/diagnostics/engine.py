@@ -254,6 +254,26 @@ def _missing_path(
                              "image does not ship it, so this is a path-portability limitation, not an image defect.")  # fmt: skip
             d.suggested_action = ("Use a path the official image provides (see docs/known-issues.md), or mount the "
                                   "error files with 'mounts:'.")  # fmt: skip
+    elif official.has is None and not ctx.official_by_name:
+        # Custom image and no official comparison available: divergence can be neither claimed nor ruled out.
+        d.responsibility = "UNKNOWN"
+        d.expected_in_official_image = {"status": "unknown", "detail": official.detail}
+        d.explanation = (
+            f"The {label} {target} is missing from {ctx.image_ref}. The official image could not be checked "
+            f"({official.detail}), so whether this is a packaging divergence, an environment limitation or a "
+            "config error is not established."
+        )
+        d.suggested_action = (
+            "Pull the official image of the same version (docker pull) and re-run so the paths can be "
+            f"compared, or confirm whether {target} should exist in your image."
+        )
+        _locate(ctx, d, d.error_lines, target if not runtime_dir else None)
+        d.verified = verified
+        d.confidence = "LOW"
+        d.confidence_reason = (
+            "the path is absent in the tested image but the official comparison was not possible"
+        )
+        return d
     else:
         d.responsibility = "CONFIG_ERROR"
         if official.has is False:

@@ -359,3 +359,39 @@ def test_every_captured_failure_gets_a_classified_diagnosis_or_an_explicit_unkno
     assert d.explanation and d.suggested_action and d.error_lines and d.confidence_reason
     assert d.evidence and d.evidence[0]["kind"] == "gateway_output"
     assert d.to_dict()["expected_in_official_image"]["status"] in ("yes", "no", "unknown", "not_applicable")
+
+
+def test_custom_image_with_no_official_comparison_is_low_and_unknown_never_divergence() -> None:
+    from pq_gateway_harness.knowledge import Knowledge
+
+    empty = Knowledge({"schema_version": 1, "knowledge_version": 1, "measured_utc": "", "images": []})
+    path = "/usr/local/etc/haproxy/errors/400.http"
+    text = log("haproxy-errorfile-debian.check.log").replace("/etc/haproxy/errors/400.http", path)
+    d = diagnose_failure(
+        hp(
+            "haproxy-errorfile-debian.check.log",
+            config("haproxy", "haproxy-errorfile-standard.cfg"),
+            image_ref="registry.example/combined:1",
+            official_by_name=False,
+            log_text=text,
+            legacy_category="missing_errorfile",
+            knowledge=empty,
+        )  # fmt: skip
+    )
+    out = d.to_dict()
+    assert (out["owner"], out["confidence"]) == ("UNKNOWN", "LOW")
+    assert "could not be checked" in out["explanation"] and out["owner"] != "PACKAGING_DIVERGENCE"
+
+
+def test_owner_vocabulary_and_measured_lines_in_the_serialised_diagnosis() -> None:
+    d = diagnose_failure(
+        hp("haproxy-unix-socket.gateway.log", config("haproxy", "haproxy-unix-socket.cfg"), phase="start")
+    )
+    out = d.to_dict()
+    assert out["owner"] == "ENVIRONMENT" and "responsibility" not in out
+    assert out["pattern_category"] == "unix_socket_runtime_dir" and out["stderr_path"].startswith("logs/")
+    assert any("/run/haproxy" in m for m in out["measured"])
+    hp28 = diagnose_failure(hp("haproxy-2.8-server-curves.check.log", "global\n    ssl-default-server-curves X25519\n",
+                               image_ref="haproxy:2.8", gateway_version="2.8.33-21143c5")).to_dict()  # fmt: skip
+    assert hp28["owner"] == "CONFIG"
+    assert any("ssl-default-server-curves" in m and "rejected on 2.8.33" in m for m in hp28["measured"])

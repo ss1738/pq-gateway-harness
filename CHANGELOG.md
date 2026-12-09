@@ -10,7 +10,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 - Public wording: clients are "deterministic TLS client profiles and real TLS handshakes"; recorded-ClientHello replay is not implemented and is a roadmap item.
 
 ### Added
-- Startup-failure diagnostics: category, responsibility, confidence, exact error lines, config location, verified conditions and official-image comparison, stored in `diagnostics/`, the manifest, `summary.md` and terminal output. A LOW-confidence diagnosis never adds a verdict.
+- Startup-failure diagnostics: category, owner (CONFIG, PACKAGING_DIVERGENCE, ENVIRONMENT, TLS_LIBRARY, UNKNOWN), confidence, exact error lines, config location, verified conditions and official-image comparison, stored in `diagnostics/`, the manifest, `summary.md` and terminal output. A LOW-confidence diagnosis never adds a verdict.
 - Versioned official-image knowledge (`knowledge/official_images.json`) and `tools/record_official_image_facts.py`.
 - `environment.json` and manifest `environment`: harness commit, dirty state and diff hash, host, Docker, image digests and build flags, profile versions, mutation registry hash. Manifest schema 1.1 (1.0 still validates).
 - README warning that `browser-like` is not a browser-compatibility certification.

@@ -29,7 +29,7 @@ discover -> static pre-checks -> gateway syntax check -> start (no network) -> w
 7. **Verdicts** (`results/verdicts.py`). Pure functions over the parsed outcomes.
 8. **Diagnose** (`diagnostics/`). For each run that did not start: classify, extract error lines and
    location, verify conditions in the image, compare with the official image
-   (`knowledge/official_images.json`), assign responsibility and confidence. A LOW diagnosis never
+   (`knowledge/official_images.json`), assign owner and confidence. A LOW diagnosis never
    adds a verdict. See [diagnostics.md](diagnostics.md).
 9. **Provenance** (`provenance.py`). `environment.json`: harness commit and dirty state, host,
    Docker, image digests, build flags, profile versions, mutation registry hash.

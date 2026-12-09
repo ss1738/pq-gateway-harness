@@ -47,3 +47,44 @@ def test_mutation_registry_hash_is_stable_and_lists_ids() -> None:
     a = mutation_registry(get_mutations(["hybrid-removal", "classical-first"]))
     assert a == mutation_registry(get_mutations(["classical-first", "hybrid-removal"]))
     assert a["ids"] == ["classical-first", "hybrid-removal"] and len(a["catalog_sha256"]) == 64
+
+
+def test_every_null_in_the_record_has_a_reason() -> None:
+    from pq_gateway_harness.provenance import null_reasons
+
+    doc = {"harness": {"git": {"commit": None, "dirty": None}}, "images": [{"digest": None}], "ok": 1}
+    reasons = null_reasons(doc)
+    assert set(reasons) == {"harness.git.commit", "harness.git.dirty", "images[0].digest"}
+    assert "git checkout" in reasons["harness.git.commit"] and reasons["images[0].digest"]
+
+
+def test_environment_record_is_schema_valid_and_written_to_the_bundle(tmp_path: Path) -> None:
+    import json
+
+    import jsonschema
+
+    from pq_gateway_harness.docker.images import ImageInfo
+    from pq_gateway_harness.provenance import build_environment, git_state
+
+    class FakeDocker:
+        def run(self, args: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+            return subprocess.CompletedProcess(args, 1, "", "")
+
+        def versions(self) -> dict[str, None]:
+            return {"client": None, "server": None}
+
+    info = ImageInfo(ref="nginx:1.29", gateway="nginx", present=True)
+    env = build_environment(
+        run_id="r", started_utc="2026-12-09T00:00:00+00:00", docker=FakeDocker(),  # type: ignore[arg-type]
+        image_infos={"nginx:1.29": info}, capabilities={"nginx:1.29": {"capable": None}},
+        client_image={"ref": "c"}, profiles=[], mutations=get_mutations(["hybrid-removal"]),
+    )  # fmt: skip
+    (tmp_path / "environment.json").write_text(json.dumps(env))
+    schema = json.loads(
+        (Path(__file__).parents[2] / "src/pq_gateway_harness/results/manifest.schema.json").read_text()
+    )
+    jsonschema.validate({"environment": json.loads((tmp_path / "environment.json").read_text())},
+                        {"type": "object", "properties": {"environment": schema["properties"]["environment"]}})  # fmt: skip
+    assert env["docker"]["server_version"] is None and "docker.server_version" in env["null_reasons"]
+    assert env["images"][0]["digest"] is None and "images[0].digest" in env["null_reasons"]
+    assert git_state()["available"] in (True, False)

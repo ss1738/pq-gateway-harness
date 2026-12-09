@@ -106,14 +106,14 @@ losing fallback and not testing it are reported as separate facts. Manifests wri
 
 ## Diagnosis and provenance (schema 1.1)
 
-`start.diagnosis` (null when the config started) has `category`, `responsibility`, `confidence`,
+`start.diagnosis` (null when the config started) has `category`, `pattern_category` (the classifier's lower-case name), `owner` (`CONFIG`, `PACKAGING_DIVERGENCE`, `ENVIRONMENT`, `TLS_LIBRARY`, `UNKNOWN`), `confidence`,
 `confidence_reason`, `subject`, `explanation`, `suggested_action`, `expected_in_official_image`
 (`status` yes, no, unknown or not_applicable), `error_lines` (with log line numbers), `location`
-(file, line, directive, text, `source`), `verified`, `evidence` and `path` to
+(file, line, directive, text, `source`), `verified`, `evidence`, `measured` (one human line per measurement used), `stderr_path` and `path` to
 `diagnostics/<key>.json`. Mutated runs that fail carry one too. Schema 1.0 manifests have no
 diagnosis and still validate. See [diagnostics.md](diagnostics.md).
 
-`environment` (also `environment.json`) records: harness version, git commit, `dirty` and
+`environment` (also `environment.json`) lists a reason for every null in `null_reasons`. It records: harness version, git commit, `dirty` and
 `diff_sha256` (null outside a git checkout, never guessed), UTC timestamp, host OS, release, kernel,
 arch, Python, Docker client and server version and storage driver, the client image, each gateway
 image's digest, version, TLS library and build flags, client profile ids and versions, the mutation

@@ -44,6 +44,34 @@ RESPONSIBILITIES = (
 
 CONFIDENCE_LEVELS = ("HIGH", "MEDIUM", "LOW")
 
+# The reported `owner` vocabulary. The internal `responsibility` names stay descriptive; this maps them.
+OWNERS = ("CONFIG", "PACKAGING_DIVERGENCE", "ENVIRONMENT", "TLS_LIBRARY", "UNKNOWN")
+OWNER_OF = {
+    "CONFIG_ERROR": "CONFIG",
+    "IMAGE_PACKAGING_DIVERGENCE": "PACKAGING_DIVERGENCE",
+    "ENVIRONMENT_LIMITATION": "ENVIRONMENT",
+    "TLS_LIBRARY_CAPABILITY_LIMITATION": "TLS_LIBRARY",
+    "TEST_ENVIRONMENT_ERROR": "ENVIRONMENT",
+    "UNKNOWN": "UNKNOWN",
+}
+
+
+def measured_lines(evidence: list[dict[str, Any]]) -> list[str]:
+    """One human line per measurement the diagnosis rests on (image probes, recorded facts, capability)."""
+    out: list[str] = []
+    for e in evidence:
+        kind = e["kind"]
+        if kind == "image_probe":
+            out.append(f"{e['claim']} (exit {e['exit_code']})")
+        elif kind == "recorded_measurement" and "keyword" in e:
+            acc, rej = ", ".join(e["accepted"]) or "none", ", ".join(e["rejected"]) or "none"
+            out.append(f"keyword {e['keyword']}: accepted on {acc}; rejected on {rej}")
+        elif kind == "recorded_measurement":
+            out.append(f"{e['fact']} in {e['image']} ({e['digest']}), recorded {e['measured_utc']}")
+        elif kind == "capability_probe":
+            out.append(f"capability probe: capable={e['capable']} ({e.get('evidence')})")
+    return out
+
 
 @dataclass
 class Diagnostic:
@@ -70,7 +98,12 @@ class Diagnostic:
     knowledge_version: int | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        doc = asdict(self)
+        doc["owner"] = OWNER_OF[doc.pop("responsibility")]
+        doc["pattern_category"] = doc.pop("legacy_category")
+        doc["stderr_path"] = next((e["path"] for e in self.evidence if e["kind"] == "gateway_output"), None)
+        doc["measured"] = measured_lines(self.evidence)
+        return doc
 
     @property
     def headline(self) -> str:
