@@ -25,11 +25,28 @@ gateway that settles for something weaker shows up as that group, not as a silen
 - `fips-hybrid-offer`: `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, `X25519MLKEM768`, `secp256r1`, `secp384r1`.
 - `cnsa-kex-offer`: `MLKEM1024`, `SecP384r1MLKEM1024`, `X25519MLKEM768`, `SecP256r1MLKEM768`, `secp384r1`.
 
+**`cnsa-kex`: pure or hybrid ML-KEM-1024.** Every result says which kind was seen:
+`negotiated MLKEM1024 (pure ML-KEM-1024)` or `negotiated SecP384r1MLKEM1024 (hybrid P-384 + ML-KEM-1024)`,
+and the terminal and `summary.md` count them per policy (`cnsa-kex saw: pure ML-KEM-1024 x2, ...`).
+
+What the sources say, and what this policy does with it:
+
+- CNSA 2.0 names ML-KEM-1024 for key establishment, and the hybrid form is not required: a gateway
+  that negotiates pure `MLKEM1024` is not missing anything. That is the maintainer's statement of the
+  NSA position; the NSA FAQ itself was not read first-hand, because its host answered "Access Denied" to
+  automated download.
+- The text that was read is the IETF Internet-Draft `draft-becker-cnsa2-tls-profile-06` (not a standard,
+  and not NSA's own text). It specifies pure ML-KEM-1024 (`0x0202`), says a CNSA TLS server must select it
+  when offered, and says a server must not accept any other algorithm for a CNSA connection. It does not
+  mention hybrid groups.
+- So `SecP384r1MLKEM1024` is accepted here as **a reading of the key-exchange parameters**: the
+  handshake did perform an ML-KEM-1024 key exchange, combined with P-384. A strict reading of that draft
+  would not accept it. If you hold that reading, copy the policy and keep only `MLKEM1024` in
+  `accept_groups`; the "kind seen" line lets you tell the two apart without re-running anything.
+
 **`cnsa-kex` and 768.** A result that negotiated only a 768-class group does not match, and the reason
-says so: `negotiated X25519MLKEM768, not one of MLKEM1024, SecP384r1MLKEM1024; this policy needs
-ML-KEM-1024, got ML-KEM-768`. `SecP384r1MLKEM1024` is accepted because it performs an ML-KEM-1024 key
-exchange (combined with P-384). That is a reading, not a finding of fact: if you want pure `MLKEM1024`
-only, copy the policy and remove it from `accept_groups`.
+says so: `negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024, SecP384r1MLKEM1024;
+this policy needs ML-KEM-1024, got ML-KEM-768`.
 
 ## Verdicts
 
@@ -55,7 +72,9 @@ Two separate flags:
 Measured on 2026-12-10: nginx 1.29 (OpenSSL 3.5.5) refuses to start with `X25519Kyber768Draft00` in
 `ssl_ecdh_curve`, so on that image the configured flag appears on a config that never serves it. The
 client image cannot offer these groups (`docs/known-issues.md` section 7), so the observed flag has no
-live test: it is covered by unit tests on a constructed handshake record.
+live test: that path is covered by unit tests on a constructed handshake record only. **The 0x6399 check
+is tested live only on the config-text path**: a real nginx 1.29 start with the group in `ssl_ecdh_curve`
+(refused by the gateway, flag still raised). No live handshake has produced a server selecting it.
 
 ## Using them
 

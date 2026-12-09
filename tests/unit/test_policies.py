@@ -319,3 +319,37 @@ def test_settings_accept_policy_keys(tmp_path: Path) -> None:
 def test_policy_dataclass_round_trips() -> None:
     p = Policy("a", 1, "d", ("browser-like",), ("X25519MLKEM768",))
     assert p.to_dict()["accept_groups"] == ["X25519MLKEM768"]
+
+
+# ---- which kind of key exchange was seen ---------------------------------------------------
+
+
+def test_the_kind_of_key_exchange_is_described_from_the_group_name() -> None:
+    from pq_gateway_harness.policies.evaluate import describe_key_exchange
+
+    assert describe_key_exchange("MLKEM1024") == "pure ML-KEM-1024"
+    assert describe_key_exchange("SecP384r1MLKEM1024") == "hybrid P-384 + ML-KEM-1024"
+    assert describe_key_exchange("SecP256r1MLKEM768") == "hybrid P-256 + ML-KEM-768"
+    assert describe_key_exchange("X25519MLKEM768") == "hybrid X25519 + ML-KEM-768"
+    assert describe_key_exchange("X25519") is None and describe_key_exchange(None) is None
+
+
+def test_cnsa_kex_results_say_whether_pure_or_hybrid_ml_kem_1024_was_seen() -> None:
+    pure = state("cnsa-kex", hs("cnsa-kex-offer", "MLKEM1024"))
+    hybrid = state("cnsa-kex", hs("cnsa-kex-offer", "SecP384r1MLKEM1024"))
+    assert pure["state"] == hybrid["state"] == "MATCHES"
+    assert pure["reason"] == "cnsa-kex-offer negotiated MLKEM1024 (pure ML-KEM-1024)"
+    assert hybrid["reason"] == "cnsa-kex-offer negotiated SecP384r1MLKEM1024 (hybrid P-384 + ML-KEM-1024)"
+    assert hybrid["observations"][0]["key_exchange"] == "hybrid P-384 + ML-KEM-1024"
+    no = state("cnsa-kex", hs("cnsa-kex-offer", "X25519MLKEM768"))
+    assert "(hybrid X25519 + ML-KEM-768)" in no["reason"]  # a 768 result names what it was
+
+
+def test_the_report_counts_kinds_per_policy_and_prints_them() -> None:
+    m = manifest_with_policies()
+    report = compute_policy_report(m)
+    validate_policies(report)
+    cnsa = next(p for p in report["policies"] if p["id"] == "cnsa-kex")
+    assert cnsa["kinds_seen"] == {"hybrid X25519 + ML-KEM-768": len(m["results"])}
+    assert "cnsa-kex saw: hybrid X25519 + ML-KEM-768" in render_terminal_policies(report)
+    assert "Key-exchange kinds seen" in "\n".join(render_markdown_policies(report))

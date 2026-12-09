@@ -34,8 +34,26 @@ def mlkem_parameter_set(group: str | None) -> int | None:
     return int(m.group(1)) if m else None
 
 
+_CLASSICAL_PART = {"x25519": "X25519", "secp256r1": "P-256", "secp384r1": "P-384"}
+_KEX = re.compile(r"^(x25519|secp256r1|secp384r1)?mlkem(\d+)$", re.I)
+
+
+def describe_key_exchange(group: str | None) -> str | None:
+    """ "pure ML-KEM-1024", "hybrid P-384 + ML-KEM-1024", ... or None for a classical or unknown group."""
+    m = _KEX.match((group or "").strip())
+    if not m:
+        return None
+    if m.group(1):
+        return f"hybrid {_CLASSICAL_PART[m.group(1).lower()]} + ML-KEM-{m.group(2)}"
+    return f"pure ML-KEM-{m.group(2)}"
+
+
 def is_obsolete_group(group: str | None) -> bool:
     return bool(group) and str(group).strip().lower() in OBSOLETE_GROUPS
+
+
+def _kind(observation: dict[str, Any]) -> str:
+    return f" ({observation['key_exchange']})" if observation.get("key_exchange") else ""
 
 
 def _observation(policy: Policy, profile: dict[str, Any]) -> dict[str, Any]:
@@ -43,6 +61,7 @@ def _observation(policy: Policy, profile: dict[str, Any]) -> dict[str, Any]:
     base = {
         "profile": profile["profile"],
         "negotiated_group": group,
+        "key_exchange": describe_key_exchange(group),
         "tls_version": profile.get("tls_version"),
         "offer_verified": profile.get("offer_verified"),
     }
@@ -58,7 +77,8 @@ def _observation(policy: Policy, profile: dict[str, Any]) -> dict[str, Any]:
         return {**base, "result": DOES_NOT_MATCH, "reason": f"the handshake failed ({how})"}
     accepted = {g.lower() for g in policy.accept_groups}
     if (group or "").lower() in accepted:
-        return {**base, "result": MATCHES, "reason": f"negotiated {group}"}
+        kind = f" ({base['key_exchange']})" if base["key_exchange"] else ""
+        return {**base, "result": MATCHES, "reason": f"negotiated {group}{kind}"}
     level = mlkem_parameter_set(group)
     wanted = {mlkem_parameter_set(g) for g in policy.accept_groups} - {None}
     if level is not None and wanted and level not in wanted:
@@ -71,7 +91,7 @@ def _observation(policy: Policy, profile: dict[str, Any]) -> dict[str, Any]:
     return {
         **base,
         "result": DOES_NOT_MATCH,
-        "reason": f"negotiated {group}, not one of {', '.join(policy.accept_groups)}{note}",
+        "reason": f"negotiated {group}{_kind(base)}, not one of {', '.join(policy.accept_groups)}{note}",
     }
 
 
@@ -109,7 +129,7 @@ def _combine(
     matched = [o for o in observations if o["result"] == MATCHES]
     if matched:
         o = matched[0]
-        return MATCHES, None, f"{o['profile']} negotiated {o['negotiated_group']}"
+        return MATCHES, None, f"{o['profile']} negotiated {o['negotiated_group']}{_kind(o)}"
     failed = [o for o in observations if o["result"] == DOES_NOT_MATCH]
     if failed:
         o = failed[0]

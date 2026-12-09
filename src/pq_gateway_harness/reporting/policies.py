@@ -8,7 +8,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from pq_gateway_harness.policies.evaluate import DISCLAIMER, MATCHES, NEGATIVE_STATEMENT, STATEMENT, STATES
+from pq_gateway_harness.policies.evaluate import (
+    DISCLAIMER,
+    MATCHES,
+    NEGATIVE_STATEMENT,
+    STATEMENT,
+    STATES,
+    describe_key_exchange,
+)
 
 LABEL = "observed key-exchange parameters per policy, not an assessment against any standard"
 SCHEMA_VERSION = 1
@@ -53,9 +60,16 @@ def compute_policy_report(manifest: dict[str, Any]) -> dict[str, Any]:
     for pid in ids:
         mine = [c for c in cells if c["policy"] == pid]
         counts = {s: sum(1 for c in mine if c["state"] == s) for s in STATES}
+        kinds: dict[str, int] = {}
+        for c in mine:  # read from the group name, so bundles written before `key_exchange` still report it
+            for o in c["observations"]:
+                described = describe_key_exchange(o.get("negotiated_group"))
+                if described:
+                    kinds[described] = kinds.get(described, 0) + 1
         policies.append(
             {
                 "id": pid,
+                "kinds_seen": dict(sorted(kinds.items())),
                 "version": definitions.get(pid, {}).get("version")
                 or (mine[0]["policy_version"] if mine else 0),
                 "description": definitions.get(pid, {}).get("description", ""),
@@ -100,6 +114,9 @@ def render_terminal_policies(report: dict[str, Any]) -> str:
             out.append(f"  {c['config_id']} on {c['image_ref']}: {c['statement']} ({c['reason']})")
     for f in report["obsolete_groups"]:
         out.append(f"  OBSOLETE GROUP {f['config_id']} on {f['image_ref']}: {_flag_text(f)}")
+    for p in report["policies"]:
+        if p["kinds_seen"]:
+            out.append(f"  {p['id']} saw: " + ", ".join(f"{k} x{n}" for k, n in p["kinds_seen"].items()))
     out.append(DISCLAIMER)
     return "\n".join(out)
 
@@ -122,6 +139,12 @@ def render_markdown_policies(report: dict[str, Any]) -> list[str]:
             f"| `{p['id']}` | {', '.join(p['profiles'])} | {', '.join(p['accept_groups'])} | "
             f"{p['matches']} | {p['does_not_match']} | {p['not_evaluated']} |"
         )
+    seen = [
+        f"- `{p['id']}` saw " + ", ".join(f"{k} x{n}" for k, n in p["kinds_seen"].items())
+        for p in report["policies"]
+        if p["kinds_seen"]
+    ]
+    lines += ["", "Key-exchange kinds seen:", "", *seen] if seen else []
     lines += ["", "| Config | Image | Policy | Observed handshake |", "|---|---|---|---|"]
     for c in report["cells"]:
         lines.append(

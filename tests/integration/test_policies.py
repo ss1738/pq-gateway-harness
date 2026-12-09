@@ -130,3 +130,25 @@ def test_policies_json_and_verify_agree_with_the_manifest(policy_run: dict[str, 
     assert "## Policy results" in text
     assert "observed handshake matches the key-exchange parameters of web-default" in text
     assert "compliant" not in text.lower() and "certified" not in text.lower()
+
+
+@pytest.mark.parametrize("gateway", ["nginx", "haproxy"])
+def test_cnsa_kex_reports_pure_and_hybrid_ml_kem_1024_as_different_kinds(
+    policy_run: dict[str, Any], gateway: str
+) -> None:
+    ext = "conf" if gateway == "nginx" else "cfg"
+    seen = {}
+    for key in ("secp384r1mlkem1024", "mlkem1024"):
+        r = by_name(policy_run)[f"{gateway}-only-{key}.{ext}"]
+        cnsa = next(e for e in r["policy"]["evaluations"] if e["policy"] == "cnsa-kex")
+        assert cnsa["state"] == "MATCHES"
+        seen[key] = cnsa["observations"][0]["key_exchange"]
+    assert seen == {"secp384r1mlkem1024": "hybrid P-384 + ML-KEM-1024", "mlkem1024": "pure ML-KEM-1024"}
+
+
+def test_the_policy_report_counts_the_kinds_seen(policy_run: dict[str, Any]) -> None:
+    cnsa = next(p for p in policy_run["_policies"]["policies"] if p["id"] == "cnsa-kex")
+    assert (
+        cnsa["kinds_seen"]["pure ML-KEM-1024"] == 2 and cnsa["kinds_seen"]["hybrid P-384 + ML-KEM-1024"] == 2
+    )
+    assert "hybrid X25519 + ML-KEM-768" in cnsa["kinds_seen"]  # the 768 results are named too
