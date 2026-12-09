@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 from typing import Any
 
 _LEVELS = re.compile(r"\[(emerg|alert|crit|error|ALERT|ERROR|WARNING)\]")
@@ -95,14 +96,31 @@ def rejected_directive(gateway: str, text: str) -> str | None:
     return m.group(1) if m else None
 
 
-def rejected_group(text: str, known: set[str]) -> str | None:
-    """The group the gateway rejected. Some TLS libraries name it ("group 'X' cannot be set"); others
-    print only the whole list, so fall back to the first entry that is not a known group name."""
-    named = re.search(r"group '([^']+)' cannot be set", text)
-    if named:
-        return named.group(1)
+@dataclass(frozen=True)
+class RejectedGroups:
+    """What a TLS-library rejection of a group list points at.
+
+    basis `named`: the library said which group(s) ("group 'X' cannot be set").
+    basis `unrecognised`: it did not, but these list entries are not known group names.
+    basis `list`: it did not, and every entry is a known name, so the message cannot say which entry
+    failed; `groups` is then every entry of the list the gateway printed.
+    """
+
+    groups: list[str]
+    basis: str  # "named" | "unrecognised" | "list"
+    whole_list: str | None = None
+
+
+def rejected_groups(text: str, known: set[str]) -> RejectedGroups | None:
     listed = re.search(r'SSL_CTX_set1_curves_list\("([^"]+)"', text)
-    if not listed:
+    whole = listed.group(1) if listed else None
+    named = list(dict.fromkeys(re.findall(r"group '([^']+)' cannot be set", text)))
+    if named:
+        return RejectedGroups(named, "named", whole)
+    if not whole:
         return None
-    unknown = [g for g in listed.group(1).split(":") if g.lower() not in known]
-    return unknown[0] if unknown else None
+    entries = [g for g in whole.split(":") if g]
+    unknown = [g for g in entries if g.lower() not in known]
+    if unknown:
+        return RejectedGroups(unknown, "unrecognised", whole)
+    return RejectedGroups(entries, "list", whole)

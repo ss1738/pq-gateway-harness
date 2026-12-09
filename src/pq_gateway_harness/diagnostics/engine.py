@@ -24,6 +24,7 @@ from pq_gateway_harness.diagnostics import extract
 from pq_gateway_harness.diagnostics.model import Diagnostic
 from pq_gateway_harness.diagnostics.probe import Probe
 from pq_gateway_harness.knowledge import Knowledge, digests_match
+from pq_gateway_harness.policies.spec import OBSOLETE_GROUPS
 
 _CLASSICAL_GROUPS = {
     "x25519", "x448", "secp256r1", "prime256v1", "p-256", "secp384r1", "p-384", "secp521r1", "p-521",
@@ -382,20 +383,33 @@ def _unknown_directive(ctx: FailureContext, d: Diagnostic) -> Diagnostic:
     return _finish(d, verified)
 
 
+def _quote(groups: list[str]) -> str:
+    return ", ".join(f"'{g}'" for g in groups)
+
+
 def _tls_limit(ctx: FailureContext, d: Diagnostic) -> Diagnostic:
-    group = extract.rejected_group(ctx.log_text, _CLASSICAL_GROUPS | _PQ_GROUPS)
-    d.subject = group
+    known = _CLASSICAL_GROUPS | _PQ_GROUPS
+    rejected = extract.rejected_groups(ctx.log_text, known)
+    groups = rejected.groups if rejected else []
+    d.subject = ", ".join(groups) or None
+    first = groups[0] if groups else None  # used to find the config line
     lib = ctx.tls_library
     libtxt = (
         f"{lib.get('name')} {lib.get('version')}" if lib.get("version") else "an unidentified TLS library"
     )
-    name = (group or "").lower()
     cap = ctx.capability or {}
     verified: list[str] = []
-    if name and name not in _PQ_GROUPS and name not in _CLASSICAL_GROUPS:
+    if rejected and rejected.basis == "list":
+        return _rejected_list(ctx, d, rejected, libtxt)
+    unrecognised = [g for g in groups if g.lower() not in known]
+    if unrecognised:
         d.category, d.responsibility = "CONFIG_ERROR", "CONFIG_ERROR"
-        d.explanation = (f"{ctx.gateway} rejected the group name '{group}', which is not a recognised key-exchange group "
-                         "(for example a misspelling).")  # fmt: skip
+        plural = len(unrecognised) > 1
+        d.explanation = (
+            f"{ctx.gateway} rejected the group name{'s' if plural else ''} {_quote(unrecognised)}, which "
+            f"{'are not recognised key-exchange groups' if plural else 'is not a recognised key-exchange group'} "
+            "(for example a misspelling)."
+        )
         d.suggested_action = (
             "Check the group name against the list your TLS library supports (openssl list -groups)."
         )
@@ -406,7 +420,7 @@ def _tls_limit(ctx: FailureContext, d: Diagnostic) -> Diagnostic:
         d.confidence_reason = (
             "the name is not in the harness's list of known groups; a very new group could be missing from it"
         )
-        _locate(ctx, d, d.error_lines, group)
+        _locate(ctx, d, d.error_lines, unrecognised[0])
         d.verified = verified
         d.confidence = "MEDIUM"
         return d
@@ -422,14 +436,14 @@ def _tls_limit(ctx: FailureContext, d: Diagnostic) -> Diagnostic:
         d.evidence.append({"kind": "capability_probe", "path": ctx.capability_log, "capable": False,
                            "evidence": cap.get("evidence")})  # fmt: skip
     d.explanation = (f"{ctx.gateway} {ctx.gateway_version} is linked to {libtxt}, which rejected the group "
-                     f"'{group}'. ML-KEM hybrid groups need OpenSSL 3.5 or newer. This is a property of the image's "
-                     "TLS library, not a mistake in the config.")  # fmt: skip
+                     f"{_quote(groups)}. ML-KEM hybrid groups need OpenSSL 3.5 or newer. This is a property of the "
+                     "image's TLS library, not a mistake in the config.")  # fmt: skip
     d.suggested_action = ("Use an image built with OpenSSL 3.5+ (for example nginx 1.29, haproxy 3.2), or remove the "
                           "hybrid group for this image.")  # fmt: skip
-    _locate(ctx, d, d.error_lines, group)
+    _locate(ctx, d, d.error_lines, first)
     if cap.get("capable") is True:
         d.responsibility, d.category = "UNKNOWN", "UNKNOWN_STARTUP_FAILURE"
-        d.explanation = (f"{ctx.gateway} rejected the group '{group}' although a capability probe on this image "
+        d.explanation = (f"{ctx.gateway} rejected the group {_quote(groups)} although a capability probe on this image "
                          "negotiated X25519MLKEM768. The cause is not established.")  # fmt: skip
         d.suggested_action = "Read the saved gateway output and compare the group list with the probe's."
         return _finish(d, verified, matched=False)
@@ -440,6 +454,41 @@ def _tls_limit(ctx: FailureContext, d: Diagnostic) -> Diagnostic:
         d.confidence = "MEDIUM"
         return d
     return _finish(d, verified)
+
+
+def _rejected_list(
+    ctx: FailureContext, d: Diagnostic, rejected: extract.RejectedGroups, libtxt: str
+) -> Diagnostic:
+    """The library rejected a list in which every name is a known group, and did not say which entry.
+
+    Obsolete draft hybrids are the usual cause on a current OpenSSL, but the message does not prove it,
+    so they are named as candidates, not as the finding.
+    """
+    whole = rejected.whole_list or ":".join(rejected.groups)
+    drafts = [g for g in rejected.groups if g.lower() in OBSOLETE_GROUPS]
+    d.responsibility, d.category = "UNKNOWN", "UNKNOWN_STARTUP_FAILURE"
+    d.subject = ", ".join(drafts or rejected.groups)
+    d.expected_in_official_image = {"status": "unknown", "detail": ""}
+    head = f"{ctx.gateway} ({libtxt}) rejected the group list '{whole}'; the error does not say which entry."
+    if drafts:
+        codes = ", ".join(f"{g} ({OBSOLETE_GROUPS[g.lower()]})" for g in drafts)
+        d.explanation = (
+            f"{head} The list contains {codes}, a pre-standard draft hybrid group that a current OpenSSL "
+            "does not offer. That is the likely cause, not an established one."
+        )
+        d.suggested_action = (
+            f"Remove {', '.join(drafts)} from the list (X25519MLKEM768 replaced it), then re-run."
+        )
+        d.confidence_reason = "the entry is inferred from the group's status; the gateway did not name it"
+    else:
+        d.explanation = f"{head} Every entry is a group name the harness knows."
+        d.suggested_action = (
+            "Test the entries one at a time, or compare them with `openssl list -tls-groups` in the image."
+        )
+        d.confidence_reason = "the gateway printed only the whole list"
+    d.evidence.append({"kind": "group_list", "value": whole})
+    _locate(ctx, d, d.error_lines, whole)
+    return _finish(d, [f"the failing list is '{whole}' (from the gateway's own message)"], matched=False)
 
 
 def _bind(ctx: FailureContext, d: Diagnostic) -> Diagnostic:

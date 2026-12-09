@@ -459,3 +459,84 @@ def test_a_moved_local_reference_tag_is_not_used_as_the_comparison_baseline() ->
     assert not any(e.get("image") == "haproxy:3.2" and e["kind"] == "image_probe" for e in out["evidence"])
     assert any("not used as the comparison baseline" in m for m in out["measured"])
     assert out["confidence"] == "MEDIUM"  # fell back to the recorded measurement
+
+
+# ---- multi-group rejections: the real nginx error texts ------------------------------------
+
+
+def _list_config(groups: str) -> str:
+    return config("nginx", "nginx-hybrid-explicit.conf").replace(
+        "X25519MLKEM768:X25519:prime256v1:secp384r1", groups
+    )
+
+
+def test_nginx_names_every_unrecognised_group_when_several_are_invalid() -> None:
+    """Real nginx 1.29 output for ssl_ecdh_curve X25519MLKEM_INVALID:FOO_BAR:X25519:prime256v1."""
+    d = diagnose_failure(
+        ctx(
+            "nginx",
+            "nginx-1.29-two-invalid-groups.check.log",
+            _list_config("X25519MLKEM_INVALID:FOO_BAR:X25519:prime256v1"),
+        )
+    )
+    assert (d.category, d.responsibility) == ("CONFIG_ERROR", "CONFIG_ERROR")
+    assert d.subject == "X25519MLKEM_INVALID, FOO_BAR"
+    assert "'X25519MLKEM_INVALID', 'FOO_BAR'" in d.explanation and "None" not in d.explanation
+
+
+def test_a_rejected_list_of_known_names_is_named_in_full_and_not_blamed_on_one_entry() -> None:
+    """Real nginx 1.29 output: the list holds the obsolete draft group, and the error names no entry."""
+    d = diagnose_failure(
+        ctx(
+            "nginx",
+            "nginx-1.29-draft-group.check.log",
+            _list_config("X25519Kyber768Draft00:X25519MLKEM768:X25519"),
+        )
+    )
+    assert d.subject == "X25519Kyber768Draft00"
+    assert "'None'" not in d.explanation and "None" not in d.explanation
+    assert "'X25519Kyber768Draft00:X25519MLKEM768:X25519'" in d.explanation
+    assert "does not say which entry" in d.explanation
+    assert "0x6399" in d.explanation and "likely cause" in d.explanation  # a candidate, not a finding
+    assert (d.category, d.responsibility, d.confidence) == ("UNKNOWN_STARTUP_FAILURE", "UNKNOWN", "LOW")
+    assert d.location and d.location["line"] and "X25519Kyber768Draft00" in d.location["text"]
+    assert any(e.get("kind") == "group_list" for e in d.evidence)
+
+
+def test_a_rejected_list_without_an_obsolete_group_names_all_entries() -> None:
+    log = 'nginx: [emerg] SSL_CTX_set1_curves_list("X25519MLKEM768:X25519") failed\n'
+    from pq_gateway_harness.diagnostics import extract
+
+    r = extract.rejected_groups(log, {"x25519mlkem768", "x25519"})
+    assert r is not None and r.basis == "list" and r.groups == ["X25519MLKEM768", "X25519"]
+
+
+@pytest.mark.parametrize(
+    ("log_name", "basis", "groups"),
+    [
+        ("nginx-1.25-mlkem.check.log", "named", ["X25519MLKEM768"]),
+        ("nginx-1.25-invalid-group.check.log", "named", ["X25519MLKEM_INVALID"]),
+        ("nginx-1.29-invalid-group.check.log", "unrecognised", ["X25519MLKEM_INVALID"]),
+        ("nginx-1.29-two-invalid-groups.check.log", "unrecognised", ["X25519MLKEM_INVALID", "FOO_BAR"]),
+        (
+            "nginx-1.29-draft-group.check.log",
+            "list",
+            ["X25519Kyber768Draft00", "X25519MLKEM768", "X25519"],
+        ),
+    ],
+)
+def test_rejected_groups_on_the_real_logs(log_name: str, basis: str, groups: list[str]) -> None:
+    from pq_gateway_harness.diagnostics import extract
+    from pq_gateway_harness.diagnostics.engine import _CLASSICAL_GROUPS, _PQ_GROUPS
+
+    r = extract.rejected_groups(log(log_name), _CLASSICAL_GROUPS | _PQ_GROUPS)
+    assert r is not None and (r.basis, r.groups) == (basis, groups)
+
+
+def test_no_nginx_group_rejection_ever_prints_none() -> None:
+    for path in sorted(LOGS.glob("nginx-*.check.log")):
+        text = path.read_text()
+        if "SSL_CTX_set1_curves_list" not in text:
+            continue
+        d = diagnose_failure(ctx("nginx", path.name, config("nginx", "nginx-hybrid-explicit.conf")))
+        assert "None" not in d.explanation and d.subject, path.name

@@ -1,0 +1,3 @@
+2026/12/09 19:53:54 [emerg] 1#1: SSL_CTX_set1_curves_list("X25519Kyber768Draft00:X25519MLKEM768:X25519") failed
+nginx: [emerg] SSL_CTX_set1_curves_list("X25519Kyber768Draft00:X25519MLKEM768:X25519") failed
+nginx: configuration file /etc/nginx/nginx.conf test failed
