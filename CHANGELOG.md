@@ -9,6 +9,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 - Verdict `NO_PQ_CAPABILITY_IN_IMAGE` renamed `IMAGE_CAPABILITY_MISSING`.
 - Public wording: clients are "deterministic TLS client profiles and real TLS handshakes"; recorded-ClientHello replay is not implemented and is a roadmap item.
 
+### Breaking
+- **`diagnose` JSON output changed shape.** It is now an object `{schema_version, knowledge_version, tool, measured_utc, images: [...]}` instead of a bare list, and each image's `directives` list is now the `keywords` mapping (`{keyword: {accepted, exit_code, evidence}}`). Flags, exit codes and `--output` are unchanged. Scripts that read the old list must read `images` instead.
+
 ### Changed (diagnose)
 - `diagnose` and `tools/record_official_image_facts.py` share one implementation (`knowledge/measure.py`) and write the same versioned facts document. `diagnose` flags, exit codes, `--output` and JSON printing are unchanged, but its output is now an object `{schema_version, knowledge_version, tool, measured_utc, images: [...]}` instead of a bare list, and each image's `directives` list is now the `keywords` mapping.
 - Official images are recognised by digest (recorded in `official_images.json`), not by name. A name match with a different digest is flagged and not used as a comparison baseline.
