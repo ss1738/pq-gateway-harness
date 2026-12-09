@@ -11,7 +11,8 @@ from typing import Any
 import jsonschema
 
 from pq_gateway_harness import __version__
-from pq_gateway_harness.clients.profiles import DEFAULT_PROFILES, PROFILES
+from pq_gateway_harness.clients.profiles import DEFAULT_PROFILES, load_profiles
+from pq_gateway_harness.clients.spec import ProfileError
 from pq_gateway_harness.config.discovery import DiscoveryError, discover
 from pq_gateway_harness.config.project import DEFAULT_TEMPLATE, PROJECT_FILE, Settings
 from pq_gateway_harness.docker.client_image import build_client_image
@@ -132,6 +133,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         timeout=args.timeout or settings.timeout_seconds,
         pull=args.pull,
         verbose=args.verbose,
+        profile_dirs=[Path(p) for p in [*settings.profile_dirs, *(args.profiles_dir or [])]],
         command_line=["pq-gateway-harness", *sys.argv[1:]],
     )
     try:
@@ -185,6 +187,20 @@ def cmd_demo(args: argparse.Namespace) -> int:
     report = evaluate(_load_manifest(run_dir), run_dir)
     print(report.text)
     return 1 if report.failed else 0
+
+
+def cmd_profiles(args: argparse.Namespace) -> int:
+    try:
+        registry = load_profiles([Path(p) for p in args.profiles_dir or []])
+    except ProfileError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    for p in registry.values():
+        groups = ":".join(p.groups) or "(default)"
+        print(f"{p.id:16} v{p.version}  {'/'.join(p.offered_tls_versions):16} {groups}")
+        if args.verbose:
+            print(f"    {p.description}\n    openssl s_client {' '.join(p.argv())}")
+    return 0
 
 
 def cmd_report(args: argparse.Namespace) -> int:
@@ -262,8 +278,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument(
         "--client-profile",
         action="append",
-        choices=sorted(PROFILES),
-        help="client profile (repeatable; default: all)",
+        help="client profile id (repeatable; default: the five built-in profiles; see 'profiles')",
     )
     s.add_argument(
         "--mutation",
@@ -273,6 +288,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     s.add_argument("--output", help="results directory (default: results)")
     s.add_argument("--manifest")
+    s.add_argument(
+        "--profiles-dir",
+        action="append",
+        help="directory of extra client-profile YAML files (repeatable); see docs/client-profiles.md",
+    )
     s.add_argument("--config", help=f"project file (default: ./{PROJECT_FILE})")
     s.add_argument("--client-image")
     s.add_argument("--timeout", type=int)
@@ -296,6 +316,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--output", default="results")
     s.add_argument("--pull", action="store_true", help="pull the pinned images if missing")
     s.set_defaults(fn=cmd_demo)
+
+    s = sub.add_parser("profiles", help="list and validate client profiles")
+    s.add_argument("--profiles-dir", action="append", help="extra profile directory (repeatable)")
+    s.add_argument("--verbose", action="store_true", help="show descriptions and the generated command")
+    s.set_defaults(fn=cmd_profiles)
 
     s = sub.add_parser("report", help="show a run's results")
     s.add_argument("run", help="results/<run-id> directory or manifest.json")

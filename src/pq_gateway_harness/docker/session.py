@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from pq_gateway_harness.clients.profiles import ClientProfile
+from pq_gateway_harness.clients.spec import ClientProfile
 from pq_gateway_harness.config.model import ConfigEntry
 from pq_gateway_harness.docker.classify import FailureInfo, classify_failure
 from pq_gateway_harness.docker.runner import Docker
@@ -52,6 +52,7 @@ class ConfigRun:
     profile_logs: dict[str, str] = field(default_factory=dict)
     profile_commands: dict[str, list[str]] = field(default_factory=dict)
     profile_exit_codes: dict[str, int] = field(default_factory=dict)
+    profile_defs: dict[str, ClientProfile] = field(default_factory=dict)
 
 
 def slug(text: str) -> str:
@@ -287,6 +288,7 @@ class Harness:
             outcome = parse_s_client(profile.name, text, profile.offers_pq)
             run.profiles.append(outcome)
             run.profile_logs[profile.name] = log_path
+            run.profile_defs[profile.name] = profile
             run.profile_commands[profile.name] = ["docker", "run", "--rm", "s_client", *argv]
             run.profile_exit_codes[profile.name] = done.returncode
         # Re-read the gateway log now that traffic has hit it.

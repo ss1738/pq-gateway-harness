@@ -41,6 +41,7 @@ class Settings:
     offline: bool = True
     timeout_seconds: int = 60
     client_image: str = DEFAULT_CLIENT_IMAGE
+    profile_dirs: list[str] = field(default_factory=list)  # extra client-profile directories
 
     @classmethod
     def load(cls, path: Path | None = None) -> Settings:
@@ -56,6 +57,7 @@ class Settings:
             "offline",
             "timeout_seconds",
             "client_image",
+            "profile_dirs",
         }
         if unknown:
             raise ValueError(f"{path}: unknown keys: {', '.join(sorted(unknown))}")
@@ -67,4 +69,5 @@ class Settings:
             offline=bool(doc.get("offline", True)),
             timeout_seconds=int(doc.get("timeout_seconds", 60)),
             client_image=str(doc.get("client_image", DEFAULT_CLIENT_IMAGE)),
+            profile_dirs=[str(p) for p in doc.get("profile_dirs") or []],
         )

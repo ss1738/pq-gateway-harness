@@ -22,7 +22,7 @@ pq-gateway-harness = "pq_gateway_harness.cli.main:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-pq_gateway_harness = ["results/*.json"]
+pq_gateway_harness = ["results/*.json", "clients/definitions/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

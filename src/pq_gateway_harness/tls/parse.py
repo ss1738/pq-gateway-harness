@@ -55,6 +55,8 @@ class ProbeOutcome:
     client_key_shares: list[str] = field(default_factory=list)
     certificate_chain: list[str] = field(default_factory=list)
     connected: bool = False
+    offers_pq: bool = False  # does the profile offer a PQ group (a property of the profile)
+    client_offered_versions: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
 
     def signature(self) -> tuple[Any, ...]:
@@ -85,8 +87,18 @@ def _extension_block(text: str, extension: str, start: int, end: int | None = No
     return after[: nxt.start()] if nxt else after
 
 
+def _offered_versions(text: str, client_hello: int, end: int | None) -> list[str]:
+    """TLS versions in the ClientHello: supported_versions if present, else client_version."""
+    block = _extension_block(text, "supported_versions", client_hello, end)
+    versions = [f"TLSv{m.group(1)}" for m in re.finditer(r"^\s+TLS (1\.\d) \(\d+\)\s*$", block, re.M)]
+    if versions:
+        return sorted(versions)
+    legacy = re.search(r"client_version=0x\d+ \(TLS (1\.\d)\)", text[client_hello:end])
+    return [f"TLSv{legacy.group(1)}"] if legacy else []
+
+
 def parse_s_client(profile: str, text: str, offers_pq: bool) -> ProbeOutcome:
-    out = ProbeOutcome(profile=profile, handshake_ok=False)
+    out = ProbeOutcome(profile=profile, handshake_ok=False, offers_pq=offers_pq)
     out.connected = "CONNECTED(" in text
 
     cipher = re.search(r"New,\s*(\S+),\s*Cipher is\s*(\S+)", text)
@@ -118,6 +130,7 @@ def parse_s_client(profile: str, text: str, offers_pq: bool) -> ProbeOutcome:
             canonical_group(g) or g
             for g in _named_groups(_extension_block(text, "key_share", client_hello, end))
         ]
+        out.client_offered_versions = _offered_versions(text, client_hello, end)
     if server_hello != -1:
         share = _named_groups(_extension_block(text, "key_share", server_hello))
         if share:

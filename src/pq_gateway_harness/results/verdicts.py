@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from pq_gateway_harness.clients.profiles import PROFILES
 from pq_gateway_harness.docker.session import ConfigRun
 from pq_gateway_harness.mutations.base import Mutation
 from pq_gateway_harness.tls.parse import ProbeOutcome
@@ -79,7 +78,7 @@ def baseline_verdicts(run: ConfigRun, capability: dict[str, Any] | None) -> tupl
     outcomes = run.profiles
     verdicts = []
     details = {}
-    pq_clients = [p for p in outcomes if PROFILES[p.profile].offers_pq]
+    pq_clients = [p for p in outcomes if p.offers_pq]
     if any(p.hybrid_used for p in outcomes):
         verdicts.append("PQ_HYBRID_NEGOTIATED")
         details["hybrid_profiles"] = [p.profile for p in outcomes if p.hybrid_used]

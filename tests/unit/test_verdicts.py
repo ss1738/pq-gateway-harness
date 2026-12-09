@@ -14,6 +14,7 @@ def probe(name: str, ok: bool = True, group: str | None = "X25519", hybrid: bool
         hybrid_used=hybrid,
         alert=None if ok else 40,
         connected=True,
+        offers_pq=name in ("pq-only", "browser-like"),
     )
 
 

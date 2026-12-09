@@ -73,3 +73,9 @@ configs:
     source: synthetic
     license: CC0-1.0
     notes: errorfile under /etc/haproxy/errors, absent in the official image. Expected CONFIG_VALIDATION_ERROR (missing_errorfile).
+  - id: nginx-tls13-only
+    path: nginx/nginx-tls13-only.conf
+    gateway: nginx
+    source: synthetic
+    license: CC0-1.0
+    notes: Hybrid plus classical groups, TLS 1.3 only. A tls12-only client must be refused (protocol_version alert).

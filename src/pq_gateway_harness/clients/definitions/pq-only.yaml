@@ -1,0 +1,8 @@
+schema_version: 1
+id: pq-only
+version: 1
+source: generated-profile
+description: "TLS 1.3, offers only X25519MLKEM768. Distinguishes a gateway that can do hybrid from one that merely tolerates it alongside classical groups."
+tls_versions: [TLS1.3]
+groups: [X25519MLKEM768]
+key_shares: [X25519MLKEM768]

@@ -1,0 +1,9 @@
+schema_version: 1
+id: browser-like
+version: 1
+source: generated-profile
+description: "Current-browser-like offer: TLS 1.3, X25519MLKEM768 first with a key share, then X25519, P-256, P-384."
+tls_versions: [TLS1.3]
+groups: [X25519MLKEM768, X25519, P-256, P-384]
+key_shares: [X25519MLKEM768, X25519]
+alpn: [http/1.1]

@@ -41,6 +41,52 @@ def _group(result: dict[str, Any], profile: str) -> str:
     return "-"
 
 
+def _handshake_sections(manifest: dict[str, Any]) -> list[str]:
+    """Client profiles used, then per-config handshakes: exact offer, observation, reason."""
+    seen: dict[str, dict[str, Any]] = {}
+    for r in manifest["results"]:
+        for p in r["baseline"]["profiles"]:
+            if p.get("client_profile"):
+                seen.setdefault(p["profile"], p["client_profile"])
+    if not seen:
+        return []
+    lines = [
+        "",
+        "## Client profiles",
+        "",
+        "Deterministic, generated profiles: each declares an offer, a real TLS client sends it, and the",
+        "harness checks the ClientHello that was actually sent. They are not recordings of real clients.",
+        "",
+        "| Profile | Version | Source | TLS versions | Groups offered, in order | Key shares |",
+        "|---|---|---|---|---|---|",
+    ]
+    for pid, c in seen.items():
+        lines.append(
+            f"| `{pid}` | {c['profile_version']} | {c['source']} | {', '.join(c['tls_versions'])} | "
+            f"{', '.join(c['groups']) or 'default'} | {', '.join(c['key_shares']) or '-'} |"
+        )
+    lines += ["", "## Handshakes (baseline)", ""]
+    for r in manifest["results"]:
+        probes = [p for p in r["baseline"]["profiles"] if p.get("client_profile")]
+        if not probes:
+            continue
+        lines += [
+            f"### {r['config_id']} on `{r['image_ref']}`",
+            "",
+            "| Profile | Negotiated | Server selected | Alert | Offer verified | Why |",
+            "|---|---|---|---|---|---|",
+        ]
+        for p in probes:
+            got = f"{p['tls_version']} {p['negotiated_group']}" if p["handshake_ok"] else "handshake failed"
+            verified = {True: "yes", False: "NO", None: "not seen"}[p["offer_verified"]]
+            lines.append(
+                f"| `{p['profile']}` | {got} | {p.get('server_hello_group') or '-'} | "
+                f"{p['alert'] if p['alert'] is not None else '-'} | {verified} | {p['explanation']} |"
+            )
+        lines.append("")
+    return lines
+
+
 def render_markdown(manifest: dict[str, Any]) -> str:
     run, s = manifest["run"], manifest["summary"]
     lines = [
@@ -79,6 +125,7 @@ def render_markdown(manifest: dict[str, Any]) -> str:
             f"{', '.join(r['baseline']['verdicts'])} | {_group(r, 'browser-like')} | "
             f"{_group(r, 'classical-only')} | {hr['verdict'] if hr else '-'} |"
         )
+    lines += _handshake_sections(manifest)
     hr = s["hybrid_removal"]
     denominator = hr["detected"] + hr["not_detected"]
     lines += [

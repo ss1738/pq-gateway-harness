@@ -1,0 +1,8 @@
+schema_version: 1
+id: legacy
+version: 1
+source: generated-profile
+description: "Conservative old client, TLS 1.2 only, P-256 and P-384, one ECDHE-RSA AES-GCM cipher."
+tls_versions: [TLS1.2]
+groups: [P-256, P-384]
+tls12_ciphers: [ECDHE-RSA-AES128-GCM-SHA256]

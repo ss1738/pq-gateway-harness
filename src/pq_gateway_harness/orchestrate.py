@@ -12,7 +12,8 @@ from pathlib import Path
 from typing import Any
 
 from pq_gateway_harness import __version__
-from pq_gateway_harness.clients.profiles import DEFAULT_PROFILES, PROFILES, get_profile
+from pq_gateway_harness.clients.profiles import DEFAULT_PROFILES, get_profile, load_profiles
+from pq_gateway_harness.clients.spec import ProfileError
 from pq_gateway_harness.config.discovery import discover
 from pq_gateway_harness.config.model import ConfigEntry
 from pq_gateway_harness.docker.client_image import client_openssl_version
@@ -24,6 +25,7 @@ from pq_gateway_harness.mutations.catalog import get_mutations
 from pq_gateway_harness.reporting.summary import write_summary
 from pq_gateway_harness.results.schema import validate_manifest
 from pq_gateway_harness.results.verdicts import baseline_verdicts, mutation_verdict
+from pq_gateway_harness.tls.evidence import handshake_record
 from pq_gateway_harness.utils.log import RunLog
 
 
@@ -43,6 +45,7 @@ class RunOptions:
     timeout: int = 60
     pull: bool = False
     verbose: bool = False
+    profile_dirs: list[Path] = field(default_factory=list)
     command_line: list[str] = field(default_factory=list)
 
 
@@ -128,10 +131,14 @@ def execute_run(opts: RunOptions) -> Path:
     entries = discover(opts.inputs, opts.manifest)
     if not entries:
         raise RunError("no gateway configs found in the given paths (see 'pq-gateway-harness validate')")
-    unknown = [p for p in opts.profiles if p not in PROFILES]
+    try:
+        registry = load_profiles(opts.profile_dirs)
+    except ProfileError as exc:
+        raise RunError(str(exc)) from exc
+    unknown = [p for p in opts.profiles if p not in registry]
     if unknown:
-        raise RunError(f"unknown client profile(s): {', '.join(unknown)}")
-    profiles = [get_profile(p) for p in opts.profiles]
+        raise RunError(f"unknown client profile(s): {', '.join(unknown)}; known: {', '.join(registry)}")
+    profiles = [get_profile(p, registry) for p in opts.profiles]
     mutations = get_mutations(opts.mutations)
 
     images_by_gateway: dict[str, list[str]] = {}
@@ -157,7 +164,7 @@ def execute_run(opts: RunOptions) -> Path:
         suffix += 1
         run_dir = (opts.output_dir / f"{run_id}-{suffix}").resolve()
         run_id = run_dir.name
-    for sub in ("configs", "images", "mutations", "clients", "logs", "verdicts"):
+    for sub in ("configs", "images", "mutations", "clients", "handshakes", "logs", "verdicts"):
         (run_dir / sub).mkdir(parents=True)
     log_path = run_dir / "logs" / "harness.jsonl"
     docker.log = RunLog(log_path, opts.verbose)
@@ -210,13 +217,31 @@ def execute_run(opts: RunOptions) -> Path:
     return run_dir
 
 
-def _profile_dicts(run: ConfigRun) -> list[dict[str, Any]]:
+def _profile_dicts(run: ConfigRun, run_dir: Path) -> list[dict[str, Any]]:
+    """One record per handshake; the full evidence is also written to handshakes/<key>.<profile>.json."""
     out = []
     for p in run.profiles:
         d = p.to_dict()
         d["client_log"] = run.profile_logs.get(p.profile)
         d["command"] = run.profile_commands.get(p.profile)
         d["exit_code"] = run.profile_exit_codes.get(p.profile)
+        definition = run.profile_defs.get(p.profile)
+        if definition is not None:
+            record = handshake_record(
+                definition,
+                p,
+                client_log=d["client_log"],
+                gateway_log=run.start.gateway_log,
+                exit_code=d["exit_code"],
+            )
+            path = run_dir / "handshakes" / f"{run.key}.{p.profile}.json"
+            path.write_text(json.dumps(record, indent=2) + "\n", "utf-8")
+            d["client_profile"] = record["client_profile"]
+            d["offer_verified"] = record["offer_verified"]
+            d["offer_problems"] = record["offer_problems"]
+            d["explanation"] = record["explanation"]
+            d["supports"] = record["supports"]
+            d["handshake_record"] = str(path.relative_to(run_dir))
         out.append(d)
     return out
 
@@ -240,7 +265,7 @@ def _run_pair(
         "image_ref": ref,
         "baseline": {
             "start": base.start.to_dict(),
-            "profiles": _profile_dicts(base),
+            "profiles": _profile_dicts(base, run_dir),
             "verdicts": verdicts,
             "verdict_details": details,
         },
@@ -268,7 +293,7 @@ def _run_pair(
             diff_path=diff_path,
             config_path=mutated_path,
             start=mutated.start.to_dict() if mutated else None,
-            profiles=_profile_dicts(mutated) if mutated else [],
+            profiles=_profile_dicts(mutated, run_dir) if mutated else [],
         )
         record["mutations"].append(verdict)
     (run_dir / "verdicts" / f"{key}.json").write_text(json.dumps(record, indent=2) + "\n", "utf-8")

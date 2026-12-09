@@ -1,0 +1,7 @@
+schema_version: 1
+id: tls12-only
+version: 1
+source: generated-profile
+description: "TLS 1.2 only, groups X25519 and P-256. Makes the gateway's TLS 1.2 behaviour observable. Hybrid groups do not exist in TLS 1.2."
+tls_versions: [TLS1.2]
+groups: [X25519, P-256]
