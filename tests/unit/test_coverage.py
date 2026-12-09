@@ -1,0 +1,182 @@
+import copy
+from typing import Any
+
+import jsonschema
+import pytest
+
+from pq_gateway_harness.reporting.coverage import (
+    LABEL,
+    compute_coverage,
+    diff_coverage,
+    render_markdown_coverage,
+    render_terminal_coverage,
+)
+from pq_gateway_harness.results.schema import validate_coverage
+
+
+def prof(name: str, group: str | None, hybrid: bool = False) -> dict[str, Any]:
+    ok = group is not None
+    return {"profile": name, "handshake_ok": ok, "tls_version": "TLSv1.3" if ok else None,
+            "negotiated_group": group, "hybrid_used": hybrid}  # fmt: skip
+
+
+HYBRID = [prof("browser-like", "X25519MLKEM768", True), prof("classical-only", "X25519")]
+CLASSICAL = [prof("browser-like", "X25519"), prof("classical-only", "X25519")]
+LOST = [prof("browser-like", "X25519"), prof("classical-only", "X25519")]
+
+
+def mutation(mid: str, verdict: str, *, applied: bool = True, profiles: list[Any] | None = None,
+             started: bool = True, via: str | None = None, reason: str = "r") -> dict[str, Any]:  # fmt: skip
+    return {"mutation": mid, "description": mid, "applied": applied, "verdict": verdict, "reason": reason,
+            "detected_via": via, "profiles": profiles or [], "start": {"started": started} if applied else None}  # fmt: skip
+
+
+def result(cid: str, baseline_started: bool, baseline: list[Any], muts: list[dict[str, Any]],
+           image: str = "nginx:1.29") -> dict[str, Any]:  # fmt: skip
+    return {"config_id": cid, "image_ref": image,
+            "baseline": {"start": {"started": baseline_started}, "profiles": baseline, "verdicts": []},
+            "mutations": muts}  # fmt: skip
+
+
+def manifest(results: list[dict[str, Any]]) -> dict[str, Any]:
+    return {"run": {"id": "r1"}, "configs": [{"id": r["config_id"], "sha256": r["config_id"] * 8} for r in results],
+            "results": results}  # fmt: skip
+
+
+def scenario() -> dict[str, Any]:
+    return manifest([
+        # baseline negotiated hybrid; mutation applied and detected
+        result("a", True, HYBRID, [mutation("hybrid-removal", "MUTATION_DETECTED", profiles=LOST, via="client_behaviour")]),
+        # baseline negotiated hybrid; applied but nothing changed
+        result("b", True, HYBRID, [mutation("hybrid-removal", "MUTATION_NOT_DETECTED", profiles=HYBRID)]),
+        # baseline started but negotiated no hybrid: nothing to remove
+        result("c", True, CLASSICAL, [mutation("hybrid-removal", "MUTATION_INVALID", reason="no hybrid")]),
+        # baseline did not start
+        result("d", False, [], [mutation("hybrid-removal", "BASELINE_NOT_STARTABLE", applied=False)]),
+        # mutation did not apply
+        result("e", True, HYBRID, [mutation("hybrid-removal", "MUTATION_INVALID", applied=False, reason="no PQ group")]),
+        # mutated config did not start although it was not meant to break
+        result("f", True, HYBRID, [mutation("hybrid-removal", "MUTATION_INVALID", started=False)]),
+    ])  # fmt: skip
+
+
+def cell(cov: dict[str, Any], cid: str, mid: str = "hybrid-removal") -> dict[str, Any]:
+    return next(c for c in cov["cells"] if c["config_id"] == cid and c["mutation"] == mid)
+
+
+def test_coverage_math_counts_only_applicable_cells_in_the_denominator() -> None:
+    cov = compute_coverage(scenario())
+    hr = cov["mutations"][0]
+    assert (hr["applicable"], hr["detected"], hr["not_detected"], hr["not_applicable"]) == (2, 1, 1, 4)
+    assert hr["detection_rate"] == 0.5
+    assert cov["totals"]["detection_rate"] == 0.5 and cov["totals"]["cells"] == 6
+
+
+def test_not_applicable_reasons_are_distinguished_and_never_pass_or_miss() -> None:
+    cov = compute_coverage(scenario())
+    expected = {
+        "c": "NO_PQ_TO_LOSE",
+        "d": "BASELINE_NOT_STARTED",
+        "e": "NOT_APPLIED",
+        "f": "MUTATED_NOT_STARTED",
+    }
+    for cid, reason in expected.items():
+        c = cell(cov, cid)
+        assert (c["state"], c["not_applicable_reason"]) == ("NOT_APPLICABLE", reason), cid
+    assert cov["mutations"][0]["not_applicable_by_reason"] == {
+        "BASELINE_NOT_STARTED": 1, "MUTATED_NOT_STARTED": 1, "NOT_APPLIED": 1, "NO_PQ_TO_LOSE": 1,
+    }  # fmt: skip
+    assert cell(cov, "a")["not_applicable_reason"] is None
+
+
+def test_no_pq_to_lose_applies_only_to_hybrid_removal() -> None:
+    m = manifest(
+        [
+            result(
+                "c",
+                True,
+                CLASSICAL,
+                [mutation("classical-first", "MUTATION_NOT_DETECTED", profiles=CLASSICAL)],
+            )
+        ]
+    )
+    assert cell(compute_coverage(m), "c", "classical-first")["state"] == "NOT_DETECTED"
+
+
+def test_a_mutation_with_nothing_applicable_has_no_rate_not_zero() -> None:
+    m = manifest(
+        [result("d", False, [], [mutation("hybrid-removal", "BASELINE_NOT_STARTABLE", applied=False)])]
+    )
+    cov = compute_coverage(m)
+    assert cov["mutations"][0]["detection_rate"] is None and cov["totals"]["detection_rate"] is None
+    assert "n/a" in render_terminal_coverage(cov)
+
+
+def test_profile_effects_report_what_actually_changed() -> None:
+    cov = compute_coverage(scenario())
+    a = {e["profile"]: e for e in cov["profile_effects"] if e["config_id"] == "a"}
+    assert a["browser-like"]["changed"] is True and a["browser-like"]["baseline"] == "TLSv1.3 X25519MLKEM768"
+    assert a["classical-only"]["changed"] is False
+    b = [e for e in cov["profile_effects"] if e["config_id"] == "b"]
+    assert b and not any(e["changed"] for e in b)  # applicable but unobserved: not detected
+    assert not [e for e in cov["profile_effects"] if e["config_id"] in "cdef"]  # not applicable: no effects
+
+
+def test_a_rejected_config_changes_every_profile() -> None:
+    m = manifest(
+        [
+            result(
+                "a",
+                True,
+                HYBRID,
+                [mutation("remove-cert", "MUTATION_DETECTED", started=False, via="config_start_failed")],
+            )
+        ]
+    )
+    effects = compute_coverage(m)["profile_effects"]
+    assert {e["profile"] for e in effects} == {"browser-like", "classical-only"}
+    assert all(e["changed"] and e["via"] == "config_start_failed" for e in effects)
+
+
+def test_coverage_document_is_schema_valid_and_labelled() -> None:
+    cov = compute_coverage(scenario())
+    validate_coverage(cov)
+    assert cov["label"] == LABEL and "not a security score" in cov["label"]
+    bad = copy.deepcopy(cov)
+    bad["label"] = "security score"
+    with pytest.raises(jsonschema.ValidationError):
+        validate_coverage(bad)
+    bad = copy.deepcopy(cov)
+    bad["cells"][0]["state"] = "PASS"
+    with pytest.raises(jsonschema.ValidationError):
+        validate_coverage(bad)
+
+
+def test_renderings_carry_the_label_and_keep_not_applicable_separate() -> None:
+    cov = compute_coverage(scenario())
+    term = render_terminal_coverage(cov)
+    md = "\n".join(render_markdown_coverage(cov))
+    for text in (term, md):
+        assert "not a security score" in text
+    assert "1/2" in term and "4 (1 baseline not started" in term
+    assert "never counted as a pass or a miss" in term and "never counted as a pass or a miss" in md
+    assert "NO_PQ_TO_LOSE" in md
+
+
+def test_diff_shows_coverage_changes_between_runs() -> None:
+    a = compute_coverage(scenario())
+    changed = scenario()
+    changed["results"][1]["mutations"][0] = mutation(
+        "hybrid-removal", "MUTATION_DETECTED", profiles=LOST, via="client_behaviour"
+    )
+    changed["results"][3]["baseline"]["start"]["started"] = True
+    changed["results"][3]["mutations"][0] = mutation(
+        "hybrid-removal", "MUTATION_DETECTED", profiles=LOST, via="client_behaviour"
+    )
+    b = compute_coverage(changed)
+    changes = diff_coverage(a, b)
+    by = {c["subject"]: c for c in changes}
+    assert by["b on nginx:1.29: hybrid-removal"]["to"] == "DETECTED"
+    assert by["d on nginx:1.29: hybrid-removal"]["from"] == "NOT_APPLICABLE (BASELINE_NOT_STARTED)"
+    assert by["overall"]["from"] == "1/2" and by["overall"]["to"] == "3/3"
+    assert diff_coverage(a, a) == []

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PQ Gateway Harness mutation coverage",
+  "description": "A harness-quality metric, not a security score.",
+  "type": "object",
+  "required": ["coverage_schema_version", "label", "run_id", "totals", "mutations", "cells", "profile_effects"],
+  "properties": {
+    "coverage_schema_version": {"const": "1.0"},
+    "label": {"const": "harness-quality metric, not a security score"},
+    "run_id": {"type": "string"},
+    "note": {"type": "string"},
+    "totals": {"$ref": "#/$defs/counts"},
+    "mutations": {"type": "array", "items": {"type": "object",
+      "required": ["id", "applicable", "detected", "not_detected", "not_applicable", "not_applicable_by_reason", "detection_rate"],
+      "properties": {"id": {"type": "string"}, "description": {"type": "string"}, "cells": {"type": "integer", "minimum": 0},
+        "applicable": {"type": "integer", "minimum": 0}, "detected": {"type": "integer", "minimum": 0},
+        "not_detected": {"type": "integer", "minimum": 0}, "not_applicable": {"type": "integer", "minimum": 0},
+        "not_applicable_by_reason": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1},
+          "propertyNames": {"enum": ["NOT_APPLIED", "NO_PQ_TO_LOSE", "BASELINE_NOT_STARTED", "MUTATED_NOT_STARTED", "OTHER"]}},
+        "detection_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1}}}},
+    "cells": {"type": "array", "items": {"type": "object",
+      "required": ["config_id", "image_ref", "mutation", "state", "not_applicable_reason"],
+      "properties": {"config_id": {"type": "string"}, "config_sha256": {"type": ["string", "null"]}, "image_ref": {"type": "string"},
+        "mutation": {"type": "string"}, "state": {"enum": ["DETECTED", "NOT_DETECTED", "NOT_APPLICABLE"]},
+        "not_applicable_reason": {"enum": [null, "NOT_APPLIED", "NO_PQ_TO_LOSE", "BASELINE_NOT_STARTED", "MUTATED_NOT_STARTED", "OTHER"]},
+        "detail": {"type": "string"}}}},
+    "profile_effects": {"type": "array", "items": {"type": "object",
+      "required": ["config_id", "image_ref", "mutation", "profile", "changed", "via", "baseline", "mutated"],
+      "properties": {"config_id": {"type": "string"}, "image_ref": {"type": "string"}, "mutation": {"type": "string"},
+        "profile": {"type": "string"}, "changed": {"type": "boolean"}, "via": {"enum": ["client_behaviour", "config_start_failed"]},
+        "baseline": {"type": "string"}, "mutated": {"type": "string"}}}}
+  },
+  "$defs": {
+    "counts": {"type": "object", "required": ["cells", "applicable", "detected", "not_detected", "not_applicable", "detection_rate"],
+      "properties": {"cells": {"type": "integer", "minimum": 0}, "applicable": {"type": "integer", "minimum": 0},
+        "detected": {"type": "integer", "minimum": 0}, "not_detected": {"type": "integer", "minimum": 0},
+        "not_applicable": {"type": "integer", "minimum": 0}, "detection_rate": {"type": ["number", "null"]}}}
+  }
+}

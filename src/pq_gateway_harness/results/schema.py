@@ -17,6 +17,18 @@ def load_schema() -> dict[str, Any]:
     return schema
 
 
+@lru_cache(maxsize=1)
+def load_coverage_schema() -> dict[str, Any]:
+    text = resources.files("pq_gateway_harness.results").joinpath("coverage.schema.json").read_text("utf-8")
+    schema: dict[str, Any] = json.loads(text)
+    return schema
+
+
+def validate_coverage(doc: dict[str, Any]) -> None:
+    """Raise jsonschema.ValidationError if the coverage document does not match its schema."""
+    jsonschema.validate(doc, load_coverage_schema())
+
+
 def validate_manifest(doc: dict[str, Any]) -> None:
     """Raise jsonschema.ValidationError if the manifest does not match the published schema."""
     jsonschema.validate(doc, load_schema())
