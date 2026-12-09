@@ -5,6 +5,10 @@
   "required": ["schema_version", "tool", "run", "host", "docker", "client_image", "images", "configs", "results", "summary", "commands"],
   "properties": {
     "schema_version": {"enum": ["1.0", "1.1"]},
+    "environment": {"type": "object", "required": ["environment_schema_version", "result_schema_version", "timestamp_utc", "harness", "host", "docker", "images", "client_profiles", "mutation_registry"],
+      "properties": {"harness": {"type": "object", "required": ["version", "git"]}, "host": {"type": "object", "required": ["os", "kernel", "arch"]},
+        "docker": {"type": "object", "required": ["server_version", "storage_driver"]}, "images": {"type": "array"},
+        "client_profiles": {"type": "array"}, "mutation_registry": {"type": "object", "required": ["ids", "catalog_sha256"]}}},
     "tool": {"type": "object", "required": ["name", "version"], "properties": {"name": {"type": "string"}, "version": {"type": "string"}}},
     "run": {"type": "object", "required": ["id", "started_utc", "finished_utc", "command_line", "offline", "redacted"],
       "properties": {"id": {"type": "string"}, "started_utc": {"type": "string"}, "finished_utc": {"type": "string"},

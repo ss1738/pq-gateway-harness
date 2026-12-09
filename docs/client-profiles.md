@@ -97,6 +97,9 @@ The run-level verdict is decided from all handshakes plus the capability probe; 
 
 ## Limits
 
+`browser-like` is a deterministic OpenSSL-based client profile. It is not a browser-compatibility
+certification and is not byte-identical to Chrome, Firefox, Safari or any other real browser.
+
 The profiles do not model a real browser's full ClientHello, other TLS libraries, certificate
 selection, session resumption or 0-RTT. A server that treats an OpenSSL ClientHello differently from a
 browser's would not be distinguished here.

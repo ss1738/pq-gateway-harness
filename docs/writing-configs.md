@@ -36,6 +36,10 @@ group lists and any problem, and starts nothing.
 
 ## Configs that will not start
 
+Each gets a diagnosis with a category, responsibility, confidence and suggested action; see
+[diagnostics.md](diagnostics.md). A path that the official image does not have either (for example
+`/etc/haproxy/errors/400.http`) is an environment/path-portability limitation, not an image defect.
+
 These are reported with a root-cause category, not skipped silently:
 
 | Category | Usual fix |

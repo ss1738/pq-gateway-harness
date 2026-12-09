@@ -27,6 +27,12 @@ discover -> static pre-checks -> gateway syntax check -> start (no network) -> w
    Key` for TLS 1.2) and the ServerHello `key_share` from the trace, which is the server's actual
    selection on the wire. If the two disagree the outcome carries a note.
 7. **Verdicts** (`results/verdicts.py`). Pure functions over the parsed outcomes.
+8. **Diagnose** (`diagnostics/`). For each run that did not start: classify, extract error lines and
+   location, verify conditions in the image, compare with the official image
+   (`knowledge/official_images.json`), assign responsibility and confidence. A LOW diagnosis never
+   adds a verdict. See [diagnostics.md](diagnostics.md).
+9. **Provenance** (`provenance.py`). `environment.json`: harness commit and dirty state, host,
+   Docker, image digests, build flags, profile versions, mutation registry hash.
 
 ## Why a real client
 
@@ -74,5 +80,7 @@ but only OpenSSL images have been exercised so far. Directive spelling for non-O
 | `tls/`, `clients/` | Output parser and client profiles. |
 | `mutations/` | Text transformations and detection rules. |
 | `results/` | Verdict logic and the JSON Schema. |
+| `diagnostics/`, `knowledge/` | Evidence-backed startup-failure diagnosis; recorded official-image facts. |
+| `provenance.py` | Run environment record. |
 | `reporting/` | Markdown and terminal reports, `diff`, `redact`. |
 | `orchestrate.py`, `cli/` | The run loop and the command line. |

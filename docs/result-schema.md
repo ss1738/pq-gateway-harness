@@ -104,7 +104,24 @@ evidence for the run-level verdict, not the verdict itself. See [client-profiles
 losing fallback and not testing it are reported as separate facts. Manifests written before 0.2 use
 `NO_PQ_CAPABILITY_IN_IMAGE` for what is now `IMAGE_CAPABILITY_MISSING`.
 
-## Failure categories
+## Diagnosis and provenance (schema 1.1)
+
+`start.diagnosis` (null when the config started) has `category`, `responsibility`, `confidence`,
+`confidence_reason`, `subject`, `explanation`, `suggested_action`, `expected_in_official_image`
+(`status` yes, no, unknown or not_applicable), `error_lines` (with log line numbers), `location`
+(file, line, directive, text, `source`), `verified`, `evidence` and `path` to
+`diagnostics/<key>.json`. Mutated runs that fail carry one too. Schema 1.0 manifests have no
+diagnosis and still validate. See [diagnostics.md](diagnostics.md).
+
+`environment` (also `environment.json`) records: harness version, git commit, `dirty` and
+`diff_sha256` (null outside a git checkout, never guessed), UTC timestamp, host OS, release, kernel,
+arch, Python, Docker client and server version and storage driver, the client image, each gateway
+image's digest, version, TLS library and build flags, client profile ids and versions, the mutation
+ids with a SHA-256 of the catalog source, and the result schema version.
+
+When the diagnosis is `LOW`, `verdict_details.uncertainty` says so and no capability verdict is added.
+
+## Failure categories (pattern layer)
 
 `missing_include`, `missing_certificate`, `missing_dhparam`, `missing_lua`, `missing_errorfile`,
 `missing_file`, `unknown_directive`, `unsupported_module`, `unix_socket_runtime_dir`,
@@ -112,7 +129,7 @@ losing fallback and not testing it are reported as separate facts. Manifests wri
 `unresolved_upstream`, `missing_runtime_user`, `tls_library_limitation`, `invalid_directive_usage`,
 `no_tls_listener`, `ambiguous_tls_port`, `port_not_listening`, `unclassified`.
 
-The classifier matches the gateway's own error text and always keeps the original line in
+These lower-case categories are the first stage; `diagnosis.category` is the reported one. The classifier matches the gateway's own error text and always keeps the original line in
 `failure.summary`. Anything unrecognised is `unclassified`, never hidden.
 
 ## Comparing runs

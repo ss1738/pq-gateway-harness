@@ -25,6 +25,7 @@ from pq_gateway_harness.docker.session import ConfigRun, Harness, slug
 from pq_gateway_harness.gateways.registry import gateway_of_image, get_gateway
 from pq_gateway_harness.knowledge import is_official_ref, load_knowledge
 from pq_gateway_harness.mutations.catalog import get_mutations
+from pq_gateway_harness.provenance import build_environment
 from pq_gateway_harness.reporting.summary import write_summary
 from pq_gateway_harness.results.schema import validate_manifest
 from pq_gateway_harness.results.verdicts import baseline_verdicts, mutation_verdict
@@ -226,6 +227,18 @@ def execute_run(opts: RunOptions) -> Path:
         capabilities,
         results,
     )
+    environment = build_environment(
+        run_id=run_id,
+        started_utc=started.isoformat(),
+        docker=docker,
+        image_infos=image_infos,
+        capabilities=capabilities,
+        client_image=manifest["client_image"],
+        profiles=profiles,
+        mutations=mutations,
+    )
+    (run_dir / "environment.json").write_text(json.dumps(environment, indent=2) + "\n", "utf-8")
+    manifest["environment"] = environment
     validate_manifest(manifest)
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=False) + "\n", "utf-8")
     write_summary(manifest, run_dir / "summary.md")

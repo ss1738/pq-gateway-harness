@@ -10,6 +10,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 - Public wording: clients are "deterministic TLS client profiles and real TLS handshakes"; recorded-ClientHello replay is not implemented and is a roadmap item.
 
 ### Added
+- Startup-failure diagnostics: category, responsibility, confidence, exact error lines, config location, verified conditions and official-image comparison, stored in `diagnostics/`, the manifest, `summary.md` and terminal output. A LOW-confidence diagnosis never adds a verdict.
+- Versioned official-image knowledge (`knowledge/official_images.json`) and `tools/record_official_image_facts.py`.
+- `environment.json` and manifest `environment`: harness commit, dirty state and diff hash, host, Docker, image digests and build flags, profile versions, mutation registry hash. Manifest schema 1.1 (1.0 still validates).
+- README warning that `browser-like` is not a browser-compatibility certification.
 - Declarative, versioned client profiles (YAML, schema version 1) with strict validation; `profiles` command and `--profiles-dir`; five built-in profiles. `browser-like` and `classical-only` are now TLS 1.3 only and `tls12-only` offers `X25519`, `P-256`, as specified.
 - Per-handshake evidence: the exact offer, the ClientHello actually sent (`offer_verified`), the server-selected group, an explanation and `supports`; written to `handshakes/` and the manifest.
 - `nginx-tls13-only` synthetic config, which refuses a `tls12-only` client (alert 70); demo now covers four profiles with 18 checks.

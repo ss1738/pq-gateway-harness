@@ -164,3 +164,17 @@ def test_diagnosis_files_are_in_the_bundle(demo: dict[str, Any]) -> None:
     diag = result(demo, "nginx-missing-include")["baseline"]["start"]["diagnosis"]
     assert diag["path"].startswith("diagnostics/")
     assert (run_dir / diag["path"]).is_file()
+
+
+def test_bundle_provenance_is_complete(demo: dict[str, Any]) -> None:
+    env = json.loads((Path(demo["_dir"]) / "environment.json").read_text())
+    assert demo["environment"] == env
+    assert env["result_schema_version"] == demo["schema_version"] == "1.1"
+    assert env["harness"]["version"] and "dirty" in env["harness"]["git"]
+    assert env["host"]["kernel"] and env["host"]["arch"] and env["timestamp_utc"].endswith("+00:00")
+    assert env["docker"]["server_version"] and env["docker"]["storage_driver"]
+    assert env["mutation_registry"]["catalog_sha256"] and env["mutation_registry"]["ids"]
+    assert {p["id"] for p in env["client_profiles"]} >= {"browser-like", "classical-only"}
+    for image in env["images"]:
+        assert image["digest"] and image["gateway_version"] and image["tls_library"]["version"], image["ref"]
+        assert image["build_flags"]["text"], image["ref"]

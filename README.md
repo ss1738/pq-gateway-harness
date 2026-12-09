@@ -9,6 +9,9 @@ controlled changes to a copy of the config (for example, removing `X25519MLKEM76
 the change is visible in client behaviour. Everything is saved as an evidence bundle you can re-read,
 diff and share.
 
+> **`browser-like` is a deterministic OpenSSL-based client profile. It is not a browser-compatibility
+> certification and is not byte-identical to Chrome, Firefox, Safari, or any other real browser.**
+
 Status: **v0.1, early.** nginx and HAProxy only. Local only.
 
 ## What it does not do
@@ -19,6 +22,14 @@ Status: **v0.1, early.** nginx and HAProxy only. Local only.
 - It does **not** test CDNs, cloud load balancers, upstream hops, QUIC, certificates or client
   authentication. A handshake that completes is not production safety.
 - It does **not** upload anything. No telemetry, no accounts. See [docs/privacy.md](docs/privacy.md).
+
+## Startup failures are diagnosed
+
+A config that does not start gets a diagnosis: category, whose problem it is (config, image packaging,
+environment, TLS library), confidence, the gateway's exact error lines, the config line, and a
+suggested action. See [docs/diagnostics.md](docs/diagnostics.md). Every bundle also records where it
+came from (`environment.json`: harness commit and dirty state, host, Docker, image digests, build
+flags, profile versions, mutation registry hash).
 
 ## Why the image and the TLS library matter
 
