@@ -198,3 +198,34 @@ def test_diagnose_writes_the_same_versioned_facts_format_as_the_recorder_tool() 
     assert entry["keywords"]["ssl-default-server-curves"]["accepted"] is True
     assert recorded.paths["/run/haproxy"] is False and recorded.digest == entry["digest"]
     assert Knowledge(doc).images[0].gateway == "haproxy"  # loadable as knowledge
+
+
+def test_coverage_json_is_in_the_bundle_valid_and_denominator_is_hybrid_baselines_only(
+    demo: dict[str, Any],
+) -> None:
+    from pq_gateway_harness.results.schema import validate_coverage
+
+    cov = json.loads((Path(demo["_dir"]) / "coverage.json").read_text())
+    validate_coverage(cov)
+    assert "not a security score" in cov["label"] and demo["coverage"]["totals"] == cov["totals"]
+    hr = next(m for m in cov["mutations"] if m["id"] == "hybrid-removal")
+    negotiated = sum(1 for r in demo["results"] if any(p["hybrid_used"] for p in r["baseline"]["profiles"]))
+    assert hr["applicable"] == negotiated and hr["applicable"] == hr["detected"] + hr["not_detected"]
+    assert hr["not_applicable"] == len(demo["results"]) - negotiated
+    reasons = {c["not_applicable_reason"] for c in cov["cells"] if c["state"] == "NOT_APPLICABLE"}
+    assert {"BASELINE_NOT_STARTED", "NO_PQ_TO_LOSE"} <= reasons  # never folded into passes or misses
+
+
+def test_report_and_summary_show_coverage_and_diff_shows_coverage_changes(
+    demo: dict[str, Any], tmp_path: Path
+) -> None:
+    from pq_gateway_harness.reporting.summary import render_terminal
+
+    run_dir = Path(demo["_dir"])
+    assert "MUTATION COVERAGE (harness-quality metric, not a security score)" in render_terminal(demo)
+    summary = (run_dir / "summary.md").read_text()
+    assert "## Mutation coverage" in summary and "not a security score" in summary
+    changed = json.loads(json.dumps(demo))
+    cell = next(r for r in changed["results"] if r["config_id"] == "nginx-hybrid-explicit")
+    cell["mutations"][0]["verdict"] = "MUTATION_NOT_DETECTED"
+    assert any(c["change"].startswith("mutation coverage") for c in diff_runs(demo, changed))

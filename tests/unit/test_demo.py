@@ -71,7 +71,7 @@ def manifest(capable: bool = True) -> dict[str, Any]:
 def test_expected_behaviour_passes_every_check() -> None:
     report = evaluate(manifest(), Path("/b"))
     assert report.checks and not report.failed
-    assert "all 9 checks passed" in report.text and "does not show" in report.text
+    assert "all 10 checks passed" in report.text and "does not show" in report.text
 
 
 def test_undetected_mutation_fails() -> None:
@@ -126,3 +126,13 @@ def test_tls12_result_may_be_a_refusal_but_never_a_hybrid_handshake() -> None:
     bogus = manifest()
     bogus["results"][0]["baseline"]["profiles"][3] = {**tls12("X25519MLKEM768"), "hybrid_used": True}
     assert any("tls12-only" in c.name for c in evaluate(bogus, Path("/b")).failed)
+
+
+def test_demo_checks_that_hybrid_removal_coverage_ignores_configs_without_hybrid() -> None:
+    m = manifest()
+    m["results"][0]["baseline"]["start"] = {"started": True}
+    assert any("coverage" in c.name and c.ok for c in evaluate(m, Path("/b")).checks)
+    m["results"][0]["mutations"][0]["verdict"] = (
+        "MUTATION_INVALID"  # now not applicable although hybrid was negotiated
+    )
+    assert any("coverage" in c.name for c in evaluate(m, Path("/b")).failed)

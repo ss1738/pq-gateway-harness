@@ -149,6 +149,28 @@ def evaluate(manifest: dict[str, Any], bundle: Path) -> DemoReport:
                 _cell(after.get("classical-only")),
             ),
         ]
+    from pq_gateway_harness.reporting.coverage import LABEL, compute_coverage
+
+    coverage = compute_coverage(manifest)
+    hr = next((m for m in coverage["mutations"] if m["id"] == DEMO_MUTATION), None)
+    negotiated = sum(
+        1 for r in manifest["results"] if any(p.get("hybrid_used") for p in r["baseline"]["profiles"])
+    )
+    checks.append(
+        Check(
+            "coverage: hybrid-removal counts only configs whose baseline negotiated hybrid",
+            hr is not None
+            and hr["applicable"] == negotiated
+            and hr["not_applicable"] == len(manifest["results"]) - negotiated,
+            f"applicable={hr and hr['applicable']}, baseline negotiated hybrid={negotiated}",
+        )
+    )  # fmt: skip
+    out += [
+        "",
+        f"Mutation coverage ({LABEL}):",
+        f"  {DEMO_MUTATION}: "
+        + (f"{hr['detected']}/{hr['applicable']} applicable detected" if hr else "n/a"),
+    ]
     out += ["", "Required checks:"]
     for c in checks:
         out.append(f"  [{'PASS' if c.ok else 'FAIL'}] {c.name}" + ("" if c.ok else f"  -> {c.detail}"))

@@ -23,6 +23,13 @@ Status: **v0.1, early.** nginx and HAProxy only. Local only.
   authentication. A handshake that completes is not production safety.
 - It does **not** upload anything. No telemetry, no accounts. See [docs/privacy.md](docs/privacy.md).
 
+## Mutation coverage
+
+Each run reports how many of its controlled changes (mutations) the harness noticed, among the cases
+where the change could be tested. Cases that could not be tested are shown separately as not
+applicable, never as a pass or a miss. **This is a harness-quality metric, not a security score.** See
+[docs/mutations.md](docs/mutations.md#mutation-coverage).
+
 ## Startup failures are diagnosed
 
 A config that does not start gets a diagnosis: category, whose problem it is (config, image packaging,
@@ -99,7 +106,7 @@ Required checks:
   [PASS] haproxy-hybrid: every client offer was verified in the ClientHello
   [PASS] haproxy-hybrid: classical-only unaffected by mutation
 
-RESULT: all 18 checks passed
+RESULT: all 19 checks passed
 
 What this shows: with the config as written, a browser-like client got a hybrid post-quantum
 group; after the hybrid-removal edit it did not, and the harness noticed. A classical-only

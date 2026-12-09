@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from pq_gateway_harness.reporting.coverage import compute_coverage, diff_coverage
+
 
 def _index(manifest: dict[str, Any]) -> dict[tuple[str, str], dict[str, Any]]:
     sha = {c["id"]: c["sha256"] for c in manifest["configs"]}
@@ -74,6 +76,7 @@ def diff_runs(a: dict[str, Any], b: dict[str, Any]) -> list[dict[str, Any]]:
                     "to": image["id"],
                 }
             )
+    changes += diff_coverage(compute_coverage(a), compute_coverage(b))
     return changes
 
 

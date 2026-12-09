@@ -5,6 +5,12 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from pq_gateway_harness.reporting.coverage import (
+    compute_coverage,
+    render_markdown_coverage,
+    render_terminal_coverage,
+)
+
 INTERPRETING = """\
 ## Interpreting results
 
@@ -126,6 +132,9 @@ def render_markdown(manifest: dict[str, Any]) -> str:
             f"{_group(r, 'classical-only')} | {hr['verdict'] if hr else '-'} |"
         )
     lines += _handshake_sections(manifest)
+    coverage = compute_coverage(manifest)
+    if coverage["mutations"]:
+        lines += render_markdown_coverage(coverage)
     diags = _diagnoses(manifest)
     if diags:
         lines += ["", "## Startup failures", ""]
@@ -229,4 +238,7 @@ def render_terminal(manifest: dict[str, Any]) -> str:
     ]
     for label, d in _diagnoses(manifest):
         out += ["", *_diagnosis_lines(label, d)]
+    coverage = compute_coverage(manifest)
+    if coverage["mutations"]:
+        out += ["", render_terminal_coverage(coverage)]
     return "\n".join(out)

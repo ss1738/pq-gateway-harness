@@ -5,6 +5,7 @@
   "required": ["schema_version", "tool", "run", "host", "docker", "client_image", "images", "configs", "results", "summary", "commands"],
   "properties": {
     "schema_version": {"enum": ["1.0", "1.1"]},
+    "coverage": {"type": "object", "required": ["file", "totals"], "properties": {"file": {"type": "string"}, "label": {"type": "string"}, "totals": {"type": "object"}}},
     "environment": {"type": "object", "required": ["environment_schema_version", "result_schema_version", "timestamp_utc", "harness", "host", "docker", "images", "client_profiles", "mutation_registry"],
       "properties": {"harness": {"type": "object", "required": ["version", "git"]}, "host": {"type": "object", "required": ["os", "kernel", "arch"]},
         "docker": {"type": "object", "required": ["server_version", "storage_driver"]}, "images": {"type": "array"},

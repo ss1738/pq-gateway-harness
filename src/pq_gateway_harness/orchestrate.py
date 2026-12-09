@@ -26,8 +26,9 @@ from pq_gateway_harness.gateways.registry import gateway_of_image, get_gateway
 from pq_gateway_harness.knowledge import load_knowledge
 from pq_gateway_harness.mutations.catalog import get_mutations
 from pq_gateway_harness.provenance import build_environment
+from pq_gateway_harness.reporting.coverage import compute_coverage
 from pq_gateway_harness.reporting.summary import write_summary
-from pq_gateway_harness.results.schema import validate_manifest
+from pq_gateway_harness.results.schema import validate_coverage, validate_manifest
 from pq_gateway_harness.results.verdicts import baseline_verdicts, mutation_verdict
 from pq_gateway_harness.tls.evidence import handshake_record
 from pq_gateway_harness.utils.log import RunLog
@@ -239,6 +240,10 @@ def execute_run(opts: RunOptions) -> Path:
     )
     (run_dir / "environment.json").write_text(json.dumps(environment, indent=2) + "\n", "utf-8")
     manifest["environment"] = environment
+    coverage = compute_coverage(manifest)
+    validate_coverage(coverage)
+    (run_dir / "coverage.json").write_text(json.dumps(coverage, indent=2) + "\n", "utf-8")
+    manifest["coverage"] = {"file": "coverage.json", "label": coverage["label"], "totals": coverage["totals"]}
     validate_manifest(manifest)
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=False) + "\n", "utf-8")
     write_summary(manifest, run_dir / "summary.md")
