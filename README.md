@@ -67,6 +67,7 @@ pq-gateway-harness run ./my-configs --image nginx:1.29 --image haproxy:3.2 \
     --mutation hybrid-removal --output results/
 pq-gateway-harness report results/<run-id> --markdown report.md
 pq-gateway-harness diff results/<run-a> results/<run-b>   # what changed between two runs
+pq-gateway-harness run ./my-configs --baseline results/<known-good-run>   # exit 1 if anything got worse
 pq-gateway-harness redact results/<run-id>                # best-effort copy for sharing
 pq-gateway-harness diagnose --image haproxy:2.8           # measure image facts (paths, directives, ML-KEM)
 ```
@@ -92,6 +93,23 @@ Commands: `init`, `validate`, `run`, `report`, `diff`, `redact`, `diagnose`.
 
 The key metric is **hybrid-removal mutations detected, among configs whose baseline negotiated
 hybrid**. Configs that never had PQ protection are excluded from that denominator on purpose.
+
+## Regression checks in CI
+
+Keep one known-good run, then compare each new run against it:
+
+```bash
+pq-gateway-harness run ./configs --image nginx:1.29 --mutation hybrid-removal \
+    --baseline baselines/known-good
+```
+
+Exit codes: `0` no regressions, `1` a regression (or a `--fail-on` verdict), `2` the harness could
+not run or the baseline was unusable. Configs are matched by manifest `id`, or by file name when
+there is no manifest, so editing a config compares it with its earlier self. A regression is a worse
+test outcome: hybrid or classical fallback lost, a handshake that now fails, a config that no longer
+starts, a mutation that was detected and now is not, or a baseline config missing from the run. New
+configs and improvements are reported and never fail the run. Image or TLS-client changes are shown
+as `INFO` so you can see why results moved. Re-run against pinned image digests to avoid tag drift.
 
 ## Supported gateways and clients
 

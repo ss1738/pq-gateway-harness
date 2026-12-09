@@ -80,3 +80,10 @@ def test_same_inputs_give_the_same_behaviour(demo: dict[str, Any], tmp_path: Pat
     left = {k: v for k, v in demo.items() if k != "_dir"}
     right = {k: v for k, v in again.items() if k != "_dir"}
     assert diff_runs(left, right) == []
+
+
+def test_a_run_has_no_regressions_against_itself(demo: dict[str, Any]) -> None:
+    from pq_gateway_harness.reporting.regress import compare
+
+    doc = {k: v for k, v in demo.items() if k != "_dir"}
+    assert compare(doc, doc).findings == []

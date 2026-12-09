@@ -13,4 +13,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 - Startup-failure classifier with 21 root-cause categories.
 - Evidence bundle (`manifest.json` with JSON Schema, `summary.md`, transcripts, logs, diffs).
 - Commands `init`, `validate`, `run`, `report`, `diff`, `redact`, `diagnose`.
+- `run --baseline <run>`: compare against an earlier run and exit 1 on regressions (exit 2 for an unusable baseline).
 - Twelve synthetic CC0 configs; unit tests and Docker integration tests; CI.

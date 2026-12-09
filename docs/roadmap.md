@@ -12,7 +12,7 @@ Schema; `validate`, `run`, `report`, `diff`, `redact`, `diagnose`; synthetic con
 - Digest pinning workflow: `--image` lock file that records and later enforces digests.
 - A packet capture per probe (a `pcap` of the ClientHello and ServerHello) alongside the transcript.
 - More failure classes seen in real configs; a corpus of regression tests for the classifier.
-- `run --baseline <run-dir>`: compare to the last known-good run and exit non-zero on regressions.
+- ~~`run --baseline`~~ done in v0.1.
 - `redact` improvements, and a `verify` command that re-reads a bundle and checks hashes.
 
 ## Later: topology

@@ -8,6 +8,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import jsonschema
+
 from pq_gateway_harness import __version__
 from pq_gateway_harness.clients.profiles import DEFAULT_PROFILES, PROFILES
 from pq_gateway_harness.config.discovery import DiscoveryError, discover
@@ -20,7 +22,10 @@ from pq_gateway_harness.mutations.catalog import MUTATIONS
 from pq_gateway_harness.orchestrate import RunError, RunOptions, execute_run
 from pq_gateway_harness.reporting.diff import diff_runs, render_diff
 from pq_gateway_harness.reporting.redact import redact_bundle
+from pq_gateway_harness.reporting.regress import compare
+from pq_gateway_harness.reporting.regress import render as render_regressions
 from pq_gateway_harness.reporting.summary import render_markdown, render_terminal
+from pq_gateway_harness.results.schema import validate_manifest
 
 
 def _load_manifest(path: Path) -> dict[str, Any]:
@@ -107,6 +112,15 @@ def cmd_run(args: argparse.Namespace) -> int:
         images = ["nginx:1.29", "haproxy:3.2"]
     profiles = args.client_profile or settings.clients or list(DEFAULT_PROFILES)
     mutations = args.mutation if args.mutation is not None else settings.mutations
+    base: dict[str, Any] | None = None
+    if args.baseline:  # fail fast, before a long run, and with exit 2 (1 means "regression")
+        try:
+            base = _load_manifest(Path(args.baseline))
+            validate_manifest(base)
+        except (SystemExit, ValueError, jsonschema.ValidationError) as exc:
+            reason = str(exc).removeprefix("error: ")
+            print(f"error: unusable baseline {args.baseline}: {reason}", file=sys.stderr)
+            return 2
     opts = RunOptions(
         inputs=[Path(p) for p in args.paths],
         images=images,
@@ -128,12 +142,20 @@ def cmd_run(args: argparse.Namespace) -> int:
     manifest = _load_manifest(run_dir)
     print(render_terminal(manifest))
     print(f"\nevidence bundle: {run_dir}")
+    regressed = False
+    if base is not None:
+        comparison = compare(base, manifest)
+        print("\n" + render_regressions(comparison, args.baseline))
+        regressed = bool(comparison.regressions)
     wanted = set(args.fail_on or [])
     seen = {v for r in manifest["results"] for v in r["baseline"]["verdicts"]}
     seen |= {m["verdict"] for r in manifest["results"] for m in r["mutations"]}
     hit = sorted(wanted & seen)
     if hit:
         print(f"exiting 1: found {', '.join(hit)} (--fail-on)", file=sys.stderr)
+        return 1
+    if regressed:
+        print("exiting 1: regressions against the baseline (--baseline)", file=sys.stderr)
         return 1
     return 0
 
@@ -229,6 +251,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="append",
         metavar="VERDICT",
         help="exit 1 if this verdict appears, e.g. MUTATION_NOT_DETECTED",
+    )
+    s.add_argument(
+        "--baseline",
+        metavar="RUN",
+        help="earlier results/<run-id> to compare against; exit 1 if any result got worse",
     )
     s.add_argument("--verbose", action="store_true")
     s.set_defaults(fn=cmd_run)
