@@ -2,18 +2,25 @@
 
 Public, and subject to change. Items move up when someone needs them and tells us why.
 
-## v0.1 (this release)
+## v0.2 (this release, not yet tagged)
 
-nginx and HAProxy; five client profiles from OpenSSL 3.5; seven mutations; evidence bundle with JSON
-Schema; `validate`, `run`, `report`, `diff`, `redact`, `diagnose`; synthetic configs; CI.
+Evidence quality. Done:
 
-## Next (v0.2): evidence quality
+- Declarative client profiles with per-handshake evidence and ClientHello verification.
+- `run --baseline` regression checks; digest-pinned `make demo` (19 checks) and CI.
+- Startup-failure diagnostics with owner and confidence, backed by measured official-image facts.
+- Bundle provenance (`environment.json`).
+- Mutation coverage, with explicit not-applicable reasons, shadow detection and `coverage_state` in the manifest.
+- `verify`: re-reads a bundle and checks schemas, hashes, referenced files and manifest/coverage agreement.
 
-- Digest pinning workflow: `--image` lock file that records and later enforces digests.
+## Next (v0.3)
+
 - A packet capture per probe (a `pcap` of the ClientHello and ServerHello) alongside the transcript.
-- More failure classes seen in real configs; a corpus of regression tests for the classifier.
-- ~~`run --baseline`~~ done in v0.1.
-- `redact` improvements, and a `verify` command that re-reads a bundle and checks hashes.
+- More failure classes seen in real configs; a larger regression corpus for the classifier.
+- Shadow detection through `include`d files (today only the text given is checked).
+- A `--image` lock file that records and later enforces digests for user images (the demo's images are already pinned).
+- `redact` improvements.
+- Mutation-coverage trends across runs (today `diff` compares two).
 
 ## Later: recorded ClientHello replay
 

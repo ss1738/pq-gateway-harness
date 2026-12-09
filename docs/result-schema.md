@@ -2,7 +2,17 @@
 
 Every run writes `results/<run-id>/`. `manifest.json` is validated against
 [`manifest.schema.json`](../src/pq_gateway_harness/results/manifest.schema.json) before it is written,
-and `schema_version` is `1.0`.
+and `schema_version` is `1.2`. Schema versions:
+
+| Version | Added |
+|---|---|
+| `1.0` | the original manifest |
+| `1.1` | `start.diagnosis`, `environment` and `coverage` summary (`diagnostics/`, `environment.json`, `coverage.json`) |
+| `1.2` | `coverage_state` and `coverage_reason` on every mutation record |
+
+The schema accepts all three, so bundles written by older versions still load, validate, `report`,
+`diff` and `verify`. Fields they lack are recomputed where possible (coverage) or absent (diagnosis,
+environment).
 
 ```text
 results/<run-id>/
@@ -14,7 +24,10 @@ results/<run-id>/
   clients/           raw `openssl s_client -trace` output for every probe
   handshakes/        one JSON per handshake: exact offer, observation, explanation, evidence paths
   logs/              gateway syntax-check output, gateway logs, harness.jsonl (event log)
+  diagnostics/       one JSON per failed start: category, owner, confidence, evidence
   verdicts/          one JSON per config and image
+  coverage.json      mutation coverage (a harness-quality metric, not a security score)
+  environment.json   where the bundle came from: harness commit, host, Docker, image digests
 ```
 
 ## `manifest.json`
@@ -103,6 +116,26 @@ evidence for the run-level verdict, not the verdict itself. See [client-profiles
 `CLASSICAL_FALLBACK_NOT_PRESERVED` and `CLASSICAL_FALLBACK_NOT_TESTED` extend the original vocabulary:
 losing fallback and not testing it are reported as separate facts. Manifests written before 0.2 use
 `NO_PQ_CAPABILITY_IN_IMAGE` for what is now `IMAGE_CAPABILITY_MISSING`.
+
+## Verdict versus coverage state
+
+Every mutation record carries both, and they answer different questions:
+
+- **`verdict`** (`MUTATION_DETECTED`, `MUTATION_NOT_DETECTED`, `MUTATION_INVALID`,
+  `BASELINE_NOT_STARTABLE`) is **what was observed**. It is never rewritten to fit the metric.
+- **`coverage_state`** (`DETECTED`, `NOT_DETECTED`, `NOT_APPLICABLE`) is **whether the cell counts
+  toward the harness-quality metric**, and `coverage_reason` says why when it is `NOT_APPLICABLE`.
+
+They usually agree, and differ where an observation is not a fair test. Example: `classical-first` on a
+config whose baseline negotiated no hybrid has verdict `MUTATION_NOT_DETECTED` (nothing changed, which
+is true) and `coverage_state` `NOT_APPLICABLE` / `NO_PQ_TO_LOSE` (there was no PQ group to demote, so it
+is not a miss). Likewise `NO_OBSERVABLE_BASELINE` keeps verdict `MUTATION_NOT_DETECTED`. `NO_PQ_TO_LOSE`
+for `hybrid-removal` and `SHADOWED` already had verdict `MUTATION_INVALID`, because there the mutation
+itself was not a valid test.
+
+`coverage.json` is built from the recorded fields (`derived_from: "manifest"`). For a bundle that lacks
+them it is recomputed from the observations (`recomputed`; `mixed` if some records have them).
+`pq-gateway-harness verify <run>` checks that `coverage.json` and the manifest agree.
 
 ## Coverage (`coverage.json`)
 

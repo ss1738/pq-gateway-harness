@@ -82,5 +82,6 @@ but only OpenSSL images have been exercised so far. Directive spelling for non-O
 | `results/` | Verdict logic and the JSON Schema. |
 | `diagnostics/`, `knowledge/` | Evidence-backed startup-failure diagnosis; recorded official-image facts. |
 | `provenance.py` | Run environment record. |
+| `reporting/coverage.py`, `reporting/verify.py` | Mutation coverage; bundle consistency check. |
 | `reporting/` | Markdown and terminal reports, `diff`, `redact`. |
 | `orchestrate.py`, `cli/` | The run loop and the command line. |

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pq-gateway-harness"
-version = "0.1.0"
+version = "0.2.0"
 description = "Reproducible compatibility and mutation testing for post-quantum TLS gateway configurations."
 readme = "README.md"
 requires-python = ">=3.11"
