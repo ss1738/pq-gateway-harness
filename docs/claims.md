@@ -219,3 +219,12 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C213 | When a simulated box forwards only the first 100 bytes, nginx leaves the client hanging (exit 124, no error text) and HAProxy closes at its 5 s timeout (`unexpected eof`). | docs/experiments/05-split-clienthello.md | MEASURED | `docs/experiments/evidence/exp5/results.json` | 2026-12-10 |
 | C214 | Real middleboxes, firewalls or load balancers fail or succeed on a split ClientHello. | docs/experiments/05-split-clienthello.md | UNVERIFIED | Not tested: loopback only, no real device in the path. Cloudflare reports ~0.34% of scanned origins failing; that figure was not reproduced. | 2026-12-10 |
 | C215 | The harness detects a ClientHello-splitting middlebox failure. | docs/experiments/05-split-clienthello.md | UNVERIFIED | The harness was not run through any of these paths; the experiment used the raw client. | 2026-12-10 |
+
+## Experiment 6: reload under load
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C220 | In 12 runs (47,000+ connections) of a group-list change and graceful reload under load, no connection failed on nginx or HAProxy, in either direction. | docs/experiments/06-reload-under-load.md | MEASURED | `docs/experiments/evidence/exp6/results.json` | 2026-12-10 |
+| C221 | After the reload, new connections got the new group; none that started more than 500 ms later got the old group. | docs/experiments/06-reload-under-load.md | MEASURED | `docs/experiments/evidence/exp6/summary.md` | 2026-12-10 |
+| C222 | nginx served both the old and the new group for 82 to 95 ms after the signal; HAProxy had no overlap and a 7 to 9 ms gap. | docs/experiments/06-reload-under-load.md | MEASURED | `docs/experiments/evidence/exp6/summary.md` | 2026-12-10 |
+| C223 | Connections already open at the reload, and sessions resumed after it, keep or change their group. | docs/experiments/06-reload-under-load.md | UNVERIFIED | Not tested; only new connections were measured. | 2026-12-10 |

@@ -11,6 +11,7 @@ writes a conclusion; docs/experiments/*.md is written from the saved output.
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 import tempfile
 import time
@@ -155,7 +156,122 @@ def summarize5() -> None:
     print("\n".join(lines))
 
 
-COMMANDS = {"exp5": exp5, "exp5-summary": summarize5}
+# ---- experiment 6: graceful reload under load -------------------------------------------------------------------
+
+HYBRID, CLASSICAL = "X25519MLKEM768:X25519", "X25519"
+BUCKET = 0.25
+
+
+def exp6() -> None:
+    folder = EV / "exp6"
+    folder.mkdir(parents=True, exist_ok=True)
+    raw = folder / "raw"
+    raw.mkdir(exist_ok=True)
+    raw.chmod(0o777)
+    scenarios = [("hybrid-to-classical", HYBRID, CLASSICAL), ("classical-to-hybrid", CLASSICAL, HYBRID)]
+    summary: list[dict[str, Any]] = []
+    reps = 3
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        certs = tmp / "certs"
+        certs.mkdir()
+        R.make_certs(certs)
+        for kind, cmd_tail, sig in (("nginx", ["-g", "daemon off;"], "HUP"), ("haproxy", [], "USR2")):
+            for scen, before, after in scenarios:
+                for rep in range(1, reps + 1):
+                    cfgd = tmp / f"cfg-{kind}-{scen}-{rep}"
+                    cfgd.mkdir()
+                    cfgd.chmod(0o777)
+                    name = f"exp6-{kind}"
+                    cfg_name = f"{name}.cfg"
+                    cmd = (["nginx", "-c", f"/cfg/{cfg_name}"] if kind == "nginx" else ["haproxy", "-f", f"/cfg/{cfg_name}"]) + cmd_tail
+                    spec = dict(R.server_spec(kind, before), mount=None, cmd=cmd)
+                    srv = R.Server(name, kind, None, certs, cfgd, extra=["-v", f"{cfgd}:/cfg"], spec=spec)
+                    new_cfg = R.server_spec(kind, after)["cfg"]
+                    (cfgd / "new.cfg").write_text(new_cfg)
+                    (cfgd / cfg_name).chmod(0o666)
+                    label = f"{kind}__{scen}__r{rep}"
+                    (folder / f"{kind}__{scen}.before.config.txt").write_text(srv.spec["cfg"])
+                    (folder / f"{kind}__{scen}.after.config.txt").write_text(new_cfg)
+                    problem = srv.start()
+                    if problem:
+                        summary.append({"label": label, "server_start_failed": problem})
+                        continue
+                    out = raw / f"{label}.connections.jsonl"
+                    done = R.docker("run", "--rm", "--network", f"container:{name}", "--pid", f"container:{name}",
+                                    "-v", f"{cfgd}:/cfg", "-v", f"{raw}:/out", "-v", f"{TOOLS}:/tools:ro",
+                                    "--entrypoint", "python3", NETLAB, "/tools/reload_load.py", "--signal", sig,
+                                    "--live-config", f"/cfg/{cfg_name}", "--new-config", "/cfg/new.cfg",
+                                    "--groups", HYBRID, "--out", f"/out/{label}.connections.jsonl", timeout=120)
+                    logs = R.docker("logs", "-t", name)
+                    (raw / f"{label}.server.log").write_text(logs.stdout + logs.stderr)
+                    srv.stop()
+                    if done.returncode != 0:
+                        summary.append({"label": label, "load_failed": (done.stdout + done.stderr)[-400:]})
+                        continue
+                    summary.append(analyse6(label, kind, scen, rep, before, after, out))
+                    subprocess.run(["gzip", "-f", str(out)], check=True)
+                    print(label, {k: summary[-1][k] for k in ("connections", "errors", "last_old_after_signal_ms", "first_new_after_signal_ms", "both_groups_served_window_ms")})
+                    if rep > 1:
+                        (raw / f"{label}.server.log").unlink(missing_ok=True)
+    (folder / "results.json").write_text(json.dumps(summary, indent=2) + "\n")
+    write_summary6(summary)
+
+
+def analyse6(label: str, kind: str, scen: str, rep: int, before: str, after: str, path: Path) -> dict[str, Any]:
+    lines = [json.loads(x) for x in path.read_text().splitlines()]
+    ev = lines[0]["event"]
+    conns = lines[1:]
+    old_g = "X25519" if before == CLASSICAL else "X25519MLKEM768"
+    new_g = "X25519MLKEM768" if before == CLASSICAL else "X25519"
+    sig = ev["t_signal_sent"]
+    buckets: dict[int, dict[str, int]] = {}
+    for c in conns:
+        b = int((c["t"] - sig) // BUCKET)
+        key = c["group"] or "ERROR"
+        buckets.setdefault(b, {}).setdefault(key, 0)
+        buckets[b][key] += 1
+    after_old = [c["t"] - sig for c in conns if c["t"] >= sig and c["group"] == old_g]
+    after_new = [c["t"] - sig for c in conns if c["t"] >= sig and c["group"] == new_g]
+    early_new = [c for c in conns if c["t"] < sig - 0.05 and c["group"] == new_g]
+    late_old = [c for c in conns if c["t"] > sig + 0.5 and c["group"] == old_g]
+    durations = sorted(c["dt"] * 1000 for c in conns)
+    last_old = max(after_old) * 1000 if after_old else None
+    first_new = min(after_new) * 1000 if after_new else None
+    return {
+        "label": label, "server": kind, "scenario": scen, "rep": rep, "group_list_before": before, "group_list_after": after,
+        "signal": ev["signal"], "pid1_cmdline": ev["pid1_cmdline"],
+        "config_write_to_signal_ms": round((sig - ev["t_config_written"]) * 1000, 2),
+        "connections": len(conns), "errors": sum(1 for c in conns if not c["group"]),
+        "groups_total": {g: sum(1 for c in conns if c["group"] == g) for g in sorted({str(c["group"]) for c in conns})},
+        "new_group_in_connections_started_over_50ms_before_the_signal": len(early_new),
+        "old_group_in_connections_started_over_500ms_after_the_signal": len(late_old),
+        "last_old_after_signal_ms": round(last_old, 1) if last_old is not None else None,
+        "first_new_after_signal_ms": round(first_new, 1) if first_new is not None else None,
+        "both_groups_served_window_ms": round(last_old - first_new, 1) if last_old is not None and first_new is not None and last_old > first_new else 0,
+        "connection_duration_ms_median": round(durations[len(durations) // 2], 2),
+        "connection_duration_ms_p99": round(durations[int(len(durations) * 0.99)], 2),
+        "old_group": old_g, "new_group": new_g,
+        "buckets_250ms_from_signal": {str(k * BUCKET): v for k, v in sorted(buckets.items())},
+    }
+
+
+def write_summary6(rows: list[dict[str, Any]]) -> None:
+    out = ["| gateway | change | rep | connections | errors | last old-group start after signal (ms) | first new-group start after signal (ms) | both served for (ms) | new group >50 ms before signal | old group >500 ms after | median / p99 connection (ms) |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        if "connections" not in r:
+            out.append(f"| {r['label']} | failed | | | | | | | | | |")
+            continue
+        out.append(f"| {r['server']} | {r['scenario']} | {r['rep']} | {r['connections']} | {r['errors']} | {r['last_old_after_signal_ms']} | "
+                   f"{r['first_new_after_signal_ms']} | {r['both_groups_served_window_ms']} | "
+                   f"{r['new_group_in_connections_started_over_50ms_before_the_signal']} | "
+                   f"{r['old_group_in_connections_started_over_500ms_after_the_signal']} | "
+                   f"{r['connection_duration_ms_median']} / {r['connection_duration_ms_p99']} |")
+    (EV / "exp6" / "summary.md").write_text("\n".join(out) + "\n")
+
+
+COMMANDS = {"exp5": exp5, "exp5-summary": summarize5, "exp6": exp6}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:

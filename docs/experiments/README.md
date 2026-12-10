@@ -12,6 +12,7 @@ Everything was run on 2026-12-10 on one arm64 Docker Desktop host (28.3.3) with
 | [03-resumption.md](03-resumption.md) | What does a resumed hybrid session report? | MEASURED, nginx and HAProxy |
 | [04-edge-hybrid-origin-classical.md](04-edge-hybrid-origin-classical.md) | What is negotiated on each leg of a hybrid edge in front of a classical origin? | MEASURED, nginx and HAProxy edges |
 | [05-split-clienthello.md](05-split-clienthello.md) | Do the gateways complete a handshake when the hybrid ClientHello arrives in 2 or 3 TCP segments? | MEASURED: yes, both, on loopback; the harness was not run through a middlebox |
+| [06-reload-under-load.md](06-reload-under-load.md) | After a group-list change and a graceful reload under load, which group do new connections get? | MEASURED: the new one, no failed connection; nginx overlaps ~90 ms, HAProxy switches cleanly |
 
 ## What was recorded before the experiments
 
