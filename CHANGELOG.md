@@ -42,7 +42,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 ### Changed
 - The parser names `MLKEM512`, `MLKEM768` and `MLKEM1024` canonically.
 
-## [0.2.0] - unreleased (prepared 2026-12-10, not tagged)
+## [0.2.0] - 2026-12-10 (tagged `v0.2.0`; no GitHub release)
 
 `0.1.0` was the development version of the first public commit and was never tagged or released, so
 0.2.0 is the first tagged release. "Breaking" below means breaking relative to that first commit.

@@ -2,7 +2,7 @@
 
 Public, and subject to change. Items move up when someone needs them and tells us why.
 
-## v0.2 (this release, not yet tagged)
+## v0.2 (tagged `v0.2.0`, 2026-12-10)
 
 Evidence quality. Done:
 

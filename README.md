@@ -239,6 +239,8 @@ as `INFO` so you can see why results moved. Re-run against pinned image digests 
   actually sent against the declaration. They are not recordings of real clients' ClientHello bytes;
   replaying recorded ClientHellos is on the [roadmap](docs/roadmap.md). Add your own without code
   changes: see [docs/client-profiles.md](docs/client-profiles.md).
+- Only nginx 1.29 and HAProxy 3.2 are tested in full, with one client (OpenSSL 3.5.10). The other versions
+  and what was run on each are in [docs/supported-versions.md](docs/supported-versions.md).
 
 ## Offline-first and privacy
 
@@ -268,7 +270,8 @@ names, modules). The harness classifies these instead of hiding them. See
 ## Contributing, security, roadmap
 
 [CONTRIBUTING.md](CONTRIBUTING.md) | [SECURITY.md](SECURITY.md) | [docs/roadmap.md](docs/roadmap.md) |
-[CHANGELOG.md](CHANGELOG.md)
+[CHANGELOG.md](CHANGELOG.md) | [docs/schema-policy.md](docs/schema-policy.md) | [docs/releasing.md](docs/releasing.md) |
+[docs/claims.md](docs/claims.md)
 
 ## License
 

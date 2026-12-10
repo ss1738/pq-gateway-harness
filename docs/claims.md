@@ -137,3 +137,18 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C136 | The build, SBOM and hashing steps of the release workflow run on Linux with Python 3.12 and produce a wheel, an sdist and a CycloneDX 1.6 SBOM. | docs/releasing.md | MEASURED | `docs/evidence/release-build-dry-run.txt` | 2026-12-10 |
 | C137 | The release workflow signs, attests and creates a draft release on a real tag push. | docs/releasing.md | UNVERIFIED | Never run on GitHub. Keyless signing needs a real OIDC token; the SLSA generator and `gh release create` ran nowhere. | 2026-12-10 |
 | C138 | The `cosign verify-blob` and `slsa-verifier verify-artifact` commands in docs/releasing.md verify a real release. | docs/releasing.md | UNVERIFIED | Flags exist (C135, and the v2.7.1 README for slsa-verifier); no real signed release exists to run them on. | 2026-12-10 |
+
+## Policies and supported versions
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C140 | The manifest schema accepts 1.0 to 1.3, the documented table lists the same versions, and the harness writes the newest. | docs/schema-policy.md; docs/result-schema.md | MEASURED | `tests/unit/test_schema_policy.py::test_the_documented_version_table_lists_exactly_the_accepted_versions` | 2026-12-10 |
+| C141 | `verify` refuses a bundle with an unlisted schema version (exit 1); `report` does not check the version (exit 0). | docs/schema-policy.md | MEASURED | `docs/evidence/environment-and-unknown-schema.txt` | 2026-12-10 |
+| C142 | A 1.0 bundle loads; an old bundle without `coverage.json` verifies with a warning; old manifests have coverage recomputed. | docs/schema-policy.md | MEASURED | `tests/unit/test_verify.py::test_an_old_bundle_without_coverage_json_still_verifies_with_a_warning` | 2026-12-10 |
+| C143 | Bundles of schema 1.1 and 1.2 load. | docs/schema-policy.md | INFERRED | The schema lists them and the code handles the missing fields, but no frozen 1.1 or 1.2 bundle exists to load. | 2026-12-10 |
+| C144 | The deprecation window (two minor releases and six months) and the acknowledgement and update times in SECURITY.md are the maintainer's commitments. | docs/schema-policy.md; SECURITY.md | UNVERIFIED | They are promises, not facts about the code. Nothing can measure them yet. | 2026-12-10 |
+| C145 | Docker Desktop 28.3.3 (`linux/arm64`) was the engine for every local measurement. | docs/supported-versions.md | MEASURED | `docs/evidence/environment-and-unknown-schema.txt` | 2026-12-10 |
+| C146 | nginx 1.29 and HAProxy 3.2 are exercised in full, in CI and locally. | docs/supported-versions.md | MEASURED | `tests/integration/conftest.py` | 2026-12-10 |
+| C147 | The HAProxy 2.8 and 3.0 integration tests are skipped in CI because the images are not pulled there. | docs/supported-versions.md | MEASURED | `tests/integration/test_diagnostics_versions.py` | 2026-12-09 |
+| C148 | The Docker version and architecture on GitHub Actions runners. | docs/supported-versions.md | UNVERIFIED | Never recorded; CI results are known only to pass. | 2026-12-10 |
+| C149 | `debian:trixie-slim`, the client image base, is not pinned by digest, so the client's OpenSSL version can change on rebuild. | docs/supported-versions.md | MEASURED | `src/pq_gateway_harness/docker/client_image.py` | 2026-12-10 |
