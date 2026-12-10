@@ -34,23 +34,40 @@ with it reports the version change. Every result says which kind was seen:
 `negotiated MLKEM1024 (pure ML-KEM-1024)` or `negotiated SecP384r1MLKEM1024 (hybrid P-384 + ML-KEM-1024)`,
 and the terminal and `summary.md` count them per policy (`cnsa-kex saw: pure ML-KEM-1024 x2, ...`).
 
-What the sources say, and what this policy does with it:
+### What the sources say
 
-- CNSA 2.0 names ML-KEM-1024 for key establishment, and the hybrid form is not required: a gateway
-  that negotiates pure `MLKEM1024` is not missing anything. That is the maintainer's statement of the
-  NSA position; the NSA FAQ itself was not read first-hand, because its host answered "Access Denied" to
-  automated download.
-- The text that was read is the IETF Internet-Draft `draft-becker-cnsa2-tls-profile-06` (not a standard,
-  and not NSA's own text). It specifies pure ML-KEM-1024 (`0x0202`), says a CNSA TLS server must select it
-  when offered, and says a server must not accept any other algorithm for a CNSA connection. It does not
-  mention hybrid groups.
-- `cnsa-kex-allow-hybrid` accepts `SecP384r1MLKEM1024` as **a reading of the key-exchange parameters**: the
-  handshake did perform an ML-KEM-1024 key exchange, combined with P-384. The strict `cnsa-kex` policy does
-  not. Use whichever reading you hold; the "kind seen" line tells the two apart in either case.
+**These policies describe key-exchange parameters. They are not compliance claims**: nothing here says a
+deployment meets, or does not meet, any NSA requirement.
+
+The NSA's CNSA 2.0 FAQ ([CSI_CNSA_2.0_FAQ_.PDF](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF))
+says:
+
+> NSA has confidence in CNSA 2.0 algorithms and will not require NSS developers to use hybrid certified
+> products for security purposes.
+
+> Do not use a hybrid or other non-standardized QR solution on NSS mission systems except for those
+> exceptions NSA specifically recommends to meet standardization or interoperability requirements.
+
+- The exception the FAQ names is IKEv2.
+- `draft-becker-cnsa2-tls-profile-06` is an individual Internet-Draft: not a standard and not NSA's own text.
+  It specifies pure ML-KEM-1024 (`0x0202`) for TLS, says a CNSA TLS
+  server must select it when offered, and says a server must not accept any other algorithm for a CNSA
+  connection. It does not mention hybrid groups.
+- The December advisory's RFC 10024 hybrid wording was **not read directly**. This repository makes no
+  claim about what it says.
+
+What the policies do with this:
+
+- `cnsa-kex` (version 2) matches only a pure `MLKEM1024` exchange, which is what the draft specifies.
+- `cnsa-kex-allow-hybrid` also accepts `SecP384r1MLKEM1024` as **a reading of the key-exchange
+  parameters**: the handshake performed an ML-KEM-1024 exchange combined with P-384. It is for people who hold
+  that reading, or who need to see what a hybrid-preferring gateway does. It says which kind was seen.
+- A `DOES_NOT_MATCH` or `MATCHES` from either is one observed handshake from one generated client. Read the
+  sources above before relying on either policy for any decision.
 
 **`cnsa-kex` and 768.** A result that negotiated only a 768-class group does not match, and the reason
-says so: `negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024, SecP384r1MLKEM1024;
-this policy needs ML-KEM-1024, got ML-KEM-768`.
+says so: `negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs
+ML-KEM-1024, got ML-KEM-768`.
 
 ## Verdicts
 
