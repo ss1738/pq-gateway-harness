@@ -1,0 +1,38 @@
+# Fingerprint experiment (2026-12-10)
+# Port of github/codeql-action src/fingerprints.ts at 819595899d1cfe1cc8699600736abce75d59edb3: tools/github_line_hash.py
+
+## 1. The port reproduces the two values GitHub printed in CI (job-log-push.txt)
+configs/synthetic/nginx/nginx-hybrid-explicit.conf -> 1f4b2c304e3e0f3:1
+configs/synthetic/haproxy/haproxy-hybrid-explicit.cfg -> dae1cc51fc70457a:1
+GitHub printed: 1f4b2c304e3e0f3:1 (nginx), dae1cc51fc70457a:1 (haproxy)
+
+## 2. GitHub's value depends on the file text (nginx config, line 1)
+first 6 lines of the nginx config:
+    # Synthetic test config, CC0-1.0. Not a recommendation for production.
+    worker_processes 1;
+    pid /tmp/nginx.pid;
+    error_log /dev/stderr info;
+    events { worker_connections 64; }
+    http {
+GitHub-algorithm hash of line 1: 1f4b2c304e3e0f3:1
+after adding one comment line above (anchor line 1 is now the comment): 4e6c477fe34a720d:1 changed: True
+after changing line 3 (inside the 100-character window): 7926eb39a7c1a815:1 changed: True
+after changing line 6 (beyond the first 100 non-space characters): 1f4b2c304e3e0f3:1 changed: False
+
+## 3. Two real local runs, cnsa-kex and fips-hybrid, nginx:1.29 and haproxy:3.2 (bundles 20261210T130353Z and 20261210T130402Z)
+results per run: 4 4
+our fingerprints identical across the two runs: True
+GitHub-algorithm values identical across the two runs: True
+
+rule     file                                                 line  ours                                 github-algorithm      
+PQGH001  configs/synthetic/nginx/nginx-hybrid-explicit.conf      1  2cc5de1bcb9437bffd0a9c5b22a4e6a2:1   1f4b2c304e3e0f3:1       cnsa-kex v2: negotiated X25519MLKEM768 (hybrid X25519 +
+PQGH001  configs/synthetic/nginx/nginx-hybrid-explicit.conf      1  95654d4da68e85ad8c85da7d1ea58dbb:1   1f4b2c304e3e0f3:1       fips-hybrid v1: negotiated X25519MLKEM768 (hybrid X2551
+PQGH001  configs/synthetic/haproxy/haproxy-hybrid-explicit.cfg    1  0be6dae923b9fcfa13d9a527caa72161:1   dae1cc51fc70457a:1      cnsa-kex v2: negotiated X25519MLKEM768 (hybrid X25519 +
+PQGH001  configs/synthetic/haproxy/haproxy-hybrid-explicit.cfg    1  ed13e8509829bfd690b55c2616e247e9:1   dae1cc51fc70457a:1      fips-hybrid v1: negotiated X25519MLKEM768 (hybrid X2551
+
+distinct results: 4 | distinct fingerprints ours: 4 | distinct fingerprints github-algorithm (per file): 2
+
+## 4. What GitHub stored for the two uploads in CI (stored-sarif-*.json): ours, unchanged
+2365005067 ['2cc5de1bcb9437bffd0a9c5b22a4e6a2:1', '0be6dae923b9fcfa13d9a527caa72161:1']
+2365036418 ['2cc5de1bcb9437bffd0a9c5b22a4e6a2:1', '0be6dae923b9fcfa13d9a527caa72161:1']
+Local cnsa-kex fingerprints (macOS) equal the values stored from the Linux CI run: 2cc5de1bcb9437bffd0a9c5b22a4e6a2:1 and 0be6dae923b9fcfa13d9a527caa72161:1 (rows 1 and 3 above).

@@ -210,6 +210,13 @@ written as `<32 hex>:<n>` like GitHub's own example. The hash covers the rule, t
 directory). Nothing that changes between runs goes in: no time, run id or bundle path. `n` counts identical
 hashes within one run.
 
+**The Action prints a warning about it, and that is expected.** `github/codeql-action/upload-sarif` computes its own
+`primaryLocationLineHash` from the file text after the anchor line, never overwrites a value that is already there, and
+warns when the two differ. GitHub stored ours on both uploads. We keep ours on purpose: every result here is
+anchored at line 1 of a whole config, so GitHub's hash would give the same value to two policies failing on one config
+(2 distinct values for 4 results in the local experiment, ours gives 4) and would change whenever the config text near
+the top changes. Evidence: [evidence/action-run/fingerprint-experiment.txt](evidence/action-run/fingerprint-experiment.txt).
+
 The log is validated in the tests against the official schema vendored at
 `tests/vendor/sarif-schema-2.1.0.json` (source and fetch date in `SARIF-SOURCE.md`). **GitHub accepted
 an upload of it from CI on 2026-12-10**; what was and was not checked is in [github-action.md](github-action.md).

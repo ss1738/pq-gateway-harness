@@ -1,0 +1,233 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "pq-gateway-harness",
+          "version": "0.3.0",
+          "semanticVersion": "0.3.0",
+          "rules": [
+            {
+              "id": "PQGH001",
+              "name": "PolicyMismatch",
+              "shortDescription": {
+                "text": "An observed handshake does not match the policy's key-exchange parameters"
+              },
+              "fullDescription": {
+                "text": "The client profile the policy names completed a verified handshake whose negotiated group is not one the policy accepts. This describes an observed key exchange only."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "PQGH002",
+              "name": "EvidenceMissing",
+              "shortDescription": {
+                "text": "The gate could not decide because evidence is missing or invalid"
+              },
+              "fullDescription": {
+                "text": "No policy verdict could be formed: the ClientHello was not verified, the baseline did not start, the profile was not run, the policy was not evaluated, or a record is absent. Missing evidence is never reported as a pass."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "PQGH101",
+              "name": "DefaultKeywordPossible",
+              "shortDescription": {
+                "text": "DEFAULT in a group list on an OpenSSL version range with CVE-2026-2673"
+              },
+              "fullDescription": {
+                "text": "The config uses the DEFAULT keyword in a group list and the image reports an OpenSSL version in the range the advisory lists. A version number alone does not show exposure (distributions backport fixes); no deferring-client handshake confirmed it."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            },
+            {
+              "id": "PQGH102",
+              "name": "DefaultKeywordObserved",
+              "shortDescription": {
+                "text": "A handshake showed the CVE-2026-2673 behaviour with DEFAULT in the group list"
+              },
+              "fullDescription": {
+                "text": "A verified client that supports a hybrid group but sent only classical key shares completed the handshake with a classical group and no HelloRetryRequest."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "PQGH103",
+              "name": "TicketKeysNotPersistent",
+              "shortDescription": {
+                "text": "TLS is terminated with no session ticket key in the config"
+              },
+              "fullDescription": {
+                "text": "Without an explicit ticket key a restart made the pinned nginx and HAProxy images reject a saved hybrid session (Experiment 8). Returning clients then do a full handshake. This run did not restart the gateway."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "PQGH001",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "cnsa-kex v2: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "configs/synthetic/nginx/nginx-hybrid-explicit.conf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2cc5de1bcb9437bffd0a9c5b22a4e6a2:1"
+          },
+          "properties": {
+            "policy": "cnsa-kex",
+            "policyVersion": 2,
+            "configId": "nginx-hybrid",
+            "configSha256": "d4b706046b3bc27d871cd7f67558f00533dfeba9b3ad2a5d5e9afd7ad3945267",
+            "imageRef": "nginx:1.29",
+            "imageDigest": "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+            "profile": "cnsa-kex-offer",
+            "observedGroup": "X25519MLKEM768",
+            "evidencePath": "handshakes/nginx-hybrid.nginx_1.29.baseline.cnsa-kex-offer.json"
+          }
+        },
+        {
+          "ruleId": "PQGH001",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "fips-hybrid v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of SecP256r1MLKEM768, SecP384r1MLKEM1024; ML-KEM-768 was used, but not in a form this policy accepts"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "configs/synthetic/nginx/nginx-hybrid-explicit.conf"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "95654d4da68e85ad8c85da7d1ea58dbb:1"
+          },
+          "properties": {
+            "policy": "fips-hybrid",
+            "policyVersion": 1,
+            "configId": "nginx-hybrid",
+            "configSha256": "d4b706046b3bc27d871cd7f67558f00533dfeba9b3ad2a5d5e9afd7ad3945267",
+            "imageRef": "nginx:1.29",
+            "imageDigest": "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+            "profile": "fips-hybrid-offer",
+            "observedGroup": "X25519MLKEM768",
+            "evidencePath": "handshakes/nginx-hybrid.nginx_1.29.baseline.fips-hybrid-offer.json"
+          }
+        },
+        {
+          "ruleId": "PQGH001",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "cnsa-kex v2: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "configs/synthetic/haproxy/haproxy-hybrid-explicit.cfg"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0be6dae923b9fcfa13d9a527caa72161:1"
+          },
+          "properties": {
+            "policy": "cnsa-kex",
+            "policyVersion": 2,
+            "configId": "haproxy-hybrid",
+            "configSha256": "d1158098f1fe5799c7014fa84dfeb0a1c7a98a88918a448870a6e248a515d46f",
+            "imageRef": "haproxy:3.2",
+            "imageDigest": "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+            "profile": "cnsa-kex-offer",
+            "observedGroup": "X25519MLKEM768",
+            "evidencePath": "handshakes/haproxy-hybrid.haproxy_3.2.baseline.cnsa-kex-offer.json"
+          }
+        },
+        {
+          "ruleId": "PQGH001",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "fips-hybrid v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of SecP256r1MLKEM768, SecP384r1MLKEM1024; ML-KEM-768 was used, but not in a form this policy accepts"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "configs/synthetic/haproxy/haproxy-hybrid-explicit.cfg"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ed13e8509829bfd690b55c2616e247e9:1"
+          },
+          "properties": {
+            "policy": "fips-hybrid",
+            "policyVersion": 1,
+            "configId": "haproxy-hybrid",
+            "configSha256": "d1158098f1fe5799c7014fa84dfeb0a1c7a98a88918a448870a6e248a515d46f",
+            "imageRef": "haproxy:3.2",
+            "imageDigest": "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+            "profile": "fips-hybrid-offer",
+            "observedGroup": "X25519MLKEM768",
+            "evidencePath": "handshakes/haproxy-hybrid.haproxy_3.2.baseline.fips-hybrid-offer.json"
+          }
+        }
+      ],
+      "properties": {
+        "bundleSchemaVersion": "1.5",
+        "manifest": "manifest.json",
+        "findingsNotExhibited": 0,
+        "gatePassed": 0,
+        "gateNotes": []
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "exitCode": 1
+        }
+      ]
+    }
+  ]
+}

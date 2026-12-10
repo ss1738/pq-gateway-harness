@@ -4,7 +4,7 @@
 > twice (on push and by manual dispatch). Both runs succeeded, and both uploads ended "Successfully uploaded results"
 > with processing complete. The alerts API then listed two open `PQGH001` alerts at line 1 of the two config files, and
 > the second upload created no further alerts. GitHub also warned on both uploads that its own line fingerprints
-> differ from our `primaryLocationLineHash`. **Not checked:** the Security tab in a browser, and whether an alert closes
+> differ from our `primaryLocationLineHash`; that is expected and kept on purpose (see [policies.md](policies.md)). **Not checked:** the Security tab in a browser, and whether an alert closes
 > when a later upload no longer contains it. Raw output and the exact numbers:
 > [evidence/action-run/summary.md](evidence/action-run/summary.md).
 

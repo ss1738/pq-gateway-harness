@@ -353,6 +353,21 @@ def test_the_fingerprint_changes_with_rule_profile_target_and_config_path(repo: 
     assert set(base).isdisjoint(hashes(gate_log(repo, renamed, bundle_of(repo, renamed, "results/r2"))))
 
 
+def test_the_fingerprint_does_not_depend_on_the_text_of_the_config(repo: Path) -> None:
+    """GitHub's own line hash covers the characters after the anchor line, and every result here is anchored at
+    line 1 of a whole config, so editing the config would re-identify every alert. Ours must not move."""
+    m = build(["X25519"] * 3)
+    put_configs(repo, m)
+    bundle = bundle_of(repo, m)
+    before = hashes(gate_log(repo, m, bundle))
+    edited = [f for f in (repo / "configs").rglob("*") if f.is_file()]
+    assert edited
+    for f in edited:
+        f.write_text("# reviewed after the run\n" + f.read_text())
+    after = hashes(gate_log(repo, m, bundle))
+    assert after == before and len(set(after)) == len(after)
+
+
 def test_identical_results_in_one_run_are_numbered_so_github_can_tell_them_apart(repo: Path) -> None:
     m = build(["X25519"] * 3)
     put_configs(repo, m)
