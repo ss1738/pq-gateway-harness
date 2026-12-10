@@ -65,3 +65,15 @@ def test_the_release_workflow_signs_and_attests_and_only_drafts() -> None:
     assert jobs["sign"]["permissions"]["id-token"] == "write"
     assert jobs["release"]["permissions"] == {"contents": "write"}
     assert "permissions" not in jobs["build"]
+
+
+def test_the_provenance_job_grants_what_the_slsa_generator_asks_for() -> None:
+    """GitHub refuses to start a run when a called workflow asks for more than its caller grants. The generator's
+    nested `upload-assets` job asks for `contents: write`, so a caller with `contents: read` fails at startup with
+    zero jobs (found in the release rehearsal, run 48623719243). The generator README's own example grants all three."""
+    cfg = yaml.safe_load((ROOT / ".github" / "workflows" / "release.yml").read_text("utf-8"))
+    assert cfg["jobs"]["provenance"]["permissions"] == {
+        "actions": "read",
+        "id-token": "write",
+        "contents": "write",
+    }
