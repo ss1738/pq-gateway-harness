@@ -228,8 +228,9 @@ pqgh gate results/<run-id> --policy cnsa-kex
 | `1` | an observed handshake does not match |
 | `2` | evidence is missing or invalid, so the gate cannot decide (unverified ClientHello, profile not run, unknown policy, bundle older than schema 1.3, unreadable manifest) |
 
-Missing evidence never exits `0`, and `2` outranks `1`. Add `--format sarif --output gate.sarif` for a SARIF 2.1.0
-file (`pqgh report <run> --format sarif` does the same for config findings). See [docs/policies.md](docs/policies.md).
+Missing evidence never exits `0`, and `2` outranks `1`. Add `--format sarif --output gate.sarif --config-root configs` for a SARIF 2.1.0
+file (`pqgh report <run> --format sarif` does the same for config findings). Every SARIF result needs a repository
+location; without one the command exits `2` and writes nothing. See [docs/policies.md](docs/policies.md).
 
 ## Regression checks in CI
 

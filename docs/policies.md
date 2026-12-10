@@ -184,10 +184,34 @@ lines; the exit code is the same. `pqgh report <run> --format sarif` writes the 
 
 Passing lines and `NOT_EXHIBITED` findings produce no result; their counts are in the run's `properties`.
 Each result's `properties` carry the config SHA-256, the image digest, the profile, the observed group and the
-bundle-relative evidence path. A result has a location only when the bundle holds the config copy it is about,
-and a region only when the config line is known (the `DEFAULT` finding records it). Policy results describe a
-handshake, so they name the config file and no line. The log is validated in the tests against the official
-schema vendored at `tests/vendor/sarif-schema-2.1.0.json` (source and fetch date in `SARIF-SOURCE.md`).
+bundle-relative evidence path.
+
+**Locations.** GitHub code scanning shows a result only if it has a location, reads relative paths from the
+repository root, and needs the path to stay the same between runs (checked against GitHub's "SARIF support for
+code scanning" page on 2026-12-10). So every result has exactly one `physicalLocation` with a repo-relative
+`uri`, resolved in this order for the config the result is about:
+
+1. `--config-root DIR`: the config file found under `DIR`, a path relative to the repository root (the
+   directory you passed to `run`). Use this in CI; the path is the same every run.
+2. the config copy inside the bundle, when the bundle sits inside the repository. Its path contains the run
+   id (`results/<run-id>/configs/...`), so GitHub will treat each run's alert as a new one. Prefer `--config-root`.
+3. `--location-uri FILE`: one repo-relative file you name, used for everything left over. A result that is
+   about no config (for example a policy the bundle never evaluated) can only be placed this way.
+
+If a result cannot be placed, the command writes no SARIF, prints why on stderr and exits `2`. A result
+with no location would not display on GitHub, and silently emitting one would hide a failure.
+The region is the config line when the config is known to have that line and the file's SHA-256 still equals
+the hash the run recorded; otherwise `startLine` is `1`. A line is never guessed.
+
+**Fingerprint.** Each result has `partialFingerprints.primaryLocationLineHash`, the only fingerprint key,
+written as `<32 hex>:<n>` like GitHub's own example. The hash covers the rule, the profile, the target
+(`config@image#policy`) and the config path (for the bundle copy, the path inside the bundle, not the run
+directory). Nothing that changes between runs goes in: no time, run id or bundle path. `n` counts identical
+hashes within one run.
+
+The log is validated in the tests against the official schema vendored at
+`tests/vendor/sarif-schema-2.1.0.json` (source and fetch date in `SARIF-SOURCE.md`). **Whether GitHub
+displays it is unverified until a CI run has uploaded it**: see [github-action.md](github-action.md).
 
 ## Writing your own
 

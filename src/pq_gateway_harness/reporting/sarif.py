@@ -10,19 +10,31 @@ Mapping (stable rule ids, never renumbered):
 | PQGH102   | DEFAULT keyword finding, state OBSERVED              | warning |
 
 Passing lines and NOT_EXHIBITED findings produce no result; their counts are in the run's properties.
-A result gets a location only when the bundle holds the config copy it is about, and a region only when
-the config line is known (the DEFAULT finding records it). Policy results are about a handshake, not a
-config line, so they carry the config file but no region.
+GitHub code scanning shows a result only if it has a location, reads relative URIs from the repository
+root, and needs the path to be the same on every run. So every result gets exactly one physicalLocation
+with a repo-relative uri. It is resolved in this order, per config:
+
+1. `--config-root DIR`: the config's file, found under DIR (a path relative to the repository root).
+2. the config copy inside the bundle, when the bundle sits inside the repository.
+3. `--location-uri FILE`: one file the user names for every result.
+
+If none resolves, `SarifLocationError` is raised: a result with no location would not display, and the gate
+must say so instead of writing it. The region is the config line when it is known and the file still has the
+hash the run recorded; otherwise `startLine` 1. A line is never guessed.
+
+`partialFingerprints.primaryLocationLineHash` is a hash of (rule, policy, profile, target, config path) and
+nothing that changes between runs (no time, run id or bundle path).
 """
 
 from __future__ import annotations
 
 import hashlib
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from pq_gateway_harness import __version__
-from pq_gateway_harness.reporting.policy_gate import FAIL, PASS, GateLine, GateResult
+from pq_gateway_harness.reporting.policy_gate import FAIL, PASS, GateResult
 
 SARIF_VERSION = "2.1.0"
 SARIF_SCHEMA_URL = (
@@ -83,119 +95,183 @@ _RULE_INDEX = {r["id"]: i for i, r in enumerate(RULES)}
 _FINDING_RULE = {"POSSIBLE": ("PQGH101", "note"), "OBSERVED": ("PQGH102", "warning")}
 
 
-def _fingerprint(*parts: object) -> str:
-    return hashlib.sha256("|".join(str(p) for p in parts).encode()).hexdigest()
+class SarifLocationError(Exception):
+    """Some results cannot be given a location, so GitHub would not display them."""
+
+    def __init__(self, config_ids: list[str]) -> None:
+        self.config_ids = config_ids
+        super().__init__(
+            "no repository location for the config(s) "
+            + ", ".join(
+                "(none: a bundle-level result, only --location-uri can place it)" if c == "-" else c
+                for c in sorted(set(config_ids))
+            )
+            + ": GitHub code scanning does not display a result without one. Pass --config-root DIR "
+            "(where the configs live, relative to the repository root), run with the bundle inside the "
+            "repository, or name a file with --location-uri."
+        )
 
 
-def _config_uri(manifest: dict[str, Any], config_id: str, bundle_dir: Path | None) -> str | None:
-    """Bundle-relative path of the config copy, only if that file is really in the bundle."""
-    if bundle_dir is None:
+@dataclass
+class Place:
+    uri: str  # repo-relative, forward slashes
+    stable_path: str  # what the fingerprint hashes; independent of the run
+    line_trusted: bool  # the file is the one the run saw
+
+
+@dataclass
+class Resolver:
+    manifest: dict[str, Any]
+    repo_root: Path
+    bundle_dir: Path | None = None
+    config_root: str | None = None
+    location_uri: str | None = None
+
+    def _repo_relative(self, path: Path) -> str | None:
+        try:
+            rel = path.resolve().relative_to(self.repo_root.resolve())
+        except ValueError:
+            return None
+        return rel.as_posix()
+
+    def _config(self, config_id: str) -> dict[str, Any] | None:
+        return next((c for c in self.manifest.get("configs", []) if c["id"] == config_id), None)
+
+    def resolve(self, config_id: str) -> Place | None:
+        cfg = self._config(config_id)
+        if cfg is not None and self.config_root:
+            root = (self.repo_root / self.config_root).resolve()
+            original = Path(cfg["path"])
+            candidates = [original] if original.is_absolute() else []
+            candidates += [root / original.name]
+            for cand in candidates:
+                cand = cand.resolve()
+                if cand.is_file() and cand.is_relative_to(root):
+                    uri = self._repo_relative(cand)
+                    if uri:
+                        same = hashlib.sha256(cand.read_bytes()).hexdigest() == cfg.get("sha256")
+                        return Place(uri, uri, same)
+        if cfg is not None and self.bundle_dir is not None:
+            rel = f"configs/{config_id}{Path(cfg['path']).suffix}"
+            copy = self.bundle_dir / rel
+            uri = self._repo_relative(copy) if copy.is_file() else None
+            if uri:
+                return Place(uri, rel, True)  # the bundle path holds the run id, so it is not hashed
+        if self.location_uri:
+            target = (self.repo_root / self.location_uri).resolve()
+            uri = self._repo_relative(target) if target.is_file() else None
+            if uri:
+                return Place(uri, uri, False)
         return None
-    for c in manifest.get("configs", []):
-        if c["id"] == config_id:
-            rel = f"configs/{config_id}{Path(c['path']).suffix}"
-            return rel if (bundle_dir / rel).is_file() else None
-    return None
 
 
-def _location(uri: str | None, line: int | None = None) -> list[dict[str, Any]]:
-    if uri is None:
-        return []
-    physical: dict[str, Any] = {"artifactLocation": {"uri": uri}}
-    if line is not None:
-        physical["region"] = {"startLine": line}
-    return [{"physicalLocation": physical}]
+def _fingerprint(*parts: object) -> str:
+    return hashlib.sha256("\x1f".join(str(p) for p in parts).encode()).hexdigest()[:32]
+
+
+def _location(place: Place, line: int | None) -> list[dict[str, Any]]:
+    start = line if (line and place.line_trusted) else 1
+    return [{"physicalLocation": {"artifactLocation": {"uri": place.uri}, "region": {"startLine": start}}}]
 
 
 def _result(
-    rule: str, level: str, text: str, locations: list[dict[str, Any]], props: dict[str, Any], fp: str
+    rule: str, level: str, text: str, place: Place, line: int | None, props: dict[str, Any]
 ) -> dict[str, Any]:
-    out: dict[str, Any] = {
+    return {
         "ruleId": rule,
         "ruleIndex": _RULE_INDEX[rule],
         "level": level,
         "message": {"text": text},
-        "partialFingerprints": {"pqghResult/v1": fp},
+        "locations": _location(place, line),
+        "partialFingerprints": {},  # filled by _number()
         "properties": props,
     }
-    if locations:
-        out["locations"] = locations
-    return out
 
 
-def _gate_result(line: GateLine, manifest: dict[str, Any], bundle_dir: Path | None) -> dict[str, Any] | None:
-    if line.verdict == PASS:
-        return None
-    rule = "PQGH001" if line.verdict == FAIL else "PQGH002"
-    version = f" v{line.policy_version}" if line.policy_version is not None else ""
-    text = f"{line.policy}{version}: {line.reason}"
-    props = {
-        "policy": line.policy,
-        "policyVersion": line.policy_version,
-        "configId": line.config_id,
-        "configSha256": line.config_sha256,
-        "imageRef": line.image_ref,
-        "imageDigest": line.image_digest,
-        "profile": line.profile,
-        "observedGroup": line.observed_group,
-        "evidencePath": line.handshake_record,
-    }
-    fp = _fingerprint(
-        rule, line.policy, line.config_sha256, line.image_digest or line.image_ref, line.profile
-    )
-    return _result(
-        rule, "error", text, _location(_config_uri(manifest, line.config_id, bundle_dir)), props, fp
-    )
+def _number(results: list[dict[str, Any]], keys: list[str]) -> None:
+    """primaryLocationLineHash is `<hash>:<n>`; n counts identical hashes inside one run."""
+    seen: dict[str, int] = {}
+    for res, key in zip(results, keys, strict=True):
+        seen[key] = seen.get(key, 0) + 1
+        res["partialFingerprints"] = {"primaryLocationLineHash": f"{key}:{seen[key]}"}
 
 
-def _finding_results(manifest: dict[str, Any], bundle_dir: Path | None) -> tuple[list[dict[str, Any]], int]:
-    results: list[dict[str, Any]] = []
-    quiet = 0
+def build_sarif(
+    manifest: dict[str, Any],
+    bundle_dir: Path | None,
+    gate: GateResult | None = None,
+    *,
+    repo_root: Path | None = None,
+    config_root: str | None = None,
+    location_uri: str | None = None,
+) -> dict[str, Any]:
+    """A SARIF log with one run. `gate` None means config findings only (the `report` command).
+
+    Raises SarifLocationError when any result has no repository location.
+    """
+    resolver = Resolver(manifest, repo_root or Path.cwd(), bundle_dir, config_root, location_uri)
     configs = {c["id"]: c.get("sha256") for c in manifest.get("configs", [])}
     images = {i["ref"]: (i.get("repo_digests") or [i.get("id")])[0] for i in manifest.get("images", [])}
+    results: list[dict[str, Any]] = []
+    keys: list[str] = []
+    unplaced: list[str] = []
+
+    def add(
+        rule: str,
+        level: str,
+        text: str,
+        config_id: str,
+        profile: str | None,
+        target: str,
+        line: int | None,
+        props: dict[str, Any],
+    ) -> None:
+        place = resolver.resolve(config_id)
+        if place is None:
+            unplaced.append(config_id)
+            return
+        results.append(_result(rule, level, text, place, line, props))
+        keys.append(_fingerprint(rule, profile or "-", target, place.stable_path))
+
+    gate_lines = 0
+    if gate is not None:
+        for x in gate.lines:
+            if x.verdict == PASS:
+                continue
+            rule = "PQGH001" if x.verdict == FAIL else "PQGH002"
+            version = f" v{x.policy_version}" if x.policy_version is not None else ""
+            props = {
+                "policy": x.policy, "policyVersion": x.policy_version, "configId": x.config_id,
+                "configSha256": x.config_sha256, "imageRef": x.image_ref, "imageDigest": x.image_digest,
+                "profile": x.profile, "observedGroup": x.observed_group, "evidencePath": x.handshake_record,
+            }  # fmt: skip
+            add(rule, "error", f"{x.policy}{version}: {x.reason}", x.config_id, x.profile,
+                f"{x.config_id}@{x.image_ref}#{x.policy}", None, props)  # fmt: skip
+            gate_lines += 1
+    quiet = 0
     for r in manifest["results"]:
         for f in r.get("config_findings", []):
             if f["state"] not in _FINDING_RULE:
                 quiet += 1
                 continue
             rule, level = _FINDING_RULE[f["state"]]
-            uri = _config_uri(manifest, r["config_id"], bundle_dir)
             lines = [c["line"] for c in f["configured"]]
-            locations = _location(uri, lines[0]) if lines else _location(uri)
             props = {
-                "findingId": f["id"],
-                "cve": f["cve"],
-                "state": f["state"],
-                "confidence": f["confidence"],
-                "library": f["library"],
-                "observedWithProfile": f["observed_with_profile"],
-                "configId": r["config_id"],
-                "configSha256": configs.get(r["config_id"]),
-                "imageRef": r["image_ref"],
-                "imageDigest": images.get(r["image_ref"]),
-            }
-            fp = _fingerprint(rule, configs.get(r["config_id"]), images.get(r["image_ref"]) or r["image_ref"])
-            results.append(
-                _result(
-                    rule,
-                    level,
-                    f"{f['id']} [{f['state']}, confidence {f['confidence']}]: {f['reason']}",
-                    locations,
-                    props,
-                    fp,
-                )
-            )
-    return results, quiet
-
-
-def build_sarif(
-    manifest: dict[str, Any], bundle_dir: Path | None, gate: GateResult | None = None
-) -> dict[str, Any]:
-    """A SARIF log with one run. `gate` None means config findings only (the `report` command)."""
-    results: list[dict[str, Any]] = []
-    props: dict[str, Any] = {
+                "findingId": f["id"], "cve": f["cve"], "state": f["state"], "confidence": f["confidence"],
+                "library": f["library"], "observedWithProfile": f["observed_with_profile"],
+                "configId": r["config_id"], "configSha256": configs.get(r["config_id"]),
+                "imageRef": r["image_ref"], "imageDigest": images.get(r["image_ref"]),
+            }  # fmt: skip
+            add(rule, level, f"{f['id']} [{f['state']}, confidence {f['confidence']}]: {f['reason']}",
+                r["config_id"], f["observed_with_profile"], f"{r['config_id']}@{r['image_ref']}#{f['id']}",
+                lines[0] if lines else None, props)  # fmt: skip
+    if unplaced:
+        raise SarifLocationError(unplaced)
+    _number(results, keys)
+    props_run: dict[str, Any] = {
         "bundleSchemaVersion": manifest.get("schema_version"),
         "manifest": "manifest.json",
+        "findingsNotExhibited": quiet,
     }
     run: dict[str, Any] = {
         "tool": {
@@ -206,15 +282,11 @@ def build_sarif(
                 "rules": RULES,
             }
         },
+        "results": results,
+        "properties": props_run,
     }
     if gate is not None:
-        results += [r for r in (_gate_result(x, manifest, bundle_dir) for x in gate.lines) if r]
-        props["gatePassed"] = sum(1 for x in gate.lines if x.verdict == PASS)
-        props["gateNotes"] = list(gate.notes)
+        props_run["gatePassed"] = sum(1 for x in gate.lines if x.verdict == PASS)
+        props_run["gateNotes"] = list(gate.notes)
         run["invocations"] = [{"executionSuccessful": gate.code != 2, "exitCode": gate.code}]
-    findings, quiet = _finding_results(manifest, bundle_dir)
-    results += findings
-    props["findingsNotExhibited"] = quiet
-    run["results"] = results
-    run["properties"] = props
     return {"$schema": SARIF_SCHEMA_URL, "version": SARIF_VERSION, "runs": [run]}

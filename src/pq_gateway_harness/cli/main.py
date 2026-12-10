@@ -28,7 +28,7 @@ from pq_gateway_harness.reporting.policy_gate import EXIT_EVIDENCE, load_bundle,
 from pq_gateway_harness.reporting.redact import redact_bundle
 from pq_gateway_harness.reporting.regress import compare
 from pq_gateway_harness.reporting.regress import render as render_regressions
-from pq_gateway_harness.reporting.sarif import build_sarif
+from pq_gateway_harness.reporting.sarif import SarifLocationError, build_sarif
 from pq_gateway_harness.reporting.summary import render_markdown, render_terminal
 from pq_gateway_harness.results.schema import validate_manifest
 
@@ -258,7 +258,15 @@ def cmd_gate(args: argparse.Namespace) -> int:
     bundle_dir = bundle if bundle.is_dir() else bundle.parent
     result = run_gate(manifest, bundle_dir, args.policy, known)
     if args.format == "sarif":
-        _emit(json.dumps(build_sarif(manifest, bundle_dir, result), indent=2), args.output)
+        try:
+            log = build_sarif(
+                manifest, bundle_dir, result, config_root=args.config_root, location_uri=args.location_uri
+            )
+        except SarifLocationError as exc:
+            print(render_text(result), file=sys.stderr)
+            print(f"error: {exc}\nno SARIF was written (exit {EXIT_EVIDENCE})", file=sys.stderr)
+            return EXIT_EVIDENCE
+        _emit(json.dumps(log, indent=2), args.output)
         print(f"gate exit {result.code}", file=sys.stderr)
     else:
         print(render_text(result))
@@ -276,10 +284,17 @@ def cmd_report(args: argparse.Namespace) -> int:
     manifest = _load_manifest(Path(args.run))
     if args.format == "sarif":
         run_dir = Path(args.run)
-        _emit(
-            json.dumps(build_sarif(manifest, run_dir if run_dir.is_dir() else run_dir.parent), indent=2),
-            args.output,
-        )
+        try:
+            log = build_sarif(
+                manifest,
+                run_dir if run_dir.is_dir() else run_dir.parent,
+                config_root=args.config_root,
+                location_uri=args.location_uri,
+            )
+        except SarifLocationError as exc:
+            print(f"error: {exc}\nno SARIF was written", file=sys.stderr)
+            return EXIT_EVIDENCE
+        _emit(json.dumps(log, indent=2), args.output)
         return 0
     print(render_terminal(manifest))
     if args.markdown:
@@ -445,6 +460,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--format", choices=["text", "sarif"], default="text", help="sarif: config findings as SARIF 2.1.0"
     )
     s.add_argument("--output", help="with --format sarif, write the SARIF here instead of stdout")
+    s.add_argument(
+        "--config-root", help="sarif: repo-relative directory holding the configs (result locations)"
+    )
+    s.add_argument(
+        "--location-uri", help="sarif: repo-relative file to use for results with no better location"
+    )
     s.set_defaults(fn=cmd_report)
 
     s = sub.add_parser("diff", help="compare two runs")
@@ -468,6 +489,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--policies-dir", action="append", help="extra policy directory (repeatable)")
     s.add_argument("--format", choices=["text", "sarif"], default="text")
     s.add_argument("--output", help="with --format sarif, write the SARIF here instead of stdout")
+    s.add_argument(
+        "--config-root", help="sarif: repo-relative directory holding the configs (result locations)"
+    )
+    s.add_argument(
+        "--location-uri", help="sarif: repo-relative file to use for results with no better location"
+    )
     s.set_defaults(fn=cmd_gate)
 
     s = sub.add_parser("verify", help="check that a results bundle is internally consistent (no re-run)")
