@@ -65,6 +65,10 @@ uploaded: see [policies.md](policies.md#sarif-output).
 
 Policies describe observed key-exchange parameters only. A passing job is not a statement about anything else.
 
+## Runner requirement
+
+Self-hosted runners need runner v2.327.1 or newer, because the pinned `actions/checkout` and `actions/setup-python` run on node24. This is derived from those actions' release notes and their `action.yml` runtime field (INFERRED for self-hosted runners; not run on one). GitHub-hosted runners were 2.338.2 in the 2026-12-10 runs.
+
 ## What was tested
 
 MEASURED on a developer machine on 2026-12-10, by `tests/unit/test_action.py` and by running the script on real
