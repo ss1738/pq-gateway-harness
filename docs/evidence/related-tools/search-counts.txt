@@ -1,0 +1,15 @@
+# Search counts for docs/related-tools.md (2026-12-10)
+# Command: grep -i -c -- TERM over the saved text of each source (texts not committed: they are other projects' documents).
+# Sources: pel=13 PQ-TLS files, qh=1 QuantumHello README, qs=3 QuantaSeek files, cf=3 Cloudflare page texts (HTML tags stripped)
+haproxy           pel=0 qh=0 qs=0 cf=0
+mutat             pel=0 qh=0 qs=0 cf=0
+ssl_ecdh_curve    pel=0 qh=0 qs=0 cf=0
+ssl-default-bind  pel=0 qh=0 qs=0 cf=0
+
+# Path lists from the GitHub git/trees API (recursive), counting paths containing the term (case-insensitive)
+PelagionRobotics_pelagion-quantum-handshake: 1005 paths; haproxy=0 mutat=0
+singe_QuantumHello: 50 paths; haproxy=0 mutat=0
+Mehrn0ush_QuantaSeek: 69 paths; haproxy=0 mutat=0
+
+# Licence searches for singe/QuantumHello: API license field null; GET /LICENSE 404; GET /LICENSE.md 404; no license file in 50-path tree
+# radar.cloudflare.com/post-quantum: HTTP 403 to a plain GET (NOT OPENED)

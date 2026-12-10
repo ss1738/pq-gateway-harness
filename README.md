@@ -305,6 +305,41 @@ does not tell you:
   Firefox and Safari were not captured.
 - **Versions.** Results are for the pinned images and client in the experiment write-ups.
 
+## How this differs from related tools
+
+Read on 2026-12-10 from each project's own files (some only in part), not run. What each tool does is therefore INFERRED from its
+documentation; the search counts below are MEASURED. These tools answer different questions, so this is a map and
+not a ranking. Details, files read and files not read: [docs/related-tools.md](docs/related-tools.md).
+
+| Tool | What it checks | What it does not check | License | Source URL read |
+|---|---|---|---|---|
+| This project | Offline tests of nginx and HAProxy configs started on pinned images with no network: negotiated group per client profile, HelloRetryRequest, a hybrid-removal mutation, a gate over the saved bundle, SARIF. | Live hosts, certificates, source code, real traffic, CDNs, QUIC. | Apache-2.0 | this repository |
+| PQ-TLS 0.10.0 (PelagionRobotics) | Source scan of Python, Java and Kotlin services; a certificate-verified probe of a deployed endpoint; a pytest fixture for an application's own client; nginx config fingerprint and runtime drift checks; hybrid vs classical request counts from nginx logs; SARIF and CycloneDX output. | Its own limits page says counts are request records at one terminator, CI does not run its nginx checks, and code-scanning upload is unverified. No HAProxy mention in the files read. | MIT | https://github.com/PelagionRobotics/pelagion-quantum-handshake |
+| QuantumHello (singe) | A host's TLS 1.3 ML-KEM hybrid support (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024), a readiness grade, certificate key and chain signature algorithms, through a web page, an API and a CLI flag. | The exact handshake signature scheme (its README says it is deferred). Server config files are not mentioned. | No license file found | https://github.com/singe/QuantumHello |
+| QuantaSeek (Mehrn0ush) | A real rustls handshake against a live endpoint; with `--probe`, per-group acceptance, preference, HelloRetryRequest, downgrade and ClientHello size and segmentation tolerance; a rule catalogue and a NIST IR 8547 policy pack. | Per its README: TLS 1.3 only probes, no QUIC, no ALPN offer, no resumption or OCSP observation. Server config files are not mentioned. | Apache-2.0 | https://github.com/Mehrn0ush/QuantaSeek |
+| Cloudflare Automatic Key Exchange and the Radar check | A hosted service. Cloudflare scans origins with single-group handshakes to pick the first key share for its connections to them; a Radar tool tests a hostname or IP for post-quantum key exchange and some failure causes. | Only Cloudflare-to-origin connections, and only where the origin negotiates TLS 1.3 (its docs page). A Cloudflare-proxied hostname tests Cloudflare, not the origin (its blog). The Radar page itself returned 403 and was NOT OPENED. | Hosted service, not applicable | https://blog.cloudflare.com/automatic-key-exchange-for-origins/ and https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/ |
+
+**What this project does not do that those tools do:**
+
+- **Live traffic counts.** PQ-TLS counts hybrid and classical requests at an nginx terminator, and Cloudflare exposes
+  the negotiated group per request in its logs (https://blog.cloudflare.com/post-quantum-visibility/). This project
+  sees only the connections it makes to its own containers.
+- **Source scanning.** PQ-TLS reads source code for routes and HTTP clients. This project reads config files only.
+- **Hosted and live checks.** QuantumHello, QuantaSeek, PQ-TLS and Radar connect to a host you name. This project
+  never connects to anything it did not start.
+- **Certificates and signatures.** QuantumHello and QuantaSeek report certificate and signature algorithms. This
+  project does not look at certificates.
+- **Probing a live server group by group.** QuantaSeek does this against real endpoints; this project's
+  ClientHello-size and segmentation work (experiments 5 and 7) ran against its own loopback gateways.
+- **Drift monitoring over time.** PQ-TLS compares a running listener with an approved baseline on a schedule.
+
+**What I did not find elsewhere, and what that rests on.** In the files I read or searched for the four tools, none describes
+copying a gateway config, applying a controlled change such as removing the hybrid group, and re-testing it.
+Searched: the words `mutat`, `haproxy`, `ssl_ecdh_curve` and `ssl-default-bind` in 13 PQ-TLS files, the QuantumHello
+README, 3 QuantaSeek files and the Cloudflare pages (0 hits each), and the path lists of the three GitHub repositories
+(1,005, 50 and 69 paths; 0 containing `haproxy` or `mutat`). This says nothing about files I did not open, such as
+source code, other docs pages and translated editions.
+
 ## Known limits
 
 Real-world configs often fail to start for reasons unrelated to TLS (missing includes, upstream
