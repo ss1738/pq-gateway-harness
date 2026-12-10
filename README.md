@@ -230,7 +230,8 @@ pqgh gate results/<run-id> --policy cnsa-kex
 
 Missing evidence never exits `0`, and `2` outranks `1`. Add `--format sarif --output gate.sarif --config-root configs` for a SARIF 2.1.0
 file (`pqgh report <run> --format sarif` does the same for config findings). Every SARIF result needs a repository
-location; without one the command exits `2` and writes nothing. See [docs/policies.md](docs/policies.md).
+location; without one the command exits `2` and writes nothing. See [docs/policies.md](docs/policies.md). A GitHub Action wraps the gate: [docs/github-action.md](docs/github-action.md)
+(Code Scanning display is unverified until CI has uploaded it).
 
 ## Regression checks in CI
 

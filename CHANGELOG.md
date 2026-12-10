@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 ## [Unreleased] (v0.3 in progress)
 
 ### Added
+- **Composite GitHub Action** (`action.yml`, `scripts/action-gate.sh`), an action test workflow and
+  `docs/github-action.md`. Not yet run on GitHub: Code Scanning display is unverified.
 - **SARIF 2.1.0 output** for `gate` and `report` (`--format sarif`), rule ids `PQGH001`, `PQGH002`, `PQGH101`,
   `PQGH102`, validated in the tests against the vendored official schema. Each result has one repo-relative
   location (`--config-root`, bundle copy, or `--location-uri`; none means exit 2, nothing written) and a

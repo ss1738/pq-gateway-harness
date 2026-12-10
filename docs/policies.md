@@ -191,8 +191,9 @@ repository root, and needs the path to stay the same between runs (checked again
 code scanning" page on 2026-12-10). So every result has exactly one `physicalLocation` with a repo-relative
 `uri`, resolved in this order for the config the result is about:
 
-1. `--config-root DIR`: the config file found under `DIR`, a path relative to the repository root (the
-   directory you passed to `run`). Use this in CI; the path is the same every run.
+1. `--config-root DIR`: the config file found under `DIR`, a path relative to the repository root. The file
+   is found by its recorded path, or by its file name when that name is unique under `DIR`. Use this in CI; the
+   path is the same every run.
 2. the config copy inside the bundle, when the bundle sits inside the repository. Its path contains the run
    id (`results/<run-id>/configs/...`), so GitHub will treat each run's alert as a new one. Prefer `--config-root`.
 3. `--location-uri FILE`: one repo-relative file you name, used for everything left over. A result that is

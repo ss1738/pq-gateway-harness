@@ -144,6 +144,9 @@ class Resolver:
             original = Path(cfg["path"])
             candidates = [original] if original.is_absolute() else []
             candidates += [root / original.name]
+            same_name = sorted(root.rglob(original.name)) if root.is_dir() else []
+            if len(same_name) == 1:  # a bundle made on another machine: find the file by name, if unambiguous
+                candidates += same_name
             for cand in candidates:
                 cand = cand.resolve()
                 if cand.is_file() and cand.is_relative_to(root):

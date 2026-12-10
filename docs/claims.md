@@ -198,3 +198,13 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C193 | Every SARIF result has exactly one repo-relative location (config root, then bundle copy, then `--location-uri`); with none the command exits 2 and writes nothing; the line is 1 unless known and the file hash matches. | docs/policies.md | MEASURED | `tests/unit/test_sarif.py::test_the_command_exits_2_writes_nothing_and_says_why` | 2026-12-10 |
 | C195 | The only fingerprint is `primaryLocationLineHash` (`<32 hex>:<n>`), identical across two runs with different run ids, timestamps and bundle paths. | docs/policies.md | MEASURED | `tests/unit/test_sarif.py::test_two_runs_give_identical_fingerprints_despite_new_run_ids_timestamps_and_bundle_paths` | 2026-12-10 |
 | C194 | GitHub Code Scanning accepts this SARIF on upload. | docs/policies.md | UNVERIFIED | Not uploaded; only schema validation was run. | 2026-12-10 |
+
+## GitHub Action
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C200 | The action's gate script sets exit-code 0, 1 and 2 for a passing, a mismatching and an unverified bundle, and writes SARIF only when asked. | docs/github-action.md | MEASURED | `tests/unit/test_action.py::test_a_policy_mismatch_sets_exit_code_1_and_the_sarif_holds_the_result` | 2026-12-10 |
+| C201 | With no resolvable location the script writes no SARIF and sets exit-code 2; `upload-sarif` without `sarif-output` is refused. | docs/github-action.md | MEASURED | `tests/unit/test_action.py::test_a_sarif_that_cannot_be_located_turns_a_failing_gate_into_exit_2_and_writes_nothing` | 2026-12-10 |
+| C202 | The upload step runs only when `upload-sarif` is "true" and a file was written; every third-party action is pinned by full SHA with a version comment (SLSA generator in release.yml excepted). | docs/github-action.md | MEASURED | `tests/unit/test_action.py::test_every_third_party_action_is_pinned_by_full_sha_with_a_version_comment` | 2026-12-10 |
+| C203 | GitHub Code Scanning accepts and displays the uploaded SARIF, anchored to the config files, without duplicates across runs. | docs/github-action.md | UNVERIFIED | Not uploaded. The action test workflow exists but has not run on GitHub. | 2026-12-10 |
+| C204 | The composite action's own steps (setup-python, hashed install, upload-sarif) run on a GitHub runner. | docs/github-action.md | UNVERIFIED | Not run on a runner; only the gate script was run locally. | 2026-12-10 |

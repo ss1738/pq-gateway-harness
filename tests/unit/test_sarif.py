@@ -362,3 +362,18 @@ def test_identical_results_in_one_run_are_numbered_so_github_can_tell_them_apart
     values = hashes(log)
     assert values[0].endswith(":1") and values[-1].endswith(":2")
     assert values[0].split(":")[0] == values[-1].split(":")[0]
+
+
+def test_config_root_finds_a_config_by_unique_name_in_a_subdirectory_when_the_recorded_path_is_gone(
+    repo: Path,
+) -> None:
+    bundle = with_findings(repo, ["OBSERVED"], [7])
+    (repo / "configs" / "nginx-hybrid-explicit.conf").rename(repo / "configs" / "x.tmp")
+    nested = repo / "configs" / "synthetic" / "nginx"
+    nested.mkdir(parents=True)
+    (repo / "configs" / "x.tmp").rename(nested / "nginx-hybrid-explicit.conf")
+    m = manifest_of(bundle)
+    m["configs"][0]["path"] = "/elsewhere/on/another/machine/nginx-hybrid-explicit.conf"
+    log = build_sarif(m, bundle, repo_root=repo, config_root="configs")
+    uri = log["runs"][0]["results"][0]["locations"][0]["physicalLocation"]["artifactLocation"]["uri"]
+    assert uri == "configs/synthetic/nginx/nginx-hybrid-explicit.conf"
