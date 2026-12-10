@@ -74,4 +74,30 @@ source and is labelled as such.
 
 ## Deviations
 
-None yet.
+Everything below was decided **before any config was run**; the counts are the result of applying the rules above,
+not of looking at handshake outcomes. Date: 2026-12-10.
+
+1. **S1: the named repository is archived.** `mozilla/ssl-config-generator` now only redirects to
+   `github.com/tlsref/configurator`, the community successor (MPL-2.0, commit `6bcb59583f74`). The same tool is used
+   from there. It was run under node with a stand-in for the HTML form instead of in a browser, because the Chrome
+   extension was not connected in this session; the recipe, shims and guideline hash are in `tools/corpus_s1/`.
+2. **S1: only 4 of the expected 6 configs exist.** The generator's current guideline (v6.0) offers `modern` and
+   `intermediate` only. There is no `old` profile, and I did not substitute an older guideline. Shortfall: 2.
+3. **S1 licence.** The generator is MPL-2.0; no licence is stated for what it outputs. Unclear, so these 4 are stored
+   as link-only records (URL fragment, recipe, SHA-256 of the output without its dated first line).
+4. **S2: the directory moved.** The files are now in `certbot/src/certbot/_internal/plugins/nginx/tls_configs/`
+   (4 files: `options-ssl-nginx.conf`, `-old`, `-tls12-only`, `-tls13-session-tix-on`).
+5. **S3: the first example is not literally complete.** It contains a `...` placeholder line. It is taken as is; the
+   placeholder is an allowed edit (it is not a TLS directive) and is saved as a diff.
+6. **S4: 3 of 12 files terminate TLS** (`acme-lua.cfg`, `basic-config-edge.cfg`, `keylog-test.cfg`). The other 9 are
+   recorded as "excluded: no TLS termination" by the screening rule.
+7. **S5: my extractor was too narrow on its first pass.** Version 1 read `<pre>` blocks only and found 1 config
+   (`pages-extractor-v1.json` is kept). Version 2 also reads multi-line `<code>` blocks and takes a gist from its
+   `/raw` text. The rule did not change; the implementation did. S5 yields **3 configs** from the 12 pages: 7 pages were
+   excluded as duplicates by content or URL, and 5 for having no complete TLS config as served to a plain HTTP client
+   (this includes a page that renders its text with JavaScript).
+8. **Sample size.** The sources yield **15 configs**: 4 (S1) + 4 (S2) + 1 (S3) + 3 (S4) + 3 (S5). That is below the
+   target of 20 (rule 5). I am not adding sources to reach 20, because that would be choosing after seeing the count.
+9. **Harness features used, not edits.** The manifest options `provision_certs` (mount the throwaway certificate at
+   whatever path the config names), `mounts` and `tmpfs` are used to supply files. They are recorded in
+   `corpus/manifest.yaml` and are not changes to config text.

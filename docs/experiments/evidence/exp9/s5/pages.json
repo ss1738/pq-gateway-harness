@@ -1,0 +1,128 @@
+[
+  {
+    "query": "Q1",
+    "rank": 1,
+    "url": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html",
+    "http": "200",
+    "accessed": "2026-12-10",
+    "page_sha256": "6cc733a5359ae17bd13fab072d131eec6f1100f41290e007bb0c6fc018c34fd4",
+    "gateway": "nginx",
+    "config_sha256": "c6d48ca6db15f195dae0787a55156b7a3ba1ab4d6dd9e7705f1eb5753b0d5d88",
+    "result": "included"
+  },
+  {
+    "query": "Q1",
+    "rank": 2,
+    "url": "https://nginx.org/r/ssl_protocols",
+    "http": "200",
+    "accessed": "2026-12-10",
+    "page_sha256": "6cc733a5359ae17bd13fab072d131eec6f1100f41290e007bb0c6fc018c34fd4",
+    "gateway": "nginx",
+    "config_sha256": "c6d48ca6db15f195dae0787a55156b7a3ba1ab4d6dd9e7705f1eb5753b0d5d88",
+    "result": "excluded: same content as https://nginx.org/en/docs/http/ngx_http_ssl_module.html"
+  },
+  {
+    "query": "Q1",
+    "rank": 3,
+    "url": "https://nginx.org/r/ssl_ciphers",
+    "http": "200",
+    "accessed": "2026-12-10",
+    "page_sha256": "6cc733a5359ae17bd13fab072d131eec6f1100f41290e007bb0c6fc018c34fd4",
+    "gateway": "nginx",
+    "config_sha256": "c6d48ca6db15f195dae0787a55156b7a3ba1ab4d6dd9e7705f1eb5753b0d5d88",
+    "result": "excluded: same content as https://nginx.org/en/docs/http/ngx_http_ssl_module.html"
+  },
+  {
+    "query": "Q2",
+    "rank": 1,
+    "url": "https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-http/",
+    "http": "200",
+    "accessed": "2026-12-10",
+    "page_sha256": "93912ebb30ef4fa420df54c4fcf143d2e5aecab44a0aceaafbba7207c429cdcc",
+    "gateway": "nginx",
+    "config_sha256": "58d964fcec3f022cffdffae1ce43e8f41a3e67754a45673ce94747f215bb0995",
+    "result": "included"
+  },
+  {
+    "query": "Q2",
+    "rank": 2,
+    "url": "https://www.nginx.com/resources/admin-guide/nginx-ssl-termination",
+    "http": "200",
+    "accessed": "2026-12-10",
+    "page_sha256": "24d9677555c240c21fbb62cdfbb5c27d1cd6fe29f01ebbf53f4dab07ace1be55",
+    "result": "excluded: no complete TLS config on the page",
+    "pre_blocks": 0
+  },
+  {
+    "query": "Q2",
+    "rank": 3,
+    "url": "https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-http/index.md",
+    "http": "200",
+    "accessed": "2026-12-10",
+    "page_sha256": "64c8003e5b9d9b9d710e745367c8aa0c1994a04b366e7d0c34061118be14b161",
+    "gateway": "nginx",
+    "config_sha256": "58d964fcec3f022cffdffae1ce43e8f41a3e67754a45673ce94747f215bb0995",
+    "result": "excluded: same content as https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-http/"
+  },
+  {
+    "query": "Q3",
+    "rank": 1,
+    "url": "https://www.haproxy.com/blog/scaling-out-ssl/",
+    "http": "200",
+    "accessed": "2026-12-10",
+    "page_sha256": "d2816f02790b1b930cb83c0b877d6c19c70d8635e585ef9983c7b0132c4d9fa6",
+    "result": "excluded: no complete TLS config on the page",
+    "pre_blocks": 0
+  },
+  {
+    "query": "Q3",
+    "rank": 2,
+    "url": "https://digitalocean.com/community/tutorials/how-to-implement-ssl-termination-with-haproxy-on-ubuntu-14-04",
+    "http": "200",
+    "accessed": "2026-12-10",
+    "page_sha256": "4f62574dd4397345f589220c0fa6c3dacdd7431e59b09a28f5f0d0264b0396db",
+    "result": "excluded: no complete TLS config on the page",
+    "pre_blocks": 0
+  },
+  {
+    "query": "Q3",
+    "rank": 3,
+    "url": "https://gist.github.com/badsyntax/b15313298486a06418ab",
+    "http": "200",
+    "accessed": "2026-12-10",
+    "page_sha256": "38766220a044e124eaa48013b62ff407f8b7f6ad997dc037db01b37b22f1b3ce",
+    "gateway": "haproxy",
+    "config_sha256": "03271438817c766f05957676a015271d359665f8ff3bdb67f7a9bedd04d67e9b",
+    "result": "included"
+  },
+  {
+    "query": "Q4",
+    "rank": 1,
+    "url": "https://www.haproxy.com/documentation/haproxy-configuration-tutorials/security/ssl-tls/global-tls-settings/",
+    "http": "200",
+    "accessed": "2026-12-10",
+    "page_sha256": "3b13a6472268051857719feb95f9cf8c334ea7b92c1ca52692f42c3be700dd04",
+    "result": "excluded: no complete TLS config on the page",
+    "pre_blocks": 0
+  },
+  {
+    "query": "Q4",
+    "rank": 2,
+    "url": "https://cdn.haproxy.com/documentation/haproxy-configuration-tutorials/security/ssl-tls/global-tls-settings/",
+    "http": "200",
+    "accessed": "2026-12-10",
+    "page_sha256": "3b13a6472268051857719feb95f9cf8c334ea7b92c1ca52692f42c3be700dd04",
+    "result": "excluded: no complete TLS config on the page",
+    "pre_blocks": 0
+  },
+  {
+    "query": "Q4",
+    "rank": 3,
+    "url": "https://discourse.haproxy.org/t/disable-certain-tls-1-3-ciphers-in-haproxy-cfg/2819",
+    "http": "200",
+    "accessed": "2026-12-10",
+    "page_sha256": "f50bdb434476d081494181288d53ef42536a78a41872f3779b75dfea6052e725",
+    "result": "excluded: no complete TLS config on the page",
+    "pre_blocks": 9
+  }
+]

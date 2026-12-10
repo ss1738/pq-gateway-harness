@@ -1,0 +1,7 @@
+# 2026-12-10: .venv/bin/python3 tools/corpus_fetch.py --gen-dir <prepared S1 generator dir>
+s1-nginx-modern: hash matches
+s1-nginx-intermediate: hash matches
+s1-haproxy-modern: hash matches
+s1-haproxy-intermediate: hash matches
+s5-q2-1-nginx-com-ssl-termination: hash matches
+s5-q3-3-gist-haproxy-ssl-termination: hash matches

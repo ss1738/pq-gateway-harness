@@ -8,3 +8,4 @@ __pycache__/
 !/results/.gitkeep
 build/
 dist/
+corpus/cache/
