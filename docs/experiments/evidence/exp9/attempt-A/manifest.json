@@ -10620,7 +10620,7 @@
       "version": "0.2.0",
       "git": {
         "available": true,
-        "commit": "589b6068f5ecfb3c1ed0b9a6fd55b13f7bff60df",
+        "commit": "fb87c2c7168c5c226732501f27d005f8713dba3c",
         "dirty": true,
         "diff_sha256": "e6ceea7585b24e7475053385ed18a053ac7a66b7b45568602d4a72839565437c",
         "untracked": [

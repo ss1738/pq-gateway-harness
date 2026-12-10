@@ -5811,7 +5811,7 @@
       "version": "0.2.0",
       "git": {
         "available": true,
-        "commit": "79d06b97476eb43b311b722b4bd5268ba634fa3f",
+        "commit": "d60a46ac0f2520088acdb623b916f8a1425ed9d9",
         "dirty": true,
         "diff_sha256": "602a38d8ace64204b357ed7b90632a3331da83278942b9c58eedb286b2319a1e",
         "untracked": [

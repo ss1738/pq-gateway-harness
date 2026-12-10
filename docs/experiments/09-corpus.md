@@ -1,6 +1,6 @@
 # Experiment 9: a corpus of real nginx and HAProxy configs
 
-**Status: run on 2026-12-10.** The method (commit `4b7c435`) and deviations 1 to 9 (`740e448`) were committed before any config was
+**Status: run on 2026-12-10.** The method (commit `7600320`) and deviations 1 to 9 (`e1b320e`) were committed before any config was
 run. Deviations 10 to 12 were written before attempt A but were committed together with the results, so git does not
 prove their timing; the method text was not changed afterwards.
 
@@ -122,7 +122,7 @@ not of looking at handshake outcomes. Date: 2026-12-10.
     The runner now writes one fragment file per config and prints the negotiated TLS version. Every attempt (A, B1,
     B2, F1 to F3) was then run again from scratch. The first results are not in the evidence.
 14. **Two harness defects were found by the corpus and fixed in their own commits** (below). The final runs use the
-    fixed harness (`d777b71`, `589b606`).
+    fixed harness (`437e54d`, `fb87c2c`).
 15. **Attempt rounds.** Edits were applied in rounds (B1, B2) and a config only got the edits it needed; the
     operations are in `tools/corpus_edits.py`. Attempt A showed that the S1 nginx output also lacks `events {}`, not
     only bare server blocks; adding it was treated as the same "structure" kind as deviation 10.
@@ -135,7 +135,9 @@ not of looking at handshake outcomes. Date: 2026-12-10.
     replaced textually with `<HOME>`, `<TMPDIR>` and `<SCRATCH>`; nothing else in those files was changed, and no
     measured value contains such a path. The hostname and IP addresses other than documentation, loopback and
     Docker-bridge ones (172.17.0.1) did not appear. Evidence files were therefore edited after they were produced;
-    the earlier local commits still contain the unredacted text until their history is rewritten.
+    the local commits that held the text were then rewritten (deviation 19). One line outside this experiment, the
+    home directory in `examples/demo-output.txt`, is still present in the two oldest commits that are already
+    published; the tip of the published branch no longer has it.
 18. **Link-only records: what is and is not in the repository.** `corpus/` holds no file for the six link-only records, only
     URL, version, licence note and SHA-256 in `INDEX.json`. Searches over every tracked and untracked file found no
     block of two consecutive lines of any of them. Short single-line fragments do exist: the one-line anchors in
@@ -144,6 +146,9 @@ not of looking at handshake outcomes. Date: 2026-12-10.
     `/certs/star_example_com.pem`). They are standard directives and names, kept because the edit diff must be
     reproducible; they are not a copy of the sources.
 
+19. **Local history was rewritten once (2026-12-10) to remove the paths in deviation 17.** Commit hashes of local
+    commits quoted in this file and in run manifests were updated to the rewritten commits; the content of every
+    rewritten commit is identical except for the redacted strings. Published history is untouched.
 
 ## Results (sample of 15 configs; not representative of the internet)
 
@@ -211,9 +216,9 @@ handshake of `browser-like` and is not a statement about any standard.
 
 1. **The harness crashed on one config** (`UnicodeDecodeError` on the `tls12-only` profile): nginx with `http2 on`
    sends a binary HTTP/2 SETTINGS frame that `s_client` prints raw. 3 of 3; the other profiles 3 of 3 fine. Fixed in
-   `d777b71`. Raw bytes: `evidence/exp9/surprise-utf8/` (claims C270, C271).
+   `437e54d`. Raw bytes: `evidence/exp9/surprise-utf8/` (claims C270, C271).
 2. **The harness reported SSLv3 for a TLS 1.2 handshake** (`New, SSLv3, Cipher is AES256-SHA` next to
-   `Protocol : TLSv1.2`). 3 of 3. Fixed in `589b606`. Raw: `evidence/exp9/surprise-sslv3/` (C272, C273).
+   `Protocol : TLSv1.2`). 3 of 3. Fixed in `fb87c2c`. Raw: `evidence/exp9/surprise-sslv3/` (C272, C273).
 3. **An explicit group list changes what a client that defers its hybrid share gets.** On the S1 configs (explicit
    `X25519MLKEM768:X25519:...`) the `hybrid-deferred` client got `X25519` in the first ServerHello with no
    HelloRetryRequest. On the default-group configs the server sent a HelloRetryRequest and the handshake finished on
