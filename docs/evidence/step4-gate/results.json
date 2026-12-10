@@ -1,0 +1,98 @@
+[
+  {
+    "bundle": "demo",
+    "policy": "web-default",
+    "exit_code": 0,
+    "file": "gate-demo-web-default.txt",
+    "lines": [
+      "PASS    nginx-hybrid on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=browser-like  observed=X25519MLKEM768  policy=web-default v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)",
+      "PASS    haproxy-hybrid on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=browser-like  observed=X25519MLKEM768  policy=web-default v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)",
+      "gate passed (exit 0)"
+    ]
+  },
+  {
+    "bundle": "demo",
+    "policy": "fips-hybrid",
+    "exit_code": 2,
+    "file": "gate-demo-fips-hybrid.txt",
+    "lines": [
+      "note: the bundle holds no evaluation of policy fips-hybrid (it was run with: web-default); re-run with --policy to produce one",
+      "MISSING - on -  profile=-  observed=-  policy=fips-hybrid: no evaluation of this policy in the bundle",
+      "gate could not decide: evidence is missing or invalid (exit 2)"
+    ]
+  },
+  {
+    "bundle": "demo",
+    "policy": "cnsa-kex",
+    "exit_code": 2,
+    "file": "gate-demo-cnsa-kex.txt",
+    "lines": [
+      "note: the bundle holds no evaluation of policy cnsa-kex (it was run with: web-default); re-run with --policy to produce one",
+      "MISSING - on -  profile=-  observed=-  policy=cnsa-kex: no evaluation of this policy in the bundle",
+      "gate could not decide: evidence is missing or invalid (exit 2)"
+    ]
+  },
+  {
+    "bundle": "demo",
+    "policy": "cnsa-kex-allow-hybrid",
+    "exit_code": 2,
+    "file": "gate-demo-cnsa-kex-allow-hybrid.txt",
+    "lines": [
+      "note: the bundle holds no evaluation of policy cnsa-kex-allow-hybrid (it was run with: web-default); re-run with --policy to produce one",
+      "MISSING - on -  profile=-  observed=-  policy=cnsa-kex-allow-hybrid: no evaluation of this policy in the bundle",
+      "gate could not decide: evidence is missing or invalid (exit 2)"
+    ]
+  },
+  {
+    "bundle": "mutated",
+    "policy": "web-default",
+    "exit_code": 1,
+    "file": "gate-mutated-web-default.txt",
+    "lines": [
+      "FAIL    haproxy-11b8987660d7 on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=browser-like  observed=X25519  policy=web-default v1: negotiated X25519, not one of X25519MLKEM768; no ML-KEM group was negotiated",
+      "PASS    haproxy-d1158098f1fe on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=browser-like  observed=X25519MLKEM768  policy=web-default v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)",
+      "FAIL    nginx-1a392176e8ed on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=browser-like  observed=X25519  policy=web-default v1: negotiated X25519, not one of X25519MLKEM768; no ML-KEM group was negotiated",
+      "PASS    nginx-d4b706046b3b on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=browser-like  observed=X25519MLKEM768  policy=web-default v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)",
+      "gate failed: a policy did not match (exit 1)"
+    ]
+  },
+  {
+    "bundle": "mutated",
+    "policy": "fips-hybrid",
+    "exit_code": 1,
+    "file": "gate-mutated-fips-hybrid.txt",
+    "lines": [
+      "FAIL    haproxy-11b8987660d7 on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=fips-hybrid-offer  observed=secp256r1  policy=fips-hybrid v1: negotiated secp256r1, not one of SecP256r1MLKEM768, SecP384r1MLKEM1024; no ML-KEM group was negotiated",
+      "FAIL    haproxy-d1158098f1fe on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=fips-hybrid-offer  observed=X25519MLKEM768  policy=fips-hybrid v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of SecP256r1MLKEM768, SecP384r1MLKEM1024; ML-KEM-768 was used, but not in a form this policy accepts",
+      "FAIL    nginx-1a392176e8ed on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=fips-hybrid-offer  observed=secp256r1  policy=fips-hybrid v1: negotiated secp256r1, not one of SecP256r1MLKEM768, SecP384r1MLKEM1024; no ML-KEM group was negotiated",
+      "FAIL    nginx-d4b706046b3b on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=fips-hybrid-offer  observed=X25519MLKEM768  policy=fips-hybrid v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of SecP256r1MLKEM768, SecP384r1MLKEM1024; ML-KEM-768 was used, but not in a form this policy accepts",
+      "gate failed: a policy did not match (exit 1)"
+    ]
+  },
+  {
+    "bundle": "mutated",
+    "policy": "cnsa-kex",
+    "exit_code": 1,
+    "file": "gate-mutated-cnsa-kex.txt",
+    "lines": [
+      "FAIL    haproxy-11b8987660d7 on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=cnsa-kex-offer  observed=secp384r1  policy=cnsa-kex v2: negotiated secp384r1, not one of MLKEM1024; no ML-KEM group was negotiated",
+      "FAIL    haproxy-d1158098f1fe on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=cnsa-kex-offer  observed=X25519MLKEM768  policy=cnsa-kex v2: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768",
+      "FAIL    nginx-1a392176e8ed on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=cnsa-kex-offer  observed=secp384r1  policy=cnsa-kex v2: negotiated secp384r1, not one of MLKEM1024; no ML-KEM group was negotiated",
+      "FAIL    nginx-d4b706046b3b on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=cnsa-kex-offer  observed=X25519MLKEM768  policy=cnsa-kex v2: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768",
+      "gate failed: a policy did not match (exit 1)"
+    ]
+  },
+  {
+    "bundle": "mutated",
+    "policy": "cnsa-kex-allow-hybrid",
+    "exit_code": 1,
+    "file": "gate-mutated-cnsa-kex-allow-hybrid.txt",
+    "lines": [
+      "FAIL    haproxy-11b8987660d7 on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=cnsa-kex-offer  observed=secp384r1  policy=cnsa-kex-allow-hybrid v1: negotiated secp384r1, not one of MLKEM1024, SecP384r1MLKEM1024; no ML-KEM group was negotiated",
+      "FAIL    haproxy-d1158098f1fe on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=cnsa-kex-offer  observed=X25519MLKEM768  policy=cnsa-kex-allow-hybrid v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024, SecP384r1MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768",
+      "FAIL    nginx-1a392176e8ed on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=cnsa-kex-offer  observed=secp384r1  policy=cnsa-kex-allow-hybrid v1: negotiated secp384r1, not one of MLKEM1024, SecP384r1MLKEM1024; no ML-KEM group was negotiated",
+      "FAIL    nginx-d4b706046b3b on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=cnsa-kex-offer  observed=X25519MLKEM768  policy=cnsa-kex-allow-hybrid v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024, SecP384r1MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768",
+      "gate failed: a policy did not match (exit 1)"
+    ]
+  }
+]

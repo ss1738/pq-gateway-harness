@@ -1,0 +1,47 @@
+$ <HOME>/pq-gateway-harness/.venv/bin/pqgh run <tmp>/cfg --image nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea --image haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f --client-profile browser-like --client-profile pq-only --client-profile classical-only --client-profile tls12-only --output <tmp>/out --policy web-default --policy fips-hybrid --policy cnsa-kex --policy cnsa-kex-allow-hybrid
+note: also ran client profile(s) fips-hybrid-offer, cnsa-kex-offer, which the selected policies need
+CONFIG                IMAGE                                                                            START    PQ / FALLBACK                             MUTATIONS
+haproxy-11b8987660d7  haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  started  HYBRID_NOT_NEGOTIATED FALLBACK_PRESERVED  hybrid-removal=INVALID
+haproxy-d1158098f1fe  haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  started  HYBRID_NEGOTIATED FALLBACK_PRESERVED      hybrid-removal=DETECTED
+nginx-1a392176e8ed    nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started  HYBRID_NOT_NEGOTIATED FALLBACK_PRESERVED  hybrid-removal=INVALID
+nginx-d4b706046b3b    nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started  HYBRID_NEGOTIATED FALLBACK_PRESERVED      hybrid-removal=DETECTED
+
+hybrid-removal detected: 2 of 2 (configs whose baseline negotiated hybrid); not applicable: 2; baseline did not start: 0
+These are test verdicts, not a security assessment.
+
+MUTATION COVERAGE (harness-quality metric, not a security score)
+MUTATION        DETECTED/APPLICABLE  NOT DETECTED  NOT APPLICABLE
+hybrid-removal  2/2                  0  2 (2 not applied)
+overall: 2 detected of 2 applicable; 0 not detected; 2 not applicable (never counted as a pass or a miss).
+mutations that changed an observed outcome (profiles affected), per config on image:
+  haproxy-d1158098f1fe on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: hybrid-removal (4)
+  nginx-d4b706046b3b on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: hybrid-removal (4)
+  per-profile before/after is in summary.md and coverage.json
+
+POLICY RESULTS (observed key-exchange parameters per policy, not an assessment against any standard)
+POLICY                 MATCHES  DOES NOT MATCH  NOT EVALUATED
+cnsa-kex               0        4               0
+cnsa-kex-allow-hybrid  0        4               0
+fips-hybrid            0        4               0
+web-default            2        2               0
+  haproxy-11b8987660d7 on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: observed handshake does not match the key-exchange parameters of web-default (browser-like: negotiated X25519, not one of X25519MLKEM768; no ML-KEM group was negotiated)
+  haproxy-11b8987660d7 on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: observed handshake does not match the key-exchange parameters of fips-hybrid (fips-hybrid-offer: negotiated secp256r1, not one of SecP256r1MLKEM768, SecP384r1MLKEM1024; no ML-KEM group was negotiated)
+  haproxy-11b8987660d7 on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: observed handshake does not match the key-exchange parameters of cnsa-kex (cnsa-kex-offer: negotiated secp384r1, not one of MLKEM1024; no ML-KEM group was negotiated)
+  haproxy-11b8987660d7 on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: observed handshake does not match the key-exchange parameters of cnsa-kex-allow-hybrid (cnsa-kex-offer: negotiated secp384r1, not one of MLKEM1024, SecP384r1MLKEM1024; no ML-KEM group was negotiated)
+  haproxy-d1158098f1fe on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: observed handshake does not match the key-exchange parameters of fips-hybrid (fips-hybrid-offer: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of SecP256r1MLKEM768, SecP384r1MLKEM1024; ML-KEM-768 was used, but not in a form this policy accepts)
+  haproxy-d1158098f1fe on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: observed handshake does not match the key-exchange parameters of cnsa-kex (cnsa-kex-offer: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768)
+  haproxy-d1158098f1fe on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: observed handshake does not match the key-exchange parameters of cnsa-kex-allow-hybrid (cnsa-kex-offer: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024, SecP384r1MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768)
+  nginx-1a392176e8ed on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: observed handshake does not match the key-exchange parameters of web-default (browser-like: negotiated X25519, not one of X25519MLKEM768; no ML-KEM group was negotiated)
+  nginx-1a392176e8ed on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: observed handshake does not match the key-exchange parameters of fips-hybrid (fips-hybrid-offer: negotiated secp256r1, not one of SecP256r1MLKEM768, SecP384r1MLKEM1024; no ML-KEM group was negotiated)
+  nginx-1a392176e8ed on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: observed handshake does not match the key-exchange parameters of cnsa-kex (cnsa-kex-offer: negotiated secp384r1, not one of MLKEM1024; no ML-KEM group was negotiated)
+  nginx-1a392176e8ed on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: observed handshake does not match the key-exchange parameters of cnsa-kex-allow-hybrid (cnsa-kex-offer: negotiated secp384r1, not one of MLKEM1024, SecP384r1MLKEM1024; no ML-KEM group was negotiated)
+  nginx-d4b706046b3b on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: observed handshake does not match the key-exchange parameters of fips-hybrid (fips-hybrid-offer: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of SecP256r1MLKEM768, SecP384r1MLKEM1024; ML-KEM-768 was used, but not in a form this policy accepts)
+  nginx-d4b706046b3b on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: observed handshake does not match the key-exchange parameters of cnsa-kex (cnsa-kex-offer: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768)
+  nginx-d4b706046b3b on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: observed handshake does not match the key-exchange parameters of cnsa-kex-allow-hybrid (cnsa-kex-offer: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024, SecP384r1MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768)
+  cnsa-kex saw: hybrid X25519 + ML-KEM-768 x2
+  cnsa-kex-allow-hybrid saw: hybrid X25519 + ML-KEM-768 x2
+  fips-hybrid saw: hybrid X25519 + ML-KEM-768 x2
+  web-default saw: hybrid X25519 + ML-KEM-768 x2
+These results describe one observed handshake each. They are not an assessment against any standard.
+
+evidence bundle: <TMPDIR>/tmp3pv0hpx_/out/20261210T112107Z

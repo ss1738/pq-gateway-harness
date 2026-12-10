@@ -1,0 +1,5 @@
+$ pqgh gate <bundle> --policy fips-hybrid
+note: the bundle holds no evaluation of policy fips-hybrid (it was run with: web-default); re-run with --policy to produce one
+MISSING - on -  profile=-  observed=-  policy=fips-hybrid: no evaluation of this policy in the bundle
+gate could not decide: evidence is missing or invalid (exit 2)
+exit code: 2

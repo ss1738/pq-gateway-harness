@@ -1,0 +1,66 @@
+
+PQ Gateway Harness demo
+=======================
+
+Client: OpenSSL 3.5.10 (deterministic client profiles, real TLS handshakes, no network)
+
+nginx-hybrid   [nginx 1.29.8, OpenSSL 3.5.5]
+  config sha256 d4b706046b3bc27d...   image nginx@sha256:1881968aff6f7cdcc...
+  client profile  baseline                      after hybrid-removal
+  browser-like    X25519MLKEM768 (TLSv1.3)      X25519 (TLSv1.3)
+  pq-only         X25519MLKEM768 (TLSv1.3)      FAILED (alert 40)
+  classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
+  tls12-only      X25519 (TLSv1.2)              X25519 (TLSv1.2)
+  mutation verdict: MUTATION_DETECTED
+  mutation diff:    <TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
+
+haproxy-hybrid   [haproxy 3.2.28-4a1fa39, OpenSSL 3.5.9]
+  config sha256 d1158098f1fe5799...   image haproxy@sha256:1333a4043a1ede2...
+  client profile  baseline                      after hybrid-removal
+  browser-like    X25519MLKEM768 (TLSv1.3)      X25519 (TLSv1.3)
+  pq-only         X25519MLKEM768 (TLSv1.3)      FAILED (alert 40)
+  classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
+  tls12-only      X25519 (TLSv1.2)              X25519 (TLSv1.2)
+  mutation verdict: MUTATION_DETECTED
+  mutation diff:    <TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
+
+Mutation coverage (harness-quality metric, not a security score):
+  hybrid-removal: 2/2 applicable detected
+
+Required checks:
+  [PASS] nginx-hybrid: browser-like negotiates hybrid
+  [PASS] nginx-hybrid: pq-only negotiates hybrid
+  [PASS] nginx-hybrid: classical-only keeps a classical handshake
+  [PASS] nginx-hybrid: mutation applied and was detected
+  [PASS] nginx-hybrid: browser-like falls back to classical after mutation
+  [PASS] nginx-hybrid: pq-only no longer connects after mutation
+  [PASS] nginx-hybrid: tls12-only handshake is recorded as a TLS 1.2 result
+  [PASS] nginx-hybrid: every client offer was verified in the ClientHello
+  [PASS] nginx-hybrid: classical-only unaffected by mutation
+  [PASS] nginx-hybrid: observed handshake matches the key-exchange parameters of web-default
+  [PASS] nginx-hybrid: hybrid-removal flips web-default to DOES_NOT_MATCH and the baseline gate flags it
+  [PASS] haproxy-hybrid: browser-like negotiates hybrid
+  [PASS] haproxy-hybrid: pq-only negotiates hybrid
+  [PASS] haproxy-hybrid: classical-only keeps a classical handshake
+  [PASS] haproxy-hybrid: mutation applied and was detected
+  [PASS] haproxy-hybrid: browser-like falls back to classical after mutation
+  [PASS] haproxy-hybrid: pq-only no longer connects after mutation
+  [PASS] haproxy-hybrid: tls12-only handshake is recorded as a TLS 1.2 result
+  [PASS] haproxy-hybrid: every client offer was verified in the ClientHello
+  [PASS] haproxy-hybrid: classical-only unaffected by mutation
+  [PASS] haproxy-hybrid: observed handshake matches the key-exchange parameters of web-default
+  [PASS] haproxy-hybrid: hybrid-removal flips web-default to DOES_NOT_MATCH and the baseline gate flags it
+  [PASS] coverage: hybrid-removal counts only configs whose baseline negotiated hybrid
+
+RESULT: all 23 checks passed
+
+What this shows: with the config as written, a browser-like client got a hybrid post-quantum
+group; after the hybrid-removal edit it did not, and the harness noticed. A classical-only
+client connected either way, so removing the hybrid group did not break old clients. The
+TLS 1.2-only client completed TLS 1.2 with a classical group: hybrid groups do not exist there.
+Each profile's offer was checked against the ClientHello that was actually sent.
+What this does not show: that either config is secure, that real browsers, CDNs or upstream
+hops behave the same, or anything about certificates or authentication.
+
+Evidence bundle (raw transcripts, configs, diffs, manifest): <TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z
+Read: <TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/summary.md

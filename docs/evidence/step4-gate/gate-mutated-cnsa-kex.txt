@@ -1,0 +1,7 @@
+$ pqgh gate <bundle> --policy cnsa-kex
+FAIL    haproxy-11b8987660d7 on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=cnsa-kex-offer  observed=secp384r1  policy=cnsa-kex v2: negotiated secp384r1, not one of MLKEM1024; no ML-KEM group was negotiated
+FAIL    haproxy-d1158098f1fe on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=cnsa-kex-offer  observed=X25519MLKEM768  policy=cnsa-kex v2: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768
+FAIL    nginx-1a392176e8ed on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=cnsa-kex-offer  observed=secp384r1  policy=cnsa-kex v2: negotiated secp384r1, not one of MLKEM1024; no ML-KEM group was negotiated
+FAIL    nginx-d4b706046b3b on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=cnsa-kex-offer  observed=X25519MLKEM768  policy=cnsa-kex v2: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768
+gate failed: a policy did not match (exit 1)
+exit code: 1

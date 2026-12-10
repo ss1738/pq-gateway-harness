@@ -1,0 +1,3001 @@
+{
+  "schema_version": "1.5",
+  "tool": {
+    "name": "pq-gateway-harness",
+    "version": "0.2.0"
+  },
+  "run": {
+    "id": "20261210T112100Z",
+    "started_utc": "2026-12-10T11:21:00+00:00",
+    "finished_utc": "2026-12-10T11:21:06+00:00",
+    "command_line": [
+      "pq-gateway-harness",
+      "demo",
+      "--output",
+      "<TMPDIR>/tmp3pv0hpx_/demo"
+    ],
+    "offline": true,
+    "redacted": false
+  },
+  "host": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "arch": "arm64",
+    "python": "3.15.0"
+  },
+  "docker": {
+    "client_version": "28.3.3",
+    "server_version": "28.3.3"
+  },
+  "client_image": {
+    "ref": "pqgh-client:0.1",
+    "id": "sha256:476079531f196c684be2816ccaa837f3a08608dada9fee4e3062b1d581a09ea4",
+    "repo_digests": [
+      "pqgh-client@sha256:476079531f196c684be2816ccaa837f3a08608dada9fee4e3062b1d581a09ea4"
+    ],
+    "openssl_version": "OpenSSL 3.5.10"
+  },
+  "images": [
+    {
+      "ref": "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+      "gateway": "nginx",
+      "id": "sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+      "repo_digests": [
+        "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea"
+      ],
+      "architecture": "arm64",
+      "os": "linux",
+      "created": "2026-05-08T19:21:36.997663985Z",
+      "gateway_version": "1.29.8",
+      "tls_library": {
+        "name": "OpenSSL",
+        "version": "3.5.5",
+        "evidence": "OpenSSL 3.5.5 27 Jan 2026"
+      },
+      "pq_capability": {
+        "capable": true,
+        "evidence": "pq-only client negotiated X25519MLKEM768",
+        "log": "clients/capability.nginx_sha256_1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea.pq-only.txt"
+      }
+    },
+    {
+      "ref": "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+      "gateway": "haproxy",
+      "id": "sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+      "repo_digests": [
+        "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f"
+      ],
+      "architecture": "arm64",
+      "os": "linux",
+      "created": "2026-11-30T22:31:31.92641957Z",
+      "gateway_version": "3.2.28-4a1fa39",
+      "tls_library": {
+        "name": "OpenSSL",
+        "version": "3.5.9",
+        "evidence": "OpenSSL 3.5.9 29 Sep 2026"
+      },
+      "pq_capability": {
+        "capable": true,
+        "evidence": "pq-only client negotiated X25519MLKEM768",
+        "log": "clients/capability.haproxy_sha256_1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f.pq-only.txt"
+      }
+    }
+  ],
+  "configs": [
+    {
+      "id": "nginx-hybrid",
+      "content_id": "nginx-d4b706046b3b",
+      "path": "<HOME>/pq-gateway-harness/configs/synthetic/nginx/nginx-hybrid-explicit.conf",
+      "sha256": "d4b706046b3bc27d871cd7f67558f00533dfeba9b3ad2a5d5e9afd7ad3945267",
+      "gateway": "nginx",
+      "label": null,
+      "source": "synthetic",
+      "license": "CC0-1.0",
+      "notes": "TLS 1.3, explicit group list with X25519MLKEM768 first and classical fallbacks.",
+      "port": null
+    },
+    {
+      "id": "haproxy-hybrid",
+      "content_id": "haproxy-d1158098f1fe",
+      "path": "<HOME>/pq-gateway-harness/configs/synthetic/haproxy/haproxy-hybrid-explicit.cfg",
+      "sha256": "d1158098f1fe5799c7014fa84dfeb0a1c7a98a88918a448870a6e248a515d46f",
+      "gateway": "haproxy",
+      "label": null,
+      "source": "synthetic",
+      "license": "CC0-1.0",
+      "notes": "Same policy expressed with ssl-default-bind-curves.",
+      "port": null
+    }
+  ],
+  "results": [
+    {
+      "key": "nginx-hybrid.nginx-1881968aff6f",
+      "config_id": "nginx-hybrid",
+      "image_ref": "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+      "baseline": {
+        "start": {
+          "started": true,
+          "phase": null,
+          "port": 8443,
+          "check_exit_code": 0,
+          "failure": null,
+          "duration_s": 0.419,
+          "check_log": "logs/nginx-hybrid.nginx-1881968aff6f.baseline.check.log",
+          "gateway_log": "logs/nginx-hybrid.nginx-1881968aff6f.baseline.gateway.log",
+          "diagnosis": null
+        },
+        "profiles": [
+          {
+            "profile": "browser-like",
+            "handshake_ok": true,
+            "tls_version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384",
+            "negotiated_group": "X25519MLKEM768",
+            "server_hello_group": "X25519MLKEM768",
+            "hybrid_used": true,
+            "classical_fallback": false,
+            "alert": null,
+            "error": null,
+            "alpn": "http/1.1",
+            "client_offered_groups": [
+              "X25519MLKEM768",
+              "X25519",
+              "secp256r1",
+              "secp384r1"
+            ],
+            "client_key_shares": [
+              "X25519MLKEM768",
+              "X25519"
+            ],
+            "certificate_chain": [
+              "0: subject=CN=app.test issuer=CN=app.test"
+            ],
+            "connected": true,
+            "offers_pq": true,
+            "client_offered_versions": [
+              "TLSv1.3"
+            ],
+            "notes": [],
+            "hello_retry_request": false,
+            "hrr_selected_group": null,
+            "client_hello_bytes": 1484,
+            "client_log": "clients/nginx-hybrid.nginx-1881968aff6f.baseline.browser-like.txt",
+            "command": [
+              "docker",
+              "run",
+              "--rm",
+              "s_client",
+              "-min_protocol",
+              "TLSv1.3",
+              "-max_protocol",
+              "TLSv1.3",
+              "-groups",
+              "*X25519MLKEM768:*X25519:P-256:P-384",
+              "-alpn",
+              "http/1.1"
+            ],
+            "exit_code": 0,
+            "client_profile": {
+              "profile_id": "browser-like",
+              "profile_version": 1,
+              "source": "generated-profile",
+              "tls_versions": [
+                "TLSv1.3"
+              ],
+              "groups": [
+                "X25519MLKEM768",
+                "X25519",
+                "P-256",
+                "P-384"
+              ],
+              "key_shares": [
+                "X25519MLKEM768",
+                "X25519"
+              ],
+              "alpn": [
+                "http/1.1"
+              ],
+              "tls13_ciphersuites": [],
+              "tls12_ciphers": [],
+              "server_name": null,
+              "argv": [
+                "-min_protocol",
+                "TLSv1.3",
+                "-max_protocol",
+                "TLSv1.3",
+                "-groups",
+                "*X25519MLKEM768:*X25519:P-256:P-384",
+                "-alpn",
+                "http/1.1"
+              ]
+            },
+            "offer_verified": true,
+            "offer_problems": [],
+            "explanation": "Offered X25519MLKEM768, X25519, P-256, P-384 over TLSv1.3; the gateway selected X25519MLKEM768, a hybrid post-quantum group (TLSv1.3 with X25519MLKEM768). Observed in a completed handshake.",
+            "supports": [
+              "PQ_HYBRID_NEGOTIATED"
+            ],
+            "handshake_record": "handshakes/nginx-hybrid.nginx-1881968aff6f.baseline.browser-like.json"
+          },
+          {
+            "profile": "pq-only",
+            "handshake_ok": true,
+            "tls_version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384",
+            "negotiated_group": "X25519MLKEM768",
+            "server_hello_group": "X25519MLKEM768",
+            "hybrid_used": true,
+            "classical_fallback": false,
+            "alert": null,
+            "error": null,
+            "alpn": "http/1.1",
+            "client_offered_groups": [
+              "X25519MLKEM768"
+            ],
+            "client_key_shares": [
+              "X25519MLKEM768"
+            ],
+            "certificate_chain": [
+              "0: subject=CN=app.test issuer=CN=app.test"
+            ],
+            "connected": true,
+            "offers_pq": true,
+            "client_offered_versions": [
+              "TLSv1.3"
+            ],
+            "notes": [],
+            "hello_retry_request": false,
+            "hrr_selected_group": null,
+            "client_hello_bytes": 1437,
+            "client_log": "clients/nginx-hybrid.nginx-1881968aff6f.baseline.pq-only.txt",
+            "command": [
+              "docker",
+              "run",
+              "--rm",
+              "s_client",
+              "-min_protocol",
+              "TLSv1.3",
+              "-max_protocol",
+              "TLSv1.3",
+              "-groups",
+              "*X25519MLKEM768"
+            ],
+            "exit_code": 0,
+            "client_profile": {
+              "profile_id": "pq-only",
+              "profile_version": 1,
+              "source": "generated-profile",
+              "tls_versions": [
+                "TLSv1.3"
+              ],
+              "groups": [
+                "X25519MLKEM768"
+              ],
+              "key_shares": [
+                "X25519MLKEM768"
+              ],
+              "alpn": [],
+              "tls13_ciphersuites": [],
+              "tls12_ciphers": [],
+              "server_name": null,
+              "argv": [
+                "-min_protocol",
+                "TLSv1.3",
+                "-max_protocol",
+                "TLSv1.3",
+                "-groups",
+                "*X25519MLKEM768"
+              ]
+            },
+            "offer_verified": true,
+            "offer_problems": [],
+            "explanation": "Offered X25519MLKEM768 over TLSv1.3; the gateway selected X25519MLKEM768, a hybrid post-quantum group (TLSv1.3 with X25519MLKEM768). Observed in a completed handshake.",
+            "supports": [
+              "PQ_HYBRID_NEGOTIATED"
+            ],
+            "handshake_record": "handshakes/nginx-hybrid.nginx-1881968aff6f.baseline.pq-only.json"
+          },
+          {
+            "profile": "classical-only",
+            "handshake_ok": true,
+            "tls_version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384",
+            "negotiated_group": "X25519",
+            "server_hello_group": "X25519",
+            "hybrid_used": false,
+            "classical_fallback": false,
+            "alert": null,
+            "error": null,
+            "alpn": "http/1.1",
+            "client_offered_groups": [
+              "X25519",
+              "secp256r1",
+              "secp384r1"
+            ],
+            "client_key_shares": [
+              "X25519"
+            ],
+            "certificate_chain": [
+              "0: subject=CN=app.test issuer=CN=app.test"
+            ],
+            "connected": true,
+            "offers_pq": false,
+            "client_offered_versions": [
+              "TLSv1.3"
+            ],
+            "notes": [],
+            "hello_retry_request": false,
+            "hrr_selected_group": null,
+            "client_hello_bytes": 265,
+            "client_log": "clients/nginx-hybrid.nginx-1881968aff6f.baseline.classical-only.txt",
+            "command": [
+              "docker",
+              "run",
+              "--rm",
+              "s_client",
+              "-min_protocol",
+              "TLSv1.3",
+              "-max_protocol",
+              "TLSv1.3",
+              "-groups",
+              "*X25519:P-256:P-384"
+            ],
+            "exit_code": 0,
+            "client_profile": {
+              "profile_id": "classical-only",
+              "profile_version": 1,
+              "source": "generated-profile",
+              "tls_versions": [
+                "TLSv1.3"
+              ],
+              "groups": [
+                "X25519",
+                "P-256",
+                "P-384"
+              ],
+              "key_shares": [
+                "X25519"
+              ],
+              "alpn": [],
+              "tls13_ciphersuites": [],
+              "tls12_ciphers": [],
+              "server_name": null,
+              "argv": [
+                "-min_protocol",
+                "TLSv1.3",
+                "-max_protocol",
+                "TLSv1.3",
+                "-groups",
+                "*X25519:P-256:P-384"
+              ]
+            },
+            "offer_verified": true,
+            "offer_problems": [],
+            "explanation": "Offered only classical groups (X25519, P-256, P-384); the gateway completed TLSv1.3 with X25519.",
+            "supports": [
+              "CLASSICAL_FALLBACK_PRESERVED"
+            ],
+            "handshake_record": "handshakes/nginx-hybrid.nginx-1881968aff6f.baseline.classical-only.json"
+          },
+          {
+            "profile": "tls12-only",
+            "handshake_ok": true,
+            "tls_version": "TLSv1.2",
+            "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+            "negotiated_group": "X25519",
+            "server_hello_group": null,
+            "hybrid_used": false,
+            "classical_fallback": false,
+            "alert": null,
+            "error": null,
+            "alpn": "http/1.1",
+            "client_offered_groups": [
+              "X25519",
+              "secp256r1"
+            ],
+            "client_key_shares": [],
+            "certificate_chain": [
+              "0: subject=CN=app.test issuer=CN=app.test"
+            ],
+            "connected": true,
+            "offers_pq": false,
+            "client_offered_versions": [
+              "TLSv1.2"
+            ],
+            "notes": [],
+            "hello_retry_request": false,
+            "hrr_selected_group": null,
+            "client_hello_bytes": 220,
+            "client_log": "clients/nginx-hybrid.nginx-1881968aff6f.baseline.tls12-only.txt",
+            "command": [
+              "docker",
+              "run",
+              "--rm",
+              "s_client",
+              "-min_protocol",
+              "TLSv1.2",
+              "-max_protocol",
+              "TLSv1.2",
+              "-groups",
+              "X25519:P-256"
+            ],
+            "exit_code": 0,
+            "client_profile": {
+              "profile_id": "tls12-only",
+              "profile_version": 1,
+              "source": "generated-profile",
+              "tls_versions": [
+                "TLSv1.2"
+              ],
+              "groups": [
+                "X25519",
+                "P-256"
+              ],
+              "key_shares": [],
+              "alpn": [],
+              "tls13_ciphersuites": [],
+              "tls12_ciphers": [],
+              "server_name": null,
+              "argv": [
+                "-min_protocol",
+                "TLSv1.2",
+                "-max_protocol",
+                "TLSv1.2",
+                "-groups",
+                "X25519:P-256"
+              ]
+            },
+            "offer_verified": true,
+            "offer_problems": [],
+            "explanation": "Offered TLSv1.2 only; the gateway accepted it and completed TLSv1.2 with X25519. Hybrid groups are not defined for TLS 1.2, so this says nothing about post-quantum support.",
+            "supports": [],
+            "handshake_record": "handshakes/nginx-hybrid.nginx-1881968aff6f.baseline.tls12-only.json"
+          }
+        ],
+        "verdicts": [
+          "PQ_HYBRID_NEGOTIATED",
+          "CLASSICAL_FALLBACK_PRESERVED"
+        ],
+        "verdict_details": {
+          "hybrid_profiles": [
+            "browser-like",
+            "pq-only"
+          ],
+          "classical_fallback_reason": "classical-only completed TLSv1.3 X25519"
+        }
+      },
+      "mutations": [
+        {
+          "mutation": "hybrid-removal",
+          "description": "Remove every PQ/hybrid group from the explicit group lists. If the config sets no list, insert a classical-only list.",
+          "applied": true,
+          "verdict": "MUTATION_DETECTED",
+          "detected_via": "client_behaviour",
+          "reason": "browser-like lost hybrid (used X25519)",
+          "note": "removed PQ groups from 1 list(s)",
+          "diff_path": "mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff",
+          "config_path": "mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.conf",
+          "start": {
+            "started": true,
+            "phase": null,
+            "port": 8443,
+            "check_exit_code": 0,
+            "failure": null,
+            "duration_s": 0.403,
+            "check_log": "logs/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.check.log",
+            "gateway_log": "logs/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.gateway.log",
+            "diagnosis": null
+          },
+          "profiles": [
+            {
+              "profile": "browser-like",
+              "handshake_ok": true,
+              "tls_version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "negotiated_group": "X25519",
+              "server_hello_group": "X25519",
+              "hybrid_used": false,
+              "classical_fallback": true,
+              "alert": null,
+              "error": null,
+              "alpn": "http/1.1",
+              "client_offered_groups": [
+                "X25519MLKEM768",
+                "X25519",
+                "secp256r1",
+                "secp384r1"
+              ],
+              "client_key_shares": [
+                "X25519MLKEM768",
+                "X25519"
+              ],
+              "certificate_chain": [
+                "0: subject=CN=app.test issuer=CN=app.test"
+              ],
+              "connected": true,
+              "offers_pq": true,
+              "client_offered_versions": [
+                "TLSv1.3"
+              ],
+              "notes": [],
+              "hello_retry_request": false,
+              "hrr_selected_group": null,
+              "client_hello_bytes": 1484,
+              "client_log": "clients/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.browser-like.txt",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "s_client",
+                "-min_protocol",
+                "TLSv1.3",
+                "-max_protocol",
+                "TLSv1.3",
+                "-groups",
+                "*X25519MLKEM768:*X25519:P-256:P-384",
+                "-alpn",
+                "http/1.1"
+              ],
+              "exit_code": 0,
+              "client_profile": {
+                "profile_id": "browser-like",
+                "profile_version": 1,
+                "source": "generated-profile",
+                "tls_versions": [
+                  "TLSv1.3"
+                ],
+                "groups": [
+                  "X25519MLKEM768",
+                  "X25519",
+                  "P-256",
+                  "P-384"
+                ],
+                "key_shares": [
+                  "X25519MLKEM768",
+                  "X25519"
+                ],
+                "alpn": [
+                  "http/1.1"
+                ],
+                "tls13_ciphersuites": [],
+                "tls12_ciphers": [],
+                "server_name": null,
+                "argv": [
+                  "-min_protocol",
+                  "TLSv1.3",
+                  "-max_protocol",
+                  "TLSv1.3",
+                  "-groups",
+                  "*X25519MLKEM768:*X25519:P-256:P-384",
+                  "-alpn",
+                  "http/1.1"
+                ]
+              },
+              "offer_verified": true,
+              "offer_problems": [],
+              "explanation": "Offered X25519MLKEM768, X25519, P-256, P-384 over TLSv1.3 including a hybrid group, but the gateway completed the handshake with TLSv1.3 with X25519. The hybrid group was available and was not selected.",
+              "supports": [
+                "PQ_HYBRID_NOT_NEGOTIATED"
+              ],
+              "handshake_record": "handshakes/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.browser-like.json"
+            },
+            {
+              "profile": "pq-only",
+              "handshake_ok": false,
+              "tls_version": null,
+              "cipher": null,
+              "negotiated_group": null,
+              "server_hello_group": null,
+              "hybrid_used": false,
+              "classical_fallback": false,
+              "alert": 40,
+              "error": "ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c",
+              "alpn": null,
+              "client_offered_groups": [
+                "X25519MLKEM768"
+              ],
+              "client_key_shares": [
+                "X25519MLKEM768"
+              ],
+              "certificate_chain": [],
+              "connected": true,
+              "offers_pq": true,
+              "client_offered_versions": [
+                "TLSv1.3"
+              ],
+              "notes": [],
+              "hello_retry_request": false,
+              "hrr_selected_group": null,
+              "client_hello_bytes": 1437,
+              "client_log": "clients/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.pq-only.txt",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "s_client",
+                "-min_protocol",
+                "TLSv1.3",
+                "-max_protocol",
+                "TLSv1.3",
+                "-groups",
+                "*X25519MLKEM768"
+              ],
+              "exit_code": 1,
+              "client_profile": {
+                "profile_id": "pq-only",
+                "profile_version": 1,
+                "source": "generated-profile",
+                "tls_versions": [
+                  "TLSv1.3"
+                ],
+                "groups": [
+                  "X25519MLKEM768"
+                ],
+                "key_shares": [
+                  "X25519MLKEM768"
+                ],
+                "alpn": [],
+                "tls13_ciphersuites": [],
+                "tls12_ciphers": [],
+                "server_name": null,
+                "argv": [
+                  "-min_protocol",
+                  "TLSv1.3",
+                  "-max_protocol",
+                  "TLSv1.3",
+                  "-groups",
+                  "*X25519MLKEM768"
+                ]
+              },
+              "offer_verified": true,
+              "offer_problems": [],
+              "explanation": "Offered X25519MLKEM768 only over TLSv1.3; the handshake failed (alert 40). The gateway did not select any offered group, so no hybrid group was negotiated.",
+              "supports": [
+                "PQ_HYBRID_NOT_NEGOTIATED"
+              ],
+              "handshake_record": "handshakes/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.pq-only.json"
+            },
+            {
+              "profile": "classical-only",
+              "handshake_ok": true,
+              "tls_version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "negotiated_group": "X25519",
+              "server_hello_group": "X25519",
+              "hybrid_used": false,
+              "classical_fallback": false,
+              "alert": null,
+              "error": null,
+              "alpn": "http/1.1",
+              "client_offered_groups": [
+                "X25519",
+                "secp256r1",
+                "secp384r1"
+              ],
+              "client_key_shares": [
+                "X25519"
+              ],
+              "certificate_chain": [
+                "0: subject=CN=app.test issuer=CN=app.test"
+              ],
+              "connected": true,
+              "offers_pq": false,
+              "client_offered_versions": [
+                "TLSv1.3"
+              ],
+              "notes": [],
+              "hello_retry_request": false,
+              "hrr_selected_group": null,
+              "client_hello_bytes": 265,
+              "client_log": "clients/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.classical-only.txt",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "s_client",
+                "-min_protocol",
+                "TLSv1.3",
+                "-max_protocol",
+                "TLSv1.3",
+                "-groups",
+                "*X25519:P-256:P-384"
+              ],
+              "exit_code": 0,
+              "client_profile": {
+                "profile_id": "classical-only",
+                "profile_version": 1,
+                "source": "generated-profile",
+                "tls_versions": [
+                  "TLSv1.3"
+                ],
+                "groups": [
+                  "X25519",
+                  "P-256",
+                  "P-384"
+                ],
+                "key_shares": [
+                  "X25519"
+                ],
+                "alpn": [],
+                "tls13_ciphersuites": [],
+                "tls12_ciphers": [],
+                "server_name": null,
+                "argv": [
+                  "-min_protocol",
+                  "TLSv1.3",
+                  "-max_protocol",
+                  "TLSv1.3",
+                  "-groups",
+                  "*X25519:P-256:P-384"
+                ]
+              },
+              "offer_verified": true,
+              "offer_problems": [],
+              "explanation": "Offered only classical groups (X25519, P-256, P-384); the gateway completed TLSv1.3 with X25519.",
+              "supports": [
+                "CLASSICAL_FALLBACK_PRESERVED"
+              ],
+              "handshake_record": "handshakes/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.classical-only.json"
+            },
+            {
+              "profile": "tls12-only",
+              "handshake_ok": true,
+              "tls_version": "TLSv1.2",
+              "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+              "negotiated_group": "X25519",
+              "server_hello_group": null,
+              "hybrid_used": false,
+              "classical_fallback": false,
+              "alert": null,
+              "error": null,
+              "alpn": "http/1.1",
+              "client_offered_groups": [
+                "X25519",
+                "secp256r1"
+              ],
+              "client_key_shares": [],
+              "certificate_chain": [
+                "0: subject=CN=app.test issuer=CN=app.test"
+              ],
+              "connected": true,
+              "offers_pq": false,
+              "client_offered_versions": [
+                "TLSv1.2"
+              ],
+              "notes": [],
+              "hello_retry_request": false,
+              "hrr_selected_group": null,
+              "client_hello_bytes": 220,
+              "client_log": "clients/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.tls12-only.txt",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "s_client",
+                "-min_protocol",
+                "TLSv1.2",
+                "-max_protocol",
+                "TLSv1.2",
+                "-groups",
+                "X25519:P-256"
+              ],
+              "exit_code": 0,
+              "client_profile": {
+                "profile_id": "tls12-only",
+                "profile_version": 1,
+                "source": "generated-profile",
+                "tls_versions": [
+                  "TLSv1.2"
+                ],
+                "groups": [
+                  "X25519",
+                  "P-256"
+                ],
+                "key_shares": [],
+                "alpn": [],
+                "tls13_ciphersuites": [],
+                "tls12_ciphers": [],
+                "server_name": null,
+                "argv": [
+                  "-min_protocol",
+                  "TLSv1.2",
+                  "-max_protocol",
+                  "TLSv1.2",
+                  "-groups",
+                  "X25519:P-256"
+                ]
+              },
+              "offer_verified": true,
+              "offer_problems": [],
+              "explanation": "Offered TLSv1.2 only; the gateway accepted it and completed TLSv1.2 with X25519. Hybrid groups are not defined for TLS 1.2, so this says nothing about post-quantum support.",
+              "supports": [],
+              "handshake_record": "handshakes/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.tls12-only.json"
+            }
+          ],
+          "coverage_state": "DETECTED",
+          "coverage_reason": null
+        }
+      ],
+      "policy": {
+        "evaluations": [
+          {
+            "policy": "web-default",
+            "policy_version": 1,
+            "state": "MATCHES",
+            "not_evaluated_reason": null,
+            "reason": "browser-like negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)",
+            "observations": [
+              {
+                "profile": "browser-like",
+                "negotiated_group": "X25519MLKEM768",
+                "key_exchange": "hybrid X25519 + ML-KEM-768",
+                "tls_version": "TLSv1.3",
+                "offer_verified": true,
+                "result": "MATCHES",
+                "reason": "negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)"
+              }
+            ]
+          }
+        ],
+        "obsolete_groups": {
+          "configured": [],
+          "observed": []
+        }
+      }
+    },
+    {
+      "key": "haproxy-hybrid.haproxy-1333a4043a1e",
+      "config_id": "haproxy-hybrid",
+      "image_ref": "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+      "baseline": {
+        "start": {
+          "started": true,
+          "phase": null,
+          "port": 8443,
+          "check_exit_code": 0,
+          "failure": null,
+          "duration_s": 0.405,
+          "check_log": "logs/haproxy-hybrid.haproxy-1333a4043a1e.baseline.check.log",
+          "gateway_log": "logs/haproxy-hybrid.haproxy-1333a4043a1e.baseline.gateway.log",
+          "diagnosis": null
+        },
+        "profiles": [
+          {
+            "profile": "browser-like",
+            "handshake_ok": true,
+            "tls_version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384",
+            "negotiated_group": "X25519MLKEM768",
+            "server_hello_group": "X25519MLKEM768",
+            "hybrid_used": true,
+            "classical_fallback": false,
+            "alert": null,
+            "error": null,
+            "alpn": "http/1.1",
+            "client_offered_groups": [
+              "X25519MLKEM768",
+              "X25519",
+              "secp256r1",
+              "secp384r1"
+            ],
+            "client_key_shares": [
+              "X25519MLKEM768",
+              "X25519"
+            ],
+            "certificate_chain": [
+              "0: subject=CN=app.test issuer=CN=app.test"
+            ],
+            "connected": true,
+            "offers_pq": true,
+            "client_offered_versions": [
+              "TLSv1.3"
+            ],
+            "notes": [],
+            "hello_retry_request": false,
+            "hrr_selected_group": null,
+            "client_hello_bytes": 1484,
+            "client_log": "clients/haproxy-hybrid.haproxy-1333a4043a1e.baseline.browser-like.txt",
+            "command": [
+              "docker",
+              "run",
+              "--rm",
+              "s_client",
+              "-min_protocol",
+              "TLSv1.3",
+              "-max_protocol",
+              "TLSv1.3",
+              "-groups",
+              "*X25519MLKEM768:*X25519:P-256:P-384",
+              "-alpn",
+              "http/1.1"
+            ],
+            "exit_code": 0,
+            "client_profile": {
+              "profile_id": "browser-like",
+              "profile_version": 1,
+              "source": "generated-profile",
+              "tls_versions": [
+                "TLSv1.3"
+              ],
+              "groups": [
+                "X25519MLKEM768",
+                "X25519",
+                "P-256",
+                "P-384"
+              ],
+              "key_shares": [
+                "X25519MLKEM768",
+                "X25519"
+              ],
+              "alpn": [
+                "http/1.1"
+              ],
+              "tls13_ciphersuites": [],
+              "tls12_ciphers": [],
+              "server_name": null,
+              "argv": [
+                "-min_protocol",
+                "TLSv1.3",
+                "-max_protocol",
+                "TLSv1.3",
+                "-groups",
+                "*X25519MLKEM768:*X25519:P-256:P-384",
+                "-alpn",
+                "http/1.1"
+              ]
+            },
+            "offer_verified": true,
+            "offer_problems": [],
+            "explanation": "Offered X25519MLKEM768, X25519, P-256, P-384 over TLSv1.3; the gateway selected X25519MLKEM768, a hybrid post-quantum group (TLSv1.3 with X25519MLKEM768). Observed in a completed handshake.",
+            "supports": [
+              "PQ_HYBRID_NEGOTIATED"
+            ],
+            "handshake_record": "handshakes/haproxy-hybrid.haproxy-1333a4043a1e.baseline.browser-like.json"
+          },
+          {
+            "profile": "pq-only",
+            "handshake_ok": true,
+            "tls_version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384",
+            "negotiated_group": "X25519MLKEM768",
+            "server_hello_group": "X25519MLKEM768",
+            "hybrid_used": true,
+            "classical_fallback": false,
+            "alert": null,
+            "error": null,
+            "alpn": "h2",
+            "client_offered_groups": [
+              "X25519MLKEM768"
+            ],
+            "client_key_shares": [
+              "X25519MLKEM768"
+            ],
+            "certificate_chain": [
+              "0: subject=CN=app.test issuer=CN=app.test"
+            ],
+            "connected": true,
+            "offers_pq": true,
+            "client_offered_versions": [
+              "TLSv1.3"
+            ],
+            "notes": [],
+            "hello_retry_request": false,
+            "hrr_selected_group": null,
+            "client_hello_bytes": 1437,
+            "client_log": "clients/haproxy-hybrid.haproxy-1333a4043a1e.baseline.pq-only.txt",
+            "command": [
+              "docker",
+              "run",
+              "--rm",
+              "s_client",
+              "-min_protocol",
+              "TLSv1.3",
+              "-max_protocol",
+              "TLSv1.3",
+              "-groups",
+              "*X25519MLKEM768"
+            ],
+            "exit_code": 0,
+            "client_profile": {
+              "profile_id": "pq-only",
+              "profile_version": 1,
+              "source": "generated-profile",
+              "tls_versions": [
+                "TLSv1.3"
+              ],
+              "groups": [
+                "X25519MLKEM768"
+              ],
+              "key_shares": [
+                "X25519MLKEM768"
+              ],
+              "alpn": [],
+              "tls13_ciphersuites": [],
+              "tls12_ciphers": [],
+              "server_name": null,
+              "argv": [
+                "-min_protocol",
+                "TLSv1.3",
+                "-max_protocol",
+                "TLSv1.3",
+                "-groups",
+                "*X25519MLKEM768"
+              ]
+            },
+            "offer_verified": true,
+            "offer_problems": [],
+            "explanation": "Offered X25519MLKEM768 over TLSv1.3; the gateway selected X25519MLKEM768, a hybrid post-quantum group (TLSv1.3 with X25519MLKEM768). Observed in a completed handshake.",
+            "supports": [
+              "PQ_HYBRID_NEGOTIATED"
+            ],
+            "handshake_record": "handshakes/haproxy-hybrid.haproxy-1333a4043a1e.baseline.pq-only.json"
+          },
+          {
+            "profile": "classical-only",
+            "handshake_ok": true,
+            "tls_version": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384",
+            "negotiated_group": "X25519",
+            "server_hello_group": "X25519",
+            "hybrid_used": false,
+            "classical_fallback": false,
+            "alert": null,
+            "error": null,
+            "alpn": "h2",
+            "client_offered_groups": [
+              "X25519",
+              "secp256r1",
+              "secp384r1"
+            ],
+            "client_key_shares": [
+              "X25519"
+            ],
+            "certificate_chain": [
+              "0: subject=CN=app.test issuer=CN=app.test"
+            ],
+            "connected": true,
+            "offers_pq": false,
+            "client_offered_versions": [
+              "TLSv1.3"
+            ],
+            "notes": [],
+            "hello_retry_request": false,
+            "hrr_selected_group": null,
+            "client_hello_bytes": 265,
+            "client_log": "clients/haproxy-hybrid.haproxy-1333a4043a1e.baseline.classical-only.txt",
+            "command": [
+              "docker",
+              "run",
+              "--rm",
+              "s_client",
+              "-min_protocol",
+              "TLSv1.3",
+              "-max_protocol",
+              "TLSv1.3",
+              "-groups",
+              "*X25519:P-256:P-384"
+            ],
+            "exit_code": 0,
+            "client_profile": {
+              "profile_id": "classical-only",
+              "profile_version": 1,
+              "source": "generated-profile",
+              "tls_versions": [
+                "TLSv1.3"
+              ],
+              "groups": [
+                "X25519",
+                "P-256",
+                "P-384"
+              ],
+              "key_shares": [
+                "X25519"
+              ],
+              "alpn": [],
+              "tls13_ciphersuites": [],
+              "tls12_ciphers": [],
+              "server_name": null,
+              "argv": [
+                "-min_protocol",
+                "TLSv1.3",
+                "-max_protocol",
+                "TLSv1.3",
+                "-groups",
+                "*X25519:P-256:P-384"
+              ]
+            },
+            "offer_verified": true,
+            "offer_problems": [],
+            "explanation": "Offered only classical groups (X25519, P-256, P-384); the gateway completed TLSv1.3 with X25519.",
+            "supports": [
+              "CLASSICAL_FALLBACK_PRESERVED"
+            ],
+            "handshake_record": "handshakes/haproxy-hybrid.haproxy-1333a4043a1e.baseline.classical-only.json"
+          },
+          {
+            "profile": "tls12-only",
+            "handshake_ok": true,
+            "tls_version": "TLSv1.2",
+            "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+            "negotiated_group": "X25519",
+            "server_hello_group": null,
+            "hybrid_used": false,
+            "classical_fallback": false,
+            "alert": null,
+            "error": null,
+            "alpn": "h2",
+            "client_offered_groups": [
+              "X25519",
+              "secp256r1"
+            ],
+            "client_key_shares": [],
+            "certificate_chain": [
+              "0: subject=CN=app.test issuer=CN=app.test"
+            ],
+            "connected": true,
+            "offers_pq": false,
+            "client_offered_versions": [
+              "TLSv1.2"
+            ],
+            "notes": [],
+            "hello_retry_request": false,
+            "hrr_selected_group": null,
+            "client_hello_bytes": 220,
+            "client_log": "clients/haproxy-hybrid.haproxy-1333a4043a1e.baseline.tls12-only.txt",
+            "command": [
+              "docker",
+              "run",
+              "--rm",
+              "s_client",
+              "-min_protocol",
+              "TLSv1.2",
+              "-max_protocol",
+              "TLSv1.2",
+              "-groups",
+              "X25519:P-256"
+            ],
+            "exit_code": 0,
+            "client_profile": {
+              "profile_id": "tls12-only",
+              "profile_version": 1,
+              "source": "generated-profile",
+              "tls_versions": [
+                "TLSv1.2"
+              ],
+              "groups": [
+                "X25519",
+                "P-256"
+              ],
+              "key_shares": [],
+              "alpn": [],
+              "tls13_ciphersuites": [],
+              "tls12_ciphers": [],
+              "server_name": null,
+              "argv": [
+                "-min_protocol",
+                "TLSv1.2",
+                "-max_protocol",
+                "TLSv1.2",
+                "-groups",
+                "X25519:P-256"
+              ]
+            },
+            "offer_verified": true,
+            "offer_problems": [],
+            "explanation": "Offered TLSv1.2 only; the gateway accepted it and completed TLSv1.2 with X25519. Hybrid groups are not defined for TLS 1.2, so this says nothing about post-quantum support.",
+            "supports": [],
+            "handshake_record": "handshakes/haproxy-hybrid.haproxy-1333a4043a1e.baseline.tls12-only.json"
+          }
+        ],
+        "verdicts": [
+          "PQ_HYBRID_NEGOTIATED",
+          "CLASSICAL_FALLBACK_PRESERVED"
+        ],
+        "verdict_details": {
+          "hybrid_profiles": [
+            "browser-like",
+            "pq-only"
+          ],
+          "classical_fallback_reason": "classical-only completed TLSv1.3 X25519"
+        }
+      },
+      "mutations": [
+        {
+          "mutation": "hybrid-removal",
+          "description": "Remove every PQ/hybrid group from the explicit group lists. If the config sets no list, insert a classical-only list.",
+          "applied": true,
+          "verdict": "MUTATION_DETECTED",
+          "detected_via": "client_behaviour",
+          "reason": "browser-like lost hybrid (used X25519)",
+          "note": "removed PQ groups from 1 list(s)",
+          "diff_path": "mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff",
+          "config_path": "mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.cfg",
+          "start": {
+            "started": true,
+            "phase": null,
+            "port": 8443,
+            "check_exit_code": 0,
+            "failure": null,
+            "duration_s": 0.412,
+            "check_log": "logs/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.check.log",
+            "gateway_log": "logs/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.gateway.log",
+            "diagnosis": null
+          },
+          "profiles": [
+            {
+              "profile": "browser-like",
+              "handshake_ok": true,
+              "tls_version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "negotiated_group": "X25519",
+              "server_hello_group": "X25519",
+              "hybrid_used": false,
+              "classical_fallback": true,
+              "alert": null,
+              "error": null,
+              "alpn": "http/1.1",
+              "client_offered_groups": [
+                "X25519MLKEM768",
+                "X25519",
+                "secp256r1",
+                "secp384r1"
+              ],
+              "client_key_shares": [
+                "X25519MLKEM768",
+                "X25519"
+              ],
+              "certificate_chain": [
+                "0: subject=CN=app.test issuer=CN=app.test"
+              ],
+              "connected": true,
+              "offers_pq": true,
+              "client_offered_versions": [
+                "TLSv1.3"
+              ],
+              "notes": [],
+              "hello_retry_request": false,
+              "hrr_selected_group": null,
+              "client_hello_bytes": 1484,
+              "client_log": "clients/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.browser-like.txt",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "s_client",
+                "-min_protocol",
+                "TLSv1.3",
+                "-max_protocol",
+                "TLSv1.3",
+                "-groups",
+                "*X25519MLKEM768:*X25519:P-256:P-384",
+                "-alpn",
+                "http/1.1"
+              ],
+              "exit_code": 0,
+              "client_profile": {
+                "profile_id": "browser-like",
+                "profile_version": 1,
+                "source": "generated-profile",
+                "tls_versions": [
+                  "TLSv1.3"
+                ],
+                "groups": [
+                  "X25519MLKEM768",
+                  "X25519",
+                  "P-256",
+                  "P-384"
+                ],
+                "key_shares": [
+                  "X25519MLKEM768",
+                  "X25519"
+                ],
+                "alpn": [
+                  "http/1.1"
+                ],
+                "tls13_ciphersuites": [],
+                "tls12_ciphers": [],
+                "server_name": null,
+                "argv": [
+                  "-min_protocol",
+                  "TLSv1.3",
+                  "-max_protocol",
+                  "TLSv1.3",
+                  "-groups",
+                  "*X25519MLKEM768:*X25519:P-256:P-384",
+                  "-alpn",
+                  "http/1.1"
+                ]
+              },
+              "offer_verified": true,
+              "offer_problems": [],
+              "explanation": "Offered X25519MLKEM768, X25519, P-256, P-384 over TLSv1.3 including a hybrid group, but the gateway completed the handshake with TLSv1.3 with X25519. The hybrid group was available and was not selected.",
+              "supports": [
+                "PQ_HYBRID_NOT_NEGOTIATED"
+              ],
+              "handshake_record": "handshakes/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.browser-like.json"
+            },
+            {
+              "profile": "pq-only",
+              "handshake_ok": false,
+              "tls_version": null,
+              "cipher": null,
+              "negotiated_group": null,
+              "server_hello_group": null,
+              "hybrid_used": false,
+              "classical_fallback": false,
+              "alert": 40,
+              "error": "ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c",
+              "alpn": null,
+              "client_offered_groups": [
+                "X25519MLKEM768"
+              ],
+              "client_key_shares": [
+                "X25519MLKEM768"
+              ],
+              "certificate_chain": [],
+              "connected": true,
+              "offers_pq": true,
+              "client_offered_versions": [
+                "TLSv1.3"
+              ],
+              "notes": [],
+              "hello_retry_request": false,
+              "hrr_selected_group": null,
+              "client_hello_bytes": 1437,
+              "client_log": "clients/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.pq-only.txt",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "s_client",
+                "-min_protocol",
+                "TLSv1.3",
+                "-max_protocol",
+                "TLSv1.3",
+                "-groups",
+                "*X25519MLKEM768"
+              ],
+              "exit_code": 1,
+              "client_profile": {
+                "profile_id": "pq-only",
+                "profile_version": 1,
+                "source": "generated-profile",
+                "tls_versions": [
+                  "TLSv1.3"
+                ],
+                "groups": [
+                  "X25519MLKEM768"
+                ],
+                "key_shares": [
+                  "X25519MLKEM768"
+                ],
+                "alpn": [],
+                "tls13_ciphersuites": [],
+                "tls12_ciphers": [],
+                "server_name": null,
+                "argv": [
+                  "-min_protocol",
+                  "TLSv1.3",
+                  "-max_protocol",
+                  "TLSv1.3",
+                  "-groups",
+                  "*X25519MLKEM768"
+                ]
+              },
+              "offer_verified": true,
+              "offer_problems": [],
+              "explanation": "Offered X25519MLKEM768 only over TLSv1.3; the handshake failed (alert 40). The gateway did not select any offered group, so no hybrid group was negotiated.",
+              "supports": [
+                "PQ_HYBRID_NOT_NEGOTIATED"
+              ],
+              "handshake_record": "handshakes/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.pq-only.json"
+            },
+            {
+              "profile": "classical-only",
+              "handshake_ok": true,
+              "tls_version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "negotiated_group": "X25519",
+              "server_hello_group": "X25519",
+              "hybrid_used": false,
+              "classical_fallback": false,
+              "alert": null,
+              "error": null,
+              "alpn": "h2",
+              "client_offered_groups": [
+                "X25519",
+                "secp256r1",
+                "secp384r1"
+              ],
+              "client_key_shares": [
+                "X25519"
+              ],
+              "certificate_chain": [
+                "0: subject=CN=app.test issuer=CN=app.test"
+              ],
+              "connected": true,
+              "offers_pq": false,
+              "client_offered_versions": [
+                "TLSv1.3"
+              ],
+              "notes": [],
+              "hello_retry_request": false,
+              "hrr_selected_group": null,
+              "client_hello_bytes": 265,
+              "client_log": "clients/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.classical-only.txt",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "s_client",
+                "-min_protocol",
+                "TLSv1.3",
+                "-max_protocol",
+                "TLSv1.3",
+                "-groups",
+                "*X25519:P-256:P-384"
+              ],
+              "exit_code": 0,
+              "client_profile": {
+                "profile_id": "classical-only",
+                "profile_version": 1,
+                "source": "generated-profile",
+                "tls_versions": [
+                  "TLSv1.3"
+                ],
+                "groups": [
+                  "X25519",
+                  "P-256",
+                  "P-384"
+                ],
+                "key_shares": [
+                  "X25519"
+                ],
+                "alpn": [],
+                "tls13_ciphersuites": [],
+                "tls12_ciphers": [],
+                "server_name": null,
+                "argv": [
+                  "-min_protocol",
+                  "TLSv1.3",
+                  "-max_protocol",
+                  "TLSv1.3",
+                  "-groups",
+                  "*X25519:P-256:P-384"
+                ]
+              },
+              "offer_verified": true,
+              "offer_problems": [],
+              "explanation": "Offered only classical groups (X25519, P-256, P-384); the gateway completed TLSv1.3 with X25519.",
+              "supports": [
+                "CLASSICAL_FALLBACK_PRESERVED"
+              ],
+              "handshake_record": "handshakes/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.classical-only.json"
+            },
+            {
+              "profile": "tls12-only",
+              "handshake_ok": true,
+              "tls_version": "TLSv1.2",
+              "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+              "negotiated_group": "X25519",
+              "server_hello_group": null,
+              "hybrid_used": false,
+              "classical_fallback": false,
+              "alert": null,
+              "error": null,
+              "alpn": "h2",
+              "client_offered_groups": [
+                "X25519",
+                "secp256r1"
+              ],
+              "client_key_shares": [],
+              "certificate_chain": [
+                "0: subject=CN=app.test issuer=CN=app.test"
+              ],
+              "connected": true,
+              "offers_pq": false,
+              "client_offered_versions": [
+                "TLSv1.2"
+              ],
+              "notes": [],
+              "hello_retry_request": false,
+              "hrr_selected_group": null,
+              "client_hello_bytes": 220,
+              "client_log": "clients/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.tls12-only.txt",
+              "command": [
+                "docker",
+                "run",
+                "--rm",
+                "s_client",
+                "-min_protocol",
+                "TLSv1.2",
+                "-max_protocol",
+                "TLSv1.2",
+                "-groups",
+                "X25519:P-256"
+              ],
+              "exit_code": 0,
+              "client_profile": {
+                "profile_id": "tls12-only",
+                "profile_version": 1,
+                "source": "generated-profile",
+                "tls_versions": [
+                  "TLSv1.2"
+                ],
+                "groups": [
+                  "X25519",
+                  "P-256"
+                ],
+                "key_shares": [],
+                "alpn": [],
+                "tls13_ciphersuites": [],
+                "tls12_ciphers": [],
+                "server_name": null,
+                "argv": [
+                  "-min_protocol",
+                  "TLSv1.2",
+                  "-max_protocol",
+                  "TLSv1.2",
+                  "-groups",
+                  "X25519:P-256"
+                ]
+              },
+              "offer_verified": true,
+              "offer_problems": [],
+              "explanation": "Offered TLSv1.2 only; the gateway accepted it and completed TLSv1.2 with X25519. Hybrid groups are not defined for TLS 1.2, so this says nothing about post-quantum support.",
+              "supports": [],
+              "handshake_record": "handshakes/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.tls12-only.json"
+            }
+          ],
+          "coverage_state": "DETECTED",
+          "coverage_reason": null
+        }
+      ],
+      "policy": {
+        "evaluations": [
+          {
+            "policy": "web-default",
+            "policy_version": 1,
+            "state": "MATCHES",
+            "not_evaluated_reason": null,
+            "reason": "browser-like negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)",
+            "observations": [
+              {
+                "profile": "browser-like",
+                "negotiated_group": "X25519MLKEM768",
+                "key_exchange": "hybrid X25519 + ML-KEM-768",
+                "tls_version": "TLSv1.3",
+                "offer_verified": true,
+                "result": "MATCHES",
+                "reason": "negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)"
+              }
+            ]
+          }
+        ],
+        "obsolete_groups": {
+          "configured": [],
+          "observed": []
+        }
+      }
+    }
+  ],
+  "summary": {
+    "configs_run": 2,
+    "configs_started": 2,
+    "baseline_hybrid": 2,
+    "hybrid_removal": {
+      "detected": 2,
+      "not_detected": 0,
+      "invalid": 0,
+      "baseline_not_startable": 0
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--type",
+        "image",
+        "pqgh-client:0.1"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.028
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--type",
+        "image",
+        "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.036
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--type",
+        "image",
+        "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.033
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--entrypoint",
+        "nginx",
+        "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+        "-V"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.181
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--entrypoint",
+        "openssl",
+        "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+        "version"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.138
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--type",
+        "image",
+        "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.028
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--type",
+        "image",
+        "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.028
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--entrypoint",
+        "haproxy",
+        "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+        "-vv"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.146
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/c",
+        "--entrypoint",
+        "sh",
+        "pqgh-client:0.1",
+        "-c",
+        "openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj /CN=app.test -keyout /c/site.key -out /c/site.crt 2>/dev/null && cat /c/site.crt /c/site.key > /c/site.pem && chmod 644 /c/*"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.16
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--user",
+        "root",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/capability.nginx_sha256_1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea/config.conf:/etc/nginx/nginx.conf:ro",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/etc/pqgh:ro",
+        "--entrypoint",
+        "nginx",
+        "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+        "-t"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.143
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "-d",
+        "--name",
+        "pqgh-3a7d9b3725",
+        "--network",
+        "none",
+        "--user",
+        "root",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/capability.nginx_sha256_1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea/config.conf:/etc/nginx/nginx.conf:ro",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/etc/pqgh:ro",
+        "--entrypoint",
+        "nginx",
+        "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+        "-g",
+        "daemon off;"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.103
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "-f",
+        "{{.State.Status}} {{.State.ExitCode}}",
+        "pqgh-3a7d9b3725"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.018
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-3a7d9b3725",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.125
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "pqgh-3a7d9b3725"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.017
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-3a7d9b3725",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519MLKEM768"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.111
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "pqgh-3a7d9b3725"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.019
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "pqgh-3a7d9b3725"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.07
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--user",
+        "root",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/capability.haproxy_sha256_1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f/config.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/etc/pqgh:ro",
+        "--entrypoint",
+        "haproxy",
+        "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+        "-c",
+        "-f",
+        "/usr/local/etc/haproxy/haproxy.cfg"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.183
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "-d",
+        "--name",
+        "pqgh-8a0f9524dc",
+        "--network",
+        "none",
+        "--user",
+        "root",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/capability.haproxy_sha256_1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f/config.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/etc/pqgh:ro",
+        "--entrypoint",
+        "haproxy",
+        "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+        "-db",
+        "-f",
+        "/usr/local/etc/haproxy/haproxy.cfg"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.109
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "-f",
+        "{{.State.Status}} {{.State.ExitCode}}",
+        "pqgh-8a0f9524dc"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.016
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-8a0f9524dc",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.14
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "pqgh-8a0f9524dc"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.018
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-8a0f9524dc",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519MLKEM768"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.138
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "pqgh-8a0f9524dc"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.019
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "pqgh-8a0f9524dc"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.048
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--user",
+        "root",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/nginx-hybrid.nginx-1881968aff6f.baseline/config.conf:/etc/nginx/nginx.conf:ro",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/etc/pqgh:ro",
+        "--entrypoint",
+        "nginx",
+        "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+        "-t"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.152
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "-d",
+        "--name",
+        "pqgh-e8f8f30890",
+        "--network",
+        "none",
+        "--user",
+        "root",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/nginx-hybrid.nginx-1881968aff6f.baseline/config.conf:/etc/nginx/nginx.conf:ro",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/etc/pqgh:ro",
+        "--entrypoint",
+        "nginx",
+        "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+        "-g",
+        "daemon off;"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.101
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "-f",
+        "{{.State.Status}} {{.State.ExitCode}}",
+        "pqgh-e8f8f30890"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.021
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-e8f8f30890",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.122
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "pqgh-e8f8f30890"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.021
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-e8f8f30890",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519MLKEM768:*X25519:P-256:P-384",
+        "-alpn",
+        "http/1.1"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.117
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-e8f8f30890",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519MLKEM768"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.14
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-e8f8f30890",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519:P-256:P-384"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.116
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-e8f8f30890",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.2",
+        "-max_protocol",
+        "TLSv1.2",
+        "-groups",
+        "X25519:P-256"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.119
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "pqgh-e8f8f30890"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.018
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "pqgh-e8f8f30890"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.115
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--user",
+        "root",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/nginx-hybrid.nginx-1881968aff6f.hybrid-removal/config.conf:/etc/nginx/nginx.conf:ro",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/etc/pqgh:ro",
+        "--entrypoint",
+        "nginx",
+        "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+        "-t"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.145
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "-d",
+        "--name",
+        "pqgh-a48fa04c2e",
+        "--network",
+        "none",
+        "--user",
+        "root",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/nginx-hybrid.nginx-1881968aff6f.hybrid-removal/config.conf:/etc/nginx/nginx.conf:ro",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/etc/pqgh:ro",
+        "--entrypoint",
+        "nginx",
+        "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+        "-g",
+        "daemon off;"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.104
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "-f",
+        "{{.State.Status}} {{.State.ExitCode}}",
+        "pqgh-a48fa04c2e"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.019
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-a48fa04c2e",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.116
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "pqgh-a48fa04c2e"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.017
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-a48fa04c2e",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519MLKEM768:*X25519:P-256:P-384",
+        "-alpn",
+        "http/1.1"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.12
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-a48fa04c2e",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519MLKEM768"
+      ],
+      "exit_code": 1,
+      "duration_s": 0.116
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-a48fa04c2e",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519:P-256:P-384"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.116
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-a48fa04c2e",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.2",
+        "-max_protocol",
+        "TLSv1.2",
+        "-groups",
+        "X25519:P-256"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.11
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "pqgh-a48fa04c2e"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.018
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "pqgh-a48fa04c2e"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.066
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--user",
+        "root",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/haproxy-hybrid.haproxy-1333a4043a1e.baseline/config.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/etc/pqgh:ro",
+        "--entrypoint",
+        "haproxy",
+        "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+        "-c",
+        "-f",
+        "/usr/local/etc/haproxy/haproxy.cfg"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.148
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "-d",
+        "--name",
+        "pqgh-046d715aab",
+        "--network",
+        "none",
+        "--user",
+        "root",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/haproxy-hybrid.haproxy-1333a4043a1e.baseline/config.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/etc/pqgh:ro",
+        "--entrypoint",
+        "haproxy",
+        "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+        "-db",
+        "-f",
+        "/usr/local/etc/haproxy/haproxy.cfg"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.094
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "-f",
+        "{{.State.Status}} {{.State.ExitCode}}",
+        "pqgh-046d715aab"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.017
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-046d715aab",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.125
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "pqgh-046d715aab"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.018
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-046d715aab",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519MLKEM768:*X25519:P-256:P-384",
+        "-alpn",
+        "http/1.1"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.131
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-046d715aab",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519MLKEM768"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.122
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-046d715aab",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519:P-256:P-384"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.118
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-046d715aab",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.2",
+        "-max_protocol",
+        "TLSv1.2",
+        "-groups",
+        "X25519:P-256"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.121
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "pqgh-046d715aab"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.025
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "pqgh-046d715aab"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.046
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--user",
+        "root",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal/config.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/etc/pqgh:ro",
+        "--entrypoint",
+        "haproxy",
+        "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+        "-c",
+        "-f",
+        "/usr/local/etc/haproxy/haproxy.cfg"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.146
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "-d",
+        "--name",
+        "pqgh-3e6548907d",
+        "--network",
+        "none",
+        "--user",
+        "root",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal/config.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro",
+        "-v",
+        "<TMPDIR>/tmp3pv0hpx_/demo/20261210T112100Z/work/certs:/etc/pqgh:ro",
+        "--entrypoint",
+        "haproxy",
+        "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+        "-db",
+        "-f",
+        "/usr/local/etc/haproxy/haproxy.cfg"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.105
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "-f",
+        "{{.State.Status}} {{.State.ExitCode}}",
+        "pqgh-3e6548907d"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.017
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-3e6548907d",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.124
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "pqgh-3e6548907d"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.018
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-3e6548907d",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519MLKEM768:*X25519:P-256:P-384",
+        "-alpn",
+        "http/1.1"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.11
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-3e6548907d",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519MLKEM768"
+      ],
+      "exit_code": 1,
+      "duration_s": 0.125
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-3e6548907d",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.3",
+        "-max_protocol",
+        "TLSv1.3",
+        "-groups",
+        "*X25519:P-256:P-384"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.116
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "container:pqgh-3e6548907d",
+        "pqgh-client:0.1",
+        "s_client",
+        "-connect",
+        "127.0.0.1:8443",
+        "-servername",
+        "app.test",
+        "-alpn",
+        "h2,http/1.1",
+        "-trace",
+        "-min_protocol",
+        "TLSv1.2",
+        "-max_protocol",
+        "TLSv1.2",
+        "-groups",
+        "X25519:P-256"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.115
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "pqgh-3e6548907d"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.017
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "pqgh-3e6548907d"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.048
+    },
+    {
+      "argv": [
+        "docker",
+        "version",
+        "--format",
+        "{{json .}}"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.019
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--type",
+        "image",
+        "pqgh-client:0.1"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.02
+    },
+    {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "pqgh-client:0.1",
+        "version"
+      ],
+      "exit_code": 0,
+      "duration_s": 0.105
+    }
+  ],
+  "environment": {
+    "environment_schema_version": "1.0",
+    "result_schema_version": "1.5",
+    "run_id": "20261210T112100Z",
+    "timestamp_utc": "2026-12-10T11:21:00+00:00",
+    "harness": {
+      "version": "0.2.0",
+      "git": {
+        "available": true,
+        "commit": "79d06b97476eb43b311b722b4bd5268ba634fa3f",
+        "dirty": true,
+        "diff_sha256": "e0b6e2a1ffc74eb6819b7ceb70de8d9417ee2eb46c6d9c722ff3b0c29f493177",
+        "untracked": [
+          "tools/run_gate_check.py"
+        ]
+      }
+    },
+    "host": {
+      "os": "Darwin",
+      "os_release": "27.0.0",
+      "kernel": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:05:48 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6041",
+      "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "arch": "arm64",
+      "python": "3.15.0"
+    },
+    "docker": {
+      "client_version": "28.3.3",
+      "server_version": "28.3.3",
+      "storage_driver": "overlayfs",
+      "storage_driver_status": {
+        "driver-type": "io.containerd.snapshotter.v1"
+      },
+      "operating_system": "Docker Desktop",
+      "kernel_version": "6.10.14-linuxkit",
+      "architecture": "aarch64"
+    },
+    "client_image": {
+      "ref": "pqgh-client:0.1",
+      "id": "sha256:476079531f196c684be2816ccaa837f3a08608dada9fee4e3062b1d581a09ea4",
+      "repo_digests": [
+        "pqgh-client@sha256:476079531f196c684be2816ccaa837f3a08608dada9fee4e3062b1d581a09ea4"
+      ],
+      "openssl_version": "OpenSSL 3.5.10"
+    },
+    "images": [
+      {
+        "ref": "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+        "gateway": "nginx",
+        "digest": "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+        "image_id": "sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+        "gateway_version": "1.29.8",
+        "tls_library": {
+          "name": "OpenSSL",
+          "version": "3.5.5",
+          "evidence": "OpenSSL 3.5.5 27 Jan 2026"
+        },
+        "build_flags": {
+          "source": "nginx -V",
+          "text": "--prefix=/etc/nginx --sbin-path=/usr/sbin/nginx --modules-path=/usr/lib/nginx/modules --conf-path=/etc/nginx/nginx.conf --error-log-path=/var/log/nginx/error.log --http-log-path=/var/log/nginx/access.log --pid-path=/run/nginx.pid --lock-path=/run/nginx.lock --http-client-body-temp-path=/var/cache/nginx/client_temp --http-proxy-temp-path=/var/cache/nginx/proxy_temp --http-fastcgi-temp-path=/var/cache/nginx/fastcgi_temp --http-uwsgi-temp-path=/var/cache/nginx/uwsgi_temp --http-scgi-temp-path=/var/cache/nginx/scgi_temp --user=nginx --group=nginx --with-compat --with-file-aio --with-threads --with-http_addition_module --with-http_auth_request_module --with-http_dav_module --with-http_flv_module --with-http_gunzip_module --with-http_gzip_static_module --with-http_mp4_module --with-http_random_index_module --with-http_realip_module --with-http_secure_link_module --with-http_slice_module --with-http_ssl_module --with-http_stub_status_module --with-http_sub_module --with-http_v2_module --with-http_v3_module --with-mail --with-mail_ssl_module --with-stream --with-stream_realip_module --with-stream_ssl_module --with-stream_ssl_preread_module --with-cc-opt='-g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/home/builder/debuild/nginx-1.29.8/debian/debuild-base/nginx-1.29.8=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -mbranch-protection=standard -Wp,-D_FORTIFY_SOURCE=2 -fPIC' --with-ld-opt='-Wl,-z,relro -Wl,-z,now -Wl,--as-needed -pie'"
+        },
+        "can_negotiate_hybrid": true
+      },
+      {
+        "ref": "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+        "gateway": "haproxy",
+        "digest": "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+        "image_id": "sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f",
+        "gateway_version": "3.2.28-4a1fa39",
+        "tls_library": {
+          "name": "OpenSSL",
+          "version": "3.5.9",
+          "evidence": "OpenSSL 3.5.9 29 Sep 2026"
+        },
+        "build_flags": {
+          "source": "haproxy -vv",
+          "text": "TARGET = linux-glibc CC = cc CFLAGS = -O2 -g -fwrapv -fvect-cost-model=very-cheap OPTIONS = USE_PTHREAD_EMULATION=1 USE_GETADDRINFO=1 USE_OPENSSL=1 USE_LUA=1 USE_QUIC=1 USE_PROMEX=1 USE_PCRE2=1 USE_PCRE2_JIT=1 DEBUG ="
+        },
+        "can_negotiate_hybrid": true
+      }
+    ],
+    "client_profiles": [
+      {
+        "id": "browser-like",
+        "version": 1,
+        "source": "generated-profile"
+      },
+      {
+        "id": "pq-only",
+        "version": 1,
+        "source": "generated-profile"
+      },
+      {
+        "id": "classical-only",
+        "version": 1,
+        "source": "generated-profile"
+      },
+      {
+        "id": "tls12-only",
+        "version": 1,
+        "source": "generated-profile"
+      }
+    ],
+    "mutation_registry": {
+      "ids": [
+        "hybrid-removal"
+      ],
+      "catalog_sha256": "5b06cf6d56dc3e12a5337406e921eda5033c7085c72b5a8ee0c06c61f152a1ed",
+      "catalog_path": "pq_gateway_harness/mutations/catalog.py"
+    },
+    "null_reasons": {}
+  },
+  "coverage": {
+    "file": "coverage.json",
+    "label": "harness-quality metric, not a security score",
+    "totals": {
+      "cells": 2,
+      "applicable": 2,
+      "detected": 2,
+      "not_detected": 0,
+      "not_applicable": 0,
+      "detection_rate": 1.0
+    }
+  },
+  "policies": {
+    "file": "policies.json",
+    "definitions": [
+      {
+        "id": "web-default",
+        "version": 1,
+        "description": "A browser-like client negotiates X25519MLKEM768.",
+        "profiles": [
+          "browser-like"
+        ],
+        "accept_groups": [
+          "X25519MLKEM768"
+        ]
+      }
+    ],
+    "label": "observed key-exchange parameters per policy, not an assessment against any standard",
+    "totals": {
+      "matches": 2,
+      "does_not_match": 0,
+      "not_evaluated": 0,
+      "obsolete_group_flags": 0
+    }
+  }
+}

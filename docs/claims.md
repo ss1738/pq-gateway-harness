@@ -258,3 +258,12 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C250 | Each handshake observation records `client_hello_bytes` (declared length + 9); it matched the captured wire size in 60 of 60 experiment 7 cells. | docs/experiments/07-clienthello-size.md | MEASURED | `tests/unit/test_ticket_finding.py::test_client_hello_size_is_length_plus_nine` | 2026-12-10 |
 | C251 | With `--check-ticket-keys` (off by default), a config that terminates TLS and names no ticket key gets a POSSIBLE, low-confidence note `TICKET_KEYS_NOT_PERSISTENT` (SARIF `PQGH103`, note) whose message says the group is unaffected and that it is not a post-quantum regression; explicit keys, tickets off and commented-out keys are handled. | docs/experiments/08-restart-and-ticket-rotation.md | MEASURED | `tests/unit/test_ticket_finding.py::test_the_message_says_the_group_is_unaffected_and_it_is_not_a_pq_regression` | 2026-12-10 |
 | C252 | The harness catches middlebox failures with a split or oversized ClientHello. | README.md | UNVERIFIED | Experiment 5 never ran the harness through a middlebox path; the README says it does not claim this. | 2026-12-10 |
+
+## Gate check on the demo bundle and hybrid removal
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C260 | `pqgh gate --policy web-default` exits 0 on the demo bundle (2 of 2 configs negotiate X25519MLKEM768). | docs/experiments/gate-check-demo-and-hybrid-removal.md | MEASURED | `docs/evidence/step4-gate/gate-demo-web-default.txt` | 2026-12-10 |
+| C261 | On the demo bundle, `gate` for `fips-hybrid`, `cnsa-kex` and `cnsa-kex-allow-hybrid` exits 2 because the bundle holds no evaluation of them. | docs/experiments/gate-check-demo-and-hybrid-removal.md | MEASURED | `docs/evidence/step4-gate/results.json` | 2026-12-10 |
+| C262 | With the hybrid group removed, both gateways negotiated X25519 and `web-default` failed (exit 1); the unchanged configs passed. | docs/experiments/gate-check-demo-and-hybrid-removal.md | MEASURED | `docs/evidence/step4-gate/gate-mutated-web-default.txt` | 2026-12-10 |
+| C263 | The gate result generalises beyond the two synthetic demo configs and one mutation. | docs/experiments/gate-check-demo-and-hybrid-removal.md | UNVERIFIED | Not tested; see the limits section of the write-up. | 2026-12-10 |
