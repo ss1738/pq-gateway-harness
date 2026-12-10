@@ -129,8 +129,11 @@ def parse_s_client(profile: str, text: str, offers_pq: bool) -> ProbeOutcome:
     cipher = re.search(r"New,\s*(\S+),\s*Cipher is\s*(\S+)", text)
     if cipher and cipher.group(2) != "(NONE)":
         out.handshake_ok = True
-        out.tls_version = cipher.group(1).rstrip(",")
         out.cipher = cipher.group(2)
+        # The "New," field is the protocol the cipher was introduced in ("SSLv3" for AES256-SHA), not the one
+        # negotiated. The "Protocol :" line is the negotiated one; the old field is only a fallback.
+        negotiated = re.search(r"^\s*Protocol\s*:\s*((?:TLS|SSL|DTLS)v\S+)", text, re.M)
+        out.tls_version = negotiated.group(1) if negotiated else cipher.group(1).rstrip(",")
 
     group = re.search(r"Negotiated TLS1\.3 group:\s*(\S+)", text)
     temp = re.search(r"(?:Peer|Server) Temp Key:\s*([^\n]+)", text)

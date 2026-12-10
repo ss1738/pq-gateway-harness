@@ -1,0 +1,19 @@
+# 2026-12-10, s5-q1-1-nginx-ssl-module (config in corpus/files; edits in attempt-B1/B2), profile tls12-only, three repeats (F1, F2, F3)
+--- repeat F1
+New, SSLv3, Cipher is AES256-SHA
+Protocol: TLSv1.2
+    Protocol  : TLSv1.2
+    Cipher    : AES256-SHA
+harness recorded negotiated_tls_version = SSLv3
+--- repeat F2
+New, SSLv3, Cipher is AES256-SHA
+Protocol: TLSv1.2
+    Protocol  : TLSv1.2
+    Cipher    : AES256-SHA
+harness recorded negotiated_tls_version = SSLv3
+--- repeat F3
+New, SSLv3, Cipher is AES256-SHA
+Protocol: TLSv1.2
+    Protocol  : TLSv1.2
+    Cipher    : AES256-SHA
+harness recorded negotiated_tls_version = SSLv3

@@ -59,6 +59,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
   gate flags it (23 checks).
 
 ### Fixed
+- The negotiated protocol is read from the `Protocol :` line of `s_client`, not from the `New, <version>,` field,
+  which is the protocol a cipher was introduced in. A TLS 1.2 handshake on `AES256-SHA` was reported as `SSLv3`
+  (3 of 3 runs). Found by the experiment 9 corpus.
 - A client probe whose output is not valid UTF-8 no longer aborts the run. Found by the experiment 9 corpus:
   nginx with `http2 on` selects `h2` and sends an HTTP/2 SETTINGS frame that `openssl s_client` prints raw, and the
   `tls12-only` profile (3 of 3 runs) raised `UnicodeDecodeError`. The four other profiles were unaffected.
