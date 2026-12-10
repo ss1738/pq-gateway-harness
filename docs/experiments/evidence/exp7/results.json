@@ -1,0 +1,5108 @@
+[
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "hybrid-deferred",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:56656",
+      "record_wire_bytes": 260,
+      "handshake_length": 251,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 38,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      260
+    ],
+    "client_hello_length_in_trace": 251
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "hybrid-deferred",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:56670",
+      "record_wire_bytes": 260,
+      "handshake_length": 251,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 38,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      260
+    ],
+    "client_hello_length_in_trace": 251
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "hybrid-deferred",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:40024",
+      "record_wire_bytes": 260,
+      "handshake_length": 251,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 38,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      260
+    ],
+    "client_hello_length_in_trace": 251
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "ks1-hybrid",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:40032",
+      "record_wire_bytes": 1444,
+      "handshake_length": 1435,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1222,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1444
+    ],
+    "client_hello_length_in_trace": 1435
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "ks1-hybrid",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:40044",
+      "record_wire_bytes": 1444,
+      "handshake_length": 1435,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1222,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1444
+    ],
+    "client_hello_length_in_trace": 1435
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "ks1-hybrid",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:40048",
+      "record_wire_bytes": 1444,
+      "handshake_length": 1435,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1222,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1444
+    ],
+    "client_hello_length_in_trace": 1435
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "hybrid-eager",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:33340",
+      "record_wire_bytes": 1480,
+      "handshake_length": 1471,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1480
+    ],
+    "client_hello_length_in_trace": 1471
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "hybrid-eager",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:33342",
+      "record_wire_bytes": 1480,
+      "handshake_length": 1471,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1480
+    ],
+    "client_hello_length_in_trace": 1471
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "hybrid-eager",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:33358",
+      "record_wire_bytes": 1480,
+      "handshake_length": 1471,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1480
+    ],
+    "client_hello_length_in_trace": 1471
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "browser-like",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519",
+      "secp256r1",
+      "secp384r1"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:33366",
+      "record_wire_bytes": 1484,
+      "handshake_length": 1475,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1484
+    ],
+    "client_hello_length_in_trace": 1475
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "browser-like",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519",
+      "secp256r1",
+      "secp384r1"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:41954",
+      "record_wire_bytes": 1484,
+      "handshake_length": 1475,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1484
+    ],
+    "client_hello_length_in_trace": 1475
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "browser-like",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519",
+      "secp256r1",
+      "secp384r1"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:41968",
+      "record_wire_bytes": 1484,
+      "handshake_length": 1475,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1484
+    ],
+    "client_hello_length_in_trace": 1475
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "ks4-large",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:41972",
+      "record_wire_bytes": 4406,
+      "handshake_length": 4397,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 4180,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "SecP256r1MLKEM768",
+          "key_exchange_bytes": 1249
+        },
+        {
+          "group": "SecP384r1MLKEM1024",
+          "key_exchange_bytes": 1665
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      4406
+    ],
+    "client_hello_length_in_trace": 4397
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "ks4-large",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:41984",
+      "record_wire_bytes": 4406,
+      "handshake_length": 4397,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 4180,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "SecP256r1MLKEM768",
+          "key_exchange_bytes": 1249
+        },
+        {
+          "group": "SecP384r1MLKEM1024",
+          "key_exchange_bytes": 1665
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      4406
+    ],
+    "client_hello_length_in_trace": 4397
+  },
+  {
+    "server": "nginx",
+    "method": "direct",
+    "profile": "ks4-large",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:41526",
+      "record_wire_bytes": 4406,
+      "handshake_length": 4397,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 4180,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "SecP256r1MLKEM768",
+          "key_exchange_bytes": 1249
+        },
+        {
+          "group": "SecP384r1MLKEM1024",
+          "key_exchange_bytes": 1665
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      4406
+    ],
+    "client_hello_length_in_trace": 4397
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "hybrid-deferred",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:41528",
+      "record_wire_bytes": 260,
+      "handshake_length": 251,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 38,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      260
+    ],
+    "client_hello_length_in_trace": 251
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "hybrid-deferred",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:41536",
+      "record_wire_bytes": 260,
+      "handshake_length": 251,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 38,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      260
+    ],
+    "client_hello_length_in_trace": 251
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "hybrid-deferred",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:41550",
+      "record_wire_bytes": 260,
+      "handshake_length": 251,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 38,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      260
+    ],
+    "client_hello_length_in_trace": 251
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "ks1-hybrid",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:36720",
+      "record_wire_bytes": 1444,
+      "handshake_length": 1435,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1222,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1444
+    ],
+    "client_hello_length_in_trace": 1435
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "ks1-hybrid",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:36730",
+      "record_wire_bytes": 1444,
+      "handshake_length": 1435,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1222,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1444
+    ],
+    "client_hello_length_in_trace": 1435
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "ks1-hybrid",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:36740",
+      "record_wire_bytes": 1444,
+      "handshake_length": 1435,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1222,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1444
+    ],
+    "client_hello_length_in_trace": 1435
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "hybrid-eager",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:36750",
+      "record_wire_bytes": 1480,
+      "handshake_length": 1471,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 2,
+    "segment_sizes": [
+      1448,
+      32
+    ],
+    "client_hello_length_in_trace": 1471
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "hybrid-eager",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:53524",
+      "record_wire_bytes": 1480,
+      "handshake_length": 1471,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 2,
+    "segment_sizes": [
+      1448,
+      32
+    ],
+    "client_hello_length_in_trace": 1471
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "hybrid-eager",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:53536",
+      "record_wire_bytes": 1480,
+      "handshake_length": 1471,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 2,
+    "segment_sizes": [
+      1448,
+      32
+    ],
+    "client_hello_length_in_trace": 1471
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "browser-like",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519",
+      "secp256r1",
+      "secp384r1"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:53540",
+      "record_wire_bytes": 1484,
+      "handshake_length": 1475,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 2,
+    "segment_sizes": [
+      1448,
+      36
+    ],
+    "client_hello_length_in_trace": 1475
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "browser-like",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519",
+      "secp256r1",
+      "secp384r1"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:53550",
+      "record_wire_bytes": 1484,
+      "handshake_length": 1475,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 2,
+    "segment_sizes": [
+      1448,
+      36
+    ],
+    "client_hello_length_in_trace": 1475
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "browser-like",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519",
+      "secp256r1",
+      "secp384r1"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:47930",
+      "record_wire_bytes": 1484,
+      "handshake_length": 1475,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 2,
+    "segment_sizes": [
+      1448,
+      36
+    ],
+    "client_hello_length_in_trace": 1475
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "ks4-large",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:47946",
+      "record_wire_bytes": 4406,
+      "handshake_length": 4397,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 4180,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "SecP256r1MLKEM768",
+          "key_exchange_bytes": 1249
+        },
+        {
+          "group": "SecP384r1MLKEM1024",
+          "key_exchange_bytes": 1665
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 4,
+    "segment_sizes": [
+      1448,
+      1448,
+      1448,
+      62
+    ],
+    "client_hello_length_in_trace": 4397
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "ks4-large",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:47960",
+      "record_wire_bytes": 4406,
+      "handshake_length": 4397,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 4180,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "SecP256r1MLKEM768",
+          "key_exchange_bytes": 1249
+        },
+        {
+          "group": "SecP384r1MLKEM1024",
+          "key_exchange_bytes": 1665
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 4,
+    "segment_sizes": [
+      1448,
+      1448,
+      1448,
+      62
+    ],
+    "client_hello_length_in_trace": 4397
+  },
+  {
+    "server": "nginx",
+    "method": "mtu-1500-offload-off",
+    "profile": "ks4-large",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:47966",
+      "record_wire_bytes": 4406,
+      "handshake_length": 4397,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 4180,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "SecP256r1MLKEM768",
+          "key_exchange_bytes": 1249
+        },
+        {
+          "group": "SecP384r1MLKEM1024",
+          "key_exchange_bytes": 1665
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 4,
+    "segment_sizes": [
+      1448,
+      1448,
+      1448,
+      62
+    ],
+    "client_hello_length_in_trace": 4397
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "hybrid-deferred",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:43290",
+      "record_wire_bytes": 260,
+      "handshake_length": 251,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 38,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      260
+    ],
+    "client_hello_length_in_trace": 251
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "hybrid-deferred",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:43302",
+      "record_wire_bytes": 260,
+      "handshake_length": 251,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 38,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      260
+    ],
+    "client_hello_length_in_trace": 251
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "hybrid-deferred",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:43304",
+      "record_wire_bytes": 260,
+      "handshake_length": 251,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 38,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      260
+    ],
+    "client_hello_length_in_trace": 251
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "ks1-hybrid",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:43308",
+      "record_wire_bytes": 1444,
+      "handshake_length": 1435,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1222,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1444
+    ],
+    "client_hello_length_in_trace": 1435
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "ks1-hybrid",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:47428",
+      "record_wire_bytes": 1444,
+      "handshake_length": 1435,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1222,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1444
+    ],
+    "client_hello_length_in_trace": 1435
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "ks1-hybrid",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:47436",
+      "record_wire_bytes": 1444,
+      "handshake_length": 1435,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1222,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1444
+    ],
+    "client_hello_length_in_trace": 1435
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "hybrid-eager",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:47450",
+      "record_wire_bytes": 1480,
+      "handshake_length": 1471,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1480
+    ],
+    "client_hello_length_in_trace": 1471
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "hybrid-eager",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:47462",
+      "record_wire_bytes": 1480,
+      "handshake_length": 1471,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1480
+    ],
+    "client_hello_length_in_trace": 1471
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "hybrid-eager",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:34248",
+      "record_wire_bytes": 1480,
+      "handshake_length": 1471,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1480
+    ],
+    "client_hello_length_in_trace": 1471
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "browser-like",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519",
+      "secp256r1",
+      "secp384r1"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:34262",
+      "record_wire_bytes": 1484,
+      "handshake_length": 1475,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1484
+    ],
+    "client_hello_length_in_trace": 1475
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "browser-like",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519",
+      "secp256r1",
+      "secp384r1"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:34264",
+      "record_wire_bytes": 1484,
+      "handshake_length": 1475,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1484
+    ],
+    "client_hello_length_in_trace": 1475
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "browser-like",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519",
+      "secp256r1",
+      "secp384r1"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:34280",
+      "record_wire_bytes": 1484,
+      "handshake_length": 1475,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1484
+    ],
+    "client_hello_length_in_trace": 1475
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "ks4-large",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:40470",
+      "record_wire_bytes": 4406,
+      "handshake_length": 4397,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 4180,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "SecP256r1MLKEM768",
+          "key_exchange_bytes": 1249
+        },
+        {
+          "group": "SecP384r1MLKEM1024",
+          "key_exchange_bytes": 1665
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      4406
+    ],
+    "client_hello_length_in_trace": 4397
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "ks4-large",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:40472",
+      "record_wire_bytes": 4406,
+      "handshake_length": 4397,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 4180,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "SecP256r1MLKEM768",
+          "key_exchange_bytes": 1249
+        },
+        {
+          "group": "SecP384r1MLKEM1024",
+          "key_exchange_bytes": 1665
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      4406
+    ],
+    "client_hello_length_in_trace": 4397
+  },
+  {
+    "server": "haproxy",
+    "method": "direct",
+    "profile": "ks4-large",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:40476",
+      "record_wire_bytes": 4406,
+      "handshake_length": 4397,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 4180,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "SecP256r1MLKEM768",
+          "key_exchange_bytes": 1249
+        },
+        {
+          "group": "SecP384r1MLKEM1024",
+          "key_exchange_bytes": 1665
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      4406
+    ],
+    "client_hello_length_in_trace": 4397
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "hybrid-deferred",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:40482",
+      "record_wire_bytes": 260,
+      "handshake_length": 251,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 38,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      260
+    ],
+    "client_hello_length_in_trace": 251
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "hybrid-deferred",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:43434",
+      "record_wire_bytes": 260,
+      "handshake_length": 251,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 38,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      260
+    ],
+    "client_hello_length_in_trace": 251
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "hybrid-deferred",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:43444",
+      "record_wire_bytes": 260,
+      "handshake_length": 251,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 38,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      260
+    ],
+    "client_hello_length_in_trace": 251
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "ks1-hybrid",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:43450",
+      "record_wire_bytes": 1444,
+      "handshake_length": 1435,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1222,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1444
+    ],
+    "client_hello_length_in_trace": 1435
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "ks1-hybrid",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:43458",
+      "record_wire_bytes": 1444,
+      "handshake_length": 1435,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1222,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1444
+    ],
+    "client_hello_length_in_trace": 1435
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "ks1-hybrid",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:49348",
+      "record_wire_bytes": 1444,
+      "handshake_length": 1435,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1222,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 1,
+    "segment_sizes": [
+      1444
+    ],
+    "client_hello_length_in_trace": 1435
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "hybrid-eager",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:49354",
+      "record_wire_bytes": 1480,
+      "handshake_length": 1471,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 2,
+    "segment_sizes": [
+      1448,
+      32
+    ],
+    "client_hello_length_in_trace": 1471
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "hybrid-eager",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:49356",
+      "record_wire_bytes": 1480,
+      "handshake_length": 1471,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 2,
+    "segment_sizes": [
+      1448,
+      32
+    ],
+    "client_hello_length_in_trace": 1471
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "hybrid-eager",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:49358",
+      "record_wire_bytes": 1480,
+      "handshake_length": 1471,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 6,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 2,
+    "segment_sizes": [
+      1448,
+      32
+    ],
+    "client_hello_length_in_trace": 1471
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "browser-like",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519",
+      "secp256r1",
+      "secp384r1"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:49342",
+      "record_wire_bytes": 1484,
+      "handshake_length": 1475,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 2,
+    "segment_sizes": [
+      1448,
+      36
+    ],
+    "client_hello_length_in_trace": 1475
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "browser-like",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519",
+      "secp256r1",
+      "secp384r1"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:49348",
+      "record_wire_bytes": 1484,
+      "handshake_length": 1475,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 2,
+    "segment_sizes": [
+      1448,
+      36
+    ],
+    "client_hello_length_in_trace": 1475
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "browser-like",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519",
+      "secp256r1",
+      "secp384r1"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:49350",
+      "record_wire_bytes": 1484,
+      "handshake_length": 1475,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 1258,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "secp256r1",
+        "secp384r1"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 2,
+    "segment_sizes": [
+      1448,
+      36
+    ],
+    "client_hello_length_in_trace": 1475
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "ks4-large",
+    "rep": 1,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:49366",
+      "record_wire_bytes": 4406,
+      "handshake_length": 4397,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 4180,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "SecP256r1MLKEM768",
+          "key_exchange_bytes": 1249
+        },
+        {
+          "group": "SecP384r1MLKEM1024",
+          "key_exchange_bytes": 1665
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 4,
+    "segment_sizes": [
+      1448,
+      1448,
+      1448,
+      62
+    ],
+    "client_hello_length_in_trace": 4397
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "ks4-large",
+    "rep": 2,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:56412",
+      "record_wire_bytes": 4406,
+      "handshake_length": 4397,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 4180,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "SecP256r1MLKEM768",
+          "key_exchange_bytes": 1249
+        },
+        {
+          "group": "SecP384r1MLKEM1024",
+          "key_exchange_bytes": 1665
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 4,
+    "segment_sizes": [
+      1448,
+      1448,
+      1448,
+      62
+    ],
+    "client_hello_length_in_trace": 4397
+  },
+  {
+    "server": "haproxy",
+    "method": "mtu-1500-offload-off",
+    "profile": "ks4-large",
+    "rep": 3,
+    "runner_returncode": 0,
+    "client_exit_code": "0",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_hello_on_the_wire": {
+      "client": "127.0.0.1:56414",
+      "record_wire_bytes": 4406,
+      "handshake_length": 4397,
+      "cipher_suites": 3,
+      "extensions_in_order": [
+        "server_name",
+        "ec_point_formats",
+        "supported_groups",
+        "session_ticket",
+        "alpn",
+        "0x0016",
+        "extended_master_secret",
+        "signature_algorithms",
+        "supported_versions",
+        "psk_key_exchange_modes",
+        "key_share",
+        "compress_certificate"
+      ],
+      "extension_lengths": {
+        "server_name": 13,
+        "ec_point_formats": 4,
+        "supported_groups": 10,
+        "session_ticket": 0,
+        "alpn": 11,
+        "0x0016": 0,
+        "extended_master_secret": 0,
+        "signature_algorithms": 42,
+        "supported_versions": 3,
+        "psk_key_exchange_modes": 2,
+        "key_share": 4180,
+        "compress_certificate": 5
+      },
+      "supported_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519"
+      ],
+      "key_shares": [
+        {
+          "group": "X25519MLKEM768",
+          "key_exchange_bytes": 1216
+        },
+        {
+          "group": "SecP256r1MLKEM768",
+          "key_exchange_bytes": 1249
+        },
+        {
+          "group": "SecP384r1MLKEM1024",
+          "key_exchange_bytes": 1665
+        },
+        {
+          "group": "X25519",
+          "key_exchange_bytes": 32
+        }
+      ],
+      "supported_versions": [
+        "0x0304"
+      ],
+      "padding_extension_bytes": 0,
+      "has_grease": false
+    },
+    "segments_carrying_the_hello": 4,
+    "segment_sizes": [
+      1448,
+      1448,
+      1448,
+      62
+    ],
+    "client_hello_length_in_trace": 4397
+  }
+]

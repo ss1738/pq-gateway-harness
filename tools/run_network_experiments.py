@@ -11,6 +11,7 @@ writes a conclusion; docs/experiments/*.md is written from the saved output.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -20,7 +21,9 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "netlab"))
+import yaml  # noqa: E402
 import run_experiments as R  # noqa: E402
+from pq_gateway_harness.clients.spec import parse_profile  # noqa: E402
 from pcap_flights import flights  # noqa: E402
 
 EV = R.EVIDENCE
@@ -271,7 +274,91 @@ def write_summary6(rows: list[dict[str, Any]]) -> None:
     (EV / "exp6" / "summary.md").write_text("\n".join(out) + "\n")
 
 
-COMMANDS = {"exp5": exp5, "exp5-summary": summarize5, "exp6": exp6}
+# ---- experiment 7: ClientHello size and key-share count ---------------------------------------------------------
+
+EXP7_PROFILES = ["hybrid-deferred", "ks1-hybrid", "hybrid-eager", "browser-like", "ks4-large"]
+R.PROFILES["browser-like"] = parse_profile(
+    yaml.safe_load((R.ROOT / "src/pq_gateway_harness/clients/definitions/browser-like.yaml").read_text()), "browser-like.yaml"
+)
+EXP7_METHODS = [
+    {"id": "direct", "mss": 0, "mtu": 0, "offload_off": False},
+    {"id": "mtu-1500-offload-off", "mss": 0, "mtu": 1500, "offload_off": True},
+]
+
+
+def exp7() -> None:
+    from clienthello import first_client_hello
+
+    folder = EV / "exp7"
+    folder.mkdir(parents=True, exist_ok=True)
+    work = folder / "raw"
+    work.mkdir(exist_ok=True)
+    rows: list[dict[str, Any]] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        certs = Path(tmp) / "certs"
+        certs.mkdir()
+        R.make_certs(certs)
+        for kind in ["nginx", "haproxy"]:
+            srv = R.Server(f"exp7-{kind}", kind, None, certs, Path(tmp))
+            (folder / f"{kind}.config.txt").write_text(srv.spec["cfg"])
+            problem = srv.start()
+            if problem:
+                rows.append({"server": kind, "server_start_failed": problem})
+                continue
+            for method in EXP7_METHODS:
+                for pid in EXP7_PROFILES:
+                    profile = R.PROFILES[pid]
+                    for rep in range(1, 4):
+                        label = f"{kind}__{method['id']}__{pid}__r{rep}"
+                        done = netlab(srv.name, RUN5, work, [label, "8443", "none", "", str(method["mss"]), str(method["mtu"]),
+                                                             "1" if method["offload_off"] else "0", *profile.argv()])
+                        trace = (work / f"{label}.client-trace.txt").read_text()
+                        row: dict[str, Any] = {"server": kind, "method": method["id"], "profile": pid, "rep": rep,
+                                               "runner_returncode": done.returncode,
+                                               "client_exit_code": (work / f"{label}.client-exit.txt").read_text().strip()}
+                        row.update(R.summarise(profile, trace))
+                        hello = first_client_hello(work / f"{label}.pcap", 8443)
+                        row["client_hello_on_the_wire"] = hello
+                        legs = flights(work / f"{label}.pcap")
+                        leg = next((c for c in legs if c.get("is_client_hello")), {})
+                        row["segments_carrying_the_hello"] = leg.get("segments_carrying_first_record")
+                        row["segment_sizes"] = [x["bytes"] for x in leg.get("client_segments", [])][:6]
+                        trace_len = re.search(r"ClientHello, Length=(\d+)", trace)
+                        row["client_hello_length_in_trace"] = int(trace_len.group(1)) if trace_len else None
+                        rows.append(row)
+                        if rep > 1:
+                            for suffix in (".pcap", ".client-trace.txt", ".tcpdump.txt", ".client-exit.txt"):
+                                (work / f"{label}{suffix}").unlink(missing_ok=True)
+                        print(f"{label}: ok={row['handshake_ok']} hrr={row['hello_retry_request']} group={row['negotiated_group_reported_by_client']} "
+                              f"hello={hello['record_wire_bytes'] if hello else None} segs={row['segments_carrying_the_hello']}")
+            (folder / f"{kind}.server.log").write_text(srv.logs())
+            srv.stop()
+    (folder / "results.json").write_text(json.dumps(rows, indent=2) + "\n")
+    summarize7()
+
+
+def summarize7() -> None:
+    folder = EV / "exp7"
+    rows = json.loads((folder / "results.json").read_text())
+    cells: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    for r in rows:
+        cells.setdefault((r["profile"], r["server"], r["method"]), []).append(r)
+    out = ["| profile | key shares | server | path | hello bytes (wire) | handshake length | segments | ok | HRR | final group |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for (pid, server, method), rs in cells.items():
+        h = rs[0]["client_hello_on_the_wire"]
+        shares = ", ".join(f"{x['group']} ({x['key_exchange_bytes']} B)" for x in h["key_shares"]) if h else "?"
+        sizes = sorted({r["client_hello_on_the_wire"]["record_wire_bytes"] for r in rs if r["client_hello_on_the_wire"]})
+        segs = sorted({str(r["segments_carrying_the_hello"]) for r in rs})
+        out.append(f"| {pid} | {shares} | {server} | {method} | {', '.join(map(str, sizes))} | "
+                   f"{', '.join(sorted({str(r['client_hello_length_in_trace']) for r in rs}))} | {', '.join(segs)} | "
+                   f"{sum(1 for r in rs if r['handshake_ok'])}/{len(rs)} | {sum(1 for r in rs if r['hello_retry_request'])}/{len(rs)} | "
+                   f"{', '.join(sorted({str(r['negotiated_group_reported_by_client']) for r in rs}))} |")
+    (folder / "summary.md").write_text("\n".join(out) + "\n")
+    print("\n".join(out))
+
+
+COMMANDS = {"exp7": exp7, "exp7-summary": summarize7, "exp5": exp5, "exp5-summary": summarize5, "exp6": exp6}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:

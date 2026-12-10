@@ -228,3 +228,13 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C221 | After the reload, new connections got the new group; none that started more than 500 ms later got the old group. | docs/experiments/06-reload-under-load.md | MEASURED | `docs/experiments/evidence/exp6/summary.md` | 2026-12-10 |
 | C222 | nginx served both the old and the new group for 82 to 95 ms after the signal; HAProxy had no overlap and a 7 to 9 ms gap. | docs/experiments/06-reload-under-load.md | MEASURED | `docs/experiments/evidence/exp6/summary.md` | 2026-12-10 |
 | C223 | Connections already open at the reload, and sessions resumed after it, keep or change their group. | docs/experiments/06-reload-under-load.md | UNVERIFIED | Not tested; only new connections were measured. | 2026-12-10 |
+
+## Experiment 7: ClientHello size
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C230 | ClientHello sizes on the wire: 260 B (X25519 share), 1,444 B (hybrid share), 1,480 B (hybrid + X25519), 1,484 B (`browser-like`), 4,406 B (four shares). | docs/experiments/07-clienthello-size.md | MEASURED | `docs/experiments/evidence/exp7/summary.md` | 2026-12-10 |
+| C231 | nginx and HAProxy completed 60/60 handshakes across the five profiles and both paths, with `X25519MLKEM768` and an HRR only for the X25519-only share. | docs/experiments/07-clienthello-size.md | MEASURED | `docs/experiments/evidence/exp7/results.json` | 2026-12-10 |
+| C232 | At loopback MTU 1500 with offload off, the 1,444 B hello took 1 segment, the 1,480 B one 2 and the 4,406 B one 4. | docs/experiments/07-clienthello-size.md | MEASURED | `docs/experiments/evidence/exp7/results.json` | 2026-12-10 |
+| C233 | One captured Chrome ClientHello (1,995 B) has the groups `X25519MLKEM768`, `X25519`, `secp256r1`, `secp384r1` (plus GREASE) and key shares `X25519MLKEM768` and `X25519`, matching `browser-like`'s groups and real key shares; it is 511 B larger. | docs/experiments/07-clienthello-size.md | MEASURED | `docs/experiments/evidence/exp7/browser/clienthello-decoded.json` | 2026-12-10 |
+| C234 | `browser-like` resembles Firefox, Safari or other Chrome versions, or the TLS fingerprint of any browser. | docs/experiments/07-clienthello-size.md | UNVERIFIED | Only one Chrome capture was read; the browser version is the installed app's, assumed to be the driven one. | 2026-12-10 |
