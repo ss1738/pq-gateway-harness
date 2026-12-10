@@ -292,3 +292,10 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C288 | Safari, other Chrome or Firefox versions, or headed browsers send the same group list and key shares as the captured Chrome 159 and Firefox 162. | docs/experiments/09-corpus.md | UNVERIFIED | Not captured. | 2026-12-10 |
 | C289 | Firefox 162.0 (headless, 3 launches, 9 ClientHellos) offers groups [X25519MLKEM768, X25519, secp256r1, secp384r1, secp521r1] with key shares X25519MLKEM768 1,216 B, X25519 32 B, secp256r1 65 B, 15 cipher suites, TLS 1.3 and 1.2, no GREASE, 17 extensions, one extension order and 1,887 bytes in all 9. | docs/experiments/09-corpus.md | MEASURED | `docs/experiments/evidence/exp9/browsers-firefox/firefox-decoded.json` | 2026-12-10 |
 | C290 | Replaying the 9 Firefox hellos, 11 started configs answer with X25519MLKEM768 and no HRR; the two TLS 1.2-only configs answer with a TLS 1.2 ServerHello. Separate verdict source; handshakes not completed. | docs/experiments/09-corpus.md | MEASURED | `docs/experiments/evidence/exp9/replay-results-firefox.json` | 2026-12-10 |
+
+## Release preparation
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C291 | `tools/fresh_clone_check.sh` run against the local repository path (commit ea6fd00): clone, `make setup`, `make demo` (23 of 23 checks) and `pqgh gate` with `web-default` (exit 0) all passed in 1 s, 8 s, 7 s and 0 s on one macOS arm64 machine with Docker 28.3.3 and Python 3.15.0. A nonexistent source gives FAIL and exit 1. | tools/fresh_clone_check.sh | MEASURED | `docs/evidence/fresh-clone/run-2026-12-10-local-path.txt` | 2026-12-10 |
+| C292 | The fresh-clone check passes on a second machine, from the public GitHub URL, or on Linux. | tools/fresh_clone_check.sh | UNVERIFIED | Not run. The run above used a local path on the author's machine; the images and the pip cache were already present. | 2026-12-10 |

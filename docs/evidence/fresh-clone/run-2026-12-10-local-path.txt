@@ -1,0 +1,27 @@
+fresh clone check
+source:  <HOME>/pq-gateway-harness
+source working tree has 2 uncommitted change(s); they are not used
+--> clone
+cloned commit: ea6fd00 (Update quoted commit hashes after the local history rewrite)
+--> make-setup
+--> make-demo
+--> gate
+
+summary
+-------
+clone        PASS                                  0s
+make-setup   PASS                                  6s
+make-demo    PASS                                  7s
+gate         PASS                                  0s
+demo:    RESULT: all 23 checks passed
+gate:    policy web-default, last line: gate passed (exit 0)
+
+environment
+-----------
+os:      Darwin 27.0.0 arm64 (macOS 27.0.1)
+docker:  Docker version 28.3.3, build 980b856
+         server 28.3.3 linux/arm64
+python3: Python 3.15.0
+venv:    Python 3.15.0
+
+RESULT: PASS (this machine only)
