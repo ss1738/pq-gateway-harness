@@ -170,6 +170,25 @@ A policy describes the key-exchange parameters of an observed handshake and noth
 not a statement that the deployment meets any requirement, and a `FAIL` line is not a statement that it
 does not.
 
+### SARIF output
+
+`pqgh gate <bundle> --policy <id> --format sarif [--output FILE]` writes a SARIF 2.1.0 log instead of the text
+lines; the exit code is the same. `pqgh report <run> --format sarif` writes the config findings alone.
+
+| Rule | Meaning | Level |
+|---|---|---|
+| `PQGH001` | an observed handshake does not match the policy | `error` |
+| `PQGH002` | evidence missing or invalid, the gate cannot decide | `error` |
+| `PQGH101` | `DEFAULT` keyword finding, state `POSSIBLE` | `note` |
+| `PQGH102` | `DEFAULT` keyword finding, state `OBSERVED` | `warning` |
+
+Passing lines and `NOT_EXHIBITED` findings produce no result; their counts are in the run's `properties`.
+Each result's `properties` carry the config SHA-256, the image digest, the profile, the observed group and the
+bundle-relative evidence path. A result has a location only when the bundle holds the config copy it is about,
+and a region only when the config line is known (the `DEFAULT` finding records it). Policy results describe a
+handshake, so they name the config file and no line. The log is validated in the tests against the official
+schema vendored at `tests/vendor/sarif-schema-2.1.0.json` (source and fetch date in `SARIF-SOURCE.md`).
+
 ## Writing your own
 
 ```yaml

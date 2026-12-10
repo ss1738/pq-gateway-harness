@@ -212,6 +212,25 @@ Commands: `init`, `validate`, `run`, `demo`, `profiles`, `policies`, `report`, `
 The key metric is **hybrid-removal mutations detected, among configs whose baseline negotiated
 hybrid**. Configs that never had PQ protection are excluded from that denominator on purpose.
 
+## Judging a saved run: `pqgh gate`
+
+`pqgh gate` reads a bundle that already exists, starts no container, and sets an exit code a CI job can act on.
+`pqgh` is a short name for `pq-gateway-harness`.
+
+```bash
+pq-gateway-harness run ./configs --image nginx:1.29 --policy cnsa-kex
+pqgh gate results/<run-id> --policy cnsa-kex
+```
+
+| Exit | Meaning |
+|---|---|
+| `0` | every target's observed handshake matches the policy |
+| `1` | an observed handshake does not match |
+| `2` | evidence is missing or invalid, so the gate cannot decide (unverified ClientHello, profile not run, unknown policy, bundle older than schema 1.3, unreadable manifest) |
+
+Missing evidence never exits `0`, and `2` outranks `1`. Add `--format sarif --output gate.sarif` for a SARIF 2.1.0
+file (`pqgh report <run> --format sarif` does the same for config findings). See [docs/policies.md](docs/policies.md).
+
 ## Regression checks in CI
 
 Keep one known-good run, then compare each new run against it:

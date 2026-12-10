@@ -187,3 +187,13 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C181 | An unverified ClientHello, a baseline that did not start, a profile not run, a policy not evaluated in the bundle, a missing handshake record, an empty result list and a schema 1.2 or older bundle each exit 2, never 0. | docs/policies.md | MEASURED | `tests/unit/test_bundle_gate.py::test_an_unverified_clienthello_is_missing_evidence_never_a_pass` | 2026-12-10 |
 | C182 | Exit 2 outranks exit 1 when both missing evidence and a failure are present. | docs/policies.md | MEASURED | `tests/unit/test_bundle_gate.py::test_missing_evidence_outranks_a_failure_and_a_pass` | 2026-12-10 |
 | C183 | An unreadable, non-JSON or schema-invalid manifest and an unknown policy exit 2. | docs/policies.md | MEASURED | `tests/unit/test_bundle_gate.py::test_the_command_exits_2_when_the_bundle_cannot_be_read_or_validated` | 2026-12-10 |
+
+## SARIF output
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C190 | Gate SARIF for a passing, a failing and a missing-evidence bundle validates against the official SARIF 2.1.0 schema (draft-04, vendored unmodified). | docs/policies.md | MEASURED | `tests/unit/test_sarif.py::test_a_failing_bundle_validates_and_maps_to_error` | 2026-12-10 |
+| C191 | The vendored schema is the file published by OASIS (SHA-256 recorded) and the validator rejects a log with a missing message or an invalid level. | tests/vendor/SARIF-SOURCE.md | MEASURED | `tests/unit/test_sarif.py::test_the_validator_rejects_a_broken_log` | 2026-12-10 |
+| C192 | Policy mismatch and missing evidence map to `error`, a POSSIBLE finding to `note`, an OBSERVED finding to `warning`. | docs/policies.md | MEASURED | `tests/unit/test_sarif.py::test_findings_map_possible_to_note_and_observed_to_warning_and_validate` | 2026-12-10 |
+| C193 | A region is emitted only when the config line is known, and no location is emitted when the bundle lacks the config copy. | docs/policies.md | MEASURED | `tests/unit/test_sarif.py::test_the_region_is_present_only_when_the_config_line_is_known` | 2026-12-10 |
+| C194 | GitHub Code Scanning accepts this SARIF on upload. | docs/policies.md | UNVERIFIED | Not uploaded; only schema validation was run. | 2026-12-10 |

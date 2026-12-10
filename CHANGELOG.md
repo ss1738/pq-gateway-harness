@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 ## [Unreleased] (v0.3 in progress)
 
 ### Added
+- **SARIF 2.1.0 output** for `gate` and `report` (`--format sarif`), rule ids `PQGH001`, `PQGH002`, `PQGH101`,
+  `PQGH102`, validated in the tests against the vendored official schema.
 - **`gate` command** (also installed as `pqgh`): judges a saved bundle against named policies with exit
   codes 0 pass, 1 policy mismatch, 2 evidence missing or invalid (`docs/policies.md`).
 - **Experiments** (`docs/experiments/`, `tools/run_experiments.py`): CVE-2026-2673 and the `DEFAULT` keyword,

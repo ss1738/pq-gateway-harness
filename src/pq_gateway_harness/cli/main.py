@@ -28,6 +28,7 @@ from pq_gateway_harness.reporting.policy_gate import EXIT_EVIDENCE, load_bundle,
 from pq_gateway_harness.reporting.redact import redact_bundle
 from pq_gateway_harness.reporting.regress import compare
 from pq_gateway_harness.reporting.regress import render as render_regressions
+from pq_gateway_harness.reporting.sarif import build_sarif
 from pq_gateway_harness.reporting.summary import render_markdown, render_terminal
 from pq_gateway_harness.results.schema import validate_manifest
 
@@ -254,13 +255,32 @@ def cmd_gate(args: argparse.Namespace) -> int:
             f"error: {problem}\ngate could not decide: evidence is missing or invalid (exit {EXIT_EVIDENCE})"
         )
         return EXIT_EVIDENCE
-    result = run_gate(manifest, bundle if bundle.is_dir() else bundle.parent, args.policy, known)
-    print(render_text(result))
+    bundle_dir = bundle if bundle.is_dir() else bundle.parent
+    result = run_gate(manifest, bundle_dir, args.policy, known)
+    if args.format == "sarif":
+        _emit(json.dumps(build_sarif(manifest, bundle_dir, result), indent=2), args.output)
+        print(f"gate exit {result.code}", file=sys.stderr)
+    else:
+        print(render_text(result))
     return result.code
+
+
+def _emit(text: str, output: str | None) -> None:
+    if output:
+        Path(output).write_text(text + "\n", encoding="utf-8")
+    else:
+        print(text)
 
 
 def cmd_report(args: argparse.Namespace) -> int:
     manifest = _load_manifest(Path(args.run))
+    if args.format == "sarif":
+        run_dir = Path(args.run)
+        _emit(
+            json.dumps(build_sarif(manifest, run_dir if run_dir.is_dir() else run_dir.parent), indent=2),
+            args.output,
+        )
+        return 0
     print(render_terminal(manifest))
     if args.markdown:
         Path(args.markdown).write_text(render_markdown(manifest), encoding="utf-8")
@@ -421,6 +441,10 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("report", help="show a run's results")
     s.add_argument("run", help="results/<run-id> directory or manifest.json")
     s.add_argument("--markdown", help="also write the Markdown report to this file")
+    s.add_argument(
+        "--format", choices=["text", "sarif"], default="text", help="sarif: config findings as SARIF 2.1.0"
+    )
+    s.add_argument("--output", help="with --format sarif, write the SARIF here instead of stdout")
     s.set_defaults(fn=cmd_report)
 
     s = sub.add_parser("diff", help="compare two runs")
@@ -442,6 +466,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("bundle", help="a results/<run-id> directory (or its manifest.json)")
     s.add_argument("--policy", action="append", required=True, help="policy id (repeatable)")
     s.add_argument("--policies-dir", action="append", help="extra policy directory (repeatable)")
+    s.add_argument("--format", choices=["text", "sarif"], default="text")
+    s.add_argument("--output", help="with --format sarif, write the SARIF here instead of stdout")
     s.set_defaults(fn=cmd_gate)
 
     s = sub.add_parser("verify", help="check that a results bundle is internally consistent (no re-run)")
