@@ -143,6 +143,11 @@ def render_markdown(manifest: dict[str, Any]) -> str:
     policy_report = compute_policy_report(manifest)
     if policy_report["cells"]:
         lines += render_markdown_policies(policy_report)
+    findings = _config_findings(manifest)
+    if findings:
+        lines += ["", "## Config findings", ""]
+        for label, f in findings:
+            lines += ["```text", *_finding_lines(label, f), "```", ""]
     diags = _diagnoses(manifest)
     if diags:
         lines += ["", "## Startup failures", ""]
@@ -178,6 +183,21 @@ def render_markdown(manifest: dict[str, Any]) -> str:
 
 def write_summary(manifest: dict[str, Any], path: Path) -> None:
     path.write_text(render_markdown(manifest), encoding="utf-8")
+
+
+def _config_findings(manifest: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    """(label, finding) for every result that carries a config finding (schema 1.4)."""
+    return [
+        (f"{r['config_id']} on {r['image_ref']}", f)
+        for r in manifest["results"]
+        for f in r.get("config_findings", [])
+    ]
+
+
+def _finding_lines(label: str, f: dict[str, Any]) -> list[str]:
+    lines = [f"{f['id']} [{f['state']}, confidence {f['confidence']}] {label}", f"  {f['reason']}"]
+    lines += [f"  Config line {c['line']}: {c['text']}" for c in f["configured"]]
+    return lines
 
 
 def _diagnoses(manifest: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
@@ -246,6 +266,8 @@ def render_terminal(manifest: dict[str, Any]) -> str:
     ]
     for label, d in _diagnoses(manifest):
         out += ["", *_diagnosis_lines(label, d)]
+    for label, f in _config_findings(manifest):
+        out += ["", *_finding_lines(label, f)]
     coverage = compute_coverage(manifest)
     if coverage["mutations"]:
         out += ["", render_terminal_coverage(coverage)]

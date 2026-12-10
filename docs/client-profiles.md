@@ -32,6 +32,11 @@ belong to [policies](policies.md).
 | `kex-secp256r1mlkem768` | `SecP256r1MLKEM768` | `SecP256r1MLKEM768` |
 | `kex-secp384r1mlkem1024` | `SecP384r1MLKEM1024` | `SecP384r1MLKEM1024` |
 | `kex-mlkem1024` | `MLKEM1024` | `MLKEM1024` |
+| `hybrid-deferred` | `X25519MLKEM768`, `X25519` | `X25519` only |
+
+`hybrid-deferred` supports the hybrid group but predicts only a classical key share, so a server must ask for the
+hybrid group with a HelloRetryRequest. It is how the `DEFAULT` keyword finding is observed
+([experiments](experiments/01-cve-2026-2673.md)); it does not model any real client.
 | `fips-hybrid-offer` | `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, `X25519MLKEM768`, `secp256r1`, `secp384r1` | the first two |
 | `cnsa-kex-offer` | `MLKEM1024`, `SecP384r1MLKEM1024`, `X25519MLKEM768`, `SecP256r1MLKEM768`, `secp384r1` | the first two |
 

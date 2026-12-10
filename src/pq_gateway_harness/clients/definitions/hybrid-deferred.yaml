@@ -1,0 +1,9 @@
+schema_version: 1
+id: hybrid-deferred
+version: 1
+source: generated-profile
+description: "Supports X25519MLKEM768 but predicts only an X25519 key share in the first ClientHello, so a server has to ask for the hybrid group with a HelloRetryRequest. Used to observe CVE-2026-2673 behaviour; it is not a model of any real client."
+tls_versions: [TLS1.3]
+groups: [X25519MLKEM768, X25519]
+key_shares: [X25519]
+alpn: [http/1.1]

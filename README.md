@@ -271,7 +271,7 @@ names, modules). The harness classifies these instead of hiding them. See
 
 [CONTRIBUTING.md](CONTRIBUTING.md) | [SECURITY.md](SECURITY.md) | [docs/roadmap.md](docs/roadmap.md) |
 [CHANGELOG.md](CHANGELOG.md) | [docs/schema-policy.md](docs/schema-policy.md) | [docs/releasing.md](docs/releasing.md) |
-[docs/claims.md](docs/claims.md)
+[docs/claims.md](docs/claims.md) | [docs/experiments/](docs/experiments/README.md)
 
 ## License
 

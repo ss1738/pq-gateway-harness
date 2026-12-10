@@ -22,6 +22,7 @@ from pq_gateway_harness.docker.client_image import client_openssl_version
 from pq_gateway_harness.docker.images import ImageInfo, inspect_image
 from pq_gateway_harness.docker.runner import Docker
 from pq_gateway_harness.docker.session import ConfigRun, Harness, slug
+from pq_gateway_harness.findings import default_keyword_finding
 from pq_gateway_harness.gateways.registry import gateway_of_image, get_gateway
 from pq_gateway_harness.knowledge import load_knowledge
 from pq_gateway_harness.mutations.catalog import get_mutations
@@ -407,6 +408,9 @@ def _run_pair(
         },
         "mutations": [],
     }
+    finding = default_keyword_finding(gateway, entry.text, info.tls_library, record["baseline"]["profiles"])
+    if finding:  # absent unless the config and the image's library both match; see findings.py
+        record["config_findings"] = [finding]
     if policies:  # observed baseline handshakes only; never the mutated runs
         record["policy"] = evaluate_result(policies, record, find_obsolete_in_config(gateway, entry.text))
     for mutation in mutations:
@@ -491,7 +495,7 @@ def build_manifest(
         "hybrid_removal": hr,
     }
     return {
-        "schema_version": "1.3",
+        "schema_version": "1.4",
         "tool": {"name": "pq-gateway-harness", "version": __version__},
         "run": {
             "id": run_id,

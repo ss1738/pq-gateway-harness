@@ -70,7 +70,7 @@ def by_name(doc: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 def test_policy_profiles_were_added_to_the_matrix_and_recorded(policy_run: dict[str, Any]) -> None:
     assert policy_run["policies"]["profiles_added"] == ["browser-like", "fips-hybrid-offer", "cnsa-kex-offer"]
-    assert policy_run["schema_version"] == "1.3"
+    assert policy_run["schema_version"] == "1.4"
 
 
 @pytest.mark.parametrize("gateway", ["nginx", "haproxy"])

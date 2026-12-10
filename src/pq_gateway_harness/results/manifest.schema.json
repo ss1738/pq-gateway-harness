@@ -4,7 +4,7 @@
   "type": "object",
   "required": ["schema_version", "tool", "run", "host", "docker", "client_image", "images", "configs", "results", "summary", "commands"],
   "properties": {
-    "schema_version": {"enum": ["1.0", "1.1", "1.2", "1.3"]},
+    "schema_version": {"enum": ["1.0", "1.1", "1.2", "1.3", "1.4"]},
     "policies": {"type": "object", "required": ["file", "totals", "definitions"], "properties": {"file": {"type": "string"}, "label": {"type": "string"}, "totals": {"type": "object"}, "definitions": {"type": "array", "items": {"type": "object", "required": ["id", "version", "profiles", "accept_groups"]}}, "profiles_added": {"type": "array", "items": {"type": "string"}}}},
     "coverage": {"type": "object", "required": ["file", "totals"], "properties": {"file": {"type": "string"}, "label": {"type": "string"}, "totals": {"type": "object"}}},
     "environment": {"type": "object", "required": ["environment_schema_version", "result_schema_version", "timestamp_utc", "harness", "host", "docker", "images", "client_profiles", "mutation_registry"],
@@ -51,7 +51,7 @@
         "explanation": {"type": "string"}, "supports": {"type": "array", "items": {"$ref": "#/$defs/verdict"}},
         "handshake_record": {"type": "string"}}},
     "result": {"type": "object", "required": ["key", "config_id", "image_ref", "baseline", "mutations"],
-      "properties": {"policy": {"type": "object", "required": ["evaluations", "obsolete_groups"],
+      "properties": {"config_findings": {"type": "array", "items": {"type": "object", "required": ["id", "cve", "state", "confidence", "reason", "library", "configured", "observed_with_profile"], "properties": {"id": {"enum": ["DEFAULT_KEYWORD_IN_GROUP_LIST"]}, "cve": {"type": "string"}, "state": {"enum": ["POSSIBLE", "OBSERVED", "NOT_EXHIBITED"]}, "confidence": {"enum": ["LOW", "MEDIUM"]}, "reason": {"type": "string"}, "library": {"type": "object"}, "configured": {"type": "array"}, "observed_with_profile": {"type": ["string", "null"]}}}}, "policy": {"type": "object", "required": ["evaluations", "obsolete_groups"],
           "properties": {"evaluations": {"type": "array", "items": {"type": "object", "required": ["policy", "policy_version", "state", "not_evaluated_reason", "reason", "observations"],
               "properties": {"state": {"enum": ["MATCHES", "DOES_NOT_MATCH", "NOT_EVALUATED"]}, "not_evaluated_reason": {"enum": [null, "BASELINE_NOT_STARTED", "PROFILE_NOT_RUN", "OFFER_NOT_VERIFIED"]}}}},
             "obsolete_groups": {"type": "object", "required": ["configured", "observed"], "properties": {"configured": {"type": "array"}, "observed": {"type": "array"}}}}},

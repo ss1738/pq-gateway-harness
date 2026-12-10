@@ -142,7 +142,7 @@ two gateway images; they ran in the full suite on that date and in CI.
 
 | ID | Claim | Source | Label | Evidence | Last verified |
 |---|---|---|---|---|---|
-| C140 | The manifest schema accepts 1.0 to 1.3, the documented table lists the same versions, and the harness writes the newest. | docs/schema-policy.md; docs/result-schema.md | MEASURED | `tests/unit/test_schema_policy.py::test_the_documented_version_table_lists_exactly_the_accepted_versions` | 2026-12-10 |
+| C140 | The manifest schema accepts 1.0 to 1.4, the documented table lists the same versions, and the harness writes the newest. | docs/schema-policy.md; docs/result-schema.md | MEASURED | `tests/unit/test_schema_policy.py::test_the_documented_version_table_lists_exactly_the_accepted_versions` | 2026-12-10 |
 | C141 | `verify` refuses a bundle with an unlisted schema version (exit 1); `report` does not check the version (exit 0). | docs/schema-policy.md | MEASURED | `docs/evidence/environment-and-unknown-schema.txt` | 2026-12-10 |
 | C142 | A 1.0 bundle loads; an old bundle without `coverage.json` verifies with a warning; old manifests have coverage recomputed. | docs/schema-policy.md | MEASURED | `tests/unit/test_verify.py::test_an_old_bundle_without_coverage_json_still_verifies_with_a_warning` | 2026-12-10 |
 | C143 | Bundles of schema 1.1 and 1.2 load. | docs/schema-policy.md | INFERRED | The schema lists them and the code handles the missing fields, but no frozen 1.1 or 1.2 bundle exists to load. | 2026-12-10 |
@@ -160,3 +160,21 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C150 | OpenSSF Scorecard v5.7.0 scores the pushed repository (origin/main at bcc8b3f) 4.1 / 10. | docs/evidence/README.md | MEASURED | `docs/evidence/scorecard-remote-pushed-bcc8b3f.txt` | 2026-12-10 |
 | C151 | In local mode, a clean export of the current commit scores 9.1 / 10 over the 9 checks that mode runs, and does not run the repository-settings checks. | docs/evidence/README.md | MEASURED | `docs/evidence/scorecard-local-4d1f606.txt` | 2026-12-10 |
 | C152 | The score of the repository on GitHub after these commits are pushed. | none | UNVERIFIED | Not measured: nothing is pushed. Pinned actions, Dependabot, CodeQL and SECURITY.md should raise four checks, but that is a prediction. | 2026-12-10 |
+
+## Experiments (docs/experiments/)
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C160 | The nginx image links OpenSSL 3.5.5 (Debian 3.5.5-1~deb13u2, below 3.5.6 upstream); the HAProxy image links 3.5.9. | docs/experiments/README.md | MEASURED | `docs/experiments/evidence/image-openssl-versions.txt` | 2026-12-10 |
+| C161 | With `DEFAULT` in the group list, upstream OpenSSL 3.5.5 sends no HelloRetryRequest to a client that supports X25519MLKEM768 but sends only an X25519 share, and negotiates X25519; upstream 3.5.6 sends one and negotiates the hybrid group. | docs/experiments/01-cve-2026-2673.md | MEASURED | `docs/experiments/evidence/exp1/results.json` | 2026-12-10 |
+| C162 | The pinned nginx image, below 3.5.6 by version, does not show that behaviour (it sends an HRR and negotiates the hybrid group). | docs/experiments/01-cve-2026-2673.md; docs/known-issues.md | MEASURED | `docs/experiments/evidence/exp1/results.json` | 2026-12-10 |
+| C163 | Debian lists CVE-2026-2673 as fixed in trixie 3.5.5-1~deb13u2. | docs/experiments/README.md | MEASURED | `docs/experiments/evidence/debian-tracker-CVE-2026-2673.html` | 2026-12-10 |
+| C164 | The nginx image fixes it through a Debian backport. | docs/experiments/01-cve-2026-2673.md | INFERRED | Debian's tracker lists the fix in this package version and the behaviour matches; the patch itself was not inspected. | 2026-12-10 |
+| C165 | The symptom also occurs in nginx or HAProxy built on an unpatched OpenSSL 3.5.5. | docs/experiments/01-cve-2026-2673.md | UNVERIFIED | Not tested; measured on `openssl s_server` only. | 2026-12-10 |
+| C166 | On a default config, nginx, HAProxy and upstream s_server 3.5.5 and 3.5.6 send an HRR to a deferring client and finish hybrid. | docs/experiments/02-hrr-default-config.md | MEASURED | `docs/experiments/evidence/exp2/results.json` | 2026-12-10 |
+| C167 | A resumed hybrid session reports `Reused, TLSv1.3`, the same group, `psk_dhe_ke`, and a ServerHello key_share for X25519MLKEM768. | docs/experiments/03-resumption.md | MEASURED | `docs/experiments/evidence/exp3/results.json` | 2026-12-10 |
+| C168 | A hybrid edge (nginx or HAProxy) in front of a classical-only nginx origin negotiates X25519MLKEM768 on the client leg and X25519 on the upstream leg. | docs/experiments/04-edge-hybrid-origin-classical.md | MEASURED | `docs/experiments/evidence/exp4/results.json` | 2026-12-10 |
+| C169 | The harness detects a HelloRetryRequest and reads the final ServerHello separately. | docs/experiments/README.md | MEASURED | `tests/unit/test_parse.py::test_a_hello_retry_request_is_detected_and_is_not_taken_for_the_final_server_hello` | 2026-12-10 |
+| C170 | The `DEFAULT` finding is POSSIBLE/LOW, OBSERVED/MEDIUM or NOT_EXHIBITED/MEDIUM, and is absent for a fixed-range library or no keyword. | docs/experiments/01-cve-2026-2673.md | MEASURED | `tests/unit/test_findings.py::test_the_debian_patched_nginx_image_is_not_exhibited_from_a_real_trace` | 2026-12-10 |
+| C171 | On the real pinned images the nginx finding is NOT_EXHIBITED and HAProxy has none. | docs/experiments/01-cve-2026-2673.md | MEASURED | `tests/integration/test_findings.py::test_nginx_image_with_default_and_a_deferring_client_is_not_exhibited` | 2026-12-10 |
+| C172 | The OBSERVED state is reachable on a pinned gateway image. | docs/experiments/01-cve-2026-2673.md | UNVERIFIED | No pinned image reproduces it; tested only on the saved upstream s_server trace. | 2026-12-10 |

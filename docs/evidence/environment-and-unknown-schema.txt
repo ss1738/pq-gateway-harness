@@ -7,8 +7,8 @@ $ uname -m
 arm64
 $ docker run --rm --entrypoint openssl pqgh-client:0.1 version
 OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
-$ pq-gateway-harness verify <bundle whose manifest says schema_version 9.9>
-FAIL     manifest.json: does not match its schema: '9.9' is not one of ['1.0', '1.1', '1.2', '1.3']
+$ pq-gateway-harness verify <bundle whose manifest says schema_version 9.9>   # re-measured after schema 1.4
+FAIL     manifest.json: does not match its schema: '9.9' is not one of ['1.0', '1.1', '1.2', '1.3', '1.4']
 
 bundle has problems: 0 passed, 0 warning(s), 1 error(s)
 exit code: 1

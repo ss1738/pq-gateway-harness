@@ -5,6 +5,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 ## [Unreleased] (v0.3 in progress)
 
 ### Added
+- **Experiments** (`docs/experiments/`, `tools/run_experiments.py`): CVE-2026-2673 and the `DEFAULT` keyword,
+  the HelloRetryRequest path, resumption, and a hybrid edge in front of a classical origin, each with raw
+  output. The symptom reproduces on an unpatched upstream OpenSSL 3.5.5 and not on 3.5.6; the pinned nginx
+  image (Debian 3.5.5-1~deb13u2) does not show it (`docs/known-issues.md` section 8).
+- **Config finding `DEFAULT_KEYWORD_IN_GROUP_LIST`**: a group list using `DEFAULT` on an image whose reported
+  OpenSSL is 3.5.0 to 3.5.5 or 3.6.0 to 3.6.1. `POSSIBLE` (low confidence) by default, `OBSERVED` or
+  `NOT_EXHIBITED` (medium) when a `hybrid-deferred` handshake was run. Manifest schema `1.4`
+  (`results[].config_findings`, optional); older bundles load unchanged.
+- Built-in client profile `hybrid-deferred` (not in the default matrix).
+- HelloRetryRequest detection: handshake observations carry `hello_retry_request` and `hrr_selected_group`.
 - **Group matrix**: client profiles `kex-x25519mlkem768`, `kex-secp256r1mlkem768`,
   `kex-secp384r1mlkem1024` and `kex-mlkem1024`, one per hybrid group, each with a key share and checked
   against the ClientHello that was sent. Measured on the shipped client image (OpenSSL 3.5.10): all four
