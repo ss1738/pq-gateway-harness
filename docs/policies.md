@@ -144,6 +144,32 @@ pq-gateway-harness diff results/<run-a> results/<run-b>   # exit 1 on a policy r
 - The demo checks the same code path: after `hybrid-removal`, the mutated handshakes are re-judged and
   `run --baseline`'s comparison must flag `web-default` as a regression.
 
+## Judging a saved bundle: `gate`
+
+```bash
+pqgh gate results/<run-id> --policy cnsa-kex          # or: pq-gateway-harness gate ...
+```
+
+`gate` reads a bundle that was already produced; it starts nothing. It prints one line per target (a config
+on an image) and client profile, with the observed group, the policy and the reason, then a summary line.
+
+| Exit | Meaning |
+|---|---|
+| `0` | every target's observed handshake matches the policy |
+| `1` | at least one observed handshake does not match |
+| `2` | evidence is missing or invalid, so the gate cannot decide |
+
+Exit `2` covers: the policy is unknown, or the bundle holds no evaluation of it (the run did not use
+`--policy`); the baseline did not start; the client profile was not run; the ClientHello was not verified
+against the offer; a handshake record the manifest names is not in the bundle; the manifest does not match
+its schema or cannot be read; the bundle is schema 1.2 or older, which predates policy evaluation; or the
+bundle has no results. **Missing evidence never exits 0**, and `2` outranks `1`: if any evidence cannot be
+trusted the gate does not report a clean pass or a clean fail, though the failing lines are still printed.
+
+A policy describes the key-exchange parameters of an observed handshake and nothing else. A `PASS` line is
+not a statement that the deployment meets any requirement, and a `FAIL` line is not a statement that it
+does not.
+
 ## Writing your own
 
 ```yaml

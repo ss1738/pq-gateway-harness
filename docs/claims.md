@@ -178,3 +178,12 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C170 | The `DEFAULT` finding is POSSIBLE/LOW, OBSERVED/MEDIUM or NOT_EXHIBITED/MEDIUM, and is absent for a fixed-range library or no keyword. | docs/experiments/01-cve-2026-2673.md | MEASURED | `tests/unit/test_findings.py::test_the_debian_patched_nginx_image_is_not_exhibited_from_a_real_trace` | 2026-12-10 |
 | C171 | On the real pinned images the nginx finding is NOT_EXHIBITED and HAProxy has none. | docs/experiments/01-cve-2026-2673.md | MEASURED | `tests/integration/test_findings.py::test_nginx_image_with_default_and_a_deferring_client_is_not_exhibited` | 2026-12-10 |
 | C172 | The OBSERVED state is reachable on a pinned gateway image. | docs/experiments/01-cve-2026-2673.md | UNVERIFIED | No pinned image reproduces it; tested only on the saved upstream s_server trace. | 2026-12-10 |
+
+## Policy gate (`gate` command)
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C180 | `gate` exits 0 when every target matches, 1 when an observed handshake does not match, and 2 when evidence is missing or invalid. | docs/policies.md | MEASURED | `tests/unit/test_bundle_gate.py::test_a_mismatch_fails_with_exit_1_and_names_the_group_and_the_reason` | 2026-12-10 |
+| C181 | An unverified ClientHello, a baseline that did not start, a profile not run, a policy not evaluated in the bundle, a missing handshake record, an empty result list and a schema 1.2 or older bundle each exit 2, never 0. | docs/policies.md | MEASURED | `tests/unit/test_bundle_gate.py::test_an_unverified_clienthello_is_missing_evidence_never_a_pass` | 2026-12-10 |
+| C182 | Exit 2 outranks exit 1 when both missing evidence and a failure are present. | docs/policies.md | MEASURED | `tests/unit/test_bundle_gate.py::test_missing_evidence_outranks_a_failure_and_a_pass` | 2026-12-10 |
+| C183 | An unreadable, non-JSON or schema-invalid manifest and an unknown policy exit 2. | docs/policies.md | MEASURED | `tests/unit/test_bundle_gate.py::test_the_command_exits_2_when_the_bundle_cannot_be_read_or_validated` | 2026-12-10 |

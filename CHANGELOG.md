@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 ## [Unreleased] (v0.3 in progress)
 
 ### Added
+- **`gate` command** (also installed as `pqgh`): judges a saved bundle against named policies with exit
+  codes 0 pass, 1 policy mismatch, 2 evidence missing or invalid (`docs/policies.md`).
 - **Experiments** (`docs/experiments/`, `tools/run_experiments.py`): CVE-2026-2673 and the `DEFAULT` keyword,
   the HelloRetryRequest path, resumption, and a hybrid edge in front of a classical origin, each with raw
   output. The symptom reproduces on an unpatched upstream OpenSSL 3.5.5 and not on 3.5.6; the pinned nginx

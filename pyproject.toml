@@ -17,6 +17,7 @@ dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "types-PyYAML", "types-jsonschema
 
 [project.scripts]
 pq-gateway-harness = "pq_gateway_harness.cli.main:main"
+pqgh = "pq_gateway_harness.cli.main:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

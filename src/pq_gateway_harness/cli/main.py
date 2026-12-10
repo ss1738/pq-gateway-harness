@@ -24,6 +24,7 @@ from pq_gateway_harness.orchestrate import RunError, RunOptions, execute_run
 from pq_gateway_harness.policies.spec import PolicyError, load_policies
 from pq_gateway_harness.reporting.diff import diff_runs, render_diff
 from pq_gateway_harness.reporting.gate import GateError, check_gates_can_fire, policy_hits, split_fail_on
+from pq_gateway_harness.reporting.policy_gate import EXIT_EVIDENCE, load_bundle, render_text, run_gate
 from pq_gateway_harness.reporting.redact import redact_bundle
 from pq_gateway_harness.reporting.regress import compare
 from pq_gateway_harness.reporting.regress import render as render_regressions
@@ -239,6 +240,25 @@ def cmd_policies(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_gate(args: argparse.Namespace) -> int:
+    """Exit 0 pass, 1 a policy does not match, 2 evidence missing or invalid."""
+    try:
+        known = set(load_policies([Path(p) for p in args.policies_dir or []]))
+    except PolicyError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_EVIDENCE
+    bundle = Path(args.bundle)
+    manifest, problem = load_bundle(bundle)
+    if manifest is None:
+        print(
+            f"error: {problem}\ngate could not decide: evidence is missing or invalid (exit {EXIT_EVIDENCE})"
+        )
+        return EXIT_EVIDENCE
+    result = run_gate(manifest, bundle if bundle.is_dir() else bundle.parent, args.policy, known)
+    print(render_text(result))
+    return result.code
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     manifest = _load_manifest(Path(args.run))
     print(render_terminal(manifest))
@@ -415,6 +435,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--policies-dir", action="append", help="extra policy directory (repeatable)")
     s.add_argument("--verbose", "-v", action="store_true")
     s.set_defaults(fn=cmd_policies)
+
+    s = sub.add_parser(
+        "gate", help="judge a saved bundle against named policies (exit 0 pass, 1 fail, 2 evidence missing)"
+    )
+    s.add_argument("bundle", help="a results/<run-id> directory (or its manifest.json)")
+    s.add_argument("--policy", action="append", required=True, help="policy id (repeatable)")
+    s.add_argument("--policies-dir", action="append", help="extra policy directory (repeatable)")
+    s.set_defaults(fn=cmd_gate)
 
     s = sub.add_parser("verify", help="check that a results bundle is internally consistent (no re-run)")
     s.add_argument("run")
