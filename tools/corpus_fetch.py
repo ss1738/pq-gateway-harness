@@ -14,21 +14,28 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sha = lambda t: hashlib.sha256(t.encode()).hexdigest()  # noqa: E731
 
 
+def is_gist(url: str) -> bool:
+    """True only when the URL's host is gist.github.com; a URL that merely contains the text is not."""
+    return urlparse(url).hostname == "gist.github.com"
+
+
 def s5(rec: dict) -> str | None:
     import corpus_s5 as S
 
-    page = subprocess.run(["curl", "-sSL", "-m", "30", "-A", "Mozilla/5.0", rec["url"] + ("/raw" if "gist.github.com" in rec["url"] else "")],
+    gist = is_gist(rec["url"])
+    page = subprocess.run(["curl", "-sSL", "-m", "30", "-A", "Mozilla/5.0", rec["url"] + ("/raw" if gist else "")],
                           capture_output=True, text=True).stdout
     parser = S.Pre()
     parser.feed(page)
     blocks = [S.html.unescape(b) for b in parser.blocks]
-    if "gist.github.com" in rec["url"]:
+    if gist:
         blocks = [page]
     hit = next((b for b in blocks if S.kind_of(b)), None)
     return None if hit is None else hit.strip("\n") + "\n"
