@@ -1,0 +1,9 @@
+# Measured 2026-12-10: cosign v3.1.5 (ghcr.io/sigstore/cosign/cosign:v3.1.5)
+GitVersion:    v3.1.5
+$ cosign sign-blob --help | grep bundle/yes
+    --bundle='':
+    -y, --yes=false:
+$ cosign verify-blob --help | grep bundle/certificate
+    --bundle='':
+    --certificate-identity='':
+    --certificate-oidc-issuer='':

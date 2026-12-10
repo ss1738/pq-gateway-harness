@@ -6,6 +6,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+GENERATOR = re.compile(
+    r"slsa-framework/slsa-github-generator/\.github/workflows/generator_generic_slsa3\.yml@v\d+\.\d+\.\d+"
+)
 WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
 
 
@@ -19,6 +22,9 @@ def test_every_action_is_pinned_by_full_commit_sha_with_a_version_comment() -> N
         for line in _uses(wf):
             ref = line.split("#")[0].strip()
             if ref.startswith("./"):
+                continue
+            if GENERATOR.fullmatch(ref):
+                # The generator fails when referenced by hash; docs/releasing.md explains this exception.
                 continue
             # a reusable workflow or action must be name@<40 hex>, and say which version that is
             assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40}", ref), f"{wf.name}: {line} is not pinned by SHA"
@@ -45,3 +51,17 @@ def test_dependabot_watches_actions_pip_and_docker_weekly() -> None:
     cfg = yaml.safe_load((ROOT / ".github" / "dependabot.yml").read_text("utf-8"))
     got = {u["package-ecosystem"]: u["schedule"]["interval"] for u in cfg["updates"]}
     assert got == {"github-actions": "weekly", "pip": "weekly", "docker": "weekly"}
+
+
+def test_the_release_workflow_signs_and_attests_and_only_drafts() -> None:
+    wf = (ROOT / ".github" / "workflows" / "release.yml").read_text("utf-8")
+    cfg = yaml.safe_load(wf)
+    assert cfg["permissions"] == {"contents": "read"}
+    assert "cosign sign-blob --yes --bundle" in wf
+    assert "generator_generic_slsa3.yml@v" in wf
+    assert "--draft" in wf  # nothing is published by the workflow itself
+    jobs = cfg["jobs"]
+    # id-token and contents:write are granted only to the jobs that need them
+    assert jobs["sign"]["permissions"]["id-token"] == "write"
+    assert jobs["release"]["permissions"] == {"contents": "write"}
+    assert "permissions" not in jobs["build"]

@@ -1,0 +1,10 @@
+# Measured 2026-12-10
+$ gh api repos/slsa-framework/slsa-github-generator --jq '"archived=\(.archived) pushed=\(.pushed_at)"'
+archived=true pushed=2026-12-02T19:17:50Z
+$ gh api repos/slsa-framework/slsa-verifier --jq '"archived=\(.archived) pushed=\(.pushed_at)"'
+archived=true pushed=2026-12-02T19:43:29Z
+$ gh api repos/slsa-framework/verifier --jq '"archived=\(.archived) pushed=\(.pushed_at)"'
+archived=false pushed=2026-12-09T19:13:39Z
+$ gh api repos/slsa-framework/slsa-github-generator/contents/internal/builders/generic/README.md   # line 220
+At present, the generator **MUST** be referenced
+by a tag of the form `@vX.Y.Z`, because the build will fail if you reference it via a shorter tag like `@vX.Y` or `@vX` or if you reference it by a hash.

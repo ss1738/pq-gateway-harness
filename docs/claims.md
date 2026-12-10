@@ -123,3 +123,17 @@ two gateway images; they ran in the full suite on that date and in CI.
 | ID | Claim | Source | Label | Evidence | Last verified |
 |---|---|---|---|---|---|
 | C120 | GitHub private vulnerability reporting is available on the repository. | SECURITY.md | UNVERIFIED | Measured as **disabled** on 2026-12-10 (`gh api repos/ss1738/pq-gateway-harness/private-vulnerability-reporting` returned `{"enabled":false}`). The maintainer has to enable it; SECURITY.md states a fallback. | 2026-12-10 |
+
+## Release and supply chain
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C130 | Every GitHub Action in the workflows is pinned by full commit SHA with a version comment, except the SLSA generator, which must be referenced by tag. | docs/releasing.md | MEASURED | `tests/unit/test_workflows.py::test_every_action_is_pinned_by_full_commit_sha_with_a_version_comment` | 2026-12-10 |
+| C131 | CI installs dependencies from a lockfile with hashes and pip rejects anything else. | docs/releasing.md | MEASURED | `tests/unit/test_workflows.py::test_ci_installs_from_the_hashed_lockfile` | 2026-12-10 |
+| C132 | The SLSA generator fails when referenced by commit hash (it must be `@vX.Y.Z`). | docs/releasing.md | MEASURED | `https://github.com/slsa-framework/slsa-github-generator/blob/main/internal/builders/generic/README.md` and `docs/evidence/slsa-tooling-status.txt` | 2026-12-10 |
+| C133 | `slsa-github-generator` and `slsa-verifier` are archived upstream. | docs/releasing.md | MEASURED | `docs/evidence/slsa-tooling-status.txt` | 2026-12-10 |
+| C134 | Both workflows pass `actionlint` 1.7.12. | docs/releasing.md | MEASURED | `docs/evidence/actionlint.txt` | 2026-12-10 |
+| C135 | cosign v3.1.5 accepts `--bundle` on `sign-blob` and `verify-blob`, and `--certificate-identity` and `--certificate-oidc-issuer` on `verify-blob`. | docs/releasing.md | MEASURED | `docs/evidence/cosign-flags.txt` | 2026-12-10 |
+| C136 | The build, SBOM and hashing steps of the release workflow run on Linux with Python 3.12 and produce a wheel, an sdist and a CycloneDX 1.6 SBOM. | docs/releasing.md | MEASURED | `docs/evidence/release-build-dry-run.txt` | 2026-12-10 |
+| C137 | The release workflow signs, attests and creates a draft release on a real tag push. | docs/releasing.md | UNVERIFIED | Never run on GitHub. Keyless signing needs a real OIDC token; the SLSA generator and `gh release create` ran nowhere. | 2026-12-10 |
+| C138 | The `cosign verify-blob` and `slsa-verifier verify-artifact` commands in docs/releasing.md verify a real release. | docs/releasing.md | UNVERIFIED | Flags exist (C135, and the v2.7.1 README for slsa-verifier); no real signed release exists to run them on. | 2026-12-10 |
