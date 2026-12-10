@@ -1,0 +1,13 @@
+# Measured 2026-12-10: client image rebuilt from the digest-pinned base
+$ docker build -t pqgh-client-pintest  # docker/client/Dockerfile
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+sha256:d8af8fffe9a1c133508dd82f048320185478f172690fc38697858581014c5988
+$ openssl version
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+$ openssl list -tls-groups | grep -o "[A-Za-z0-9]*MLKEM[0-9]*" | sort
+MLKEM1024
+MLKEM512
+MLKEM768
+SecP256r1MLKEM768
+SecP384r1MLKEM1024
+X25519MLKEM768

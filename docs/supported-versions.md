@@ -24,8 +24,10 @@ Image digests for each row are in [known-issues.md](known-issues.md) and `images
 |---|---|---|---|
 | OpenSSL client (`pqgh-client:0.1`, built from `debian:trixie-slim` plus the `openssl` package) | 3.5.10 | **The only client used.** Every result in this project comes from it. | `evidence/client-openssl-groups.txt` |
 
-The base image tag `debian:trixie-slim` is not pinned by digest, so a rebuild of the client image can
-change the OpenSSL version. The version is recorded in every bundle's manifest. Another client may order or
+The base image is pinned by digest (`debian:trixie-slim@sha256:8aa5a7bf...`), but `apt-get` still installs
+whatever `openssl` package the Debian mirror serves at build time, so a rebuild can change the OpenSSL
+version. The version is recorded in every bundle's manifest. With the pinned base, a build on 2026-12-10
+gave OpenSSL 3.5.10 and the same six ML-KEM groups (`evidence/client-pinned-base-build.txt`). Another client may order or
 choose groups differently, and none was tried.
 
 ## Docker and host

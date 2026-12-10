@@ -13,7 +13,7 @@ Not vulnerabilities: a gateway config that is weak or misconfigured, or a verdic
 ## How to report
 
 1. Use GitHub's private vulnerability reporting: the **Security** tab of this repository, then
-   **Report a vulnerability**. Do not open a public issue with details of a suspected vulnerability.
+   **Report a vulnerability** (<https://github.com/ss1738/pq-gateway-harness/security/advisories/new>). Do not open a public issue with details of a suspected vulnerability.
 2. If the **Report a vulnerability** button is not there, private reporting is switched off for the
    repository. Open a public issue titled "Security contact request" with **no details**, and the maintainer
    will arrange a private channel. (Measured on 2026-12-10: private reporting was off. Delete this step once

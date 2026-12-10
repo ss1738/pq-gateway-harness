@@ -151,4 +151,4 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C146 | nginx 1.29 and HAProxy 3.2 are exercised in full, in CI and locally. | docs/supported-versions.md | MEASURED | `tests/integration/conftest.py` | 2026-12-10 |
 | C147 | The HAProxy 2.8 and 3.0 integration tests are skipped in CI because the images are not pulled there. | docs/supported-versions.md | MEASURED | `tests/integration/test_diagnostics_versions.py` | 2026-12-09 |
 | C148 | The Docker version and architecture on GitHub Actions runners. | docs/supported-versions.md | UNVERIFIED | Never recorded; CI results are known only to pass. | 2026-12-10 |
-| C149 | `debian:trixie-slim`, the client image base, is not pinned by digest, so the client's OpenSSL version can change on rebuild. | docs/supported-versions.md | MEASURED | `src/pq_gateway_harness/docker/client_image.py` | 2026-12-10 |
+| C149 | The client image base is pinned by digest, but the `openssl` package is installed by `apt-get` at build time, so the client's OpenSSL version can still change on rebuild. | docs/supported-versions.md | MEASURED | `docs/evidence/client-pinned-base-build.txt` | 2026-12-10 |
