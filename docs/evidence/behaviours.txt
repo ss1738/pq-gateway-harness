@@ -1,0 +1,27 @@
+# Behaviours measured on 2026-12-10 (arm64 Docker Desktop). Commands are shown with their real output.
+
+$ pq-gateway-harness run configs/synthetic/nginx/nginx-hybrid-explicit.conf --image nginx:9.99
+error: image 'nginx:9.99' is not present locally. Pull it first (docker pull nginx:9.99) or pass --pull. The harness never pulls images implicitly.
+exit code: 2
+$ docker images nginx:9.99 -q | wc -l   # nothing was pulled
+0
+
+$ docker run -d --network none nginx:1.29 sleep 90   # a gateway-like container with no network
+4a24ae3358cc
+$ docker run --rm --network container:<gateway> pqgh-client:0.1 timeout 8 openssl s_client -connect 1.1.1.1:443   # a client in the gateway namespace
+20405BBFFFFF0000:error:80000065:system library:BIO_connect:Network is unreachable:../crypto/bio/bio_sock2.c:183:calling connect()
+20405BBFFFFF0000:error:10000067:BIO routines:BIO_connect:connect error:../crypto/bio/bio_sock2.c:185:
+connect:errno=101
+$ ... ip route / interfaces seen from the client
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT                                                       
+---
+    lo
+ tunl0
+  gre0
+gretap0
+erspan0
+ip_vti0
+ip6_vti0
+  sit0
+ip6tnl0
+ip6gre0

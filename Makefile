@@ -2,7 +2,7 @@ VENV ?= .venv
 PY := $(VENV)/bin/python
 BIN := $(VENV)/bin
 
-.PHONY: setup test lint demo run-demo clean
+.PHONY: setup test lint demo run-demo claims clean
 
 setup:
 	python3 -m venv $(VENV)
@@ -21,6 +21,11 @@ lint:
 # One command: pulls the digest-pinned images if missing, runs the demo, exits non-zero if a check fails.
 demo:
 	$(BIN)/pq-gateway-harness demo --pull
+
+# Fails when the docs drift from the repository. Runs a fresh demo and compares it with the README.
+claims:
+	$(BIN)/pq-gateway-harness demo --pull > demo.out 2>&1 || (cat demo.out; exit 1)
+	$(PY) tools/check_claims.py --demo-output demo.out; rc=$$?; rm -f demo.out; exit $$rc
 
 # Broader run over every synthetic config (includes deliberately broken ones).
 run-demo:

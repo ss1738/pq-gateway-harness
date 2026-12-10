@@ -1,6 +1,6 @@
 # Architecture
 
-Design note for v0.1. The harness is a Python CLI that drives the `docker` command. It has no
+Design note, current as of v0.2. The harness is a Python CLI that drives the `docker` command. It has no
 daemon, database or service.
 
 ## One config, one image: what happens
@@ -37,7 +37,8 @@ discover -> static pre-checks -> gateway syntax check -> start (no network) -> w
 ## Why a real client
 
 Group negotiation depends on both ends. A config directive does not guarantee a handshake outcome,
-so the harness always completes a real TLS handshake and never infers behaviour from config text.
+so the harness completes a real TLS handshake and does not infer a negotiation outcome from config text.
+(It does read config text for static checks, such as shadowed settings and obsolete group names, and says so.)
 The client image is built locally (`init`) from `debian:trixie-slim` plus the `openssl` package,
 which is OpenSSL 3.5 and so can offer `X25519MLKEM768`. Its version is recorded in the manifest.
 

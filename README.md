@@ -17,7 +17,8 @@ Status: **v0.2, early.** nginx and HAProxy only. Local only.
 ## What it does not do
 
 - It does **not** say a config is secure, and it is not a scanner or a penetration-testing tool. It
-  never connects to anything except the container it started itself.
+  never connects to anything except the containers it started itself. (Fetching images and building
+  the client image use the network through Docker, and only when you ask: `init`, `--pull`, `make demo`.)
 - It does **not** certify "quantum-proof". A passing run says what happened in one offline test.
 - It does **not** test CDNs, cloud load balancers, upstream hops, QUIC, certificates or client
   authentication. A handshake that completes is not production safety.

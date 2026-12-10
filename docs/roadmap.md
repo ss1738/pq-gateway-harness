@@ -7,7 +7,7 @@ Public, and subject to change. Items move up when someone needs them and tells u
 Evidence quality. Done:
 
 - Declarative client profiles with per-handshake evidence and ClientHello verification.
-- `run --baseline` regression checks; digest-pinned `make demo` (19 checks) and CI.
+- `run --baseline` regression checks; digest-pinned `make demo` (23 checks) and CI.
 - Startup-failure diagnostics with owner and confidence, backed by measured official-image facts.
 - Bundle provenance (`environment.json`).
 - Mutation coverage, with explicit not-applicable reasons, shadow detection and `coverage_state` in the manifest.

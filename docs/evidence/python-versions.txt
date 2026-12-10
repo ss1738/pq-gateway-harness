@@ -1,0 +1,15 @@
+# Unit tests per Python version, 2026-12-10 (uv-created virtualenvs; Docker not used by unit tests)
+
+$ uv venv --python 3.11 && uv pip install -e '.[dev]' && python -m pytest -q tests/unit
+Python 3.11.15
+289 passed in 1.07s
+
+$ uv venv --python 3.13 && uv pip install -e '.[dev]' && python -m pytest -q tests/unit
+Python 3.13.5
+289 passed in 0.93s
+
+$ .venv/bin/python --version && .venv/bin/python -m pytest -q tests/unit   # the development virtualenv
+Python 3.15.0
+289 passed in 1.02s
+
+# CI (ubuntu-latest) runs Python 3.12: see .github/workflows/ci.yml

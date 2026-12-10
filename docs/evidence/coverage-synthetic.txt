@@ -1,0 +1,11 @@
+$ pq-gateway-harness run configs/synthetic --image nginx:1.29 --image haproxy:3.2 --mutation all   # coverage block of the output, 2026-12-10
+MUTATION COVERAGE (harness-quality metric, not a security score)
+MUTATION               DETECTED/APPLICABLE  NOT DETECTED  NOT APPLICABLE
+classical-first        3/6                  3  7 (5 baseline not started, 1 not applied, 1 no pq to lose)
+hybrid-removal         6/6                  0  7 (5 baseline not started, 1 not applied, 1 no pq to lose)
+invalid-group          8/8                  0  5 (5 baseline not started)
+no-classical-fallback  7/7                  0  6 (5 baseline not started, 1 no observable baseline)
+no-tls13               7/7                  0  6 (5 baseline not started, 1 not applied)
+remove-cert            8/8                  0  5 (5 baseline not started)
+unsupported-directive  8/8                  0  5 (5 baseline not started)
+overall: 47 detected of 50 applicable; 3 not detected; 41 not applicable (never counted as a pass or a miss).

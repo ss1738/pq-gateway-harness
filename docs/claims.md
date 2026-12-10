@@ -1,0 +1,125 @@
+# Claims register
+
+Every factual claim in `README.md` and `docs/*.md` that states a measurement, a count, a version or a
+capability, with how it is known. `tools/check_claims.py` runs in CI and fails when a row is malformed,
+when a MEASURED row names evidence that does not exist, when a number in the docs disagrees with the
+repository, when the README demo block differs from a fresh `make demo`, or when a banned word
+(compliant, certified, secure, quantum-proof, score) appears outside a disclaimer.
+
+**Labels.**
+
+- `MEASURED`: observed by running something. The evidence column names a test (`file::test_name`), a saved
+  command output under `docs/evidence/`, a repository file, or a primary-source URL that was read.
+- `INFERRED`: follows from something measured or from reading the code, but was not itself observed.
+  The evidence column says what it follows from.
+- `UNVERIFIED`: stated, but not checked here. Treat it as a lead.
+
+"Last verified" is the date the evidence was last produced or re-run. Integration tests need Docker and the
+two gateway images; they ran in the full suite on that date and in CI.
+
+## Behaviour and privacy
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C001 | Each gateway container runs with `--network none`. | README.md#offline-first-and-privacy; docs/privacy.md | MEASURED | `tests/integration/test_demo.py::test_gateways_never_get_a_network` | 2026-12-10 |
+| C002 | A test client placed in the gateway's network namespace has no route out (connecting to 1.1.1.1:443 fails with "Network is unreachable"). | README.md#offline-first-and-privacy | MEASURED | `docs/evidence/behaviours.txt` | 2026-12-10 |
+| C003 | The harness package imports no network client (socket, ssl, http, urllib, requests, httpx, aiohttp, asyncio and similar); there is no telemetry code. | README.md#what-it-does-not-do; docs/privacy.md | MEASURED | `tools/check_claims.py::check_network` | 2026-12-10 |
+| C004 | During `run`, the harness connects only to the containers it started. | README.md#what-it-does-not-do | INFERRED | Follows from C001, C002 and C003. It shells out to the `docker` CLI, which is outside what C003 inspects, so no test asserts it end to end. | 2026-12-10 |
+| C005 | A missing image is an error and is never pulled implicitly (exit code 2, nothing pulled). | README.md#offline-first-and-privacy; docs/privacy.md | MEASURED | `docs/evidence/behaviours.txt` | 2026-12-10 |
+| C006 | `init` builds the TLS client image from `debian:trixie-slim` plus the `openssl` package, over the network. | docs/privacy.md; docs/architecture.md | INFERRED | Read from `src/pq_gateway_harness/docker/client_image.py`; the build was run but its network use was not captured. | 2026-12-10 |
+| C007 | Config and certificate files are mounted into the gateway read-only. | docs/privacy.md | INFERRED | Read from the `:ro` mount arguments in `src/pq_gateway_harness/docker/session.py`; no test asserts it. | 2026-12-10 |
+| C008 | `redact` removes config text, masks IP addresses, common host-name patterns and home paths, and sets `run.redacted`. | docs/privacy.md | MEASURED | `tests/unit/test_results.py::test_redact_removes_configs_and_marks_the_manifest` | 2026-12-10 |
+| C009 | `redact` is best effort and misses unusual host names. | docs/privacy.md | INFERRED | It works from patterns (`tests/unit/test_results.py::test_scrub_masks_hosts_ips_and_paths_but_keeps_the_harness_name`); what it misses is not enumerated. | 2026-12-10 |
+| C010 | The original config text is never modified by a mutation. | docs/mutations.md | MEASURED | `tests/unit/test_mutations.py::test_original_text_is_never_modified` | 2026-12-10 |
+| C011 | The client is OpenSSL 3.5.10 (`pqgh-client:0.1`), and lists `X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024` and `MLKEM1024`. | README.md; docs/known-issues.md#7 | MEASURED | `docs/evidence/client-openssl-groups.txt` | 2026-12-10 |
+| C012 | Each of those four groups was offered (ClientHello carried it with a key share) and served by nginx 1.29 and HAProxy 3.2. | docs/known-issues.md#7; docs/client-profiles.md | MEASURED | `tests/integration/test_policies.py::test_each_group_is_offered_verified_and_served_alone` | 2026-12-10 |
+| C013 | A profile's offer is checked against the ClientHello that was actually sent, and an unverified offer is not trusted. | README.md; docs/client-profiles.md | MEASURED | `tests/unit/test_evidence.py::test_offer_verification_catches_a_client_that_sent_something_else` | 2026-12-10 |
+| C014 | Client profiles are generated from a declared offer; they are not byte-identical to any real browser. | README.md | INFERRED | True by construction (`source: generated-profile` in `src/pq_gateway_harness/clients/definitions/browser-like.yaml`); no ClientHello was compared with a real browser's. | 2026-12-10 |
+| C015 | Replaying recorded ClientHellos is not implemented. | README.md; docs/client-profiles.md; docs/roadmap.md | MEASURED | `tests/unit/test_profiles.py::test_invalid_profiles_are_rejected_with_a_specific_message` | 2026-12-10 |
+| C016 | The built-in profiles offer what the client-profiles table says. | docs/client-profiles.md | MEASURED | `tests/unit/test_profiles.py::test_builtin_profiles_match_the_documented_offers` | 2026-12-10 |
+| C017 | Adding a client profile needs only a YAML file, and a user profile cannot reuse a built-in id. | README.md; docs/client-profiles.md | MEASURED | `tests/unit/test_profiles.py::test_adding_a_profile_needs_only_a_yaml_file` | 2026-12-10 |
+
+## Versions, counts and environment
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C020 | The README demo block is real output of `make demo` (23 checks, all passing, on the digest-pinned images). | README.md#quickstart | MEASURED | `tools/check_claims.py::check_demo` | 2026-12-10 |
+| C021 | There are 13 synthetic configs. | README.md; docs/mutations.md; docs/roadmap.md | MEASURED | `configs/synthetic/manifest.yaml` | 2026-12-10 |
+| C022 | The README mutation-coverage table is real output (47 detected of 50 applicable, 3 not detected, 41 not applicable). | README.md#mutation-coverage | MEASURED | `docs/evidence/coverage-synthetic.txt` | 2026-12-10 |
+| C023 | The coverage table's client profiles are `pq-only`, `browser-like` and `classical-only`, from the project file `init` writes. | README.md#mutation-coverage | MEASURED | `.pq-gateway-harness.yaml` | 2026-12-10 |
+| C024 | With no project file, the default client matrix is five profiles, including `tls12-only` and `legacy`. | README.md#mutation-coverage | MEASURED | `tests/unit/test_profiles.py::test_builtin_profiles_match_the_documented_offers` | 2026-12-10 |
+| C025 | Python 3.11 or newer is needed; the unit tests pass on 3.11.15, 3.13.5 and 3.15.0 locally and on 3.12 in CI. | README.md#quickstart | MEASURED | `docs/evidence/python-versions.txt` | 2026-12-10 |
+| C026 | The integration tests and the demo pass on Linux CI (ubuntu-latest, Docker) with images pulled by digest. | README.md#quickstart | MEASURED | `.github/workflows/ci.yml` | 2026-12-10 |
+| C027 | The official images measured are nginx 1.25.5 / 1.27.5 (OpenSSL 3.0.x), nginx 1.29.8 (OpenSSL 3.5.5) and HAProxy 2.8.33, 3.0.32, 3.2.28 (OpenSSL 3.5.9), with the digests listed. | docs/known-issues.md; docs/diagnostics.md | MEASURED | `src/pq_gateway_harness/knowledge/official_images.json` | 2026-12-09 |
+| C028 | The `images.lock.json` digests are the images the demo runs on. | README.md#quickstart | MEASURED | `tests/unit/test_demo.py::test_repo_lock_file_pins_digests` | 2026-12-10 |
+| C029 | The synthetic configs are CC0-1.0; the package is Apache-2.0. | README.md#license | MEASURED | `configs/synthetic/manifest.yaml` | 2026-12-10 |
+| C030 | `nginx:1.25` and `nginx:1.27` (OpenSSL 3.0) reject a config naming `X25519MLKEM768`; `nginx:1.29` (OpenSSL 3.5) accepts it. | README.md#why-the-image-and-the-tls-library-matter; docs/known-issues.md#4 | MEASURED | `tests/fixtures/gateway_logs/nginx-1.25-mlkem.check.log` | 2026-12-09 |
+| C031 | A config with no group list still negotiates hybrid on nginx 1.29 because the OpenSSL 3.5 default includes it. | docs/known-issues.md; docs/mutations.md | MEASURED | `tests/integration/test_demo.py::test_valid_hybrid_configs_negotiate_hybrid_and_the_mutation_is_detected` | 2026-12-10 |
+| C032 | The host's own OpenSSL (4.0.3) lists `curveSM2` and `curveSM2MLKEM768` in addition; the client image does not. | docs/known-issues.md#7 | MEASURED | `docs/evidence/client-openssl-groups.txt` | 2026-12-10 |
+
+## Mutations, coverage and the group-order difference
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C040 | `hybrid-removal` is detected when a client that negotiated hybrid no longer does, and the denominator is only configs whose baseline negotiated hybrid. | README.md; docs/mutations.md | MEASURED | `tests/unit/test_verdicts.py::test_hybrid_removal_detected_only_when_there_was_hybrid` | 2026-12-10 |
+| C041 | A not-applicable coverage cell is never counted as a pass or a miss, and always carries a reason. | README.md; docs/mutations.md | MEASURED | `tests/integration/test_demo.py::test_coverage_json_is_in_the_bundle_valid_and_denominator_is_hybrid_baselines_only` | 2026-12-10 |
+| C042 | nginx 1.29 follows the client's group order by default; HAProxy 3.2 follows the server's; each flips with `ssl_prefer_server_ciphers on` / `prefer-client-ciphers`. | docs/known-issues.md#5; docs/mutations.md | MEASURED | `tests/integration/test_mutation_scopes.py::test_classical_first_depends_on_nginx_server_preference` | 2026-12-10 |
+| C043 | The HAProxy half of C042. | docs/known-issues.md#5 | MEASURED | `tests/integration/test_mutation_scopes.py::test_classical_first_on_haproxy_follows_server_order_unless_prefer_client_ciphers` | 2026-12-10 |
+| C044 | C042 holds for one client (OpenSSL 3.5.10) and should not be read as general nginx or HAProxy behaviour. | docs/known-issues.md#5 | INFERRED | The measurement used one client; other clients were not tried. | 2026-12-10 |
+| C045 | `ssl_conf_command Groups` shadows `hybrid-removal` and `classical-first` on nginx, but `invalid-group` is still rejected. | docs/mutations.md | MEASURED | `tests/integration/test_mutation_scopes.py::test_ssl_conf_command_groups_shadows_the_group_mutations` | 2026-12-10 |
+| C046 | `invalid-group` is detected on a config with a server-level list and no PQ group. | docs/mutations.md | MEASURED | `tests/integration/test_mutation_scopes.py::test_invalid_group_is_detected_on_a_config_with_a_server_level_list_and_no_pq_group` | 2026-12-10 |
+| C047 | On a TLS 1.2-only config, `no-classical-fallback` has no effect on TLS 1.3 clients and is detected once `tls12-only` is added. | README.md; docs/mutations.md | MEASURED | `tests/integration/test_mutation_scopes.py::test_tls12_only_config_is_unobservable_to_tls13_clients_but_the_mutation_does_work` | 2026-12-10 |
+| C048 | A `classical-first` miss on a baseline that negotiated hybrid stays NOT_DETECTED. | docs/mutations.md | MEASURED | `tests/integration/test_mutation_scopes.py::test_classical_first_that_negotiated_hybrid_is_still_a_miss_on_nginx` | 2026-12-10 |
+| C049 | `no-tls13` on HAProxy rewrites an existing `ssl-max-ver`. | docs/mutations.md | MEASURED | `tests/unit/test_mutations.py::test_no_tls13_replaces_an_existing_haproxy_ssl_max_ver` | 2026-12-10 |
+
+## Diagnostics and startup failures
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C060 | HAProxy 2.8.33 rejects `ssl-default-server-curves`; 3.0.32 and 3.2.28 accept it. | docs/diagnostics.md; docs/known-issues.md#3 | MEASURED | `tests/integration/test_diagnostics_versions.py::test_haproxy_28_rejects_ssl_default_server_curves_with_a_version_specific_diagnosis` | 2026-12-10 |
+| C061 | The 3.0 and 3.2 half of C060. | docs/diagnostics.md | MEASURED | `tests/integration/test_diagnostics_versions.py::test_haproxy_30_and_32_accept_ssl_default_server_curves` | 2026-12-10 |
+| C062 | Whether HAProxy 2.8 documents `ssl-default-server-curves` (the manual was only partly read). | docs/known-issues.md#3 | UNVERIFIED | The docs already say so; the build tested rejects it, the manual was not read in full. | 2026-12-10 |
+| C063 | `/etc/haproxy/errors/400.http` is absent and `/usr/local/etc/haproxy/errors/400.http` present in the official HAProxy images, so a Debian-path errorfile is a packaging divergence in a custom image. | docs/known-issues.md#1; docs/diagnostics.md | MEASURED | `tests/integration/test_packaging_divergence.py::test_missing_errors_dir_in_a_custom_image_is_a_measured_packaging_divergence` | 2026-12-10 |
+| C064 | A diagnosis names the group(s) a TLS library rejected, never `None`. | docs/diagnostics.md | MEASURED | `tests/unit/test_diagnostics.py::test_no_nginx_group_rejection_ever_prints_none` | 2026-12-10 |
+| C065 | Official images are recognised by digest, not by name. | docs/diagnostics.md | MEASURED | `tests/unit/test_diagnostics.py::test_vocabularies_match_the_spec` | 2026-12-10 |
+| C066 | A startup failure always gets a diagnosis with an owner and a confidence, in the bundle. | README.md#startup-failures-are-diagnosed | MEASURED | `tests/integration/test_demo.py::test_real_failures_carry_evidence_backed_diagnoses` | 2026-12-10 |
+| C067 | Every bundle records its provenance (`environment.json`: harness commit, dirty state, host, Docker, image digests, profile versions, mutation registry hash). | README.md | MEASURED | `tests/integration/test_demo.py::test_bundle_provenance_is_complete` | 2026-12-10 |
+| C068 | Pattern matching for diagnoses is on the English error text of the versions measured; an unfamiliar wording falls back to `UNKNOWN_STARTUP_FAILURE`. | docs/diagnostics.md | INFERRED | By design of the classifier; only the versions in C027 were exercised. | 2026-12-10 |
+
+## Results, schema and the regression gate
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C080 | `verify` accepts a real bundle and catches an edited `coverage.json`. | README.md; docs/result-schema.md | MEASURED | `tests/integration/test_demo.py::test_verify_accepts_a_real_bundle_and_catches_tampering` | 2026-12-10 |
+| C081 | A schema 1.0 bundle (no diagnosis) still loads and renders. | docs/result-schema.md | MEASURED | `tests/unit/test_results.py::test_schema_1_0_bundle_without_diagnosis_still_loads_and_renders` | 2026-12-10 |
+| C082 | A manifest without policies loads and reports no policy section. | docs/result-schema.md; docs/policies.md | MEASURED | `tests/unit/test_policies.py::test_a_manifest_without_policies_still_loads_and_reports_nothing` | 2026-12-10 |
+| C083 | A run has no regressions against itself, and lost hybrid, lost fallback, a failed handshake, a config that stops starting and a mutation no longer detected are regressions. | README.md#regression-checks-in-ci | MEASURED | `tests/unit/test_regress.py::test_lost_hybrid_is_a_regression` | 2026-12-10 |
+| C084 | Configs are matched by manifest id, or by file name, so an edited config is compared with its earlier self. | README.md#regression-checks-in-ci | MEASURED | `tests/unit/test_regress.py::test_edited_config_with_hash_id_still_matches_by_file_name` | 2026-12-10 |
+| C085 | Image and TLS-client changes are shown as information, not regressions. | README.md#regression-checks-in-ci | MEASURED | `tests/unit/test_regress.py::test_image_and_client_changes_are_informational_only` | 2026-12-10 |
+| C086 | New configs and improvements never fail a `--baseline` run. | README.md#regression-checks-in-ci | MEASURED | `tests/unit/test_regress.py::test_a_config_dropped_from_the_run_is_a_regression_a_new_one_is_not` | 2026-12-10 |
+| C087 | `--image nginx=registry.example/my-nginx:tag` selects the gateway for your own image. | README.md#supported-gateways-and-clients | MEASURED | `tests/unit/test_gateways.py::test_image_to_gateway` | 2026-12-10 |
+| C088 | `make demo` exits 1 when a check fails. | README.md#quickstart | MEASURED | `tests/unit/test_demo.py::test_undetected_mutation_fails` | 2026-12-10 |
+| C089 | A LOW-confidence diagnosis never changes a verdict. | docs/diagnostics.md | INFERRED | Verdict code reads the diagnosis only when it is not LOW; `tests/unit/test_verdicts.py::test_library_limitation_is_reported_as_an_image_limitation` covers one path, not LOW specifically. | 2026-12-10 |
+
+## Policies
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C100 | Each of the four policies matches or does not match as the policy table says, for each group served alone, on nginx 1.29 and HAProxy 3.2. | README.md#key-exchange-policies; docs/policies.md | MEASURED | `tests/integration/test_policies.py::test_policy_states_for_each_group_served_alone` | 2026-12-10 |
+| C101 | `cnsa-kex` (version 2) rejects a hybrid `SecP384r1MLKEM1024` handshake; `cnsa-kex-allow-hybrid` accepts it and says which kind was seen. | docs/policies.md | MEASURED | `tests/integration/test_policies.py::test_strict_cnsa_kex_rejects_hybrid_and_the_allow_hybrid_policy_reports_the_kind` | 2026-12-10 |
+| C102 | A 768-class result fails the CNSA policies and the reason says so. | docs/policies.md | MEASURED | `tests/integration/test_policies.py::test_a_768_only_result_fails_cnsa_kex_and_says_so` | 2026-12-10 |
+| C103 | A config that lists `X25519Kyber768Draft00` first is flagged, whether or not it starts; nginx 1.29 refuses to start with it. | docs/policies.md | MEASURED | `tests/integration/test_policies.py::test_a_config_that_prefers_the_obsolete_group_is_flagged_whether_or_not_it_starts` | 2026-12-10 |
+| C104 | The flag for an obsolete group seen in a handshake works. | docs/policies.md | INFERRED | Unit-tested on a constructed handshake record only (`tests/unit/test_policies.py::test_an_obsolete_group_in_a_handshake_is_flagged`); no live server produced one. | 2026-12-10 |
+| C105 | A policy that went from MATCHES to DOES_NOT_MATCH fails `run --baseline` and `diff`, and `--fail-on policy:<id>:<state>` gates a run. | docs/policies.md; README.md | MEASURED | `tests/integration/test_policies.py::test_a_config_that_stops_matching_web_default_fails_the_baseline_gate_and_diff` | 2026-12-10 |
+| C106 | A `--fail-on` gate on a policy that is not selected is refused before any container starts. | docs/policies.md | MEASURED | `tests/integration/test_policies.py::test_a_gate_on_a_policy_that_is_not_selected_is_refused_before_any_container_starts` | 2026-12-10 |
+| C107 | Policy results never use the words compliant or certified. | README.md; docs/policies.md | MEASURED | `tests/unit/test_policies.py::test_no_output_says_compliant_or_certified` | 2026-12-10 |
+| C108 | `draft-becker-cnsa2-tls-profile-06` specifies pure ML-KEM-1024 (0x0202), says a CNSA TLS server must not accept any other algorithm, and does not mention hybrid groups; its header lists A. Becker and M. Jenkins (NSA-CCSS), Intended Status Informational. | docs/policies.md | MEASURED | `https://www.ietf.org/archive/id/draft-becker-cnsa2-tls-profile-06.html` | 2026-12-10 |
+| C109 | The draft is an individual Internet-Draft. | docs/policies.md | UNVERIFIED | Stated by the maintainer; the draft's own header says "Network Working Group" and its name is `draft-becker-...` (not `draft-ietf-...`), which suggests but does not prove it. | 2026-12-10 |
+| C110 | The NSA CNSA 2.0 FAQ says the two quoted sentences, and names IKEv2 as the exception. | docs/policies.md | UNVERIFIED | Quoted as supplied by the maintainer. The NSA host answered "Access Denied" to an automated download on 2026-12-10, so the FAQ was not read here. Source: `https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF` | 2026-12-10 |
+| C111 | The December advisory's RFC 10024 hybrid wording. | docs/policies.md | UNVERIFIED | Not read; the docs make no claim about it. | 2026-12-10 |
+
+## Repository and process
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C120 | GitHub private vulnerability reporting is available on the repository. | SECURITY.md | UNVERIFIED | Measured as **disabled** on 2026-12-10 (`gh api repos/ss1738/pq-gateway-harness/private-vulnerability-reporting` returned `{"enabled":false}`). The maintainer has to enable it; SECURITY.md states a fallback. | 2026-12-10 |

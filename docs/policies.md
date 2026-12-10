@@ -49,10 +49,11 @@ says:
 > exceptions NSA specifically recommends to meet standardization or interoperability requirements.
 
 - The exception the FAQ names is IKEv2.
-- `draft-becker-cnsa2-tls-profile-06` is an individual Internet-Draft: not a standard and not NSA's own text.
-  It specifies pure ML-KEM-1024 (`0x0202`) for TLS, says a CNSA TLS
-  server must select it when offered, and says a server must not accept any other algorithm for a CNSA
-  connection. It does not mention hybrid groups.
+- `draft-becker-cnsa2-tls-profile-06` (published 30 October 2026, Intended Status: Informational) is an
+  individual Internet-Draft by A. Becker and M. Jenkins, whose affiliation is given as NSA-CCSS. It says of
+  itself that it "is not an IETF standard, and has not been shown to have IETF community consensus". It
+  specifies pure ML-KEM-1024 (`0x0202`) for TLS, says a CNSA TLS server must select it when offered, and
+  says a server must not accept any other algorithm for a CNSA connection. It does not mention hybrid groups.
 - The December advisory's RFC 10024 hybrid wording was **not read directly**. This repository makes no
   claim about what it says.
 

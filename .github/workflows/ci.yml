@@ -36,3 +36,5 @@ jobs:
       - run: pq-gateway-harness init
       - run: pytest -v -rs tests/integration
       - run: make demo BIN=$(dirname $(which pq-gateway-harness))
+      - name: Docs match the repository (claims register, README demo block, banned words)
+        run: make claims BIN=$(dirname $(which pq-gateway-harness)) PY=$(which python3)
