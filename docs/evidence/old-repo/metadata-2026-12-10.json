@@ -1,0 +1,15 @@
+{
+  "full_name": "ss1738/pq-delivery-gate",
+  "description": "Offline check that a gateway config change doesn't drop post-quantum TLS",
+  "private": false,
+  "archived": false,
+  "default_branch": "main",
+  "created_at": "2026-12-09T12:45:05Z",
+  "pushed_at": "2026-12-09T14:01:51Z",
+  "stargazers_count": 0,
+  "forks_count": 0,
+  "open_issues_count": 0,
+  "license_spdx": "Apache-2.0",
+  "releases": [],
+  "source": "GET https://api.github.com/repos/ss1738/pq-delivery-gate and /releases, unauthenticated, 2026-12-10; README read from raw.githubusercontent.com (3,270 bytes)"
+}
