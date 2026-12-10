@@ -1,0 +1,3 @@
+{"event": "ready", "mode": "passthrough", "cuts": [], "delay_ms": 100.0, "t": 1796898245.697255}
+{"event": "first-record", "bytes": 260, "record_type": 22, "t": 1796898246.706424}
+{"event": "sent-piece", "index": 0, "bytes": 260, "t": 1796898246.70662}

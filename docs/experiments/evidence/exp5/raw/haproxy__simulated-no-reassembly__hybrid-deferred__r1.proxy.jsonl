@@ -1,0 +1,4 @@
+{"event": "ready", "mode": "first-only", "cuts": [100], "delay_ms": 100.0, "t": 1796898609.304743}
+{"event": "first-record", "bytes": 260, "record_type": 22, "t": 1796898610.318905}
+{"event": "sent-piece", "index": 0, "bytes": 100, "t": 1796898610.319111}
+{"event": "discarded", "direction": "client->server", "bytes": 7, "t": 1796898615.329623}

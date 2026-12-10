@@ -1,0 +1,4 @@
+{"event": "ready", "mode": "split", "cuts": [100], "delay_ms": 100.0, "t": 1796898284.806651}
+{"event": "first-record", "bytes": 1480, "record_type": 22, "t": 1796898285.816256}
+{"event": "sent-piece", "index": 0, "bytes": 100, "t": 1796898285.816453}
+{"event": "sent-piece", "index": 1, "bytes": 1380, "t": 1796898285.920412}

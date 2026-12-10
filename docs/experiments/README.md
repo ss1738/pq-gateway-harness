@@ -11,6 +11,7 @@ Everything was run on 2026-12-10 on one arm64 Docker Desktop host (28.3.3) with
 | [02-hrr-default-config.md](02-hrr-default-config.md) | On a default config, does the server issue a HelloRetryRequest and finish hybrid? | MEASURED: yes, on all four servers |
 | [03-resumption.md](03-resumption.md) | What does a resumed hybrid session report? | MEASURED, nginx and HAProxy |
 | [04-edge-hybrid-origin-classical.md](04-edge-hybrid-origin-classical.md) | What is negotiated on each leg of a hybrid edge in front of a classical origin? | MEASURED, nginx and HAProxy edges |
+| [05-split-clienthello.md](05-split-clienthello.md) | Do the gateways complete a handshake when the hybrid ClientHello arrives in 2 or 3 TCP segments? | MEASURED: yes, both, on loopback; the harness was not run through a middlebox |
 
 ## What was recorded before the experiments
 

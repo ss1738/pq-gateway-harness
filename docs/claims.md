@@ -208,3 +208,14 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C202 | The upload step runs only when `upload-sarif` is "true" and a file was written; every third-party action is pinned by full SHA with a version comment (SLSA generator in release.yml excepted). | docs/github-action.md | MEASURED | `tests/unit/test_action.py::test_every_third_party_action_is_pinned_by_full_sha_with_a_version_comment` | 2026-12-10 |
 | C203 | GitHub Code Scanning accepts and displays the uploaded SARIF, anchored to the config files, without duplicates across runs. | docs/github-action.md | UNVERIFIED | Not uploaded. The action test workflow exists but has not run on GitHub. | 2026-12-10 |
 | C204 | The composite action's own steps (setup-python, hashed install, upload-sarif) run on a GitHub runner. | docs/github-action.md | UNVERIFIED | Not run on a runner; only the gate script was run locally. | 2026-12-10 |
+
+## Experiment 5: split ClientHello
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C210 | The hybrid-first ClientHello of `hybrid-eager` is 1,480 bytes on the wire; the `hybrid-deferred` one is 260 bytes. | docs/experiments/05-split-clienthello.md | MEASURED | `docs/experiments/evidence/exp5/summary.md` | 2026-12-10 |
+| C211 | nginx and HAProxy (pinned images) completed 3/3 handshakes with `X25519MLKEM768` and no HRR when that hello arrived in 2 or 3 segments, as in the unsegmented control. | docs/experiments/05-split-clienthello.md | MEASURED | `docs/experiments/evidence/exp5/results.json` | 2026-12-10 |
+| C212 | A TCPMSS clamp alone left the hello in one captured segment on loopback; with TSO/GSO/GRO off it was 524+524+432 bytes. | docs/experiments/05-split-clienthello.md | MEASURED | `docs/experiments/evidence/exp5/summary.md` | 2026-12-10 |
+| C213 | When a simulated box forwards only the first 100 bytes, nginx leaves the client hanging (exit 124, no error text) and HAProxy closes at its 5 s timeout (`unexpected eof`). | docs/experiments/05-split-clienthello.md | MEASURED | `docs/experiments/evidence/exp5/results.json` | 2026-12-10 |
+| C214 | Real middleboxes, firewalls or load balancers fail or succeed on a split ClientHello. | docs/experiments/05-split-clienthello.md | UNVERIFIED | Not tested: loopback only, no real device in the path. Cloudflare reports ~0.34% of scanned origins failing; that figure was not reproduced. | 2026-12-10 |
+| C215 | The harness detects a ClientHello-splitting middlebox failure. | docs/experiments/05-split-clienthello.md | UNVERIFIED | The harness was not run through any of these paths; the experiment used the raw client. | 2026-12-10 |

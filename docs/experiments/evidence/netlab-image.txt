@@ -1,0 +1,19 @@
+# Helper image used by experiments 5 to 8, measured 2026-12-10
+image: pqexp-netlab:1 id=sha256:25ae6213a2b62031f9c3f28e493d9f89e89d7f190ec76ae2205cf6f54ea5f8cf
+built from: docs/experiments/build/Dockerfile.netlab (FROM pqgh-client:0.1 id=sha256:476079531f196c684be2816ccaa837f3a08608dada9fee4e3062b1d581a09ea4)
+kernel (shared with the Docker Desktop VM): 6.10.14-linuxkit
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+Python 3.13.5
+ethtool	1:6.14.2-1
+iproute2	6.15.0-1
+iptables	1.8.11-2
+libpcap0.8t64:arm64	1.10.5-2
+python3-minimal	3.13.5-1
+tcpdump	4.99.5-2
+docker: 28.3.3 linux/arm64
+gateway images (images.lock.json):
+{
+  "_comment": "Images used by `make demo`, pinned by digest. Tags move; digests do not. Verified 2026-12-09 with `pq-gateway-harness diagnose`: nginx 1.29.8 (OpenSSL 3.5.5), haproxy 3.2.28 (OpenSSL 3.5.9).",
+  "nginx": "nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+  "haproxy": "haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f"
+}
