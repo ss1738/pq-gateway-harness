@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+  # docker/client/Dockerfile mirrors the text the harness builds the TLS client from
+  # (tests/unit/test_demo.py keeps the two equal). A bump there needs the same edit in client_image.py.
+  - package-ecosystem: docker
+    directory: /docker/client
+    schedule:
+      interval: weekly

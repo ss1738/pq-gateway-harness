@@ -1,0 +1,47 @@
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+
+
+def _uses(path: Path) -> list[str]:
+    return re.findall(r"^\s*-?\s*uses:\s*(\S.*)$", path.read_text("utf-8"), re.M)
+
+
+def test_every_action_is_pinned_by_full_commit_sha_with_a_version_comment() -> None:
+    assert WORKFLOWS
+    for wf in WORKFLOWS:
+        for line in _uses(wf):
+            ref = line.split("#")[0].strip()
+            if ref.startswith("./"):
+                continue
+            # a reusable workflow or action must be name@<40 hex>, and say which version that is
+            assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40}", ref), f"{wf.name}: {line} is not pinned by SHA"
+            assert re.search(r"#\s*v\d", line), f"{wf.name}: {line} has no version comment"
+
+
+def test_top_level_permissions_are_read_only() -> None:
+    for wf in WORKFLOWS:
+        perms = yaml.safe_load(wf.read_text("utf-8")).get("permissions")
+        assert perms is not None, f"{wf.name} sets no top-level permissions"
+        assert perms in ({}, {"contents": "read"}), f"{wf.name}: top-level permissions are {perms}"
+
+
+def test_ci_installs_from_the_hashed_lockfile() -> None:
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text("utf-8")
+    assert "pip install --require-hashes -r requirements-dev.txt" in ci
+    assert 'pip install -e ".[dev]"' not in ci
+    lock = (ROOT / "requirements-dev.txt").read_text("utf-8")
+    pins = re.findall(r"^[A-Za-z0-9_.-]+==\S+", lock, re.M)
+    assert pins and lock.count("--hash=sha256:") >= len(pins)
+
+
+def test_dependabot_watches_actions_pip_and_docker_weekly() -> None:
+    cfg = yaml.safe_load((ROOT / ".github" / "dependabot.yml").read_text("utf-8"))
+    got = {u["package-ecosystem"]: u["schedule"]["interval"] for u in cfg["updates"]}
+    assert got == {"github-actions": "weekly", "pip": "weekly", "docker": "weekly"}

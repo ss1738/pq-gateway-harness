@@ -177,3 +177,12 @@ def test_the_flip_check_fails_when_the_mutation_leaves_web_default_matching() ->
     m = manifest()
     m["results"][0]["mutations"][0]["profiles"][0] = p("browser-like", "X25519MLKEM768", True)
     assert any("flips web-default" in c.name for c in evaluate(m, Path("/b")).failed)
+
+
+def test_the_dockerfile_dependabot_watches_is_the_one_the_harness_builds() -> None:
+    from pathlib import Path
+
+    from pq_gateway_harness.docker.client_image import CLIENT_DOCKERFILE
+
+    on_disk = Path(__file__).resolve().parents[2] / "docker" / "client" / "Dockerfile"
+    assert on_disk.read_text(encoding="utf-8") == CLIENT_DOCKERFILE
