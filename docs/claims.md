@@ -267,3 +267,10 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C261 | On the demo bundle, `gate` for `fips-hybrid`, `cnsa-kex` and `cnsa-kex-allow-hybrid` exits 2 because the bundle holds no evaluation of them. | docs/experiments/gate-check-demo-and-hybrid-removal.md | MEASURED | `docs/evidence/step4-gate/results.json` | 2026-12-10 |
 | C262 | With the hybrid group removed, both gateways negotiated X25519 and `web-default` failed (exit 1); the unchanged configs passed. | docs/experiments/gate-check-demo-and-hybrid-removal.md | MEASURED | `docs/evidence/step4-gate/gate-mutated-web-default.txt` | 2026-12-10 |
 | C263 | The gate result generalises beyond the two synthetic demo configs and one mutation. | docs/experiments/gate-check-demo-and-hybrid-removal.md | UNVERIFIED | Not tested; see the limits section of the write-up. | 2026-12-10 |
+
+## Experiment 9: corpus (harness defect found)
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C270 | Before the fix, nginx with `http2 on` made the `tls12-only` profile raise `UnicodeDecodeError` in the harness (3 of 3 runs; the other four profiles 3 of 3 ok) because `s_client` printed a raw HTTP/2 SETTINGS frame. | docs/experiments/09-corpus.md | MEASURED | `docs/experiments/evidence/exp9/surprise-utf8/raw-tls12-only.bin` | 2026-12-10 |
+| C271 | Client output that is not valid UTF-8 no longer aborts a run. | CHANGELOG.md | MEASURED | `tests/unit/test_docker_runner.py::test_non_utf8_container_output_is_decoded_with_replacement` | 2026-12-10 |

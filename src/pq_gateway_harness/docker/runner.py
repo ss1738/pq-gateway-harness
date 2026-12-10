@@ -33,10 +33,13 @@ class Docker:
         argv = ["docker", *args]
         started = time.monotonic()
         try:
-            done = subprocess.run(argv, capture_output=True, text=True, timeout=timeout, input=input_text)
+            # errors="replace": an h2 gateway sends binary frames that s_client prints raw
+            done = subprocess.run(
+                argv, capture_output=True, text=True, errors="replace", timeout=timeout, input=input_text
+            )
         except subprocess.TimeoutExpired as exc:
-            out = exc.stdout if isinstance(exc.stdout, str) else (exc.stdout or b"").decode()
-            err = exc.stderr if isinstance(exc.stderr, str) else (exc.stderr or b"").decode()
+            out = exc.stdout if isinstance(exc.stdout, str) else (exc.stdout or b"").decode(errors="replace")
+            err = exc.stderr if isinstance(exc.stderr, str) else (exc.stderr or b"").decode(errors="replace")
             done = subprocess.CompletedProcess(argv, 124, out, err + f"\n[timed out after {timeout}s]")
         duration = round(time.monotonic() - started, 3)
         self.commands.append(CommandRecord(argv, done.returncode, duration))

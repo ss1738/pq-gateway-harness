@@ -59,6 +59,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
   gate flags it (23 checks).
 
 ### Fixed
+- A client probe whose output is not valid UTF-8 no longer aborts the run. Found by the experiment 9 corpus:
+  nginx with `http2 on` selects `h2` and sends an HTTP/2 SETTINGS frame that `openssl s_client` prints raw, and the
+  `tls12-only` profile (3 of 3 runs) raised `UnicodeDecodeError`. The four other profiles were unaffected.
 - A TLS-library rejection of a group list no longer reports group `None`. The diagnostic names every
   unrecognised entry, or the whole list when the gateway names none; an obsolete draft group in such a list
   is a LOW-confidence candidate, not a finding.
