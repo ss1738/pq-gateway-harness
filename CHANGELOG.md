@@ -24,7 +24,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 - `client_hello_bytes` on each handshake observation (first ClientHello on the wire; experiment 7). Manifest
   schema `1.5`.
 - **Composite GitHub Action** (`action.yml`, `scripts/action-gate.sh`), an action test workflow and
-  `docs/github-action.md`. Not yet run on GitHub: Code Scanning display is unverified.
+  `docs/github-action.md`. Run on GitHub on 2026-12-10: the upload was accepted and the alerts API listed 2 results; the Security tab and alert
+  closing were not checked (`docs/evidence/action-run/`).
 - **SARIF 2.1.0 output** for `gate` and `report` (`--format sarif`), rule ids `PQGH001`, `PQGH002`, `PQGH101`,
   `PQGH102`, validated in the tests against the vendored official schema. Each result has one repo-relative
   location (`--config-root`, bundle copy, or `--location-uri`; none means exit 2, nothing written) and a

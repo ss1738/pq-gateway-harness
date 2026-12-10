@@ -1,0 +1,841 @@
+action	Set up job	﻿2026-12-10T12:48:41.4953807Z Current runner version: '2.338.2'
+action	Set up job	2026-12-10T12:48:41.4991964Z ##[group]Runner Image Provisioner
+action	Set up job	2026-12-10T12:48:41.4993586Z Hosted Compute Agent
+action	Set up job	2026-12-10T12:48:41.4994730Z Version: 20261111.635
+action	Set up job	2026-12-10T12:48:41.4996167Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+action	Set up job	2026-12-10T12:48:41.4997559Z Build Date: 2026-11-11T01:49:01Z
+action	Set up job	2026-12-10T12:48:41.4999167Z Worker ID: {a48cd3de-a748-4afd-a9f0-0fc1701dfdf1}
+action	Set up job	2026-12-10T12:48:41.5000609Z Region: eastus
+action	Set up job	2026-12-10T12:48:41.5001610Z Cloud: Azure
+action	Set up job	2026-12-10T12:48:41.5002634Z ##[endgroup]
+action	Set up job	2026-12-10T12:48:41.5005118Z ##[group]Operating System
+action	Set up job	2026-12-10T12:48:41.5006223Z Ubuntu
+action	Set up job	2026-12-10T12:48:41.5007236Z 26.04.1
+action	Set up job	2026-12-10T12:48:41.5008394Z LTS
+action	Set up job	2026-12-10T12:48:41.5009394Z ##[endgroup]
+action	Set up job	2026-12-10T12:48:41.5011147Z ##[group]Runner Image
+action	Set up job	2026-12-10T12:48:41.5012175Z Image: ubuntu-26.04
+action	Set up job	2026-12-10T12:48:41.5013231Z Version: 20261129.15.1
+action	Set up job	2026-12-10T12:48:41.5015067Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+action	Set up job	2026-12-10T12:48:41.5018503Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+action	Set up job	2026-12-10T12:48:41.5020286Z ##[endgroup]
+action	Set up job	2026-12-10T12:48:41.5022749Z ##[group]GITHUB_TOKEN Permissions
+action	Set up job	2026-12-10T12:48:41.5026171Z Contents: read
+action	Set up job	2026-12-10T12:48:41.5027294Z Metadata: read
+action	Set up job	2026-12-10T12:48:41.5028479Z SecurityEvents: write
+action	Set up job	2026-12-10T12:48:41.5029461Z ##[endgroup]
+action	Set up job	2026-12-10T12:48:41.5032529Z Secret source: Actions
+action	Set up job	2026-12-10T12:48:41.5034491Z Cache mode: write
+action	Set up job	2026-12-10T12:48:41.5035805Z Prepare workflow directory
+action	Set up job	2026-12-10T12:48:41.5555987Z Prepare all required actions
+action	Set up job	2026-12-10T12:48:41.5673537Z Getting action download info
+action	Set up job	2026-12-10T12:48:41.8392517Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+action	Set up job	2026-12-10T12:48:41.9865427Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+action	Set up job	2026-12-10T12:48:42.1636927Z Complete job name: action
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-10T12:48:42.2611920Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2613124Z with:
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2613603Z   persist-credentials: false
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2614175Z   repository: ss1738/pq-gateway-harness
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2618561Z   token: ***
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2619038Z   ssh-strict: true
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2619497Z   ssh-user: git
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2619944Z   clean: true
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2620406Z   sparse-checkout-cone-mode: true
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2620963Z   fetch-depth: 1
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2621416Z   fetch-tags: false
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2621878Z   show-progress: true
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2622355Z   lfs: false
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2622792Z   submodules: false
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2623263Z   set-safe-directory: true
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2623788Z   allow-unsafe-pr-checkout: false
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.2624582Z ##[endgroup]
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.6879754Z Syncing repository: ss1738/pq-gateway-harness
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.6882311Z ##[group]Getting Git version info
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.6883382Z Working directory is '/home/runner/work/pq-gateway-harness/pq-gateway-harness'
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.6884673Z [command]/usr/bin/git version
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7184042Z git version 2.56.1
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7210275Z ##[endgroup]
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7230547Z Temporarily overriding HOME='/home/runner/work/_temp/8ddfa4c4-0aa4-44a1-ab8b-cd2a45d3df23' before making global git config changes
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7234208Z Adding repository directory to the temporary git global config as a safe directory
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7236917Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pq-gateway-harness/pq-gateway-harness
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7311422Z Deleting the contents of '/home/runner/work/pq-gateway-harness/pq-gateway-harness'
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7315166Z ##[group]Initializing the repository
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7321763Z [command]/usr/bin/git init /home/runner/work/pq-gateway-harness/pq-gateway-harness
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7436127Z hint: Using 'master' as the name for the initial branch. This default branch name
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7438802Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7440999Z hint: to use in all of your new repositories, which will suppress this warning,
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7442694Z hint: call:
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7443733Z hint:
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7445206Z hint: 	git config --global init.defaultBranch <name>
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7446675Z hint:
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7448038Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7449792Z hint: 'development'. The just-created branch can be renamed via this command:
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7450825Z hint:
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7451385Z hint: 	git branch -m <name>
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7452032Z hint:
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7452881Z hint: Disable this message with "git config set advice.defaultBranchName false"
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7454519Z Initialized empty Git repository in /home/runner/work/pq-gateway-harness/pq-gateway-harness/.git/
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7464849Z [command]/usr/bin/git remote add origin https://github.com/ss1738/pq-gateway-harness
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7546197Z ##[endgroup]
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7548453Z ##[group]Disabling automatic garbage collection
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7550206Z [command]/usr/bin/git config --local gc.auto 0
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7581032Z ##[endgroup]
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7583588Z ##[group]Setting up auth
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7590865Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.7639366Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.8294496Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.8338733Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.8636181Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.8676883Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.8962909Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.9004438Z ##[endgroup]
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.9005815Z ##[group]Fetching the repository
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:42.9015329Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e98c634e9e268c1d7e3b744ceefdb13bb50359ec:refs/remotes/origin/main
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.2232801Z From https://github.com/ss1738/pq-gateway-harness
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.2235889Z  * [new ref]         e98c634e9e268c1d7e3b744ceefdb13bb50359ec -> origin/main
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.2239622Z ##[endgroup]
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.2240994Z ##[group]Determining the checkout info
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.2242494Z ##[endgroup]
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.2251127Z [command]/usr/bin/git sparse-checkout disable
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.2312227Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.2347475Z ##[group]Checking out the ref
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.2352545Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3070200Z Switched to a new branch 'main'
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3074235Z branch 'main' set up to track 'origin/main'.
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3086448Z ##[endgroup]
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3136367Z [command]/usr/bin/git log -1 --format=%H
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3162057Z e98c634e9e268c1d7e3b744ceefdb13bb50359ec
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3172526Z ##[group]Removing auth
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3175594Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3207903Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3493729Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3519871Z http.https://github.com/.extraheader
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3529758Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3565828Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3847515Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.3881623Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+action	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:48:43.4159076Z ##[endgroup]
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	﻿2026-12-10T12:48:43.4648330Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.4650394Z with:
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.4651317Z   python-version: 3.12
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.4652372Z   check-latest: false
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.4664243Z   token: ***
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.4665252Z   update-environment: true
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.4666387Z   allow-prereleases: false
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.4667497Z   freethreaded: false
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.4668796Z ##[endgroup]
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.6410404Z ##[group]Installed versions
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.6581451Z (node:2453) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.6585819Z (Use `node --trace-deprecation ...` to show where the warning was created)
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.6588927Z Successfully set up CPython (3.12.16)
+action	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:48:43.6592993Z ##[endgroup]
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	﻿2026-12-10T12:48:43.6860809Z ##[group]Run python -m pip install --require-hashes -r requirements-dev.txt
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:43.6864616Z [36;1mpython -m pip install --require-hashes -r requirements-dev.txt[0m
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:43.6949579Z shell: /usr/bin/bash -e {0}
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:43.6951454Z env:
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:43.6953356Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:43.6956539Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:43.6959875Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:43.6962793Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:43.6965759Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:43.6968829Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:43.6971341Z ##[endgroup]
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.5846023Z Ignoring colorama: markers 'sys_platform == "win32"' don't match your environment
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.6579348Z Collecting ast-serialize==0.13.1 (from -r requirements-dev.txt (line 3))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.6900373Z   Downloading ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.7131806Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 135.3 MB/s  0:00:00
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.7274429Z Collecting attrs==26.1.0 (from -r requirements-dev.txt (line 62))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.7315244Z   Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.7428749Z Collecting iniconfig==2.3.1 (from -r requirements-dev.txt (line 72))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.7459927Z   Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.7647648Z Collecting jsonschema==4.26.0 (from -r requirements-dev.txt (line 76))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.7682891Z   Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.7817194Z Collecting jsonschema-specifications==2025.9.1 (from -r requirements-dev.txt (line 80))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.7846968Z   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.9306975Z Collecting librt==0.17.0 (from -r requirements-dev.txt (line 84))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.9344917Z   Downloading librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (623 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:44.9436266Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 623.6/623.6 kB 54.2 MB/s  0:00:00
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.0467262Z Collecting mypy==2.4.1 (from -r requirements-dev.txt (line 209))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.0504856Z   Downloading mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (15.6 MB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.1459481Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.6/15.6 MB 164.8 MB/s  0:00:00
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.1739000Z Collecting mypy-extensions==1.2.0 (from -r requirements-dev.txt (line 263))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.1775529Z   Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.1920319Z Collecting packaging==26.4 (from -r requirements-dev.txt (line 269))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.1956683Z   Downloading packaging-26.4-py3-none-any.whl (140 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.2107157Z Collecting pathspec==1.1.1 (from -r requirements-dev.txt (line 273))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.2142300Z   Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.2278463Z Collecting pluggy==1.7.0 (from -r requirements-dev.txt (line 277))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.2309768Z   Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.2475852Z Collecting pygments==2.21.0 (from -r requirements-dev.txt (line 281))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.2512296Z   Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.2592259Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 184.1 MB/s  0:00:00
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.2855023Z Collecting pytest==9.2.0 (from -r requirements-dev.txt (line 285))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.2889890Z   Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.3383738Z Collecting pyyaml==6.0.4 (from -r requirements-dev.txt (line 289))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.3420680Z   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.3485463Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 148.8 MB/s  0:00:00
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.3662586Z Collecting referencing==0.37.0 (from -r requirements-dev.txt (line 366))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.3694327Z   Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.6201947Z Collecting rpds-py==2026.9.1 (from -r requirements-dev.txt (line 373))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.6240411Z   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.9724128Z Collecting ruff==0.17.6 (from -r requirements-dev.txt (line 505))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:45.9760576Z   Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.6 MB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:46.0179206Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.6/10.6 MB 264.5 MB/s  0:00:00
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:46.0414596Z Collecting types-jsonschema==4.26.0.20261006 (from -r requirements-dev.txt (line 525))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:46.0448960Z   Downloading types_jsonschema-4.26.0.20261006-py3-none-any.whl (16 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:46.0614174Z Collecting types-pyyaml==6.0.12.20261206 (from -r requirements-dev.txt (line 529))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:46.0647389Z   Downloading types_pyyaml-6.0.12.20261206-py3-none-any.whl (21 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:46.0794958Z Collecting typing-extensions==4.16.0 (from -r requirements-dev.txt (line 533))
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:46.0829014Z   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:46.1831009Z Installing collected packages: typing-extensions, types-pyyaml, ruff, rpds-py, pyyaml, pygments, pluggy, pathspec, packaging, mypy-extensions, iniconfig, attrs, ast-serialize, referencing, pytest, librt, types-jsonschema, mypy, jsonschema-specifications, jsonschema
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:49.3789125Z 
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:49.3814179Z Successfully installed ast-serialize-0.13.1 attrs-26.1.0 iniconfig-2.3.1 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 librt-0.17.0 mypy-2.4.1 mypy-extensions-1.2.0 packaging-26.4 pathspec-1.1.1 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 pyyaml-6.0.4 referencing-0.37.0 rpds-py-2026.9.1 ruff-0.17.6 types-jsonschema-4.26.0.20261006 types-pyyaml-6.0.12.20261206 typing-extensions-4.16.0
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:49.3821928Z 
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:49.3822483Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+action	Run python -m pip install --require-hashes -r requirements-dev.txt	2026-12-10T12:48:49.3823575Z [notice] To update, run: pip install --upgrade pip
+action	Run python -m pip install --no-deps -e .	﻿2026-12-10T12:48:49.4900813Z ##[group]Run python -m pip install --no-deps -e .
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:49.4901446Z [36;1mpython -m pip install --no-deps -e .[0m
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:49.4942482Z shell: /usr/bin/bash -e {0}
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:49.4942747Z env:
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:49.4943028Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:49.4943498Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:49.4943968Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:49.4944396Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:49.4944800Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:49.4945207Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:49.4945556Z ##[endgroup]
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:49.8212424Z Obtaining file:///home/runner/work/pq-gateway-harness/pq-gateway-harness
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:49.8230221Z   Installing build dependencies: started
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:50.4998946Z   Installing build dependencies: finished with status 'done'
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:50.5005467Z   Checking if build backend supports build_editable: started
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:50.8482624Z   Checking if build backend supports build_editable: finished with status 'done'
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:50.8491369Z   Getting requirements to build editable: started
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.1999036Z   Getting requirements to build editable: finished with status 'done'
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.2008314Z   Preparing editable metadata (pyproject.toml): started
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.4017276Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.4064787Z Building wheels for collected packages: pq-gateway-harness
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.4072624Z   Building editable for pq-gateway-harness (pyproject.toml): started
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.6425718Z   Building editable for pq-gateway-harness (pyproject.toml): finished with status 'done'
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.6432575Z   Created wheel for pq-gateway-harness: filename=pq_gateway_harness-0.3.0-0.editable-py3-none-any.whl size=14955 sha256=970ff23eb07585f67eeb13413d481ba878f339d335a617402b1cb2e65feff06e
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.6434550Z   Stored in directory: /tmp/pip-ephem-wheel-cache-sf5g1jm_/wheels/f7/47/d7/ecec837d83b43d41c830de5beb558499ddaed43b608e17f322
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.6463833Z Successfully built pq-gateway-harness
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.6638397Z Installing collected packages: pq-gateway-harness
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.6730902Z Successfully installed pq-gateway-harness-0.3.0
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.6740514Z 
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.6740911Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+action	Run python -m pip install --no-deps -e .	2026-12-10T12:48:51.6741579Z [notice] To update, run: pip install --upgrade pip
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	﻿2026-12-10T12:48:51.7379168Z ##[group]Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7379899Z [36;1mNGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")[0m
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7380527Z [36;1mHAPROXY=$(python -c "import json;print(json.load(open('images.lock.json'))['haproxy'])")[0m
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7381048Z [36;1mdocker pull "$NGINX" && docker tag "$NGINX" nginx:1.29[0m
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7381464Z [36;1mdocker pull "$HAPROXY" && docker tag "$HAPROXY" haproxy:3.2[0m
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7415359Z shell: /usr/bin/bash -e {0}
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7415612Z env:
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7415880Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7416322Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7416946Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7417350Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7417790Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7418314Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:51.7418647Z ##[endgroup]
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.1277040Z docker.io/library/nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: Pulling from library/nginx
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.3377423Z 8e9b53b630de: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.3378391Z 20d41cd6829d: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.3378874Z 38a7e44929f3: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.3379326Z 382a36159731: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.3379797Z 83742381311a: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.3380192Z 6e9f32fdbd61: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.3381048Z 57fb71246055: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.4161122Z 382a36159731: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.4173494Z 46ca9676efb5: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.4175647Z 20d41cd6829d: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.4176429Z 83742381311a: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.4181372Z 94a543ead0f2: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.4187685Z 8e9b53b630de: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.4194646Z 6e9f32fdbd61: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.6153985Z 57fb71246055: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:52.6156437Z 38a7e44929f3: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:53.3230046Z 57fb71246055: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:53.8145630Z 382a36159731: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:53.8154891Z 20d41cd6829d: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:53.8208835Z 6e9f32fdbd61: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:53.8220817Z 38a7e44929f3: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:53.8418034Z 83742381311a: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:53.8431705Z 8e9b53b630de: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:53.8433706Z Digest: sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:53.8434929Z Status: Downloaded newer image for nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:53.8444474Z docker.io/library/nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.1154323Z docker.io/library/haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: Pulling from library/haproxy
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.2125029Z 4f4fb700ef54: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.2125571Z 40748add9f4f: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.2125852Z c3ef2e11e828: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.2126106Z 691018151614: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.2126344Z ceaa3839c156: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.2126593Z 512a64b45fdb: Pulling fs layer
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.2301924Z 691018151614: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.2304527Z 4f4fb700ef54: Already exists
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.3302879Z ceaa3839c156: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.3312725Z 512a64b45fdb: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.3326009Z c3ef2e11e828: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.4302014Z bc0e77e1b3c3: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.4303813Z 40748add9f4f: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:54.4307493Z b34bd3f29272: Download complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:55.1376171Z 40748add9f4f: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:55.2356345Z ceaa3839c156: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:55.2379132Z 512a64b45fdb: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:55.3289140Z 691018151614: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:55.3301992Z 4f4fb700ef54: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:55.3313873Z c3ef2e11e828: Pull complete
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:55.3314567Z Digest: sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:55.3316145Z Status: Downloaded newer image for haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f
+action	Run NGINX=$(python -c "import json;print(json.load(open('images.lock.json'))['nginx'])")	2026-12-10T12:48:55.3320682Z docker.io/library/haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f
+action	Run pq-gateway-harness init	﻿2026-12-10T12:48:55.3901433Z ##[group]Run pq-gateway-harness init
+action	Run pq-gateway-harness init	2026-12-10T12:48:55.3902236Z [36;1mpq-gateway-harness init[0m
+action	Run pq-gateway-harness init	2026-12-10T12:48:55.3952044Z shell: /usr/bin/bash -e {0}
+action	Run pq-gateway-harness init	2026-12-10T12:48:55.3952486Z env:
+action	Run pq-gateway-harness init	2026-12-10T12:48:55.3952930Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run pq-gateway-harness init	2026-12-10T12:48:55.3953748Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Run pq-gateway-harness init	2026-12-10T12:48:55.3954578Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run pq-gateway-harness init	2026-12-10T12:48:55.3955210Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run pq-gateway-harness init	2026-12-10T12:48:55.3955977Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run pq-gateway-harness init	2026-12-10T12:48:55.3956720Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Run pq-gateway-harness init	2026-12-10T12:48:55.3957353Z ##[endgroup]
+action	Run pq-gateway-harness init	2026-12-10T12:49:02.7937170Z building TLS client image pqgh-client:0.1 (needs network once)...
+action	Run pq-gateway-harness init	2026-12-10T12:49:02.7937656Z image nginx:1.29: present
+action	Run pq-gateway-harness init	2026-12-10T12:49:02.7937919Z image haproxy:3.2: present
+action	Run pq-gateway-harness demo --pull --output demo-out	﻿2026-12-10T12:49:02.8145677Z ##[group]Run pq-gateway-harness demo --pull --output demo-out
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:02.8146456Z [36;1mpq-gateway-harness demo --pull --output demo-out[0m
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:02.8180731Z shell: /usr/bin/bash -e {0}
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:02.8180995Z env:
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:02.8181282Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:02.8181759Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:02.8182215Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:02.8182617Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:02.8183096Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:02.8183502Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:02.8183849Z ##[endgroup]
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7637458Z 
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7638192Z PQ Gateway Harness demo
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7638770Z =======================
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7639087Z 
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7639662Z Client: OpenSSL 3.5.10 (deterministic client profiles, real TLS handshakes, no network)
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7640378Z 
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7640645Z nginx-hybrid   [nginx 1.29.8, OpenSSL 3.5.5]
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7663428Z   config sha256 d4b706046b3bc27d...   image nginx@sha256:1881968aff6f7cdcc...
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7664045Z   client profile  baseline                      after hybrid-removal
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7664553Z   browser-like    X25519MLKEM768 (TLSv1.3)      X25519 (TLSv1.3)
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7665019Z   pq-only         X25519MLKEM768 (TLSv1.3)      FAILED (alert 40)
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7665478Z   classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7665934Z   tls12-only      X25519 (TLSv1.2)              X25519 (TLSv1.2)
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7666318Z   mutation verdict: MUTATION_DETECTED
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7667141Z   mutation diff:    /home/runner/work/pq-gateway-harness/pq-gateway-harness/demo-out/20261210T124903Z/mutations/nginx-hybrid.nginx-1881968aff6f.hybrid-removal.diff
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7667887Z 
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7668366Z haproxy-hybrid   [haproxy 3.2.28-4a1fa39, OpenSSL 3.5.9]
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7669026Z   config sha256 d1158098f1fe5799...   image haproxy@sha256:1333a4043a1ede2...
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7669564Z   client profile  baseline                      after hybrid-removal
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7670035Z   browser-like    X25519MLKEM768 (TLSv1.3)      X25519 (TLSv1.3)
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7670476Z   pq-only         X25519MLKEM768 (TLSv1.3)      FAILED (alert 40)
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7670916Z   classical-only  X25519 (TLSv1.3)              X25519 (TLSv1.3)
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7671396Z   tls12-only      X25519 (TLSv1.2)              X25519 (TLSv1.2)
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7671767Z   mutation verdict: MUTATION_DETECTED
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7672607Z   mutation diff:    /home/runner/work/pq-gateway-harness/pq-gateway-harness/demo-out/20261210T124903Z/mutations/haproxy-hybrid.haproxy-1333a4043a1e.hybrid-removal.diff
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7673346Z 
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7673566Z Mutation coverage (harness-quality metric, not a security score):
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7674287Z   hybrid-removal: 2/2 applicable detected
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7674510Z 
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7674601Z Required checks:
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7674884Z   [PASS] nginx-hybrid: browser-like negotiates hybrid
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7675231Z   [PASS] nginx-hybrid: pq-only negotiates hybrid
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7675615Z   [PASS] nginx-hybrid: classical-only keeps a classical handshake
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7676037Z   [PASS] nginx-hybrid: mutation applied and was detected
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7676460Z   [PASS] nginx-hybrid: browser-like falls back to classical after mutation
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7676913Z   [PASS] nginx-hybrid: pq-only no longer connects after mutation
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7677361Z   [PASS] nginx-hybrid: tls12-only handshake is recorded as a TLS 1.2 result
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7677835Z   [PASS] nginx-hybrid: every client offer was verified in the ClientHello
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7678531Z   [PASS] nginx-hybrid: classical-only unaffected by mutation
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7679278Z   [PASS] nginx-hybrid: observed handshake matches the key-exchange parameters of web-default
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7679931Z   [PASS] nginx-hybrid: hybrid-removal flips web-default to DOES_NOT_MATCH and the baseline gate flags it
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7680472Z   [PASS] haproxy-hybrid: browser-like negotiates hybrid
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7680821Z   [PASS] haproxy-hybrid: pq-only negotiates hybrid
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7681203Z   [PASS] haproxy-hybrid: classical-only keeps a classical handshake
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7681612Z   [PASS] haproxy-hybrid: mutation applied and was detected
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7682041Z   [PASS] haproxy-hybrid: browser-like falls back to classical after mutation
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7682501Z   [PASS] haproxy-hybrid: pq-only no longer connects after mutation
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7682957Z   [PASS] haproxy-hybrid: tls12-only handshake is recorded as a TLS 1.2 result
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7683443Z   [PASS] haproxy-hybrid: every client offer was verified in the ClientHello
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7683900Z   [PASS] haproxy-hybrid: classical-only unaffected by mutation
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7684412Z   [PASS] haproxy-hybrid: observed handshake matches the key-exchange parameters of web-default
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7685077Z   [PASS] haproxy-hybrid: hybrid-removal flips web-default to DOES_NOT_MATCH and the baseline gate flags it
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7685710Z   [PASS] coverage: hybrid-removal counts only configs whose baseline negotiated hybrid
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7686050Z 
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7686150Z RESULT: all 23 checks passed
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7686313Z 
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7686563Z What this shows: with the config as written, a browser-like client got a hybrid post-quantum
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7687159Z group; after the hybrid-removal edit it did not, and the harness noticed. A classical-only
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7687741Z client connected either way, so removing the hybrid group did not break old clients. The
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7688680Z TLS 1.2-only client completed TLS 1.2 with a classical group: hybrid groups do not exist there.
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7689269Z Each profile's offer was checked against the ClientHello that was actually sent.
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7689821Z What this does not show: that either config is secure, that real browsers, CDNs or upstream
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7690344Z hops behave the same, or anything about certificates or authentication.
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7690625Z 
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7691061Z Evidence bundle (raw transcripts, configs, diffs, manifest): /home/runner/work/pq-gateway-harness/pq-gateway-harness/demo-out/20261210T124903Z
+action	Run pq-gateway-harness demo --pull --output demo-out	2026-12-10T12:49:11.7691861Z Read: /home/runner/work/pq-gateway-harness/pq-gateway-harness/demo-out/20261210T124903Z/summary.md
+action	Run echo "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	﻿2026-12-10T12:49:11.7865616Z ##[group]Run echo "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"
+action	Run echo "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:11.7866417Z [36;1mecho "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"[0m
+action	Run echo "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:11.7899721Z shell: /usr/bin/bash -e {0}
+action	Run echo "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:11.7900162Z env:
+action	Run echo "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:11.7900436Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run echo "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:11.7900900Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Run echo "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:11.7901367Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run echo "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:11.7901759Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run echo "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:11.7902179Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run echo "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:11.7902616Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Run echo "bundle=$(find demo-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:11.7902949Z ##[endgroup]
+action	Action on the demo bundle (SARIF written, upload off)	﻿2026-12-10T12:49:11.8223817Z Prepare all required actions
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:11.8224437Z Getting action download info
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.0150538Z Download action repository 'github/codeql-action@819595899d1cfe1cc8699600736abce75d59edb3' (SHA:819595899d1cfe1cc8699600736abce75d59edb3)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2540649Z ##[group]Run ./
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2540879Z with:
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2541081Z   bundle: demo-out/20261210T124903Z
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2541359Z   policy: web-default
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2541592Z   sarif-output: sarif/pass.sarif
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2541861Z   config-root: configs/synthetic
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2542104Z   upload-sarif: false
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2542332Z   category: pq-gateway-harness
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2542570Z   python-version: 3.12
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2542775Z env:
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2543022Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2543454Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2543876Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2544295Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2544672Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2545061Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2545389Z ##[endgroup]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2607008Z ##[start-action display=Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065;id=pass.__actions_setup-python]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2671727Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2672124Z with:
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2672318Z   python-version: 3.12
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2672537Z   check-latest: false
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2675415Z   token: ***
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2675633Z   update-environment: true
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2675875Z   allow-prereleases: false
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2676104Z   freethreaded: false
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2676307Z env:
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2676556Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2677004Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2677428Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2677808Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2678312Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2678713Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.2679032Z ##[endgroup]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4062376Z ##[group]Installed versions
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4137994Z (node:9023) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4139576Z (Use `node --trace-deprecation ...` to show where the warning was created)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4140405Z Successfully set up CPython (3.12.16)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4141213Z ##[endgroup]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4249654Z ##[end-action id=pass.__actions_setup-python;outcome=success;conclusion=success;duration_ms=164]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4253566Z ##[start-action display=Install the harness;id=pass.__run]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4272619Z ##[group]Run python -m pip install --require-hashes -r "$ACTION_PATH/requirements-dev.txt"
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4273253Z [36;1mpython -m pip install --require-hashes -r "$ACTION_PATH/requirements-dev.txt"[0m
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4273939Z [36;1mpython -m pip install --no-deps "$ACTION_PATH"[0m
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4309966Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4310328Z env:
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4310694Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4311174Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4311742Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4312126Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4312643Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4313304Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4313801Z   ACTION_PATH: /home/runner/work/pq-gateway-harness/pq-gateway-harness/./
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.4314329Z ##[endgroup]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.7996609Z Ignoring colorama: markers 'sys_platform == "win32"' don't match your environment
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8005739Z Requirement already satisfied: ast-serialize==0.13.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 3)) (0.13.1)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8012266Z Requirement already satisfied: attrs==26.1.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 62)) (26.1.0)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8017863Z Requirement already satisfied: iniconfig==2.3.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 72)) (2.3.1)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8023590Z Requirement already satisfied: jsonschema==4.26.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 76)) (4.26.0)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8029280Z Requirement already satisfied: jsonschema-specifications==2025.9.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 80)) (2025.9.1)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8034627Z Requirement already satisfied: librt==0.17.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 84)) (0.17.0)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8040135Z Requirement already satisfied: mypy==2.4.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 209)) (2.4.1)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8045341Z Requirement already satisfied: mypy-extensions==1.2.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 263)) (1.2.0)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8050908Z Requirement already satisfied: packaging==26.4 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 269)) (26.4)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8056114Z Requirement already satisfied: pathspec==1.1.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 273)) (1.1.1)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8061514Z Requirement already satisfied: pluggy==1.7.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 277)) (1.7.0)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8066915Z Requirement already satisfied: pygments==2.21.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 281)) (2.21.0)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8072372Z Requirement already satisfied: pytest==9.2.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 285)) (9.2.0)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8077773Z Requirement already satisfied: pyyaml==6.0.4 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 289)) (6.0.4)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8083346Z Requirement already satisfied: referencing==0.37.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 366)) (0.37.0)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8089110Z Requirement already satisfied: rpds-py==2026.9.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 373)) (2026.9.1)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8094766Z Requirement already satisfied: ruff==0.17.6 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 505)) (0.17.6)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8100526Z Requirement already satisfied: types-jsonschema==4.26.0.20261006 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 525)) (4.26.0.20261006)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8105634Z Requirement already satisfied: types-pyyaml==6.0.12.20261206 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 529)) (6.0.12.20261206)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8110846Z Requirement already satisfied: typing-extensions==4.16.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 533)) (4.16.0)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8575133Z 
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8575543Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:12.8576076Z [notice] To update, run: pip install --upgrade pip
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:13.2375633Z Processing ./.
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:13.2393698Z   Installing build dependencies: started
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:13.7863746Z   Installing build dependencies: finished with status 'done'
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:13.7870498Z   Getting requirements to build wheel: started
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.2755216Z   Getting requirements to build wheel: finished with status 'done'
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.2766054Z   Preparing metadata (pyproject.toml): started
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.4713033Z   Preparing metadata (pyproject.toml): finished with status 'done'
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.4743072Z Building wheels for collected packages: pq-gateway-harness
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.4752723Z   Building wheel for pq-gateway-harness (pyproject.toml): started
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.7526195Z   Building wheel for pq-gateway-harness (pyproject.toml): finished with status 'done'
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.7535354Z   Created wheel for pq-gateway-harness: filename=pq_gateway_harness-0.3.0-py3-none-any.whl size=144096 sha256=db7f7b17b6d28d3e34c171c569f14301e980db6612faf3ff9c59b5ea93bab692
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.7537012Z   Stored in directory: /tmp/pip-ephem-wheel-cache-h61zp4k1/wheels/f7/47/d7/ecec837d83b43d41c830de5beb558499ddaed43b608e17f322
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.7570893Z Successfully built pq-gateway-harness
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.7749449Z Installing collected packages: pq-gateway-harness
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.7750727Z   Attempting uninstall: pq-gateway-harness
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.7771781Z     Found existing installation: pq-gateway-harness 0.3.0
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.7789668Z     Uninstalling pq-gateway-harness-0.3.0:
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.8182241Z       Successfully uninstalled pq-gateway-harness-0.3.0
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9221059Z Successfully installed pq-gateway-harness-0.3.0
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9229930Z 
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9230333Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9231205Z [notice] To update, run: pip install --upgrade pip
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9850117Z ##[end-action id=pass.__run;outcome=success;conclusion=success;duration_ms=2559]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9856514Z ##[start-action display=Run the gate;id=pass.gate]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9874871Z ##[group]Run bash "$ACTION_PATH/scripts/action-gate.sh"
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9875273Z [36;1mbash "$ACTION_PATH/scripts/action-gate.sh"[0m
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9909210Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9909744Z env:
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9910013Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9910455Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9910885Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9911274Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9911680Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9912072Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9912525Z   ACTION_PATH: /home/runner/work/pq-gateway-harness/pq-gateway-harness/./
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9912925Z   PQGH_BUNDLE: demo-out/20261210T124903Z
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9913212Z   PQGH_POLICY: web-default
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9913469Z   PQGH_SARIF_OUTPUT: sarif/pass.sarif
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9913731Z   PQGH_UPLOAD_SARIF: false
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9913966Z   PQGH_CONFIG_ROOT: configs/synthetic
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9914220Z   PQGH_LOCATION_URI: 
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:14.9914428Z ##[endgroup]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.2310535Z PASS    nginx-hybrid on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=browser-like  observed=X25519MLKEM768  policy=web-default v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.2313049Z PASS    haproxy-hybrid on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=browser-like  observed=X25519MLKEM768  policy=web-default v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.2314486Z gate passed (exit 0)
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4707596Z gate exit 0
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4909769Z ##[end-action id=pass.gate;outcome=success;conclusion=success;duration_ms=505]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4912997Z ##[start-action display=Upload SARIF to code scanning;id=pass.__github_codeql-action]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4926641Z ##[end-action id=pass.__github_codeql-action;outcome=skipped;conclusion=skipped;duration_ms=0]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4930652Z ##[start-action display=Fail the job if the gate did not pass;id=pass.__run_2]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4951734Z ##[group]Run echo "pqgh gate exit code: $EXIT_CODE"
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4952213Z [36;1mecho "pqgh gate exit code: $EXIT_CODE"[0m
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4952668Z [36;1mexit "${EXIT_CODE:-2}"[0m
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4986181Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4986646Z env:
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4986988Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4987583Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4988414Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4989022Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4989508Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4989975Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4990473Z   EXIT_CODE: 0
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.4990798Z ##[endgroup]
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.5047022Z pqgh gate exit code: 0
+action	Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:15.5055045Z ##[end-action id=pass.__run_2;outcome=success;conclusion=success;duration_ms=12]
+action	The pass run exited 0 and wrote SARIF	﻿2026-12-10T12:49:15.5132767Z ##[group]Run test "0" = "0"
+action	The pass run exited 0 and wrote SARIF	2026-12-10T12:49:15.5133186Z [36;1mtest "0" = "0"[0m
+action	The pass run exited 0 and wrote SARIF	2026-12-10T12:49:15.5133593Z [36;1mtest "true" = "true"[0m
+action	The pass run exited 0 and wrote SARIF	2026-12-10T12:49:15.5134115Z [36;1mtest -f sarif/pass.sarif[0m
+action	The pass run exited 0 and wrote SARIF	2026-12-10T12:49:15.5164632Z shell: /usr/bin/bash -e {0}
+action	The pass run exited 0 and wrote SARIF	2026-12-10T12:49:15.5164965Z env:
+action	The pass run exited 0 and wrote SARIF	2026-12-10T12:49:15.5165425Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	The pass run exited 0 and wrote SARIF	2026-12-10T12:49:15.5165979Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	The pass run exited 0 and wrote SARIF	2026-12-10T12:49:15.5166590Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	The pass run exited 0 and wrote SARIF	2026-12-10T12:49:15.5167128Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	The pass run exited 0 and wrote SARIF	2026-12-10T12:49:15.5167589Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	The pass run exited 0 and wrote SARIF	2026-12-10T12:49:15.5168292Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	The pass run exited 0 and wrote SARIF	2026-12-10T12:49:15.5168720Z ##[endgroup]
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	﻿2026-12-10T12:49:15.5249266Z ##[group]Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:15.5250142Z [36;1mpq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out[0m
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:15.5279278Z shell: /usr/bin/bash -e {0}
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:15.5279525Z env:
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:15.5279794Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:15.5280231Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:15.5280667Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:15.5281044Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:15.5281421Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:15.5281799Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:15.5282121Z ##[endgroup]
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1509766Z note: also ran client profile(s) cnsa-kex-offer, which the selected policies need
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1510996Z CONFIG          IMAGE        START    PQ / FALLBACK                         MUTATIONS
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1511992Z nginx-hybrid    nginx:1.29   started  HYBRID_NEGOTIATED FALLBACK_PRESERVED  hybrid-removal=DETECTED
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1513268Z haproxy-hybrid  haproxy:3.2  started  HYBRID_NEGOTIATED FALLBACK_PRESERVED  hybrid-removal=DETECTED
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1514080Z 
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1514778Z hybrid-removal detected: 2 of 2 (configs whose baseline negotiated hybrid); not applicable: 0; baseline did not start: 0
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1516034Z These are test verdicts, not a security assessment.
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1516363Z 
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1516630Z MUTATION COVERAGE (harness-quality metric, not a security score)
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1517252Z MUTATION        DETECTED/APPLICABLE  NOT DETECTED  NOT APPLICABLE
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1517766Z hybrid-removal  2/2                  0  0
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1518678Z overall: 2 detected of 2 applicable; 0 not detected; 0 not applicable (never counted as a pass or a miss).
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1519605Z mutations that changed an observed outcome (profiles affected), per config on image:
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1520267Z   nginx-hybrid on nginx:1.29: hybrid-removal (3)
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1520755Z   haproxy-hybrid on haproxy:3.2: hybrid-removal (3)
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1521305Z   per-profile before/after is in summary.md and coverage.json
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1521678Z 
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1522116Z POLICY RESULTS (observed key-exchange parameters per policy, not an assessment against any standard)
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1522863Z POLICY    MATCHES  DOES NOT MATCH  NOT EVALUATED
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1523282Z cnsa-kex  0        2               0
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1524640Z   nginx-hybrid on nginx:1.29: observed handshake does not match the key-exchange parameters of cnsa-kex (cnsa-kex-offer: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768)
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1527058Z   haproxy-hybrid on haproxy:3.2: observed handshake does not match the key-exchange parameters of cnsa-kex (cnsa-kex-offer: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768)
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1528603Z   cnsa-kex saw: hybrid X25519 + ML-KEM-768 x2
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1529101Z These results describe one observed handshake each. They are not an assessment against any standard.
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1529482Z 
+action	Run pq-gateway-harness run configs/demo --image nginx:1.29 --image haproxy:3.2 --policy cnsa-kex --output fail-out	2026-12-10T12:49:24.1529777Z evidence bundle: /home/runner/work/pq-gateway-harness/pq-gateway-harness/fail-out/20261210T124915Z
+action	Run echo "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	﻿2026-12-10T12:49:24.1739397Z ##[group]Run echo "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"
+action	Run echo "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:24.1740194Z [36;1mecho "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"[0m
+action	Run echo "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:24.1773364Z shell: /usr/bin/bash -e {0}
+action	Run echo "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:24.1773615Z env:
+action	Run echo "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:24.1773880Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run echo "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:24.1774319Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Run echo "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:24.1774763Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run echo "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:24.1775171Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run echo "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:24.1775553Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Run echo "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:24.1775933Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Run echo "bundle=$(find fail-out -mindepth 1 -maxdepth 1 -type d | sort | tail -1)" >> "$GITHUB_OUTPUT"	2026-12-10T12:49:24.1776251Z ##[endgroup]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	﻿2026-12-10T12:49:24.1968971Z Prepare all required actions
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.1969507Z Getting action download info
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4006976Z ##[group]Run ./
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4007196Z with:
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4007398Z   bundle: fail-out/20261210T124915Z
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4007652Z   policy: cnsa-kex
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4007872Z   sarif-output: sarif/fail.sarif
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4008320Z   config-root: configs/synthetic
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4008555Z   upload-sarif: true
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4008775Z   category: pqgh-action-test
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4009012Z   python-version: 3.12
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4009215Z env:
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4009469Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4009906Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4010328Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4010702Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4011072Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4011476Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4011790Z ##[endgroup]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4017003Z ##[start-action display=Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065;id=fail.__actions_setup-python]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4057443Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4057835Z with:
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4058030Z   python-version: 3.12
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4058405Z   check-latest: false
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4061308Z   token: ***
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4061521Z   update-environment: true
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4061774Z   allow-prereleases: false
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4062009Z   freethreaded: false
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4062210Z env:
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4062460Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4062889Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4063308Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4063689Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4064070Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4064452Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.4064775Z ##[endgroup]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5462018Z ##[group]Installed versions
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5523559Z (node:12560) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5524898Z (Use `node --trace-deprecation ...` to show where the warning was created)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5526070Z Successfully set up CPython (3.12.16)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5526856Z ##[endgroup]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5625567Z ##[end-action id=fail.__actions_setup-python;outcome=success;conclusion=success;duration_ms=160]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5629298Z ##[start-action display=Install the harness;id=fail.__run]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5646804Z ##[group]Run python -m pip install --require-hashes -r "$ACTION_PATH/requirements-dev.txt"
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5647458Z [36;1mpython -m pip install --require-hashes -r "$ACTION_PATH/requirements-dev.txt"[0m
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5647957Z [36;1mpython -m pip install --no-deps "$ACTION_PATH"[0m
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5682191Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5682541Z env:
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5682807Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5683365Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5683874Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5684289Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5684670Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5685061Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5685501Z   ACTION_PATH: /home/runner/work/pq-gateway-harness/pq-gateway-harness/./
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.5686117Z ##[endgroup]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9328325Z Ignoring colorama: markers 'sys_platform == "win32"' don't match your environment
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9336185Z Requirement already satisfied: ast-serialize==0.13.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 3)) (0.13.1)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9342840Z Requirement already satisfied: attrs==26.1.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 62)) (26.1.0)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9348485Z Requirement already satisfied: iniconfig==2.3.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 72)) (2.3.1)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9353923Z Requirement already satisfied: jsonschema==4.26.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 76)) (4.26.0)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9359668Z Requirement already satisfied: jsonschema-specifications==2025.9.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 80)) (2025.9.1)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9365558Z Requirement already satisfied: librt==0.17.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 84)) (0.17.0)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9370944Z Requirement already satisfied: mypy==2.4.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 209)) (2.4.1)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9376160Z Requirement already satisfied: mypy-extensions==1.2.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 263)) (1.2.0)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9381788Z Requirement already satisfied: packaging==26.4 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 269)) (26.4)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9386938Z Requirement already satisfied: pathspec==1.1.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 273)) (1.1.1)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9392574Z Requirement already satisfied: pluggy==1.7.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 277)) (1.7.0)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9397761Z Requirement already satisfied: pygments==2.21.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 281)) (2.21.0)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9403132Z Requirement already satisfied: pytest==9.2.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 285)) (9.2.0)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9408674Z Requirement already satisfied: pyyaml==6.0.4 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 289)) (6.0.4)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9413942Z Requirement already satisfied: referencing==0.37.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 366)) (0.37.0)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9419507Z Requirement already satisfied: rpds-py==2026.9.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 373)) (2026.9.1)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9424754Z Requirement already satisfied: ruff==0.17.6 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 505)) (0.17.6)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9430138Z Requirement already satisfied: types-jsonschema==4.26.0.20261006 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 525)) (4.26.0.20261006)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9435393Z Requirement already satisfied: types-pyyaml==6.0.12.20261206 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 529)) (6.0.12.20261206)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9440800Z Requirement already satisfied: typing-extensions==4.16.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r /home/runner/work/pq-gateway-harness/pq-gateway-harness/.//requirements-dev.txt (line 533)) (4.16.0)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9891662Z 
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9892215Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:24.9892911Z [notice] To update, run: pip install --upgrade pip
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:25.3662994Z Processing ./.
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:25.3681722Z   Installing build dependencies: started
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:25.9398481Z   Installing build dependencies: finished with status 'done'
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:25.9409026Z   Getting requirements to build wheel: started
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.4214703Z   Getting requirements to build wheel: finished with status 'done'
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.4225348Z   Preparing metadata (pyproject.toml): started
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.6215561Z   Preparing metadata (pyproject.toml): finished with status 'done'
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.6248376Z Building wheels for collected packages: pq-gateway-harness
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.6257097Z   Building wheel for pq-gateway-harness (pyproject.toml): started
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.8902597Z   Building wheel for pq-gateway-harness (pyproject.toml): finished with status 'done'
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.8911414Z   Created wheel for pq-gateway-harness: filename=pq_gateway_harness-0.3.0-py3-none-any.whl size=144096 sha256=ccebfb0cf099337a10fbe80e4965e0e057007ae57aa45bb28d93fea17d90cd00
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.8913063Z   Stored in directory: /tmp/pip-ephem-wheel-cache-6mhu8y8v/wheels/f7/47/d7/ecec837d83b43d41c830de5beb558499ddaed43b608e17f322
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.8945885Z Successfully built pq-gateway-harness
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.9120223Z Installing collected packages: pq-gateway-harness
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.9121645Z   Attempting uninstall: pq-gateway-harness
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.9142071Z     Found existing installation: pq-gateway-harness 0.3.0
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.9218683Z     Uninstalling pq-gateway-harness-0.3.0:
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:26.9241176Z       Successfully uninstalled pq-gateway-harness-0.3.0
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.0407211Z Successfully installed pq-gateway-harness-0.3.0
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.0417163Z 
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.0417713Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.0418472Z [notice] To update, run: pip install --upgrade pip
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1021590Z ##[end-action id=fail.__run;outcome=success;conclusion=success;duration_ms=2539]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1026185Z ##[start-action display=Run the gate;id=fail.gate]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1044283Z ##[group]Run bash "$ACTION_PATH/scripts/action-gate.sh"
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1044729Z [36;1mbash "$ACTION_PATH/scripts/action-gate.sh"[0m
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1077881Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1078609Z env:
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1078923Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1079385Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1080050Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1080452Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1080846Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1081249Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1081707Z   ACTION_PATH: /home/runner/work/pq-gateway-harness/pq-gateway-harness/./
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1082123Z   PQGH_BUNDLE: fail-out/20261210T124915Z
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1082411Z   PQGH_POLICY: cnsa-kex
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1082664Z   PQGH_SARIF_OUTPUT: sarif/fail.sarif
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1082971Z   PQGH_UPLOAD_SARIF: true
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1083223Z   PQGH_CONFIG_ROOT: configs/synthetic
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1083493Z   PQGH_LOCATION_URI: 
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.1083710Z ##[endgroup]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.3381187Z FAIL    nginx-hybrid on nginx:1.29  profile=cnsa-kex-offer  observed=X25519MLKEM768  policy=cnsa-kex v2: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.3383961Z FAIL    haproxy-hybrid on haproxy:3.2  profile=cnsa-kex-offer  observed=X25519MLKEM768  policy=cnsa-kex v2: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024; this policy needs ML-KEM-1024, got ML-KEM-768
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.3385509Z gate failed: a policy did not match (exit 1)
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.5843937Z gate exit 1
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6029557Z ##[end-action id=fail.gate;outcome=success;conclusion=success;duration_ms=500]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6033534Z ##[start-action display=Upload SARIF to code scanning;id=fail.__github_codeql-action]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6113337Z ##[group]Run github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6113784Z with:
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6113990Z   sarif_file: sarif/fail.sarif
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6114244Z   category: pqgh-action-test
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6114626Z   checkout_path: /home/runner/work/pq-gateway-harness/pq-gateway-harness
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6117711Z   token: ***
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6117915Z   matrix: null
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6118306Z   wait-for-processing: true
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6118550Z env:
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6118802Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6119226Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6119654Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6120024Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6120617Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6120993Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.6121310Z ##[endgroup]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:27.9393893Z Job run UUID is 33a8ec01-e220-4940-87ea-f75e4cf7d80b.
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:28.7207356Z Post-processing sarif files: ["sarif/fail.sarif"]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:28.7212238Z Validating sarif/fail.sarif
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:28.7396954Z Adding fingerprints to SARIF file. See https://docs.github.com/en/code-security/reference/code-scanning/sarif-support-for-code-scanning#data-for-preventing-duplicated-alerts for more information.
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:28.7445206Z ##[warning]Calculated fingerprint of 1f4b2c304e3e0f3:1 for file configs/synthetic/nginx/nginx-hybrid-explicit.conf line 1, but found existing inconsistent fingerprint value 2cc5de1bcb9437bffd0a9c5b22a4e6a2:1
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:28.7455730Z ##[warning]Calculated fingerprint of dae1cc51fc70457a:1 for file configs/synthetic/haproxy/haproxy-hybrid-explicit.cfg line 1, but found existing inconsistent fingerprint value 0be6dae923b9fcfa13d9a527caa72161:1
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:28.7461116Z ##[group]Uploading code scanning results
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:28.7566776Z Uploading results
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:29.3942811Z Successfully uploaded results
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:29.3943465Z ##[endgroup]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:29.3948733Z ##[group]Waiting for processing to finish
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.6308706Z Analysis upload status is complete.
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.6309653Z ##[endgroup]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8830646Z ##[end-action id=fail.__github_codeql-action;outcome=success;conclusion=success;duration_ms=7279]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8834303Z ##[start-action display=Fail the job if the gate did not pass;id=fail.__run_2]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8913465Z ##[group]Run echo "pqgh gate exit code: $EXIT_CODE"
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8913844Z [36;1mecho "pqgh gate exit code: $EXIT_CODE"[0m
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8914140Z [36;1mexit "${EXIT_CODE:-2}"[0m
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8947162Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8947515Z env:
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8947784Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8948518Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8948967Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8949365Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8949774Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8950182Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8950620Z   CODEQL_ACTION_JOB_RUN_UUID: 33a8ec01-e220-4940-87ea-f75e4cf7d80b
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8951004Z   CODEQL_ACTION_FEATURE_MULTI_LANGUAGE: false
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8951315Z   CODEQL_ACTION_FEATURE_SANDWICH: false
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8951615Z   CODEQL_ACTION_FEATURE_SARIF_COMBINE: true
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8951967Z   CODEQL_ACTION_FEATURE_WILL_UPLOAD: true
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8952319Z   CODEQL_ACTION_VERSION: 4.39.6
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8952683Z   CODEQL_ACTION_ANALYSIS_KEY: .github/workflows/action-test.yml:action
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8953111Z   CODEQL_WORKFLOW_STARTED_AT: 2026-12-10T12:49:27.938Z
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8953691Z   CODEQL_UPLOAD_SARIF_PQGH_ACTION_TEST__PQ_GATEWAY_HARNESS: CODEQL_UPLOAD_SARIF_PQGH_ACTION_TEST__PQ_GATEWAY_HARNESS
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8954240Z   EXIT_CODE: 1
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.8954438Z ##[endgroup]
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.9009440Z pqgh gate exit code: 1
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.9014120Z ##[error]Process completed with exit code 1.
+action	Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.9021675Z ##[end-action id=fail.__run_2;outcome=failure;conclusion=failure;duration_ms=18]
+action	The failing run exited 1, wrote SARIF, and the step failed	﻿2026-12-10T12:49:34.9076297Z ##[group]Run test "failure" = "failure"
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9076638Z [36;1mtest "failure" = "failure"[0m
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9076895Z [36;1mtest "1" = "1"[0m
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9077119Z [36;1mtest "true" = "true"[0m
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9077369Z [36;1mtest -f sarif/fail.sarif[0m
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9108521Z shell: /usr/bin/bash -e {0}
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9108768Z env:
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9109033Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9109474Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9109892Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9110265Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9110642Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9111015Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9111418Z   CODEQL_ACTION_JOB_RUN_UUID: 33a8ec01-e220-4940-87ea-f75e4cf7d80b
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9111809Z   CODEQL_ACTION_FEATURE_MULTI_LANGUAGE: false
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9112097Z   CODEQL_ACTION_FEATURE_SANDWICH: false
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9112375Z   CODEQL_ACTION_FEATURE_SARIF_COMBINE: true
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9112662Z   CODEQL_ACTION_FEATURE_WILL_UPLOAD: true
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9112936Z   CODEQL_ACTION_VERSION: 4.39.6
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9113267Z   CODEQL_ACTION_ANALYSIS_KEY: .github/workflows/action-test.yml:action
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9113668Z   CODEQL_WORKFLOW_STARTED_AT: 2026-12-10T12:49:27.938Z
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9114201Z   CODEQL_UPLOAD_SARIF_PQGH_ACTION_TEST__PQ_GATEWAY_HARNESS: CODEQL_UPLOAD_SARIF_PQGH_ACTION_TEST__PQ_GATEWAY_HARNESS
+action	The failing run exited 1, wrote SARIF, and the step failed	2026-12-10T12:49:34.9114702Z ##[endgroup]
+action	Post Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	﻿2026-12-10T12:49:34.9283887Z Post job cleanup.
+action	Post Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.9287888Z ##[start-action display=Upload SARIF to code scanning;id=__0f8e986c-6f8a-46e4-a5c2-0911e0966a11.__github_codeql-action]
+action	Post Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:34.9325235Z Post job cleanup.
+action	Post Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:35.2683433Z ##[group]Uploading combined SARIF debug artifact
+action	Post Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:35.2686628Z ##[endgroup]
+action	Post Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:35.2798722Z ##[end-action id=__0f8e986c-6f8a-46e4-a5c2-0911e0966a11.__github_codeql-action;outcome=success;conclusion=success;duration_ms=350]
+action	Post Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:35.2802166Z ##[start-action display=Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065;id=__0f8e986c-6f8a-46e4-a5c2-0911e0966a11.__actions_setup-python]
+action	Post Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:35.2847263Z Post job cleanup.
+action	Post Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:35.4096126Z (node:12670) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+action	Post Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:35.4097219Z (Use `node --trace-deprecation ...` to show where the warning was created)
+action	Post Action on the failing bundle (expected to fail; SARIF uploaded on push and manual runs)	2026-12-10T12:49:35.4198315Z ##[end-action id=__0f8e986c-6f8a-46e4-a5c2-0911e0966a11.__actions_setup-python;outcome=success;conclusion=success;duration_ms=139]
+action	Post Action on the demo bundle (SARIF written, upload off)	﻿2026-12-10T12:49:35.4293742Z Post job cleanup.
+action	Post Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:35.4297323Z ##[start-action display=Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065;id=__3d8def2d-dcad-492a-97ce-a176b1158e25.__actions_setup-python]
+action	Post Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:35.4336657Z Post job cleanup.
+action	Post Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:35.5659108Z (node:12678) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+action	Post Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:35.5660072Z (Use `node --trace-deprecation ...` to show where the warning was created)
+action	Post Action on the demo bundle (SARIF written, upload off)	2026-12-10T12:49:35.5755171Z ##[end-action id=__3d8def2d-dcad-492a-97ce-a176b1158e25.__actions_setup-python;outcome=success;conclusion=success;duration_ms=145]
+action	Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	﻿2026-12-10T12:49:35.5849017Z Post job cleanup.
+action	Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:49:35.7206468Z (node:12686) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+action	Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-10T12:49:35.7207443Z (Use `node --trace-deprecation ...` to show where the warning was created)
+action	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-10T12:49:35.7367991Z Post job cleanup.
+action	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:49:35.8361595Z [command]/usr/bin/git version
+action	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:49:35.8409764Z git version 2.56.1
+action	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:49:35.8455972Z Temporarily overriding HOME='/home/runner/work/_temp/432f5e8f-29bf-4a7a-81c1-3b37cb7f719b' before making global git config changes
+action	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:49:35.8457060Z Adding repository directory to the temporary git global config as a safe directory
+action	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:49:35.8462696Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pq-gateway-harness/pq-gateway-harness
+action	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:49:35.8514849Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+action	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:49:35.8555629Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+action	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:49:35.8919889Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+action	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:49:35.8969177Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+action	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:49:35.9359139Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+action	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-10T12:49:35.9399172Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+action	Complete job	﻿2026-12-10T12:49:35.9908523Z Cleaning up orphan processes
+action	Complete job	2026-12-10T12:49:36.0463727Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

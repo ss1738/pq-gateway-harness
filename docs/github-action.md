@@ -1,11 +1,12 @@
 # GitHub Action
 
-> **Status: Code Scanning display is UNVERIFIED.** The action, its script and the SARIF it writes were tested
-> only on a developer machine (see "What was tested"). Nothing here has been uploaded to GitHub, so no claim is
-> made that code scanning accepts the file, shows the alerts, or keeps them matched between runs. That stays
-> unverified until the [action test workflow](../.github/workflows/action-test.yml) has run on GitHub and the
-> alerts page has been read. The commits that add the action are also not pushed yet, so
-> `uses: ss1738/pq-gateway-harness@<sha>` points at nothing until they are.
+> **Status (measured 2026-12-10).** The [action test workflow](../.github/workflows/action-test.yml) ran on GitHub
+> twice (on push and by manual dispatch). Both runs succeeded, and both uploads ended "Successfully uploaded results"
+> with processing complete. The alerts API then listed two open `PQGH001` alerts at line 1 of the two config files, and
+> the second upload created no further alerts. GitHub also warned on both uploads that its own line fingerprints
+> differ from our `primaryLocationLineHash`. **Not checked:** the Security tab in a browser, and whether an alert closes
+> when a later upload no longer contains it. Raw output and the exact numbers:
+> [evidence/action-run/summary.md](evidence/action-run/summary.md).
 
 The composite action in [`action.yml`](../action.yml) runs `pqgh gate` on a results bundle that an earlier step
 produced. It does not start containers itself.

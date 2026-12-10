@@ -211,8 +211,8 @@ directory). Nothing that changes between runs goes in: no time, run id or bundle
 hashes within one run.
 
 The log is validated in the tests against the official schema vendored at
-`tests/vendor/sarif-schema-2.1.0.json` (source and fetch date in `SARIF-SOURCE.md`). **Whether GitHub
-displays it is unverified until a CI run has uploaded it**: see [github-action.md](github-action.md).
+`tests/vendor/sarif-schema-2.1.0.json` (source and fetch date in `SARIF-SOURCE.md`). **GitHub accepted
+an upload of it from CI on 2026-12-10**; what was and was not checked is in [github-action.md](github-action.md).
 
 ## Writing your own
 

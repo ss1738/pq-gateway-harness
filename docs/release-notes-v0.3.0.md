@@ -1,8 +1,8 @@
 # PQ Gateway Harness v0.3.0: release notes (prepared, not released)
 
-**Status.** These notes were written on 2026-12-10 for a release that has not happened: no `v0.3.0` tag exists, no
-GitHub release exists, and the local commits above `origin/main` have not been pushed. The version string in the
-tree is `0.3.0`. The only tagged release is `v0.2.0`.
+**Status.** These notes were written on 2026-12-10 for a release that has not happened: no `v0.3.0` tag exists and no
+GitHub release exists. The commits up to `e98c634` were pushed to `main` on 2026-12-10; later commits may be local.
+The version string in the tree is `0.3.0`. The only tagged release is `v0.2.0`.
 
 Labels: **MEASURED** means a command was run and its output is saved; **INFERRED** means read or derived, not run;
 **UNVERIFIED** means not tested.
@@ -61,10 +61,10 @@ CDN or path MTU below the bridge. Consequences, from experiments 5 to 8:
 
 ## What is UNVERIFIED
 
-27 claims in [claims.md](claims.md) are UNVERIFIED at preparation. The release-relevant ones:
+25 claims in [claims.md](claims.md) are UNVERIFIED at preparation. The release-relevant ones:
 
-- **GitHub Code Scanning acceptance of the SARIF** and **the Action running on a runner** (C194, C203, C204): nothing was
-  uploaded and the test workflow has not run on GitHub.
+- **The Security tab and alert closing** (C298): Code Scanning accepted the SARIF and the alerts API listed the results
+  (C194, C203, C204 are now MEASURED, from the 2026-12-10 runs), but the page was not opened and no changed upload was made.
 - **A second-machine fresh-clone run** (C292): one run passed from a local path on the author's machine.
 - **Safari and other browser versions** (C234, C288), and **any claim beyond the 15 corpus configs** (C287).
 - **The release workflow itself** (C137, C138): it has never run, so no signed artifact or provenance file exists.
@@ -86,9 +86,6 @@ The full list, generated from the register:
 | C152 | The score of the repository on GitHub after these commits are pushed. | Not measured: nothing is pushed. Pinned actions, Dependabot, CodeQL and SECURITY.md should raise four checks, but that is a prediction. |
 | C165 | The symptom also occurs in nginx or HAProxy built on an unpatched OpenSSL 3.5.5. | Not tested; measured on `openssl s_server` only. |
 | C172 | The OBSERVED state is reachable on a pinned gateway image. | No pinned image reproduces it; tested only on the saved upstream s_server trace. |
-| C194 | GitHub Code Scanning accepts this SARIF on upload. | Not uploaded; only schema validation was run. |
-| C203 | GitHub Code Scanning accepts and displays the uploaded SARIF, anchored to the config files, without duplicates across runs. | Not uploaded. The action test workflow exists but has not run on GitHub. |
-| C204 | The composite action's own steps (setup-python, hashed install, upload-sarif) run on a GitHub runner. | Not run on a runner; only the gate script was run locally. |
 | C214 | Real middleboxes, firewalls or load balancers fail or succeed on a split ClientHello. | Not tested: loopback only, no real device in the path. Cloudflare reports ~0.34% of scanned origins failing; that figure was not reproduced. |
 | C215 | The harness detects a ClientHello-splitting middlebox failure. | The harness was not run through any of these paths; the experiment used the raw client. |
 | C223 | Connections already open at the reload, and sessions resumed after it, keep or change their group. | Not tested; only new connections were measured. |
@@ -101,6 +98,7 @@ The full list, generated from the register:
 | C292 | The fresh-clone check passes on a second machine, from the public GitHub URL, or on Linux. | Not run. The run above used a local path on the author's machine; the images and the pip cache were already present. |
 | C295 | None of these tools lacks a feature that is described only in files not read (source code, other docs pages, translated editions), and the Radar post-quantum page behaves as the Cloudflare blog describes. | Not read: PQ-TLS source and most docs; QuantumHello and QuantaSeek source; radar.cloudflare.com/post-quantum (HTTP 403). |
 | C297 | Nobody uses the old repository's Action or `ghcr.io` image, the image is published, and an archived repository still works as an Action. | Usage is not visible through the public API; the image and the Action were not run; archiving was not tested. |
+| C298 | The alerts render on the repository's Security tab as the alerts API describes, and an alert closes when a later upload no longer contains its result. | Only the REST API and job logs were read; the web page was not opened and no second, different upload was made. |
 
 ## Checks at preparation (MEASURED, 2026-12-10, macOS arm64, Docker 28.3.3, Python 3.15.0)
 
@@ -108,11 +106,23 @@ Run on the tree that carries version `0.3.0`, at the commit before the one that 
 
 - `make test`: 478 passed.
 - `make lint`: ruff check passed, ruff format reported 100 files already formatted, mypy found no issues in 61 source files.
-- `make claims`: 173 claims (133 measured, 13 inferred, 27 unverified), all 5 checks PASS.
+- `make claims`: 175 claims (137 measured, 13 inferred, 25 unverified), all 5 checks PASS.
 - `make demo`: all 23 checks passed.
 - `shellcheck tools/fresh_clone_check.sh`: no findings.
 
-These ran on one machine. CI on GitHub has not run on these commits.
+These ran on one machine.
+
+## Checks on GitHub (MEASURED, 2026-12-10, after the push of `e98c634`)
+
+- **CI** ([run 48548705520](https://github.com/ss1738/pq-gateway-harness/actions/runs/48548705520)): success,
+  `lint-and-unit` and `integration` both passed.
+- **Action test**, on push ([48548705693](https://github.com/ss1738/pq-gateway-harness/actions/runs/48548705693)) and by manual
+  dispatch ([48549454655](https://github.com/ss1738/pq-gateway-harness/actions/runs/48549454655)): both succeeded. Both
+  uploads were accepted and processed, and the alerts API listed two open `PQGH001` alerts at line 1 of the two config
+  files. GitHub warned on both uploads that its line fingerprints differ from ours (C299). Details:
+  [evidence/action-run/summary.md](evidence/action-run/summary.md).
+- **CodeQL** also ran and reported 2 open alerts in `tools/corpus_fetch.py` (`py/incomplete-url-substring-sanitization`,
+  lines 26 and 31). They are not fixed in these notes' commit.
 
 ## How to verify this release
 
