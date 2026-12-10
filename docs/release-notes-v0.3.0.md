@@ -61,7 +61,7 @@ CDN or path MTU below the bridge. Consequences, from experiments 5 to 8:
 
 ## What is UNVERIFIED
 
-25 claims in [claims.md](claims.md) are UNVERIFIED at preparation. The release-relevant ones:
+26 claims in [claims.md](claims.md) are UNVERIFIED at preparation. The release-relevant ones:
 
 - **The Security tab and alert closing** (C298): Code Scanning accepted the SARIF and the alerts API listed the results
   (C194, C203, C204 are now MEASURED, from the 2026-12-10 runs), but the page was not opened and no changed upload was made.
@@ -99,6 +99,7 @@ The full list, generated from the register:
 | C295 | None of these tools lacks a feature that is described only in files not read (source code, other docs pages, translated editions), and the Radar post-quantum page behaves as the Cloudflare blog describes. | Not read: PQ-TLS source and most docs; QuantumHello and QuantaSeek source; radar.cloudflare.com/post-quantum (HTTP 403). |
 | C297 | Nobody uses the old repository's Action or `ghcr.io` image, the image is published, and an archived repository still works as an Action. | Usage is not visible through the public API; the image and the Action were not run; archiving was not tested. |
 | C298 | The alerts render on the repository's Security tab as the alerts API describes, and an alert closes when a later upload no longer contains its result. | Only the REST API and job logs were read; the web page was not opened and no second, different upload was made. |
+| C304 | On GitHub, two different policies failing on one config stay two separate alerts. | Every upload so far had one policy (`cnsa-kex`) per config. C302 only shows that GitHub's own line hash would not separate them, using a port of its algorithm. |
 
 ## Checks at preparation (MEASURED, 2026-12-10, macOS arm64, Docker 28.3.3, Python 3.15.0)
 
@@ -121,8 +122,8 @@ These ran on one machine.
   uploads were accepted and processed, and the alerts API listed two open `PQGH001` alerts at line 1 of the two config
   files. GitHub warned on both uploads that its line fingerprints differ from ours (C299). Details:
   [evidence/action-run/summary.md](evidence/action-run/summary.md).
-- **CodeQL** also ran and reported 2 open alerts in `tools/corpus_fetch.py` (`py/incomplete-url-substring-sanitization`,
-  lines 26 and 31). They are not fixed in these notes' commit.
+- **CodeQL** reported 2 alerts in `tools/corpus_fetch.py` (`py/incomplete-url-substring-sanitization`, lines 26 and 31) on
+  `e98c634`. Both were fixed by `170ef91` and the alerts API lists them as `fixed` (C301).
 
 ## How to verify this release
 
