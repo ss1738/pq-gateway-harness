@@ -1,0 +1,134 @@
+[
+  {
+    "edge": "edge-nginx",
+    "origin": "origin-classical-only",
+    "client_profile": "hybrid-eager",
+    "response_reached_client": [
+      "origin"
+    ],
+    "edge_leg_seen_by_client": {
+      "offer_verified": true,
+      "client_supported_groups_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "client_key_shares_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "handshake_ok": true,
+      "tls_version": "TLSv1.3",
+      "hello_retry_request": false,
+      "hrr_selected_group": null,
+      "final_server_hello_group": "X25519MLKEM768",
+      "negotiated_group_reported_by_client": "X25519MLKEM768",
+      "hybrid_used": true,
+      "error": null
+    },
+    "client_command": "docker run --rm -i --network container:exp-exp4-edge pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups *X25519MLKEM768:*X25519 -ign_eof",
+    "edge_log_access_lines": [
+      "edge-leg protocol=TLSv1.3 group=X25519MLKEM768 cipher=TLS_AES_256_GCM_SHA384"
+    ],
+    "origin_log_access_lines": [
+      "origin-leg protocol=TLSv1.3 group=X25519 cipher=TLS_AES_256_GCM_SHA384"
+    ]
+  },
+  {
+    "edge": "edge-haproxy",
+    "origin": "origin-classical-only",
+    "client_profile": "hybrid-eager",
+    "response_reached_client": [
+      "origin"
+    ],
+    "edge_leg_seen_by_client": {
+      "offer_verified": true,
+      "client_supported_groups_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "client_key_shares_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "handshake_ok": true,
+      "tls_version": "TLSv1.3",
+      "hello_retry_request": false,
+      "hrr_selected_group": null,
+      "final_server_hello_group": "X25519MLKEM768",
+      "negotiated_group_reported_by_client": "X25519MLKEM768",
+      "hybrid_used": true,
+      "error": null
+    },
+    "client_command": "docker run --rm -i --network container:exp-exp4-edge pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups *X25519MLKEM768:*X25519 -ign_eof",
+    "edge_log_access_lines": [],
+    "origin_log_access_lines": [
+      "origin-leg protocol=TLSv1.3 group=X25519 cipher=TLS_AES_256_GCM_SHA384"
+    ]
+  },
+  {
+    "edge": "edge-nginx",
+    "origin": "origin-hybrid-control",
+    "client_profile": "hybrid-eager",
+    "response_reached_client": [
+      "origin"
+    ],
+    "edge_leg_seen_by_client": {
+      "offer_verified": true,
+      "client_supported_groups_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "client_key_shares_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "handshake_ok": true,
+      "tls_version": "TLSv1.3",
+      "hello_retry_request": false,
+      "hrr_selected_group": null,
+      "final_server_hello_group": "X25519MLKEM768",
+      "negotiated_group_reported_by_client": "X25519MLKEM768",
+      "hybrid_used": true,
+      "error": null
+    },
+    "client_command": "docker run --rm -i --network container:exp-exp4-edge pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups *X25519MLKEM768:*X25519 -ign_eof",
+    "edge_log_access_lines": [
+      "edge-leg protocol=TLSv1.3 group=X25519MLKEM768 cipher=TLS_AES_256_GCM_SHA384"
+    ],
+    "origin_log_access_lines": [
+      "origin-leg protocol=TLSv1.3 group=X25519MLKEM768 cipher=TLS_AES_256_GCM_SHA384"
+    ]
+  },
+  {
+    "edge": "edge-haproxy",
+    "origin": "origin-hybrid-control",
+    "client_profile": "hybrid-eager",
+    "response_reached_client": [
+      "origin"
+    ],
+    "edge_leg_seen_by_client": {
+      "offer_verified": true,
+      "client_supported_groups_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "client_key_shares_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "handshake_ok": true,
+      "tls_version": "TLSv1.3",
+      "hello_retry_request": false,
+      "hrr_selected_group": null,
+      "final_server_hello_group": "X25519MLKEM768",
+      "negotiated_group_reported_by_client": "X25519MLKEM768",
+      "hybrid_used": true,
+      "error": null
+    },
+    "client_command": "docker run --rm -i --network container:exp-exp4-edge pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups *X25519MLKEM768:*X25519 -ign_eof",
+    "edge_log_access_lines": [],
+    "origin_log_access_lines": [
+      "origin-leg protocol=TLSv1.3 group=X25519MLKEM768 cipher=TLS_AES_256_GCM_SHA384"
+    ]
+  }
+]

@@ -157,3 +157,27 @@ real client. The obsolete `X25519Kyber768Draft00` (0x6399) is not in the client'
 cannot offer it and has not observed a server negotiating it; policies flag it from the config text and,
 if a server ever returned it, from the ServerHello. That second path is covered by unit tests with a
 constructed outcome, not by a live handshake.
+
+## 8. CVE-2026-2673 and the `DEFAULT` keyword (measured 2026-12-10)
+
+Full records: [docs/experiments/01-cve-2026-2673.md](experiments/01-cve-2026-2673.md) and `02`. Client: OpenSSL 3.5.10,
+profile `hybrid-deferred` (supports `X25519MLKEM768`, sends only an `X25519` key share), offers verified against
+the ClientHello.
+
+| Server | OpenSSL | group list | HelloRetryRequest | final group |
+|---|---|---|---|---|
+| `openssl s_server`, upstream build | 3.5.5 | `DEFAULT` | no | `X25519` |
+| `openssl s_server`, upstream build | 3.5.6 | `DEFAULT` | yes | `X25519MLKEM768` |
+| nginx 1.29.8 image | Debian 3.5.5-1~deb13u2 | `DEFAULT` | yes | `X25519MLKEM768` |
+| HAProxy 3.2.28 image | Debian 3.5.9-1~deb13u1 | `DEFAULT` | yes | `X25519MLKEM768` |
+| all four | | none (default) | yes | `X25519MLKEM768` |
+| all four | | flat list `X25519MLKEM768:X25519` | no | `X25519` |
+
+- The behaviour in the OpenSSL advisory reproduces on an unpatched upstream 3.5.5 and not on 3.5.6.
+- The pinned nginx image reports OpenSSL 3.5.5, below the fixed 3.5.6, and does **not** show it. A version
+  number below 3.5.6 does not by itself mean a gateway image shows the behaviour; Debian lists the fix in
+  `3.5.5-1~deb13u2`. The harness reports such a case as `POSSIBLE` (low confidence) until a client that defers
+  its hybrid key share has been run, and as `NOT_EXHIBITED` when that client got a retry.
+- nginx and HAProxy were not run on an unpatched upstream 3.5.5, so the symptom is measured on `s_server` only.
+- A flat group list gives a deferring client `X25519` with no retry on every server tested, including the fixed
+  build. A client that sends a hybrid key share (as the harness's `browser-like` does) is not affected.

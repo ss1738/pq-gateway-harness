@@ -1,0 +1,288 @@
+[
+  {
+    "server": "nginx",
+    "profile": "hybrid-eager",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "offer_verified": true,
+      "client_supported_groups_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "client_key_shares_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "handshake_ok": true,
+      "tls_version": "TLSv1.3",
+      "hello_retry_request": false,
+      "hrr_selected_group": null,
+      "final_server_hello_group": "X25519MLKEM768",
+      "negotiated_group_reported_by_client": "X25519MLKEM768",
+      "hybrid_used": true,
+      "error": null,
+      "client_command": "docker run --rm -i --network container:exp-exp3-nginx -v <TMPDIR>/tmp8rjheq74/sess-nginx:/sess pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups *X25519MLKEM768:*X25519 -sess_out /sess/s.pem -ign_eof",
+      "session_file_bytes": 1697
+    },
+    "resumed": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "offer_verified": true,
+      "client_supported_groups_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "client_key_shares_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "handshake_ok": false,
+      "tls_version": null,
+      "hello_retry_request": false,
+      "hrr_selected_group": null,
+      "final_server_hello_group": "X25519MLKEM768",
+      "negotiated_group_reported_by_client": null,
+      "hybrid_used": false,
+      "error": null,
+      "client_command": "docker run --rm -i --network container:exp-exp3-nginx -v <TMPDIR>/tmp8rjheq74/sess-nginx:/sess pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups *X25519MLKEM768:*X25519 -sess_in /sess/s.pem -ign_eof",
+      "session_file_bytes": 1697
+    }
+  },
+  {
+    "server": "haproxy",
+    "profile": "hybrid-eager",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "offer_verified": true,
+      "client_supported_groups_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "client_key_shares_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "handshake_ok": true,
+      "tls_version": "TLSv1.3",
+      "hello_retry_request": false,
+      "hrr_selected_group": null,
+      "final_server_hello_group": "X25519MLKEM768",
+      "negotiated_group_reported_by_client": "X25519MLKEM768",
+      "hybrid_used": true,
+      "error": null,
+      "client_command": "docker run --rm -i --network container:exp-exp3-haproxy -v <TMPDIR>/tmp8rjheq74/sess-haproxy:/sess pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups *X25519MLKEM768:*X25519 -sess_out /sess/s.pem -ign_eof",
+      "session_file_bytes": 1722
+    },
+    "resumed": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "offer_verified": true,
+      "client_supported_groups_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "client_key_shares_in_first_hello": [
+        "X25519MLKEM768",
+        "X25519"
+      ],
+      "handshake_ok": false,
+      "tls_version": null,
+      "hello_retry_request": false,
+      "hrr_selected_group": null,
+      "final_server_hello_group": "X25519MLKEM768",
+      "negotiated_group_reported_by_client": null,
+      "hybrid_used": false,
+      "error": null,
+      "client_command": "docker run --rm -i --network container:exp-exp3-haproxy -v <TMPDIR>/tmp8rjheq74/sess-haproxy:/sess pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups *X25519MLKEM768:*X25519 -sess_in /sess/s.pem -ign_eof",
+      "session_file_bytes": 1722
+    }
+  }
+]

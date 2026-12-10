@@ -1,0 +1,1 @@
+s_server -accept 8443 -cert /etc/pqgh/site.crt -key /etc/pqgh/site.key -tls1_3 -www -groups X25519MLKEM768/X25519

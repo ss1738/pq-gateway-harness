@@ -52,3 +52,29 @@ def test_group_names_are_canonicalised() -> None:
     assert canonical_group(None) is None
     assert is_hybrid_group("X25519MLKEM768") and is_hybrid_group("X25519Kyber768Draft00")
     assert not is_hybrid_group("X25519")
+
+
+def test_a_hello_retry_request_is_detected_and_is_not_taken_for_the_final_server_hello() -> None:
+    # Real `s_client -trace` from nginx 1.29.8 (OpenSSL 3.5.5, Debian build) with a default config and a
+    # client that supports X25519MLKEM768 but sent only an X25519 key share first.
+    out = parse_s_client("kex", (FIX / "s_client_hrr_nginx_default.txt").read_text(), offers_pq=True)
+    assert out.hello_retry_request is True
+    assert out.hrr_selected_group == "X25519MLKEM768"
+    assert out.client_key_shares == ["X25519"]  # the first ClientHello only
+    assert out.negotiated_group == "X25519MLKEM768"
+    assert out.server_hello_group == "X25519MLKEM768"
+    assert out.hybrid_used
+
+
+def test_a_handshake_without_a_retry_is_not_flagged() -> None:
+    out = parse_s_client("browser-like", (FIX / "s_client_browser.txt").read_text(), offers_pq=True)
+    assert out.hello_retry_request is False
+    assert out.hrr_selected_group is None
+
+
+def test_a_retry_request_with_no_following_server_hello_leaves_the_server_hello_group_empty() -> None:
+    text = (FIX / "s_client_hrr_nginx_default.txt").read_text()
+    cut = text.index("ClientHello", text.index("ServerHello") + 1)  # keep the first ClientHello and the HRR
+    out = parse_s_client("kex", text[:cut], offers_pq=True)
+    assert out.hello_retry_request is True
+    assert out.server_hello_group is None

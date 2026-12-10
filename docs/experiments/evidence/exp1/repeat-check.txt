@@ -1,0 +1,1 @@
+exp1 was run twice with tools/run_experiments.py. The driver changed in between (client_run gained -i and an alpn parameter, neither of which changes a handshake with empty stdin and the default ALPN). The per-probe lines 'server__scenario__profile: hrr=<bool> group=<group>' printed by the two runs were compared with diff and were identical for all 32 probes.

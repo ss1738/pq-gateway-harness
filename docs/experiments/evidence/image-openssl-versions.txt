@@ -1,0 +1,39 @@
+# Measured 2026-12-10 on arm64 Docker Desktop
+# Fixed upstream version for CVE-2026-2673: 3.5.6 (openssl-library.org advisory, see cve-2026-2673-advisory.txt)
+
+## nginx image: nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea
+$ nginx -V
+nginx version: nginx/1.29.8
+built with OpenSSL 3.5.5 27 Jan 2026
+$ dpkg -l libssl3t64 openssl   (the library nginx links, from ldd /usr/sbin/nginx)
+	libssl.so.3 => /lib/aarch64-linux-gnu/libssl.so.3 (0x0000ffff995c0000)
+ii  libssl3t64:arm64 3.5.5-1~deb13u2 arm64        Secure Sockets Layer toolkit - shared libraries
+ii  openssl          3.5.5-1~deb13u2 arm64        Secure Sockets Layer toolkit - cryptographic utility
+
+## haproxy image: haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f
+$ haproxy -vv
+HAProxy version 3.2.28-4a1fa39 2026/11/26 - https://haproxy.org/
+Built with SSL library version : OpenSSL 3.5.9 29 Sep 2026
+Running on SSL library version : OpenSSL 3.5.9 29 Sep 2026
+$ dpkg -l libssl3t64 openssl
+ii  libssl3t64:arm64 3.5.9-1~deb13u1 arm64        Secure Sockets Layer toolkit - shared libraries
+ii  openssl          3.5.9-1~deb13u1 arm64        Secure Sockets Layer toolkit - cryptographic utility
+
+## client image: pqgh-client:0.1
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+
+## upstream builds made for these experiments (docs/experiments/build/Dockerfile.openssl-source)
+$ docker run --rm pqexp-openssl:3.5.5-upstream version
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+$ docker run --rm pqexp-openssl:3.5.6-upstream version
+OpenSSL 3.5.6 7 Apr 2026 (Library: OpenSSL 3.5.6 7 Apr 2026)
+
+## comparison against the fixed upstream version 3.5.6 (upstream version numbers only)
+nginx image libssl (upstream 3.5.5): 3.5.5 is BELOW 3.5.6
+haproxy image libssl (upstream 3.5.9): 3.5.9 is at or above 3.5.6
+upstream build 3.5.5: 3.5.5 is BELOW 3.5.6
+upstream build 3.5.6: 3.5.6 is at or above 3.5.6
+
+## Debian's own statement (security-tracker.debian.org/tracker/CVE-2026-2673, saved as debian-tracker-CVE-2026-2673.html)
+Source Package Release Version Status openssl ( PTS ) bookworm 3.0.20-1~deb12u2 fixed bookworm (security) 3.0.22-1~deb12u2 fixed trixie 3.5.9-1~deb13u1 fixed trixie (security) 3.5.10-1~deb13u1 fixed forky, sid 3.6.5-2 fixed The information below is based on the following data on fixed versions. Package Type Release Fixed Version Urgency Origin Debian Bugs openssl source bullseye (not affected) openssl source bookworm (not affe
+Fixed-versions table: openssl source bullseye (not affected) openssl source bookworm (not affected) openssl source trixie 3.5.5-1~deb13u2 openssl source (unstable) 3.6.2-1 1130650 Notes [bookworm] - openssl <not-affected> (Only affe

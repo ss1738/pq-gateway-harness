@@ -61,6 +61,8 @@ class ProbeOutcome:
     offers_pq: bool = False  # does the profile offer a PQ group (a property of the profile)
     client_offered_versions: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    hello_retry_request: bool = False  # the server asked for a second ClientHello (RFC 8446 section 4.1.4)
+    hrr_selected_group: str | None = None  # the group the HelloRetryRequest asked for
 
     def signature(self) -> tuple[Any, ...]:
         """What a behavioural comparison looks at."""
@@ -88,6 +90,23 @@ def _extension_block(text: str, extension: str, start: int, end: int | None = No
     after = region[match.end() :]
     nxt = re.search(r"extension_type=", after)
     return after[: nxt.start()] if nxt else after
+
+
+# RFC 8446 section 4.1.3: a ServerHello whose random is SHA-256("HelloRetryRequest") is a HelloRetryRequest.
+# `openssl s_client -trace` prints it under the name "ServerHello" and splits the random into two lines.
+_HRR_TIME = "gmt_unix_time=0xCF21AD74"
+_HRR_BYTES = "E59A6111BE1D8C021E65B891C2A211167ABB8C5E079E09E2C8A8339C"
+
+
+def server_hello_messages(text: str) -> list[tuple[int, int | None, bool]]:
+    """(start, end, is_hello_retry_request) for each ServerHello-shaped message in a trace."""
+    starts = [m.start() for m in re.finditer(r"ServerHello, Length=", text)]
+    out = []
+    for i, start in enumerate(starts):
+        end = starts[i + 1] if i + 1 < len(starts) else None
+        region = text[start:end]
+        out.append((start, end, _HRR_TIME in region and _HRR_BYTES in region.upper()))
+    return out
 
 
 def _offered_versions(text: str, client_hello: int, end: int | None) -> list[str]:
@@ -135,9 +154,18 @@ def parse_s_client(profile: str, text: str, offers_pq: bool) -> ProbeOutcome:
         ]
         out.client_offered_versions = _offered_versions(text, client_hello, end)
     if server_hello != -1:
-        share = _named_groups(_extension_block(text, "key_share", server_hello))
-        if share:
-            out.server_hello_group = canonical_group(share[0])
+        hellos = server_hello_messages(text)
+        for start, end, is_hrr in hellos:
+            share = _named_groups(_extension_block(text, "key_share", start, end))
+            if is_hrr:
+                out.hello_retry_request = True
+                out.hrr_selected_group = canonical_group(share[0]) if share else None
+            elif share:
+                out.server_hello_group = canonical_group(share[0])  # the last real ServerHello wins
+        if not hellos:  # a trace format without the length suffix: keep the old behaviour
+            share = _named_groups(_extension_block(text, "key_share", server_hello))
+            if share:
+                out.server_hello_group = canonical_group(share[0])
 
     alert = re.search(r"SSL alert number (\d+)", text)
     if alert:

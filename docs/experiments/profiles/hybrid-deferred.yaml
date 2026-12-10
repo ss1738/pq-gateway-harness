@@ -1,0 +1,8 @@
+schema_version: 1
+id: hybrid-deferred
+version: 1
+source: generated-profile
+description: Supports X25519MLKEM768 but predicts only an X25519 key share in the first ClientHello.
+tls_versions: [TLS1.3]
+groups: [X25519MLKEM768, X25519]
+key_shares: [X25519]

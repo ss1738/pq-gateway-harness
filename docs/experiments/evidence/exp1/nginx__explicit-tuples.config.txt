@@ -1,0 +1,17 @@
+worker_processes 1;
+pid /tmp/nginx.pid;
+error_log /dev/stderr info;
+events { worker_connections 64; }
+http {
+    log_format x '$ssl_protocol $ssl_curve $ssl_cipher';
+    access_log /dev/stdout x;
+    server {
+        listen 8443 ssl;
+        server_name app.test;
+        ssl_certificate /etc/pqgh/site.crt;
+        ssl_certificate_key /etc/pqgh/site.key;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_ecdh_curve X25519MLKEM768/X25519;
+        return 200 "ok\n";
+    }
+}

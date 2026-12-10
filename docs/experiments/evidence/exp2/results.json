@@ -1,0 +1,190 @@
+[
+  {
+    "server": "nginx",
+    "scenario": "default",
+    "server_group_list": null,
+    "profile": "hybrid-deferred",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_command": "docker run --rm -i --network container:exp-exp2-nginx pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn h2,http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups X25519MLKEM768:*X25519"
+  },
+  {
+    "server": "nginx",
+    "scenario": "default",
+    "server_group_list": null,
+    "profile": "hybrid-eager",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_command": "docker run --rm -i --network container:exp-exp2-nginx pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn h2,http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups *X25519MLKEM768:*X25519"
+  },
+  {
+    "server": "haproxy",
+    "scenario": "default",
+    "server_group_list": null,
+    "profile": "hybrid-deferred",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_command": "docker run --rm -i --network container:exp-exp2-haproxy pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn h2,http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups X25519MLKEM768:*X25519"
+  },
+  {
+    "server": "haproxy",
+    "scenario": "default",
+    "server_group_list": null,
+    "profile": "hybrid-eager",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_command": "docker run --rm -i --network container:exp-exp2-haproxy pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn h2,http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups *X25519MLKEM768:*X25519"
+  },
+  {
+    "server": "sserver-3.5.5",
+    "scenario": "default",
+    "server_group_list": null,
+    "profile": "hybrid-deferred",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_command": "docker run --rm -i --network container:exp-exp2-sserver-3.5.5 pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn h2,http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups X25519MLKEM768:*X25519"
+  },
+  {
+    "server": "sserver-3.5.5",
+    "scenario": "default",
+    "server_group_list": null,
+    "profile": "hybrid-eager",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_command": "docker run --rm -i --network container:exp-exp2-sserver-3.5.5 pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn h2,http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups *X25519MLKEM768:*X25519"
+  },
+  {
+    "server": "sserver-3.5.6",
+    "scenario": "default",
+    "server_group_list": null,
+    "profile": "hybrid-deferred",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": true,
+    "hrr_selected_group": "X25519MLKEM768",
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_command": "docker run --rm -i --network container:exp-exp2-sserver-3.5.6 pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn h2,http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups X25519MLKEM768:*X25519"
+  },
+  {
+    "server": "sserver-3.5.6",
+    "scenario": "default",
+    "server_group_list": null,
+    "profile": "hybrid-eager",
+    "offer_verified": true,
+    "client_supported_groups_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "client_key_shares_in_first_hello": [
+      "X25519MLKEM768",
+      "X25519"
+    ],
+    "handshake_ok": true,
+    "tls_version": "TLSv1.3",
+    "hello_retry_request": false,
+    "hrr_selected_group": null,
+    "final_server_hello_group": "X25519MLKEM768",
+    "negotiated_group_reported_by_client": "X25519MLKEM768",
+    "hybrid_used": true,
+    "error": null,
+    "client_command": "docker run --rm -i --network container:exp-exp2-sserver-3.5.6 pqgh-client:0.1 s_client -connect 127.0.0.1:8443 -servername app.test -alpn h2,http/1.1 -trace -min_protocol TLSv1.3 -max_protocol TLSv1.3 -groups *X25519MLKEM768:*X25519"
+  }
+]
