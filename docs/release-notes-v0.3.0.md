@@ -61,7 +61,7 @@ CDN or path MTU below the bridge. Consequences, from experiments 5 to 8:
 
 ## What is UNVERIFIED
 
-26 claims in [claims.md](claims.md) are UNVERIFIED at preparation. The release-relevant ones:
+27 claims in [claims.md](claims.md) are UNVERIFIED at preparation. The release-relevant ones:
 
 - **GitHub Code Scanning acceptance of the SARIF** and **the Action running on a runner** (C194, C203, C204): nothing was
   uploaded and the test workflow has not run on GitHub.
@@ -100,14 +100,15 @@ The full list, generated from the register:
 | C288 | Safari, other Chrome or Firefox versions, or headed browsers send the same group list and key shares as the captured Chrome 159 and Firefox 162. | Not captured. |
 | C292 | The fresh-clone check passes on a second machine, from the public GitHub URL, or on Linux. | Not run. The run above used a local path on the author's machine; the images and the pip cache were already present. |
 | C295 | None of these tools lacks a feature that is described only in files not read (source code, other docs pages, translated editions), and the Radar post-quantum page behaves as the Cloudflare blog describes. | Not read: PQ-TLS source and most docs; QuantumHello and QuantaSeek source; radar.cloudflare.com/post-quantum (HTTP 403). |
+| C297 | Nobody uses the old repository's Action or `ghcr.io` image, the image is published, and an archived repository still works as an Action. | Usage is not visible through the public API; the image and the Action were not run; archiving was not tested. |
 
 ## Checks at preparation (MEASURED, 2026-12-10, macOS arm64, Docker 28.3.3, Python 3.15.0)
 
-Run on the tree that carries version `0.3.0`, before the commit that added this section:
+Run on the tree that carries version `0.3.0`, at the commit before the one that refreshed this section:
 
 - `make test`: 478 passed.
 - `make lint`: ruff check passed, ruff format reported 100 files already formatted, mypy found no issues in 61 source files.
-- `make claims`: 171 claims (132 measured, 13 inferred, 26 unverified), all 5 checks PASS.
+- `make claims`: 173 claims (133 measured, 13 inferred, 27 unverified), all 5 checks PASS.
 - `make demo`: all 23 checks passed.
 - `shellcheck tools/fresh_clone_check.sh`: no findings.
 
