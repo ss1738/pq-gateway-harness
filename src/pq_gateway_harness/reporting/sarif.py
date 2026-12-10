@@ -8,6 +8,7 @@ Mapping (stable rule ids, never renumbered):
 | PQGH002   | evidence missing or invalid, the gate cannot decide  | error   |
 | PQGH101   | DEFAULT keyword finding, state POSSIBLE              | note    |
 | PQGH102   | DEFAULT keyword finding, state OBSERVED              | warning |
+| PQGH103   | no explicit ticket key (POSSIBLE)                    | note    |
 
 Passing lines and NOT_EXHIBITED findings produce no result; their counts are in the run's properties.
 GitHub code scanning shows a result only if it has a location, reads relative URIs from the repository
@@ -90,9 +91,24 @@ RULES: list[dict[str, Any]] = [
         },
         "defaultConfiguration": {"level": "warning"},
     },
+    {
+        "id": "PQGH103",
+        "name": "TicketKeysNotPersistent",
+        "shortDescription": {"text": "TLS is terminated with no session ticket key in the config"},
+        "fullDescription": {
+            "text": "Without an explicit ticket key a restart made the pinned nginx and HAProxy images "
+            "reject a saved hybrid session (Experiment 8). Returning clients then do a full handshake. "
+            "This run did not restart the gateway."
+        },
+        "defaultConfiguration": {"level": "note"},
+    },
 ]
 _RULE_INDEX = {r["id"]: i for i, r in enumerate(RULES)}
-_FINDING_RULE = {"POSSIBLE": ("PQGH101", "note"), "OBSERVED": ("PQGH102", "warning")}
+_FINDING_RULE = {
+    ("DEFAULT_KEYWORD_IN_GROUP_LIST", "POSSIBLE"): ("PQGH101", "note"),
+    ("DEFAULT_KEYWORD_IN_GROUP_LIST", "OBSERVED"): ("PQGH102", "warning"),
+    ("TICKET_KEYS_NOT_PERSISTENT", "POSSIBLE"): ("PQGH103", "note"),
+}
 
 
 class SarifLocationError(Exception):
@@ -254,10 +270,10 @@ def build_sarif(
     quiet = 0
     for r in manifest["results"]:
         for f in r.get("config_findings", []):
-            if f["state"] not in _FINDING_RULE:
+            if (f["id"], f["state"]) not in _FINDING_RULE:
                 quiet += 1
                 continue
-            rule, level = _FINDING_RULE[f["state"]]
+            rule, level = _FINDING_RULE[(f["id"], f["state"])]
             lines = [c["line"] for c in f["configured"]]
             props = {
                 "findingId": f["id"], "cve": f["cve"], "state": f["state"], "confidence": f["confidence"],

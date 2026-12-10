@@ -2,7 +2,7 @@
 
 Every run writes `results/<run-id>/`. `manifest.json` is validated against
 [`manifest.schema.json`](../src/pq_gateway_harness/results/manifest.schema.json) before it is written,
-and `schema_version` is `1.4`. Schema versions:
+and `schema_version` is `1.5`. Schema versions:
 
 | Version | Added |
 |---|---|
@@ -11,8 +11,9 @@ and `schema_version` is `1.4`. Schema versions:
 | `1.2` | `coverage_state` and `coverage_reason` on every mutation record |
 | `1.3` | `results[].policy` (policy evaluations and obsolete-group flags), top-level `policies`, and `policies.json`; see [policies.md](policies.md) |
 | `1.4` | optional `results[].config_findings` (the `DEFAULT` keyword finding, see [known-issues.md](known-issues.md) section 8), and `hello_retry_request` / `hrr_selected_group` on each handshake observation |
+| `1.5` | `client_hello_bytes` on each handshake observation, and the config finding `TICKET_KEYS_NOT_PERSISTENT` (`cve` is null for it); see [experiment 8](experiments/08-restart-and-ticket-rotation.md) |
 
-The schema accepts all five, so bundles written by older versions still load, validate, `report`,
+The schema accepts all six, so bundles written by older versions still load, validate, `report`,
 `diff` and `verify`. Fields they lack are recomputed where possible (coverage) or absent (diagnosis,
 environment).
 

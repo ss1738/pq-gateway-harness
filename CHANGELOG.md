@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 ## [Unreleased] (v0.3 in progress)
 
 ### Added
+- **Ticket-key finding** `TICKET_KEYS_NOT_PERSISTENT` (POSSIBLE, low confidence, SARIF rule `PQGH103`): a config
+  that terminates TLS and names no session ticket key. Backed by experiment 8 (a restart made nginx 1.29.8 and
+  HAProxy 3.2.28 reject a saved hybrid session, 3 of 3 each). The run itself does not restart the gateway.
+- `client_hello_bytes` on each handshake observation (first ClientHello on the wire; experiment 7). Manifest
+  schema `1.5`.
 - **Composite GitHub Action** (`action.yml`, `scripts/action-gate.sh`), an action test workflow and
   `docs/github-action.md`. Not yet run on GitHub: Code Scanning display is unverified.
 - **SARIF 2.1.0 output** for `gate` and `report` (`--format sarif`), rule ids `PQGH001`, `PQGH002`, `PQGH101`,

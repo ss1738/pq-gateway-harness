@@ -250,3 +250,11 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C244 | HAProxy 3.2.28 refuses a one-key `tls-ticket-keys` file, and in a 3-key file only the second-slot key kept a ticket valid. | docs/experiments/08-restart-and-ticket-rotation.md | MEASURED | `docs/experiments/evidence/exp8/haproxy-key-slots.json` | 2026-12-10 |
 | C245 | The nginx shared-cache reload behaviour is because the keys live in the shared memory zone. | docs/experiments/08-restart-and-ticket-rotation.md | INFERRED | Fits the measured reload/restart difference; not checked in nginx's source or docs. | 2026-12-10 |
 | C246 | The same applies to a restart onto a new host or a fleet behind a load balancer. | docs/experiments/08-restart-and-ticket-rotation.md | UNVERIFIED | Not tested. | 2026-12-10 |
+
+## Harness checks added from the network experiments
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C250 | Each handshake observation records `client_hello_bytes` (declared length + 9); it matched the captured wire size in 60 of 60 experiment 7 cells. | docs/experiments/07-clienthello-size.md | MEASURED | `tests/unit/test_ticket_finding.py::test_client_hello_size_is_length_plus_nine` | 2026-12-10 |
+| C251 | A config that terminates TLS and names no ticket key gets a POSSIBLE, low-confidence finding `TICKET_KEYS_NOT_PERSISTENT` (SARIF `PQGH103`, note); explicit keys, tickets off and commented-out keys are handled. | docs/experiments/08-restart-and-ticket-rotation.md | MEASURED | `tests/unit/test_ticket_finding.py::test_nginx_tls_without_a_ticket_key_is_a_possible_low_confidence_finding` | 2026-12-10 |
+| C252 | The harness catches middlebox failures with a split or oversized ClientHello. | README.md | UNVERIFIED | Experiment 5 never ran the harness through a middlebox path; the README says it does not claim this. | 2026-12-10 |

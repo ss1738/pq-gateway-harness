@@ -282,6 +282,27 @@ clear licence.
 A mutation is a class in `src/pq_gateway_harness/mutations/catalog.py` with an `apply` and,
 optionally, a `detect` rule. See [docs/mutations.md](docs/mutations.md).
 
+## Limits of loopback
+
+Every handshake this harness runs goes from a client container to a gateway container on one Docker host, on a
+private network with no route out. There is no NAT, no firewall, no load balancer, no CDN, and no path MTU
+smaller than the bridge. The measured network experiments (`docs/experiments/05` to `08`) say what that does and
+does not tell you:
+
+- **Middleboxes: not covered.** In experiment 5, a ClientHello of 1,480 bytes split into 2 or 3 TCP segments
+  completed 108 of 108 times on nginx 1.29.8 and HAProxy 3.2.28. The only failures came from a test proxy I wrote
+  that drops everything after the first segment, so that run shows the harness can be pointed at such a path, not
+  that a real middlebox behaves this way. The harness itself was never run through any middlebox, so it does
+  not claim to catch a middlebox that drops or fails to reassemble a large ClientHello.
+- **What it does record.** `client_hello_bytes` per profile (experiment 7: 260 to 4,406 bytes across five
+  profiles) and the key shares offered. That is arithmetic on a measured size, not a prediction of any path.
+- **Reload and restart: not run by `pqgh run`.** Experiments 6 and 8 restarted and reloaded gateways by hand.
+  A config that names no ticket key gets a `POSSIBLE`, low-confidence finding, because a restart made both
+  pinned images reject a saved session. The run itself does not restart anything.
+- **One browser capture.** Comparing profiles with a real ClientHello rests on one Chrome capture (experiment 7).
+  Firefox and Safari were not captured.
+- **Versions.** Results are for the pinned images and client in the experiment write-ups.
+
 ## Known limits
 
 Real-world configs often fail to start for reasons unrelated to TLS (missing includes, upstream

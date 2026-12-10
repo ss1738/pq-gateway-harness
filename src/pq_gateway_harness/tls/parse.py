@@ -63,6 +63,9 @@ class ProbeOutcome:
     notes: list[str] = field(default_factory=list)
     hello_retry_request: bool = False  # the server asked for a second ClientHello (RFC 8446 section 4.1.4)
     hrr_selected_group: str | None = None  # the group the HelloRetryRequest asked for
+    client_hello_bytes: int | None = (
+        None  # the first ClientHello as sent: record header + handshake header + body
+    )
 
     def signature(self) -> tuple[Any, ...]:
         """What a behavioural comparison looks at."""
@@ -142,6 +145,9 @@ def parse_s_client(profile: str, text: str, offers_pq: bool) -> ProbeOutcome:
 
     client_hello = text.find("ClientHello")
     server_hello = text.find("ServerHello")
+    sized = re.search(r"ClientHello, Length=(\d+)", text)
+    if sized:  # +9: 5-byte record header + 4-byte handshake header (matched the capture in 60 of 60 cells)
+        out.client_hello_bytes = int(sized.group(1)) + 9
     if client_hello != -1:
         end = server_hello if server_hello > client_hello else None
         out.client_offered_groups = [

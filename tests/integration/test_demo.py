@@ -169,7 +169,7 @@ def test_diagnosis_files_are_in_the_bundle(demo: dict[str, Any]) -> None:
 def test_bundle_provenance_is_complete(demo: dict[str, Any]) -> None:
     env = json.loads((Path(demo["_dir"]) / "environment.json").read_text())
     assert demo["environment"] == env
-    assert env["result_schema_version"] == demo["schema_version"] == "1.4"
+    assert env["result_schema_version"] == demo["schema_version"] == "1.5"
     assert env["harness"]["version"] and "dirty" in env["harness"]["git"]
     assert env["host"]["kernel"] and env["host"]["arch"] and env["timestamp_utc"].endswith("+00:00")
     assert env["docker"]["server_version"] and env["docker"]["storage_driver"]

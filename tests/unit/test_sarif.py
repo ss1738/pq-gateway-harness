@@ -121,7 +121,7 @@ def test_a_missing_evidence_bundle_validates_and_maps_to_error(
 def test_the_rule_ids_are_stable_and_every_result_points_at_its_rule(
     repo: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    assert [r["id"] for r in RULES] == ["PQGH001", "PQGH002", "PQGH101", "PQGH102"]
+    assert [r["id"] for r in RULES] == ["PQGH001", "PQGH002", "PQGH101", "PQGH102", "PQGH103"]
     _, log = sarif_of(repo, ["X25519"] * 3, capsys)
     assert log["runs"][0]["results"]
     for res in log["runs"][0]["results"]:

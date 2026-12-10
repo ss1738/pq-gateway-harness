@@ -137,3 +137,60 @@ def default_keyword_finding(
         "configured": configured,
         "observed_with_profile": via,
     }
+
+
+TICKET_FINDING_ID = "TICKET_KEYS_NOT_PERSISTENT"
+_NGINX_TLS = re.compile(r"^\s*(ssl_certificate\s|listen\s[^;]*\bssl\b)", re.M)
+_HAPROXY_SSL_BIND = re.compile(r"^\s*bind\s.*\bssl\b.*$", re.M)
+
+
+def _uncommented(text: str) -> list[tuple[int, str]]:
+    return [(n, ln) for n, ln in enumerate(text.splitlines(), start=1) if not ln.lstrip().startswith("#")]
+
+
+def ticket_keys_finding(gateway: Gateway, text: str, tls_library: dict[str, Any]) -> dict[str, Any] | None:
+    """The config terminates TLS and names no ticket key (see docs/experiments/08-*.md)."""
+    lines = _uncommented(text)
+    body = "\n".join(ln for _, ln in lines)
+    if gateway.name == "nginx":
+        if re.search(r"^\s*ssl_session_ticket_key\s", body, re.M) or re.search(
+            r"^\s*ssl_session_tickets\s+off\b", body, re.M
+        ):
+            return None
+        terminating = [(n, ln) for n, ln in lines if _NGINX_TLS.match(ln)]
+        measured = "nginx 1.29.8"
+    elif gateway.name == "haproxy":
+        if re.search(r"\bno-tls-tickets\b", body):
+            return None
+        terminating = [
+            (n, ln) for n, ln in lines if _HAPROXY_SSL_BIND.match(ln) and "tls-ticket-keys" not in ln
+        ]
+        measured = "HAProxy 3.2.28"
+    else:
+        return None
+    if not terminating:
+        return None
+    return {
+        "id": TICKET_FINDING_ID,
+        "cve": None,
+        "state": "POSSIBLE",
+        "confidence": "LOW",
+        "reason": (
+            "The config terminates TLS and names no session ticket key, so the gateway makes its own. "
+            f"Measured on {measured} with a saved hybrid session (experiment 8): a restart made the "
+            "gateway reject the session (3 of 3), and the client did a full handshake with the same "
+            "group. With an explicit key the session was accepted after a restart (3 of 3). This run "
+            "did not restart the gateway, other versions were not measured, and several gateways "
+            "behind one address would each need the same key for tickets to work across them."
+        ),
+        "library": {
+            "name": (tls_library or {}).get("name"),
+            "version": (tls_library or {}).get("version"),
+            "evidence": (tls_library or {}).get("evidence"),
+        },
+        "configured": [
+            {"directive": "TLS without a ticket key", "line": n, "list": "", "text": ln.strip()[:160]}
+            for n, ln in terminating[:3]
+        ],
+        "observed_with_profile": None,
+    }
