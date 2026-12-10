@@ -12,7 +12,7 @@ diff and share.
 > **`browser-like` is a deterministic OpenSSL-based client profile. It is not a browser-compatibility
 > certification and is not byte-identical to Chrome, Firefox, Safari, or any other real browser.**
 
-Status: **v0.2, early.** nginx and HAProxy only. Local only.
+Status: **v0.3, early.** nginx and HAProxy only. Local only.
 
 ## What it does not do
 
@@ -301,8 +301,8 @@ does not tell you:
   note, because a restart made both pinned images reject a saved session. That is a resumption-performance note,
   not a post-quantum regression: the negotiated group was unaffected in every case. The run itself does not
   restart anything.
-- **One browser capture.** Comparing profiles with a real ClientHello rests on one Chrome capture (experiment 7).
-  Firefox and Safari were not captured.
+- **Two browser captures.** Comparing profiles with a real ClientHello rests on Chrome 159 (experiments 7 and 9) and
+  Firefox 162 (experiment 9), both headless on one machine. Safari and other versions were not captured.
 - **Versions.** Results are for the pinned images and client in the experiment write-ups.
 
 ## How this differs from related tools

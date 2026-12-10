@@ -237,7 +237,7 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C231 | nginx and HAProxy completed 60/60 handshakes across the five profiles and both paths, with `X25519MLKEM768` and an HRR only for the X25519-only share. | docs/experiments/07-clienthello-size.md | MEASURED | `docs/experiments/evidence/exp7/results.json` | 2026-12-10 |
 | C232 | At loopback MTU 1500 with offload off, the 1,444 B hello took 1 segment, the 1,480 B one 2 and the 4,406 B one 4. | docs/experiments/07-clienthello-size.md | MEASURED | `docs/experiments/evidence/exp7/results.json` | 2026-12-10 |
 | C233 | One captured Chrome ClientHello (1,995 B) has the groups `X25519MLKEM768`, `X25519`, `secp256r1`, `secp384r1` (plus GREASE) and key shares `X25519MLKEM768` and `X25519`, matching `browser-like`'s groups and real key shares; it is 511 B larger. | docs/experiments/07-clienthello-size.md | MEASURED | `docs/experiments/evidence/exp7/browser/clienthello-decoded.json` | 2026-12-10 |
-| C234 | `browser-like` resembles Firefox, Safari or other Chrome versions, or the TLS fingerprint of any browser. | docs/experiments/07-clienthello-size.md | UNVERIFIED | Only one Chrome capture was read; the browser version is the installed app's, assumed to be the driven one. | 2026-12-10 |
+| C234 | `browser-like` resembles Safari, other versions of Chrome or Firefox, headed browsers, or the TLS fingerprint of any browser. | docs/experiments/07-clienthello-size.md | UNVERIFIED | Chrome 159 and Firefox 162 were captured once each (experiment 9, headless); `browser-like` differs from both in size, suites and extensions. Safari was not captured. | 2026-12-10 |
 
 ## Experiment 8: restart and ticket rotation
 

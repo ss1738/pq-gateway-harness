@@ -2,9 +2,21 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
-## [Unreleased] (v0.3 in progress)
+## [Unreleased]
+
+## [0.3.0] - 2026-12-10 (prepared; not tagged, no GitHub release)
 
 ### Added
+- **Experiments 5 to 9** (`docs/experiments/`): ClientHello split across TCP segments, group-list change and
+  reload under load, ClientHello size with 1, 2 and 4 key shares plus one Chrome capture, restart and ticket-key
+  rotation, and a corpus study of 15 public nginx and HAProxy configs (selection method written before the run;
+  11 keep `X25519MLKEM768`, 2 are TLS 1.2 only, 0 drop it, 2 do not start; not representative) with Chrome 159 and
+  Firefox 162 ClientHello captures and a replay of the captured hellos as a separate verdict source. The corpus
+  is `corpus/`; link-only records hold a URL and a hash, not source text.
+- `tools/fresh_clone_check.sh`: clones into a temporary directory, follows the README quickstart, gates the demo
+  bundle and prints timings and tool versions. Passed once on one machine; a second machine is unverified.
+- README sections "Limits of loopback" and "How this differs from related tools" (`docs/related-tools.md`).
+- `docs/release-notes-v0.3.0.md`.
 - **Ticket-key finding** `TICKET_KEYS_NOT_PERSISTENT`, opt-in with `--check-ticket-keys` (POSSIBLE, low confidence,
   SARIF rule `PQGH103`, note): a config that terminates TLS and names no session ticket key. A resumption-performance
   note; the negotiated group is unaffected. Backed by experiment 8 (a restart made nginx 1.29.8 and

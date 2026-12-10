@@ -13,12 +13,15 @@ Evidence quality. Done:
 - Mutation coverage, with explicit not-applicable reasons, shadow detection and `coverage_state` in the manifest.
 - `verify`: re-reads a bundle and checks schemas, hashes, referenced files and manifest/coverage agreement.
 
-## v0.3 in progress
+## v0.3 (prepared 2026-12-10, not tagged)
 
 - Done (step 1, local): one-group client profiles for the four hybrid groups, measured on the client
   image; named key-exchange policies (`web-default`, `fips-hybrid`, `cnsa-kex`) with the observed-handshake
   wording; obsolete 0x6399 flag; schema 1.3. See [policies.md](policies.md).
 - Done (step 2, local): policy gate in `run --baseline`, `diff` and `--fail-on policy:<id>:<state>`.
+- Done (local): the `gate` command, SARIF output, a composite GitHub Action (not yet run on GitHub), experiments 1 to 9
+  including a 15-config corpus study and Chrome and Firefox ClientHello captures, a fresh-clone check script. See
+  [release-notes-v0.3.0.md](release-notes-v0.3.0.md).
 
 ## Later in v0.3
 
@@ -35,7 +38,9 @@ A second client-profile source, `recorded-clienthello`, that replays captured Cl
 real clients (browsers, SDKs) against the gateway. v0.1/v0.2 profiles are `generated-profile` only:
 a declared offer turned into a ClientHello by OpenSSL. Replay needs a raw-socket sender and a
 ServerHello parser that does not depend on OpenSSL, and is not implemented. It will be added as a
-separate, clearly labelled source, never mixed with generated profiles in one verdict.
+separate, clearly labelled source, never mixed with generated profiles in one verdict. An experiment script
+(`tools/replay_hello.py`, experiment 9) already sends recorded hellos and reports the server's first message; it is
+not part of the harness and completes no handshake.
 
 ## Later: topology
 
