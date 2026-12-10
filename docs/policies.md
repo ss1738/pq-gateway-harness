@@ -16,7 +16,8 @@ read in the YAML file, disagree with, and change.
 |---|---|---|---|
 | `web-default` | `browser-like` | `X25519MLKEM768` | nginx 1.29 and HAProxy 3.2 |
 | `fips-hybrid` | `fips-hybrid-offer` | `SecP256r1MLKEM768` or `SecP384r1MLKEM1024` | nginx 1.29 and HAProxy 3.2 |
-| `cnsa-kex` | `cnsa-kex-offer` | `MLKEM1024` or `SecP384r1MLKEM1024` | nginx 1.29 and HAProxy 3.2 |
+| `cnsa-kex` (v2) | `cnsa-kex-offer` | pure `MLKEM1024` only | nginx 1.29 and HAProxy 3.2 |
+| `cnsa-kex-allow-hybrid` | `cnsa-kex-offer` | `MLKEM1024` or `SecP384r1MLKEM1024` | nginx 1.29 and HAProxy 3.2 |
 
 `pq-gateway-harness policies -v` lists them. The two `*-offer` profiles are generated offers that put
 the policy's preferred groups first, then a 768-class hybrid and classical groups. They exist so a
@@ -25,7 +26,11 @@ gateway that settles for something weaker shows up as that group, not as a silen
 - `fips-hybrid-offer`: `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, `X25519MLKEM768`, `secp256r1`, `secp384r1`.
 - `cnsa-kex-offer`: `MLKEM1024`, `SecP384r1MLKEM1024`, `X25519MLKEM768`, `SecP256r1MLKEM768`, `secp384r1`.
 
-**`cnsa-kex`: pure or hybrid ML-KEM-1024.** Every result says which kind was seen:
+**`cnsa-kex` is strict; `cnsa-kex-allow-hybrid` is not.** `cnsa-kex` (version 2) matches only an observed
+pure `MLKEM1024` exchange. A `SecP384r1MLKEM1024` handshake does not match it, and the reason says so
+(`ML-KEM-1024 was used, but not in a form this policy accepts`). `cnsa-kex-allow-hybrid` also accepts
+`SecP384r1MLKEM1024`. Version 1 of `cnsa-kex` accepted both; comparing a run against a baseline recorded
+with it reports the version change. Every result says which kind was seen:
 `negotiated MLKEM1024 (pure ML-KEM-1024)` or `negotiated SecP384r1MLKEM1024 (hybrid P-384 + ML-KEM-1024)`,
 and the terminal and `summary.md` count them per policy (`cnsa-kex saw: pure ML-KEM-1024 x2, ...`).
 
@@ -39,10 +44,9 @@ What the sources say, and what this policy does with it:
   and not NSA's own text). It specifies pure ML-KEM-1024 (`0x0202`), says a CNSA TLS server must select it
   when offered, and says a server must not accept any other algorithm for a CNSA connection. It does not
   mention hybrid groups.
-- So `SecP384r1MLKEM1024` is accepted here as **a reading of the key-exchange parameters**: the
-  handshake did perform an ML-KEM-1024 key exchange, combined with P-384. A strict reading of that draft
-  would not accept it. If you hold that reading, copy the policy and keep only `MLKEM1024` in
-  `accept_groups`; the "kind seen" line lets you tell the two apart without re-running anything.
+- `cnsa-kex-allow-hybrid` accepts `SecP384r1MLKEM1024` as **a reading of the key-exchange parameters**: the
+  handshake did perform an ML-KEM-1024 key exchange, combined with P-384. The strict `cnsa-kex` policy does
+  not. Use whichever reading you hold; the "kind seen" line tells the two apart in either case.
 
 **`cnsa-kex` and 768.** A result that negotiated only a 768-class group does not match, and the reason
 says so: `negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768), not one of MLKEM1024, SecP384r1MLKEM1024;

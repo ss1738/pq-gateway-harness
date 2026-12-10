@@ -59,11 +59,14 @@ def state(policy: str, *profiles: dict, started: bool = True) -> dict:
 
 
 def test_the_three_named_policies_ship_with_the_documented_parameters() -> None:
-    assert set(POLICIES) == {"web-default", "fips-hybrid", "cnsa-kex"}
+    assert set(POLICIES) == {"web-default", "fips-hybrid", "cnsa-kex", "cnsa-kex-allow-hybrid"}
     assert POLICIES["web-default"].profiles == ("browser-like",)
     assert POLICIES["web-default"].accept_groups == ("X25519MLKEM768",)
     assert set(POLICIES["fips-hybrid"].accept_groups) == {"SecP256r1MLKEM768", "SecP384r1MLKEM1024"}
-    assert set(POLICIES["cnsa-kex"].accept_groups) == {"MLKEM1024", "SecP384r1MLKEM1024"}
+    assert POLICIES["cnsa-kex"].accept_groups == ("MLKEM1024",)  # strict: pure ML-KEM-1024 only
+    assert set(POLICIES["cnsa-kex-allow-hybrid"].accept_groups) == {"MLKEM1024", "SecP384r1MLKEM1024"}
+    assert POLICIES["cnsa-kex"].version == 2 and POLICIES["cnsa-kex-allow-hybrid"].version == 1
+    assert POLICIES["cnsa-kex"].profiles == POLICIES["cnsa-kex-allow-hybrid"].profiles
 
 
 def test_every_policy_points_at_a_real_client_profile() -> None:
@@ -101,9 +104,20 @@ def test_cnsa_kex_fails_a_768_only_result() -> None:
         assert "needs ML-KEM-1024, got ML-KEM-768" in e["reason"]
 
 
-def test_cnsa_kex_matches_either_1024_group() -> None:
+def test_cnsa_kex_is_strict_and_matches_only_pure_mlkem1024() -> None:
+    assert state("cnsa-kex", hs("cnsa-kex-offer", "MLKEM1024"))["state"] == "MATCHES"
+    e = state("cnsa-kex", hs("cnsa-kex-offer", "SecP384r1MLKEM1024"))
+    assert e["state"] == "DOES_NOT_MATCH"
+    assert "(hybrid P-384 + ML-KEM-1024)" in e["reason"]
+    assert "ML-KEM-1024 was used, but not in a form this policy accepts" in e["reason"]
+
+
+def test_cnsa_kex_allow_hybrid_accepts_both_1024_forms_and_still_fails_768() -> None:
     for group in ("MLKEM1024", "SecP384r1MLKEM1024"):
-        assert state("cnsa-kex", hs("cnsa-kex-offer", group))["state"] == "MATCHES"
+        assert state("cnsa-kex-allow-hybrid", hs("cnsa-kex-offer", group))["state"] == "MATCHES"
+    for group in ("X25519MLKEM768", "SecP256r1MLKEM768"):
+        e = state("cnsa-kex-allow-hybrid", hs("cnsa-kex-offer", group))
+        assert e["state"] == "DOES_NOT_MATCH" and "got ML-KEM-768" in e["reason"]
 
 
 def test_fips_hybrid_matches_either_nist_curve_group_and_rejects_the_x25519_hybrid() -> None:
@@ -334,9 +348,9 @@ def test_the_kind_of_key_exchange_is_described_from_the_group_name() -> None:
     assert describe_key_exchange("X25519") is None and describe_key_exchange(None) is None
 
 
-def test_cnsa_kex_results_say_whether_pure_or_hybrid_ml_kem_1024_was_seen() -> None:
-    pure = state("cnsa-kex", hs("cnsa-kex-offer", "MLKEM1024"))
-    hybrid = state("cnsa-kex", hs("cnsa-kex-offer", "SecP384r1MLKEM1024"))
+def test_cnsa_kex_allow_hybrid_results_say_whether_pure_or_hybrid_ml_kem_1024_was_seen() -> None:
+    pure = state("cnsa-kex-allow-hybrid", hs("cnsa-kex-offer", "MLKEM1024"))
+    hybrid = state("cnsa-kex-allow-hybrid", hs("cnsa-kex-offer", "SecP384r1MLKEM1024"))
     assert pure["state"] == hybrid["state"] == "MATCHES"
     assert pure["reason"] == "cnsa-kex-offer negotiated MLKEM1024 (pure ML-KEM-1024)"
     assert hybrid["reason"] == "cnsa-kex-offer negotiated SecP384r1MLKEM1024 (hybrid P-384 + ML-KEM-1024)"

@@ -13,9 +13,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 - **Named key-exchange policies** (`--policy`, `policies` command, `docs/policies.md`): `web-default`,
   `fips-hybrid`, `cnsa-kex`, as declarative YAML (`--policies-dir`, `policies:` / `policy_dirs:` in the project
   file). Evaluated against observed baseline handshakes only. Wording: "observed handshake matches the
-  key-exchange parameters of <policy>"; never compliant or certified. A 768-class result fails `cnsa-kex`.
+  key-exchange parameters of <policy>"; never compliant or certified. A 768-class result fails `cnsa-kex` and `cnsa-kex-allow-hybrid`.
   Client profiles `fips-hybrid-offer` and `cnsa-kex-offer` support them; a policy's profile is added to the
   run if missing.
+- `cnsa-kex` is strict (version 2): it matches only a pure `MLKEM1024` exchange. `cnsa-kex-allow-hybrid` (version 1)
+  also accepts `SecP384r1MLKEM1024` and prints which kind was seen.
 - Config flag for a list that prefers or lists the obsolete 0x6399 `X25519Kyber768Draft00` (and 0x639A);
   an observed-handshake flag for the same groups (unit-tested only: the client cannot offer them).
 - Manifest schema `1.3`: `results[].policy`, top-level `policies`, `policies.json` (schema-validated).
@@ -27,7 +29,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
   `DOES_NOT_MATCH` as a regression (exit 1); `--fail-on policy:<id>:<matches|does-not-match|not-evaluated>`
   gates a run, and is refused (exit 2) if the policy is not selected. `diff` pairs an edited config with its
   earlier self by file name for policy changes.
-- `cnsa-kex` results say whether a pure (`MLKEM1024`) or hybrid (`SecP384r1MLKEM1024`) ML-KEM-1024 exchange
+- Policy results say whether a pure (`MLKEM1024`) or hybrid (`SecP384r1MLKEM1024`) ML-KEM-1024 exchange
   was seen; reports count the kinds seen per policy.
 - `make demo` has two more checks: `hybrid-removal` flips `web-default` to `DOES_NOT_MATCH`, and the baseline
   gate flags it (23 checks).

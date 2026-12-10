@@ -86,6 +86,8 @@ def _observation(policy: Policy, profile: dict[str, Any]) -> dict[str, Any]:
         note = f"; this policy needs ML-KEM-{need}, got ML-KEM-{level}"
     elif level is None:
         note = "; no ML-KEM group was negotiated"
+    elif level in wanted:
+        note = f"; ML-KEM-{level} was used, but not in a form this policy accepts"
     else:
         note = ""
     return {

@@ -55,13 +55,21 @@ baseline handshake completes and `no-classical-fallback` shows `no observable ba
 
 ## Key-exchange policies
 
-`--policy web-default|fips-hybrid|cnsa-kex` checks each config's observed baseline handshake against
+`--policy web-default|fips-hybrid|cnsa-kex|cnsa-kex-allow-hybrid` checks each config's observed baseline handshake against
 named key-exchange parameters, using client profiles that offer each group (`X25519MLKEM768`,
 `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, `MLKEM1024`). A result reads "observed handshake matches the
 key-exchange parameters of `<policy>`" or "does not match". **It is not a compliance or certification
 result**: it says one generated client negotiated one group, nothing about the deployment, and the
-harness never calls a config compliant. A config that lists the obsolete 0x6399 draft group first is
-flagged. `--fail-on policy:cnsa-kex:does-not-match` and `--baseline` turn a policy that stopped matching into a
+harness never calls a config compliant.
+
+| Policy | Client profile | Matches when the observed handshake negotiated |
+|---|---|---|
+| `web-default` | `browser-like` | `X25519MLKEM768` |
+| `fips-hybrid` | `fips-hybrid-offer` | `SecP256r1MLKEM768` or `SecP384r1MLKEM1024` |
+| `cnsa-kex` (v2) | `cnsa-kex-offer` | pure `MLKEM1024` only |
+| `cnsa-kex-allow-hybrid` | `cnsa-kex-offer` | `MLKEM1024` or `SecP384r1MLKEM1024`; says which kind |
+
+A config that lists the obsolete 0x6399 draft group first is flagged. `--fail-on policy:cnsa-kex:does-not-match` and `--baseline` turn a policy that stopped matching into a
 failing exit code; `diff` flags it too. See [docs/policies.md](docs/policies.md).
 
 ## Startup failures are diagnosed

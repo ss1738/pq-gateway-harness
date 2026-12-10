@@ -1,0 +1,6 @@
+schema_version: 1
+id: cnsa-kex-allow-hybrid
+version: 1
+description: "As cnsa-kex, but also accepts SecP384r1MLKEM1024 (hybrid P-384 + ML-KEM-1024). Results say which kind was seen."
+profiles: [cnsa-kex-offer]
+accept_groups: [MLKEM1024, SecP384r1MLKEM1024]

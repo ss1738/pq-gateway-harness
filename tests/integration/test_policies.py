@@ -26,12 +26,12 @@ GROUPS = {
     "secp384r1mlkem1024": "SecP384r1MLKEM1024",
     "mlkem1024": "MLKEM1024",
 }
-# group served alone -> (web-default, fips-hybrid, cnsa-kex)
+# group served alone -> (web-default, fips-hybrid, cnsa-kex, cnsa-kex-allow-hybrid)
 EXPECTED = {
-    "x25519mlkem768": ("MATCHES", "DOES_NOT_MATCH", "DOES_NOT_MATCH"),
-    "secp256r1mlkem768": ("DOES_NOT_MATCH", "MATCHES", "DOES_NOT_MATCH"),
-    "secp384r1mlkem1024": ("DOES_NOT_MATCH", "MATCHES", "MATCHES"),
-    "mlkem1024": ("DOES_NOT_MATCH", "DOES_NOT_MATCH", "MATCHES"),
+    "x25519mlkem768": ("MATCHES", "DOES_NOT_MATCH", "DOES_NOT_MATCH", "DOES_NOT_MATCH"),
+    "secp256r1mlkem768": ("DOES_NOT_MATCH", "MATCHES", "DOES_NOT_MATCH", "DOES_NOT_MATCH"),
+    "secp384r1mlkem1024": ("DOES_NOT_MATCH", "MATCHES", "DOES_NOT_MATCH", "MATCHES"),
+    "mlkem1024": ("DOES_NOT_MATCH", "DOES_NOT_MATCH", "MATCHES", "MATCHES"),
 }
 PROFILES = ["kex-" + k for k in GROUPS]
 
@@ -54,7 +54,7 @@ def policy_run(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         RunOptions(
             inputs=[cfg], images=["nginx:1.29", "haproxy:3.2"], output_dir=tmp / "out",
             client_image=DEFAULT_CLIENT_IMAGE, profiles=PROFILES,
-            policies=["web-default", "fips-hybrid", "cnsa-kex"],
+            policies=["web-default", "fips-hybrid", "cnsa-kex", "cnsa-kex-allow-hybrid"],
         )
     )  # fmt: skip
     doc: dict[str, Any] = json.loads((run_dir / "manifest.json").read_text())
@@ -125,7 +125,7 @@ def test_policies_json_and_verify_agree_with_the_manifest(policy_run: dict[str, 
     run_dir = Path(policy_run["_dir"])
     assert main(["verify", str(run_dir)]) == 0
     cells = policy_run["_policies"]["cells"]
-    assert len(cells) == 3 * len(policy_run["results"])
+    assert len(cells) == 4 * len(policy_run["results"])
     text = (run_dir / "summary.md").read_text()
     assert "## Policy results" in text
     assert "observed handshake matches the key-exchange parameters of web-default" in text
@@ -133,25 +133,34 @@ def test_policies_json_and_verify_agree_with_the_manifest(policy_run: dict[str, 
 
 
 @pytest.mark.parametrize("gateway", ["nginx", "haproxy"])
-def test_cnsa_kex_reports_pure_and_hybrid_ml_kem_1024_as_different_kinds(
+def test_strict_cnsa_kex_rejects_hybrid_and_the_allow_hybrid_policy_reports_the_kind(
     policy_run: dict[str, Any], gateway: str
 ) -> None:
     ext = "conf" if gateway == "nginx" else "cfg"
     seen = {}
     for key in ("secp384r1mlkem1024", "mlkem1024"):
         r = by_name(policy_run)[f"{gateway}-only-{key}.{ext}"]
-        cnsa = next(e for e in r["policy"]["evaluations"] if e["policy"] == "cnsa-kex")
-        assert cnsa["state"] == "MATCHES"
-        seen[key] = cnsa["observations"][0]["key_exchange"]
+        ev = {e["policy"]: e for e in r["policy"]["evaluations"]}
+        allow = ev["cnsa-kex-allow-hybrid"]
+        assert allow["state"] == "MATCHES"
+        seen[key] = allow["observations"][0]["key_exchange"]
+        assert ev["cnsa-kex"]["state"] == ("MATCHES" if key == "mlkem1024" else "DOES_NOT_MATCH")
     assert seen == {"secp384r1mlkem1024": "hybrid P-384 + ML-KEM-1024", "mlkem1024": "pure ML-KEM-1024"}
+    hybrid_only = by_name(policy_run)[f"{gateway}-only-secp384r1mlkem1024.{ext}"]
+    strict = next(e for e in hybrid_only["policy"]["evaluations"] if e["policy"] == "cnsa-kex")
+    assert (
+        "hybrid P-384 + ML-KEM-1024" in strict["reason"]
+        and "not in a form this policy accepts" in strict["reason"]
+    )
 
 
 def test_the_policy_report_counts_the_kinds_seen(policy_run: dict[str, Any]) -> None:
-    cnsa = next(p for p in policy_run["_policies"]["policies"] if p["id"] == "cnsa-kex")
-    assert (
-        cnsa["kinds_seen"]["pure ML-KEM-1024"] == 2 and cnsa["kinds_seen"]["hybrid P-384 + ML-KEM-1024"] == 2
-    )
-    assert "hybrid X25519 + ML-KEM-768" in cnsa["kinds_seen"]  # the 768 results are named too
+    allow = next(p for p in policy_run["_policies"]["policies"] if p["id"] == "cnsa-kex-allow-hybrid")
+    assert allow["kinds_seen"]["pure ML-KEM-1024"] == 2
+    assert allow["kinds_seen"]["hybrid P-384 + ML-KEM-1024"] == 2
+    assert "hybrid X25519 + ML-KEM-768" in allow["kinds_seen"]  # the 768 results are named too
+    strict = next(p for p in policy_run["_policies"]["policies"] if p["id"] == "cnsa-kex")
+    assert strict["version"] == 2 and strict["accept_groups"] == ["MLKEM1024"]
 
 
 # ---- the policy gate against real gateways ------------------------------------------------
