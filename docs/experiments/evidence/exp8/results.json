@@ -1,0 +1,5420 @@
+[
+  {
+    "server": "nginx",
+    "case": "implicit-keys",
+    "action": "restart",
+    "rep": 1,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "nginx",
+    "case": "implicit-keys",
+    "action": "restart",
+    "rep": 2,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "nginx",
+    "case": "implicit-keys",
+    "action": "restart",
+    "rep": 3,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "nginx",
+    "case": "implicit-keys",
+    "action": "reload",
+    "rep": 1,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "nginx",
+    "case": "implicit-keys",
+    "action": "reload",
+    "rep": 2,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "nginx",
+    "case": "implicit-keys",
+    "action": "reload",
+    "rep": 3,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "nginx",
+    "case": "shared-cache",
+    "action": "restart",
+    "rep": 1,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "nginx",
+    "case": "shared-cache",
+    "action": "restart",
+    "rep": 2,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "nginx",
+    "case": "shared-cache",
+    "action": "restart",
+    "rep": 3,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "nginx",
+    "case": "shared-cache",
+    "action": "reload",
+    "rep": 1,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "shared-cache",
+    "action": "reload",
+    "rep": 2,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "shared-cache",
+    "action": "reload",
+    "rep": 3,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "explicit-key",
+    "action": "restart",
+    "rep": 1,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "explicit-key",
+    "action": "restart",
+    "rep": 2,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "explicit-key",
+    "action": "restart",
+    "rep": 3,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "explicit-key",
+    "action": "reload",
+    "rep": 1,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "explicit-key",
+    "action": "reload",
+    "rep": 2,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "explicit-key",
+    "action": "reload",
+    "rep": 3,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "rotate-keep-old",
+    "action": "restart-with-K2,K1",
+    "rep": 1,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "rotate-keep-old",
+    "action": "restart-with-K2,K1",
+    "rep": 2,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "rotate-keep-old",
+    "action": "restart-with-K2,K1",
+    "rep": 3,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "rotate-drop-old",
+    "action": "restart-with-K2",
+    "rep": 1,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "nginx",
+    "case": "rotate-drop-old",
+    "action": "restart-with-K2",
+    "rep": 2,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "nginx",
+    "case": "rotate-drop-old",
+    "action": "restart-with-K2",
+    "rep": 3,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "nginx",
+    "case": "control-no-change",
+    "action": "none",
+    "rep": 1,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "control-no-change",
+    "action": "none",
+    "rep": 2,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "nginx",
+    "case": "control-no-change",
+    "action": "none",
+    "rep": 3,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1697
+    },
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "implicit-keys",
+    "action": "restart",
+    "rep": 1,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "haproxy",
+    "case": "implicit-keys",
+    "action": "restart",
+    "rep": 2,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "haproxy",
+    "case": "implicit-keys",
+    "action": "restart",
+    "rep": 3,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "haproxy",
+    "case": "implicit-keys",
+    "action": "reload",
+    "rep": 1,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "haproxy",
+    "case": "implicit-keys",
+    "action": "reload",
+    "rep": 2,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "haproxy",
+    "case": "implicit-keys",
+    "action": "reload",
+    "rep": 3,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "haproxy",
+    "case": "explicit-key",
+    "action": "restart",
+    "rep": 1,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        }
+      ],
+      "new_session_tickets_received": 0,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "explicit-key",
+    "action": "restart",
+    "rep": 2,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        }
+      ],
+      "new_session_tickets_received": 0,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "explicit-key",
+    "action": "restart",
+    "rep": 3,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        }
+      ],
+      "new_session_tickets_received": 0,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "explicit-key",
+    "action": "reload",
+    "rep": 1,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        }
+      ],
+      "new_session_tickets_received": 0,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "explicit-key",
+    "action": "reload",
+    "rep": 2,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        }
+      ],
+      "new_session_tickets_received": 0,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "explicit-key",
+    "action": "reload",
+    "rep": 3,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1718
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        }
+      ],
+      "new_session_tickets_received": 0,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "rotate-keep-old",
+    "action": "restart-with-K2,K1",
+    "rep": 1,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "rotate-keep-old",
+    "action": "restart-with-K2,K1",
+    "rep": 2,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "rotate-keep-old",
+    "action": "restart-with-K2,K1",
+    "rep": 3,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "rotate-drop-old",
+    "action": "restart-with-K2",
+    "rep": 1,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "haproxy",
+    "case": "rotate-drop-old",
+    "action": "restart-with-K2",
+    "rep": 2,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "haproxy",
+    "case": "rotate-drop-old",
+    "action": "restart-with-K2",
+    "rep": 3,
+    "ticket_keys_before": "K1",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "restart_wait": null,
+    "resumption_attempt": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "server_hello_has_pre_shared_key": false
+    },
+    "accepted": false
+  },
+  {
+    "server": "haproxy",
+    "case": "control-no-change",
+    "action": "none",
+    "rep": 1,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "control-no-change",
+    "action": "none",
+    "rep": 2,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "control-no-change",
+    "action": "none",
+    "rep": 3,
+    "ticket_keys_before": "none",
+    "full": {
+      "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": false,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 2,
+      "session_file_bytes": 1722
+    },
+    "resumption_attempt": {
+      "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384",
+      "reused": true,
+      "protocol": "TLSv1.3",
+      "negotiated_tls13_group_line": "X25519MLKEM768",
+      "messages": [
+        {
+          "message": "ClientHello",
+          "extensions": [
+            "server_name",
+            "ec_point_formats",
+            "supported_groups",
+            "session_ticket",
+            "application_layer_protocol_negotiation",
+            "encrypt_then_mac",
+            "extended_master_secret",
+            "signature_algorithms",
+            "supported_versions",
+            "psk_key_exchange_modes",
+            "key_share",
+            "compress_certificate",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768",
+            "ecdh_x25519"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "ServerHello",
+          "extensions": [
+            "supported_versions",
+            "key_share",
+            "psk"
+          ],
+          "key_share_groups": [
+            "X25519MLKEM768"
+          ],
+          "hello_retry_request": false
+        },
+        {
+          "message": "EncryptedExtensions"
+        },
+        {
+          "message": "NewSessionTicket"
+        }
+      ],
+      "new_session_tickets_received": 1,
+      "server_hello_has_pre_shared_key": true
+    },
+    "accepted": true
+  },
+  {
+    "server": "haproxy",
+    "case": "one-key-file",
+    "action": "none",
+    "rep": 1,
+    "ticket_keys_before": "K1-raw",
+    "server_start_failed": "container exited:  please supply at least 3 keys in the tls-tickets-file\n[ALERT]    (8) : config : Error(s) found in configuration file : /usr/local/etc/haproxy/haproxy.cfg\n[ALERT]    (8) : config : Fatal errors found in configuration.\n[NOTICE]   (1) : haproxy version is 3.2.28-4a1fa39\n[NOTICE]   (1) : path to executable is /usr/local/sbin/haproxy\n[WARNING]  (1) : Failed to load worker (8) exited with code 1 (Exit)"
+  },
+  {
+    "server": "haproxy",
+    "case": "one-key-file",
+    "action": "none",
+    "rep": 2,
+    "ticket_keys_before": "K1-raw",
+    "server_start_failed": "container exited:  please supply at least 3 keys in the tls-tickets-file\n[ALERT]    (8) : config : Error(s) found in configuration file : /usr/local/etc/haproxy/haproxy.cfg\n[ALERT]    (8) : config : Fatal errors found in configuration.\n[NOTICE]   (1) : haproxy version is 3.2.28-4a1fa39\n[NOTICE]   (1) : path to executable is /usr/local/sbin/haproxy\n[WARNING]  (1) : Failed to load worker (8) exited with code 1 (Exit)"
+  },
+  {
+    "server": "haproxy",
+    "case": "one-key-file",
+    "action": "none",
+    "rep": 3,
+    "ticket_keys_before": "K1-raw",
+    "server_start_failed": "container exited:  please supply at least 3 keys in the tls-tickets-file\n[ALERT]    (8) : config : Error(s) found in configuration file : /usr/local/etc/haproxy/haproxy.cfg\n[ALERT]    (8) : config : Fatal errors found in configuration.\n[NOTICE]   (1) : haproxy version is 3.2.28-4a1fa39\n[NOTICE]   (1) : path to executable is /usr/local/sbin/haproxy\n[WARNING]  (1) : Failed to load worker (8) exited with code 1 (Exit)"
+  }
+]

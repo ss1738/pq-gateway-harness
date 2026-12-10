@@ -1,0 +1,421 @@
+CONNECTED(00000003)
+Sent TLS Record
+Header:
+  Version = TLS 1.0 (0x301)
+  Content Type = Handshake (22)
+  Length = 1475
+    ClientHello, Length=1471
+      client_version=0x303 (TLS 1.2)
+      Random:
+        gmt_unix_time=0x62B0885C
+        random_bytes (len=28): F5EAEA62E082E83603A3ED7501927170F37933D64243B6CE909159FE
+      session_id (len=32): 30487C0051B6D8674CDDEA3CB328454E7C5A333FA8F8BCC5E7501077FDF110E9
+      cipher_suites (len=6)
+        {0x13, 0x02} TLS_AES_256_GCM_SHA384
+        {0x13, 0x03} TLS_CHACHA20_POLY1305_SHA256
+        {0x13, 0x01} TLS_AES_128_GCM_SHA256
+      compression_methods (len=1)
+        No Compression (0x00)
+      extensions, length = 1392
+        extension_type=server_name(0), length=13
+          0000 - 00 0b 00 00 08 61 70 70-2e 74 65 73 74         .....app.test
+        extension_type=ec_point_formats(11), length=4
+          uncompressed (0)
+          ansiX962_compressed_prime (1)
+          ansiX962_compressed_char2 (2)
+        extension_type=supported_groups(10), length=6
+          X25519MLKEM768 (4588)
+          ecdh_x25519 (29)
+        extension_type=session_ticket(35), length=0
+        extension_type=application_layer_protocol_negotiation(16), length=11
+          http/1.1
+        extension_type=encrypt_then_mac(22), length=0
+        extension_type=extended_master_secret(23), length=0
+        extension_type=signature_algorithms(13), length=42
+          mldsa65 (0x0905)
+          mldsa87 (0x0906)
+          mldsa44 (0x0904)
+          ecdsa_secp256r1_sha256 (0x0403)
+          ecdsa_secp384r1_sha384 (0x0503)
+          ecdsa_secp521r1_sha512 (0x0603)
+          ed25519 (0x0807)
+          ed448 (0x0808)
+          ecdsa_brainpoolP256r1tls13_sha256 (0x081a)
+          ecdsa_brainpoolP384r1tls13_sha384 (0x081b)
+          ecdsa_brainpoolP512r1tls13_sha512 (0x081c)
+          rsa_pss_pss_sha256 (0x0809)
+          rsa_pss_pss_sha384 (0x080a)
+          rsa_pss_pss_sha512 (0x080b)
+          rsa_pss_rsae_sha256 (0x0804)
+          rsa_pss_rsae_sha384 (0x0805)
+          rsa_pss_rsae_sha512 (0x0806)
+          rsa_pkcs1_sha256 (0x0401)
+          rsa_pkcs1_sha384 (0x0501)
+          rsa_pkcs1_sha512 (0x0601)
+        extension_type=supported_versions(43), length=3
+          TLS 1.3 (772)
+        extension_type=psk_key_exchange_modes(45), length=2
+          psk_dhe_ke (1)
+        extension_type=key_share(51), length=1258
+            NamedGroup: X25519MLKEM768 (4588)
+            key_exchange:  (len=1216): 7CA2C2CB8A4999F97D41D79B88566F4DC0C481664116A686503BA48BF8BC6F976D60A764D5008CCFD2C6BEAB3A4F2C977779A157F66773261497A49E6200242AF77D44EAC055E10B0F2B230E6599BF8388226252EC09A14627856375CE6EF82244C02CD458A4F881045DA25A660CA1DE88342C3957807B0AC16C4F7E186BB340BB60817C0636BF4A0258BE82BB5FC22C214340EE0C3CD7180230586B0A528B94204C100052E56B4239DA6393A4C6B0C4C3B29C030DE31FCEC0698CE7C803B37093011ED0CC74404C2891B33252D2528349B272A2A9C8542B6C902E4BB4C9E2BC9AD66CC4ABC72E9121572BD52E0ED25D772913E7165A1A41C0E09859BF527A25F00AD68862C6914B54DC4AC3E78650F0A99D367F6B97565985AB7604218A7838D6E0189043717038A0996C262DC83A7CEB96834AB6F27B58316C9C118255E5F8B343D64E6EB73A3DB03BD9F738383C4FEEF585699515C4A41E192C2C0D716D817281F6A44183032E4F94C5B16A5374FB5403A1BBC36C2DDA9A7F54C382AF0296118AB60F65C0B86A3FD780A673005D8306235B7536798C28C0A905855B5960B5CCED0586C336A8D69725416B48FA34522038CE24315292A6BD37B611EBD04B48DC1E86EB062C33C05C05C3F2D793E0114388658519431BF6A56A25377E3660CAEB45649C157278D110CD2344091A87F05B2EBEB6B877A3BE3C9361B81176EF98394BC3C6A9CB73E3CA18B7C508D11B2139E99F66ABC35F2436B353A614A31758E799A09837D84B1BA81055C45C7C3EB45F2B21B68B36C61A65CCF50A6F2951A024DBCB9B356512790FB3E8B4EE394451C892D4EA30E454033531666E662C2CA45207DC371FE8B9183295BD94B43182830B49607875B8D4E463EFC1C95D491A2B9A6E07481A31F690F633500E7420FA8B5A9CE93EA28090F6FBCB24548DF81405E2795105137F1A625E62025907E97E2865A37D395316A245DCF99F06887C4F46BE5FC6A016CA07E5EC3E0109B71116999239557D1BBCEFFC456FDB55A65AC819116E34E787CD03736242808A428A6F375F55970875C9AAA6B28DE1334FFDD4A0E2115286628261F86245FBC73358A1EFE043861913A821121F64935E6C0B4E437A7DE61EF484A1D78C6C319A1F23B3A6E8C49BAEA2C564E10290734A73B68C037C21951B70B1B28FAD3C08643CBADADA97D7A86CE78704DFB5C042937216D6C7A5B11EB3FB58EA3126D6AC861C166C2C6C2168369823914F2CACB6AD402CACD07F15562B722C9CD5833C1551046E753EC9D0543CE7B19D632AB248C9C6C0CBCA09B9F64478BCB944ACCCB94DA3A79ECAC065FB5E43F675ED4C2B771608F9C6615B4C29C5205D7D58B02DC4AB19EC97962B867BA1BF7F8317ACD6077BC6BCE3B54FD47151B47AB6A768187C31C2B4DC88DBB47E4D548029B13B8B6B6799DA363DC92B6B21056195A77BF3A48893BC6B630DB5439F4C35BBEFF1A4916053ABC56FB7DABDEAA838A762B554314B5C14548AFBB84D5940FA093FA7679E64ECB0CA4A73D6B04C821CBD27239010263718F4CFD7F78BB8808E9C2533D0F78CF3D817B5041F69766D96E8C56242B1A56C2B030144AF77A3778A30EE39BA538B1643931D8AC197363B934380EEF5306AF417D409CD7939561821EE81BAFFC80017E19CCF77033280D19D593B987E6C5A00D68330D3AC2564769E7535F90073D833CF065D
+            NamedGroup: ecdh_x25519 (29)
+            key_exchange:  (len=32): A7436D16A3D53441522BBFEE9AB1BE8A3FB09610A3EE0EAB5926E7CB6C588F3E
+        extension_type=compress_certificate(27), length=5
+          zlib (1)
+          zstd (3)
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = Handshake (22)
+  Length = 1210
+    ServerHello, Length=1206
+      server_version=0x303 (TLS 1.2)
+      Random:
+        gmt_unix_time=0xB40C82D0
+        random_bytes (len=28): 7F2667E38D713091BD61CA7ACF792B88A35BF747A13743F997DD584B
+      session_id (len=32): 30487C0051B6D8674CDDEA3CB328454E7C5A333FA8F8BCC5E7501077FDF110E9
+      cipher_suite {0x13, 0x02} TLS_AES_256_GCM_SHA384
+      compression_method: No Compression (0x00)
+      extensions, length = 1134
+        extension_type=supported_versions(43), length=2
+            TLS 1.3 (772)
+        extension_type=key_share(51), length=1124
+            NamedGroup: X25519MLKEM768 (4588)
+            key_exchange:  (len=1120): 4E5C76B3292B1ECA11F0F5FD1612171A6ABDF694F2F6FD0F4EEEF6AAF80419483C67BFDAAEC165163083AD53F047BB7CBB0C1CFA5B6AF087711A898CAE6E39A1240815606882AB2A3AE8CDF412ABC38FD9FD05F1BA7EA8A13910B20B3D14321ABCF4C48CAAC6E25869DE0B391E287F75CDA10BAEEC948FF0E5DEBD2F99E654E4D2BEE80A3E00AD255C6864A9404C4E2654849BB102DF17AE6FFA064DABCC2DC97732FF7ACF3D394F719B51C97B929C0A428A9102613D1ED85320D95CB820C007299BA034024A52CFF23B3CE9E0798E8C058C65EF1FB5D12884F6B246CD192ACDA821203E9569B63DCAA307C756D2A9517BD7A7644187BA7B44B925EBEFB0207949034B7B75E4E104DC93710A9DB685622D1840092A9890C976DC798AB3FA8F5F6C56964943D883247C6B70FF331BAF8CFB55184219C07779894B26487066722691CFA25C4963B79986A7000C2EEFAC2E61F8B41426A7A0DE2FF67498CBDE7E41A17F069FD4FC0F38597516C5FBBA499E9007D2099804FD24F43760FDA2E3163DDF26F047EF219DDC55865C974A3C2AE5753186EA1BEB21E816B10397614F1E5F1CBB1EF6CEA5A066A622CD1CC81EBAD85EF7FA98947A29069DA9FBB85A8CA0058E52803834B99EEA904524865AD13FF3343D7FF4904A6A315CCAAFF8ECD28257823D4FD21C8441C3F43CE5C4805AF6CB76CD6D44941AF0837309FF6F04F3FC00EA3195386C8861CD7131BB8C79468012187313984585763E92C364474C810CACF5FAA283157ADE7313E6416E1EE4DF4D5040F8F669DDFF227E4413A7E9AF5F0CFEA8698196EAB27B0673C75466813631F8907E7B2A5CF71A8BBD66444A3677D2AD1E7718FF8825281E9B8B18E2B81A5E1ADABE8AC72C8DE0B7F38458A730EFCA2D0D3D18D29758D15E72FA090866001E8D5B7ED673A8ECD8543386C164C2C841E201A45CB71D5575A78D06A5BBD08EFCC8379451105FB86294D55BB3CEB3220FE7716D3F4FD077D3584E79F811BC7F660FAFCAD1D56FA78816D000AD4F6D7F931873DA7F82ACF2DAAF3B7E62EAB1DB8DC41AF388FF168F71F556243E49A91765B872AAD7240056A8CA6311DEAB078E8AFE0F83499EA01DBFE23603AFD3D5305653C501EDF6036889596BA8CDC459CAFE6DB5B8534BCF6E2561864B83A4AE22A41A9A47E0EDA607798EACCE971FB501C6ECB6BAA6BA5353ECB3A93A9AC2F770200E714DB14248847A66A8E235F820C01C23D364397E008EBA3583CC3B8D9C2F7C86C21C128BD82575517682A79163CF63502E95715E44503240A8BCD72C45A10DA485756CD6A47253603494F71C93D82F717F003CA59D6C7A883FFA894A5117BE420145BE66C4F53CDD4D8B1D7786A9FA1370D1ADC3B9B0E2B224669167DE6A93A7911C7559EB64DCAC0AD535B7E8A9F3C4F1B2BB880B41E151E97DD05D64B8C71B589F453AB2304620FEF6C88E12F0DF16B95DE50E3ADA9EB25EBEFDC63BAC5D16F803EF24076017E5C5554439D2C552D37A95C8CFF8BB654FD79945D0BE9CD618EE596C96105D2E3D00C27FDA679395AF122FEA0BF886678B4D46B63843221E
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ChangeCipherSpec (20)
+  Length = 1
+    change_cipher_spec (1)
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 42
+  Inner Content Type = Handshake (22)
+    EncryptedExtensions, Length=21
+      extensions, length = 19
+        extension_type=server_name(0), length=0
+        extension_type=application_layer_protocol_negotiation(16), length=11
+          http/1.1
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 809
+  Inner Content Type = Handshake (22)
+    Certificate, Length=788
+      context (len=0): 
+      certificate_list, length=784
+        ASN.1Cert, length=779
+------details-----
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            03:9c:00:40:52:0e:bf:68:bc:04:73:73:39:44:25:11:e0:57:5e:f3
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN = app.test
+        Validity
+            Not Before: Dec 10 11:06:09 2026 GMT
+            Not After : Jan  9 11:06:09 2027 GMT
+        Subject: CN = app.test
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:ef:6e:be:6b:0d:73:fc:bd:ec:6c:99:55:41:6e:
+                    79:98:3d:29:c0:5f:4b:a6:74:46:ba:ee:81:90:28:
+                    42:d9:f5:a6:2d:da:04:45:b8:08:78:06:af:12:4e:
+                    6b:4e:6b:e8:82:60:4b:c6:e2:e1:36:c5:8c:80:f8:
+                    8e:93:1b:e9:7c:db:87:e7:b9:a2:b5:03:43:d6:19:
+                    3d:02:45:c4:90:d9:42:dc:1a:0b:ae:d4:51:74:52:
+                    03:53:65:79:57:00:af:e2:99:64:f7:44:6a:0e:24:
+                    c3:7d:e9:94:a5:93:a0:ed:92:5b:ce:81:2b:43:8e:
+                    76:9a:45:ca:d7:da:1d:fd:2e:e5:fa:f1:0b:79:1b:
+                    17:b5:d7:bd:d5:b6:3a:66:57:b2:f5:38:74:56:c7:
+                    57:df:9b:b6:e7:c8:1a:96:96:a1:2e:de:37:aa:fb:
+                    9f:6a:0e:5d:ad:ac:89:21:63:4f:f7:b2:40:cf:a7:
+                    ce:94:67:ba:77:2c:dd:0c:9b:08:2f:5a:c7:7f:4a:
+                    90:95:b4:8d:36:4a:8c:2c:0e:f4:1b:25:6a:f2:59:
+                    6a:24:6e:2c:06:fc:25:71:87:ea:14:71:7c:0d:41:
+                    a1:53:fe:9e:1f:65:78:ae:9f:3d:5d:90:76:3c:86:
+                    5f:22:8a:22:30:1e:5b:cd:c5:19:68:e4:0a:62:41:
+                    05:71
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                71:D9:4A:34:1E:C0:BE:EC:B3:38:D8:37:21:A8:C4:8E:54:D9:67:F9
+            X509v3 Authority Key Identifier: 
+                71:D9:4A:34:1E:C0:BE:EC:B3:38:D8:37:21:A8:C4:8E:54:D9:67:F9
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        01:63:ff:3a:be:17:02:09:07:47:3a:4e:25:7d:6d:10:6f:4d:
+        a8:e7:18:ab:44:21:1a:6d:77:83:73:d5:55:69:96:7d:e3:41:
+        c6:bd:7a:99:89:e3:06:fb:69:25:d4:14:b9:3a:60:0e:54:5c:
+        6b:b7:53:7a:9b:03:6d:98:75:18:d3:f4:2d:03:b4:40:5c:b5:
+        e2:be:f5:93:b7:4c:82:13:73:83:58:0d:0d:ab:c7:c6:24:30:
+        7a:98:08:b1:74:33:af:18:e1:8a:d9:52:e2:f9:a7:a4:56:e8:
+        33:ad:4f:d7:51:26:ad:c3:1b:0c:11:7d:f6:a5:8c:e6:df:86:
+        63:40:aa:c9:8f:85:da:b3:d4:aa:3e:03:a3:c7:ba:15:3b:ba:
+        5c:61:36:80:11:ca:dd:fa:43:8c:c6:c9:29:a3:57:33:ba:63:
+        5a:6f:43:dd:5f:25:62:1c:8b:6a:68:b8:2c:94:82:ce:dd:15:
+        eb:16:3d:89:d3:98:05:cc:ab:35:32:ed:9c:0c:a3:be:2f:ba:
+        38:04:a0:87:5f:c6:36:0e:08:5a:de:ad:f8:43:b8:c1:b1:7e:
+        71:27:b4:ab:de:8a:4a:e5:6a:23:68:ea:49:ed:70:7d:50:38:
+        74:45:de:39:18:3f:b9:86:ac:da:9c:09:99:53:dd:b3:87:ea:
+        8c:70:15:9d
+-----BEGIN CERTIFICATE-----
+MIIDBzCCAe+gAwIBAgIUA5wAQFIOv2i8BHNzOUQlEeBXXvMwDQYJKoZIhvcNAQEL
+BQAwEzERMA8GA1UEAwwIYXBwLnRlc3QwHhcNMjYxMjEwMTEwNjA5WhcNMjcwMTA5
+MTEwNjA5WjATMREwDwYDVQQDDAhhcHAudGVzdDCCASIwDQYJKoZIhvcNAQEBBQAD
+ggEPADCCAQoCggEBAO9uvmsNc/y97GyZVUFueZg9KcBfS6Z0RrrugZAoQtn1pi3a
+BEW4CHgGrxJOa05r6IJgS8bi4TbFjID4jpMb6Xzbh+e5orUDQ9YZPQJFxJDZQtwa
+C67UUXRSA1NleVcAr+KZZPdEag4kw33plKWToO2SW86BK0OOdppFytfaHf0u5frx
+C3kbF7XXvdW2OmZXsvU4dFbHV9+btufIGpaWoS7eN6r7n2oOXa2siSFjT/eyQM+n
+zpRnuncs3QybCC9ax39KkJW0jTZKjCwO9BslavJZaiRuLAb8JXGH6hRxfA1BoVP+
+nh9leK6fPV2QdjyGXyKKIjAeW83FGWjkCmJBBXECAwEAAaNTMFEwHQYDVR0OBBYE
+FHHZSjQewL7sszjYNyGoxI5U2Wf5MB8GA1UdIwQYMBaAFHHZSjQewL7sszjYNyGo
+xI5U2Wf5MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAAFj/zq+
+FwIJB0c6TiV9bRBvTajnGKtEIRptd4Nz1VVpln3jQca9epmJ4wb7aSXUFLk6YA5U
+XGu3U3qbA22YdRjT9C0DtEBcteK+9ZO3TIITc4NYDQ2rx8YkMHqYCLF0M68Y4YrZ
+UuL5p6RW6DOtT9dRJq3DGwwRffaljObfhmNAqsmPhdqz1Ko+A6PHuhU7ulxhNoAR
+yt36Q4zGySmjVzO6Y1pvQ91fJWIci2pouCyUgs7dFesWPYnTmAXMqzUy7ZwMo74v
+ujgEoIdfxjYOCFrerfhDuMGxfnEntKveikrlaiNo6kntcH1QOHRF3jkYP7mGrNqc
+CZlT3bOH6oxwFZ0=
+-----END CERTIFICATE-----
+------------------
+        No extensions
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 281
+  Inner Content Type = Handshake (22)
+    CertificateVerify, Length=260
+      Signature Algorithm: rsa_pss_rsae_sha256 (0x0804)
+      Signature (len=256): 4A395F003F9A2D78EA5466EA5D549A6DE4D00F502061661706FFEF3858FF90708E968CFF0ABDBFE2FB453F5575ACEBDE7989DF68F6D172F6ED63F9BBDD39EB409D8ECAA8920C47A14C7A86EC19E0408465F2060E2F988829E041786A6FF3987ACF210EDEA575EC94A546C9AF3900735E9F4A2E1CF7411815276FB97B81E55CDA17354846331099CC0869DB2F2C3958558C9FA629E35B5263E208FC5BC133240120E52A27DA8A270B4B603F56E71F34508B6F4F93AAB3D133414B53B77226D65A7844D5DD8E40B9CBC9D5071CDC201A8856EBD4A16CFC8CBD73EC5E2EE6B36E5AA9B0DB3EABC6B1883C171206D0B9C4FE4D174B855B5C1C18D0D41F39BD5E3063
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 69
+  Inner Content Type = Handshake (22)
+    Finished, Length=48
+      verify_data (len=48): 7DFF9439034B93CDFD34CA6BD9A73A285D653F93ADB14E60B4B96566FEEE36AA058E229FA7D41CE533972E0115DC6381
+
+Sent TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ChangeCipherSpec (20)
+  Length = 1
+    change_cipher_spec (1)
+
+Sent TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 69
+  Inner Content Type = Handshake (22)
+    Finished, Length=48
+      verify_data (len=48): 879CB321D97D3D1A2ED0E6C3212911E3C7014287537CC9119995D53C80D8381C95F6934B9F185CA9B60EBF02E92A2FF0
+
+---
+Certificate chain
+ 0 s:CN=app.test
+   i:CN=app.test
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec 10 11:06:09 2026 GMT; NotAfter: Jan  9 11:06:09 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDBzCCAe+gAwIBAgIUA5wAQFIOv2i8BHNzOUQlEeBXXvMwDQYJKoZIhvcNAQEL
+BQAwEzERMA8GA1UEAwwIYXBwLnRlc3QwHhcNMjYxMjEwMTEwNjA5WhcNMjcwMTA5
+MTEwNjA5WjATMREwDwYDVQQDDAhhcHAudGVzdDCCASIwDQYJKoZIhvcNAQEBBQAD
+ggEPADCCAQoCggEBAO9uvmsNc/y97GyZVUFueZg9KcBfS6Z0RrrugZAoQtn1pi3a
+BEW4CHgGrxJOa05r6IJgS8bi4TbFjID4jpMb6Xzbh+e5orUDQ9YZPQJFxJDZQtwa
+C67UUXRSA1NleVcAr+KZZPdEag4kw33plKWToO2SW86BK0OOdppFytfaHf0u5frx
+C3kbF7XXvdW2OmZXsvU4dFbHV9+btufIGpaWoS7eN6r7n2oOXa2siSFjT/eyQM+n
+zpRnuncs3QybCC9ax39KkJW0jTZKjCwO9BslavJZaiRuLAb8JXGH6hRxfA1BoVP+
+nh9leK6fPV2QdjyGXyKKIjAeW83FGWjkCmJBBXECAwEAAaNTMFEwHQYDVR0OBBYE
+FHHZSjQewL7sszjYNyGoxI5U2Wf5MB8GA1UdIwQYMBaAFHHZSjQewL7sszjYNyGo
+xI5U2Wf5MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAAFj/zq+
+FwIJB0c6TiV9bRBvTajnGKtEIRptd4Nz1VVpln3jQca9epmJ4wb7aSXUFLk6YA5U
+XGu3U3qbA22YdRjT9C0DtEBcteK+9ZO3TIITc4NYDQ2rx8YkMHqYCLF0M68Y4YrZ
+UuL5p6RW6DOtT9dRJq3DGwwRffaljObfhmNAqsmPhdqz1Ko+A6PHuhU7ulxhNoAR
+yt36Q4zGySmjVzO6Y1pvQ91fJWIci2pouCyUgs7dFesWPYnTmAXMqzUy7ZwMo74v
+ujgEoIdfxjYOCFrerfhDuMGxfnEntKveikrlaiNo6kntcH1QOHRF3jkYP7mGrNqc
+CZlT3bOH6oxwFZ0=
+-----END CERTIFICATE-----
+subject=CN=app.test
+issuer=CN=app.test
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 2442 bytes and written 1560 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 2048 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+ALPN protocol: http/1.1
+Early data was not sent
+Verify return code: 18 (self-signed certificate)
+---
+Sent TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 70
+  Inner Content Type = ApplicationData (23)
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 282
+  Inner Content Type = Handshake (22)
+    NewSessionTicket, Length=261
+        ticket_lifetime_hint=300
+        ticket_age_add=3104169179
+        ticket_nonce (len=8): 0000000000000000
+        ticket (len=240): C55086A5897857A150462573D881D4F922300EEAA1DF02C8D6616E264A6F5D93C9F716D5DD20BB97DFCE7AAAC535FC4F654A01B97E6BC889CF8A959E61EC7460FB7FD90C5F761E1166A85F519F3D14E7F32489AFD2922E0F3D386530B635B91B114960A09F7A7381335D7FBA5460F08163CB25C7E8B6063A9B765EE13C02D88F7F71D94995FAB97DD4DEF6358D7B4F7C989AB5ACB2578A3E98D2599F2AADE0553EAF282823EFE12463FA49F91A8812BDCA60944A5E0FC3F55B887197CFC642133CF3BA41A2617F95ED1B0126422674DD853A65B4FC3DDC9159A85010BAE9A549B8FC2603CEE1D08490C3954C5D68C38D
+        No extensions
+
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: 6C0509F8FD6B6054D9C7A4AA584952FA452B3AF6C5E11DDE16D86902FF75D566
+    Session-ID-ctx: 
+    Resumption PSK: 6B0EEE6578DD97442EEA0633365B59F6E16B640D8605032DA374C71884FBDC733AE11452936E76652DC0C58305B0F452
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 300 (seconds)
+    TLS session ticket:
+    0000 - c5 50 86 a5 89 78 57 a1-50 46 25 73 d8 81 d4 f9   .P...xW.PF%s....
+    0010 - 22 30 0e ea a1 df 02 c8-d6 61 6e 26 4a 6f 5d 93   "0.......an&Jo].
+    0020 - c9 f7 16 d5 dd 20 bb 97-df ce 7a aa c5 35 fc 4f   ..... ....z..5.O
+    0030 - 65 4a 01 b9 7e 6b c8 89-cf 8a 95 9e 61 ec 74 60   eJ..~k......a.t`
+    0040 - fb 7f d9 0c 5f 76 1e 11-66 a8 5f 51 9f 3d 14 e7   ...._v..f._Q.=..
+    0050 - f3 24 89 af d2 92 2e 0f-3d 38 65 30 b6 35 b9 1b   .$......=8e0.5..
+    0060 - 11 49 60 a0 9f 7a 73 81-33 5d 7f ba 54 60 f0 81   .I`..zs.3]..T`..
+    0070 - 63 cb 25 c7 e8 b6 06 3a-9b 76 5e e1 3c 02 d8 8f   c.%....:.v^.<...
+    0080 - 7f 71 d9 49 95 fa b9 7d-d4 de f6 35 8d 7b 4f 7c   .q.I...}...5.{O|
+    0090 - 98 9a b5 ac b2 57 8a 3e-98 d2 59 9f 2a ad e0 55   .....W.>..Y.*..U
+    00a0 - 3e af 28 28 23 ef e1 24-63 fa 49 f9 1a 88 12 bd   >.((#..$c.I.....
+    00b0 - ca 60 94 4a 5e 0f c3 f5-5b 88 71 97 cf c6 42 13   .`.J^...[.q...B.
+    00c0 - 3c f3 ba 41 a2 61 7f 95-ed 1b 01 26 42 26 74 dd   <..A.a.....&B&t.
+    00d0 - 85 3a 65 b4 fc 3d dc 91-59 a8 50 10 ba e9 a5 49   .:e..=..Y.P....I
+    00e0 - b8 fc 26 03 ce e1 d0 84-90 c3 95 4c 5d 68 c3 8d   ..&........L]h..
+
+    Start Time: 1796900803
+    Timeout   : 7200 (sec)
+    Verify return code: 18 (self-signed certificate)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 282
+  Inner Content Type = Handshake (22)
+    NewSessionTicket, Length=261
+        ticket_lifetime_hint=300
+        ticket_age_add=1915633114
+        ticket_nonce (len=8): 0000000000000001
+        ticket (len=240): C55086A5897857A150462573D881D4F9C1E4E4DF24B45D5BC8E4A96C9C4507C2B0079869F3602421DA17C2A1D62C01B1AB3289CEBE151D034CC5AFCE7B6609AAA29C2F6BE14FAF84DE4D4707B5A6818DD2B29393838D32D1BA5E2A43476B730CF480BDE8FAC0FBEEB873A0741DCF08E025AFE7D6605A6C5EACF4C1B3446F7C90010DE86DCC07EAE5C501C43E217F3893B821B81D71CC0C941D53834AD9574256B9395431EE19170D135950BFD522566E1ED89D47DF127885FED69D382074A5300DB3DDD0CCAA34AD2583E4037A4270D7A3E7B4084E03A1DE4F20F4B4F35A8051EB9D45E60A2FD5139D51F9E168CDFC36
+        No extensions
+
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: 9D2B95EAC5A80C4B56E9C355862989A244ED9E91337F9D179BF8FD3A45D91867
+    Session-ID-ctx: 
+    Resumption PSK: A0B0059625EF6753DE50AECDDF3ACFA0C6AB193A15E0B1643386E3A3EB0D7B25981FAED9837A0C80F55C3B5ECC49478B
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 300 (sHTTP/1.1 200 OK
+Server: nginx/1.29.8
+Date: Thu, 10 Dec 2026 11:06:43 GMT
+Content-Type: text/plain
+Content-Length: 3
+Connection: close
+
+ok
+econds)
+    TLS session ticket:
+    0000 - c5 50 86 a5 89 78 57 a1-50 46 25 73 d8 81 d4 f9   .P...xW.PF%s....
+    0010 - c1 e4 e4 df 24 b4 5d 5b-c8 e4 a9 6c 9c 45 07 c2   ....$.][...l.E..
+    0020 - b0 07 98 69 f3 60 24 21-da 17 c2 a1 d6 2c 01 b1   ...i.`$!.....,..
+    0030 - ab 32 89 ce be 15 1d 03-4c c5 af ce 7b 66 09 aa   .2......L...{f..
+    0040 - a2 9c 2f 6b e1 4f af 84-de 4d 47 07 b5 a6 81 8d   ../k.O...MG.....
+    0050 - d2 b2 93 93 83 8d 32 d1-ba 5e 2a 43 47 6b 73 0c   ......2..^*CGks.
+    0060 - f4 80 bd e8 fa c0 fb ee-b8 73 a0 74 1d cf 08 e0   .........s.t....
+    0070 - 25 af e7 d6 60 5a 6c 5e-ac f4 c1 b3 44 6f 7c 90   %...`Zl^....Do|.
+    0080 - 01 0d e8 6d cc 07 ea e5-c5 01 c4 3e 21 7f 38 93   ...m.......>!.8.
+    0090 - b8 21 b8 1d 71 cc 0c 94-1d 53 83 4a d9 57 42 56   .!..q....S.J.WBV
+    00a0 - b9 39 54 31 ee 19 17 0d-13 59 50 bf d5 22 56 6e   .9T1.....YP.."Vn
+    00b0 - 1e d8 9d 47 df 12 78 85-fe d6 9d 38 20 74 a5 30   ...G..x....8 t.0
+    00c0 - 0d b3 dd d0 cc aa 34 ad-25 83 e4 03 7a 42 70 d7   ......4.%...zBp.
+    00d0 - a3 e7 b4 08 4e 03 a1 de-4f 20 f4 b4 f3 5a 80 51   ....N...O ...Z.Q
+    00e0 - eb 9d 45 e6 0a 2f d5 13-9d 51 f9 e1 68 cd fc 36   ..E../...Q..h..6
+
+    Start Time: 1796900803
+    Timeout   : 7200 (sec)
+    Verify return code: 18 (self-signed certificate)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 162
+  Inner Content Type = ApplicationData (23)
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 19
+  Inner Content Type = Alert (21)
+    Level=warning(1), description=close notify(0)
+
+closed
+Sent TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 19
+  Inner Content Type = Alert (21)
+    Level=warning(1), description=close notify(0)
+
+Connecting to 127.0.0.1
+depth=0 CN=app.test
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN=app.test
+verify return:1

@@ -1,0 +1,9 @@
+global
+defaults
+    mode http
+    timeout connect 5s
+    timeout client 5s
+    timeout server 5s
+frontend tls_in
+    bind :8443 ssl crt /etc/pqgh/site.pem tls-ticket-keys /etc/pqgh/ticket-1-F3-K2-K1.keys
+    http-request return status 200 content-type text/plain string ok

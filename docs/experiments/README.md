@@ -14,6 +14,7 @@ Everything was run on 2026-12-10 on one arm64 Docker Desktop host (28.3.3) with
 | [05-split-clienthello.md](05-split-clienthello.md) | Do the gateways complete a handshake when the hybrid ClientHello arrives in 2 or 3 TCP segments? | MEASURED: yes, both, on loopback; the harness was not run through a middlebox |
 | [06-reload-under-load.md](06-reload-under-load.md) | After a group-list change and a graceful reload under load, which group do new connections get? | MEASURED: the new one, no failed connection; nginx overlaps ~90 ms, HAProxy switches cleanly |
 | [07-clienthello-size.md](07-clienthello-size.md) | How big is the hello with 1, 2 and 4 key shares, and does `browser-like` resemble a real browser? | MEASURED; matches one Chrome capture's groups and key shares, 511 bytes smaller |
+| [08-restart-and-ticket-rotation.md](08-restart-and-ticket-rotation.md) | Does a hybrid session resume after a restart or reload, and after ticket-key rotation? | MEASURED: only with explicit ticket keys (and one nginx shared-cache reload) |
 
 ## What was recorded before the experiments
 

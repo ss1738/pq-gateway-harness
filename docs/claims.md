@@ -238,3 +238,15 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C232 | At loopback MTU 1500 with offload off, the 1,444 B hello took 1 segment, the 1,480 B one 2 and the 4,406 B one 4. | docs/experiments/07-clienthello-size.md | MEASURED | `docs/experiments/evidence/exp7/results.json` | 2026-12-10 |
 | C233 | One captured Chrome ClientHello (1,995 B) has the groups `X25519MLKEM768`, `X25519`, `secp256r1`, `secp384r1` (plus GREASE) and key shares `X25519MLKEM768` and `X25519`, matching `browser-like`'s groups and real key shares; it is 511 B larger. | docs/experiments/07-clienthello-size.md | MEASURED | `docs/experiments/evidence/exp7/browser/clienthello-decoded.json` | 2026-12-10 |
 | C234 | `browser-like` resembles Firefox, Safari or other Chrome versions, or the TLS fingerprint of any browser. | docs/experiments/07-clienthello-size.md | UNVERIFIED | Only one Chrome capture was read; the browser version is the installed app's, assumed to be the driven one. | 2026-12-10 |
+
+## Experiment 8: restart and ticket rotation
+
+| ID | Claim | Source | Label | Evidence | Last verified |
+|---|---|---|---|---|---|
+| C240 | Without an explicit ticket key, a restart makes nginx and HAProxy reject a saved hybrid session (3/3 each); the client falls back to a full handshake with the same group. | docs/experiments/08-restart-and-ticket-rotation.md | MEASURED | `docs/experiments/evidence/exp8/summary.md` | 2026-12-10 |
+| C241 | With an explicit ticket key, resumption was accepted after a restart and a reload on both gateways (3/3 each). | docs/experiments/08-restart-and-ticket-rotation.md | MEASURED | `docs/experiments/evidence/exp8/summary.md` | 2026-12-10 |
+| C242 | Rotation that keeps the old key accepted the old ticket (3/3 each); dropping it rejected it (3/3 each). | docs/experiments/08-restart-and-ticket-rotation.md | MEASURED | `docs/experiments/evidence/exp8/results.json` | 2026-12-10 |
+| C243 | nginx with `ssl_session_cache shared` and implicit keys accepted after a reload (3/3) but not after a restart (0/3). | docs/experiments/08-restart-and-ticket-rotation.md | MEASURED | `docs/experiments/evidence/exp8/summary.md` | 2026-12-10 |
+| C244 | HAProxy 3.2.28 refuses a one-key `tls-ticket-keys` file, and in a 3-key file only the second-slot key kept a ticket valid. | docs/experiments/08-restart-and-ticket-rotation.md | MEASURED | `docs/experiments/evidence/exp8/haproxy-key-slots.json` | 2026-12-10 |
+| C245 | The nginx shared-cache reload behaviour is because the keys live in the shared memory zone. | docs/experiments/08-restart-and-ticket-rotation.md | INFERRED | Fits the measured reload/restart difference; not checked in nginx's source or docs. | 2026-12-10 |
+| C246 | The same applies to a restart onto a new host or a fleet behind a load balancer. | docs/experiments/08-restart-and-ticket-rotation.md | UNVERIFIED | Not tested. | 2026-12-10 |

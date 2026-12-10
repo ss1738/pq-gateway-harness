@@ -1,0 +1,290 @@
+[
+  {
+    "layout": "slot1-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "A1",
+      "B2",
+      "B3"
+    ],
+    "rep": 1,
+    "accepted": false,
+    "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "slot2-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "B1",
+      "A2",
+      "B3"
+    ],
+    "rep": 1,
+    "accepted": true,
+    "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "slot3-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "B1",
+      "B2",
+      "A3"
+    ],
+    "rep": 1,
+    "accepted": false,
+    "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "none-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "rep": 1,
+    "accepted": false,
+    "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "all-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "rep": 1,
+    "accepted": true,
+    "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "all-kept-reordered",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "A3",
+      "A1",
+      "A2"
+    ],
+    "rep": 1,
+    "accepted": true,
+    "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "slot1-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "A1",
+      "B2",
+      "B3"
+    ],
+    "rep": 2,
+    "accepted": false,
+    "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "slot2-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "B1",
+      "A2",
+      "B3"
+    ],
+    "rep": 2,
+    "accepted": true,
+    "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "slot3-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "B1",
+      "B2",
+      "A3"
+    ],
+    "rep": 2,
+    "accepted": false,
+    "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "none-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "rep": 2,
+    "accepted": false,
+    "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "all-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "rep": 2,
+    "accepted": true,
+    "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "all-kept-reordered",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "A3",
+      "A1",
+      "A2"
+    ],
+    "rep": 2,
+    "accepted": true,
+    "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "slot1-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "A1",
+      "B2",
+      "B3"
+    ],
+    "rep": 3,
+    "accepted": false,
+    "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "slot2-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "B1",
+      "A2",
+      "B3"
+    ],
+    "rep": 3,
+    "accepted": true,
+    "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "slot3-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "B1",
+      "B2",
+      "A3"
+    ],
+    "rep": 3,
+    "accepted": false,
+    "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "none-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "rep": 3,
+    "accepted": false,
+    "session_line": "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "all-kept",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "rep": 3,
+    "accepted": true,
+    "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  },
+  {
+    "layout": "all-kept-reordered",
+    "keys_before": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "keys_after": [
+      "A3",
+      "A1",
+      "A2"
+    ],
+    "rep": 3,
+    "accepted": true,
+    "session_line": "Reused, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+  }
+]

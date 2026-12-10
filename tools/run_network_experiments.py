@@ -358,7 +358,210 @@ def summarize7() -> None:
     print("\n".join(out))
 
 
-COMMANDS = {"exp7": exp7, "exp7-summary": summarize7, "exp5": exp5, "exp5-summary": summarize5, "exp6": exp6}
+# ---- experiment 8: restart, reload and ticket-key rotation ------------------------------------------------------
+
+import base64  # noqa: E402
+import os  # noqa: E402
+
+NGINX_CASES = [
+    # id, ticket-key setup, action
+    ("implicit-keys", "none", "restart"), ("implicit-keys", "none", "reload"),
+    ("shared-cache", "none", "restart"), ("shared-cache", "none", "reload"),
+    ("explicit-key", "K1", "restart"), ("explicit-key", "K1", "reload"),
+    ("rotate-keep-old", "K1", "restart-with-K2,K1"), ("rotate-drop-old", "K1", "restart-with-K2"),
+    ("control-no-change", "none", "none"),
+]
+HAPROXY_CASES = [
+    ("implicit-keys", "none", "restart"), ("implicit-keys", "none", "reload"),
+    ("explicit-key", "K1", "restart"), ("explicit-key", "K1", "reload"),
+    ("rotate-keep-old", "K1", "restart-with-K2,K1"), ("rotate-drop-old", "K1", "restart-with-K2"),
+    ("control-no-change", "none", "none"),
+    ("one-key-file", "K1-raw", "none"),
+]
+
+
+def haproxy_keys(keys: list[str]) -> list[str]:
+    """A 3-key file for HAProxy. It refuses fewer than 3 keys (measured, one-key-file case), and only the key in
+    slot 2 encrypts new tickets (measured, haproxy-key-slots.json), so the key being tracked goes there."""
+    layouts = {("K1",): ["F1", "K1", "F2"], ("K2", "K1"): ["F3", "K2", "K1"], ("K2",): ["F3", "K2", "F4"]}
+    return layouts[tuple(keys)]
+
+
+def ticket_config(kind: str, shared_cache: bool, keys: list[str], rep: int, raw: bool = False) -> str:
+    """The pinned-image test config plus ticket settings. `keys` are names like K1; first = newest."""
+    base = R.server_spec(kind, None)["cfg"]
+    if kind == "haproxy" and keys and not raw:
+        keys = haproxy_keys(keys)
+    if kind == "nginx":
+        extra = "        ssl_session_cache shared:SSL:1m;\n" if shared_cache else ""
+        extra += "".join(f"        ssl_session_ticket_key /etc/pqgh/ticket-{rep}-{k}.key;\n" for k in keys)
+        return base.replace('        return 200 "ok\\n";', extra + '        return 200 "ok\\n";')
+    if keys:
+        return base.replace("crt /etc/pqgh/site.pem", f"crt /etc/pqgh/site.pem tls-ticket-keys /etc/pqgh/ticket-{rep}-{'-'.join(keys)}.keys")
+    return base
+
+
+def write_keys(certs: Path, rep: int, key_sets: list[list[str]], material: dict[str, bytes]) -> None:
+    for k, raw in material.items():
+        (certs / f"ticket-{rep}-{k}.key").write_bytes(raw)
+        (certs / f"ticket-{rep}-{k}.key").chmod(0o644)
+    for names in key_sets:  # HAProxy: one base64 line per key, newest first
+        (certs / f"ticket-{rep}-{'-'.join(names)}.keys").write_text("".join(base64.b64encode(material[n]).decode() + "\n" for n in names))
+        (certs / f"ticket-{rep}-{'-'.join(names)}.keys").chmod(0o644)
+
+
+def wait_ready(srv: R.Server) -> str | None:
+    for _ in range(40):
+        if R.docker("inspect", "-f", "{{.State.Running}}", srv.name).stdout.strip() != "true":
+            return "container not running: " + srv.logs().strip()[-300:]
+        probe = R.client_run(srv.name, ["-min_protocol", "TLSv1.3", "-max_protocol", "TLSv1.3"], trace=False, port=srv.port)
+        if "CONNECTED(" in probe.stdout + probe.stderr:
+            return None
+        time.sleep(0.4)
+    return "never listened"
+
+
+def exp8_haproxy_slots() -> None:
+    """Which slot of a 3-key tls-ticket-keys file encrypts new tickets? Issue under [A1,A2,A3], restart with one key kept."""
+    folder = EV / "exp8"
+    folder.mkdir(parents=True, exist_ok=True)
+    profile = R.PROFILES["hybrid-eager"]
+    results: list[dict[str, Any]] = []
+    layouts = [("slot1-kept", ["A1", "B2", "B3"]), ("slot2-kept", ["B1", "A2", "B3"]), ("slot3-kept", ["B1", "B2", "A3"]),
+               ("none-kept", ["B1", "B2", "B3"]), ("all-kept", ["A1", "A2", "A3"]), ("all-kept-reordered", ["A3", "A1", "A2"])]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        certs = tmp / "certs"
+        certs.mkdir()
+        R.make_certs(certs)
+        for rep in range(1, 4):
+            mat = {n: os.urandom(80) for n in ["A1", "A2", "A3", "B1", "B2", "B3"]}
+
+            def keyfile(names: list[str]) -> str:
+                fname = f"slot-{rep}-{'-'.join(names)}.keys"
+                (certs / fname).write_text("".join(base64.b64encode(mat[n]).decode() + "\n" for n in names))
+                (certs / fname).chmod(0o644)
+                return fname
+
+            def cfg(names: list[str]) -> str:
+                return R.server_spec("haproxy", None)["cfg"].replace("crt /etc/pqgh/site.pem", f"crt /etc/pqgh/site.pem tls-ticket-keys /etc/pqgh/{keyfile(names)}")
+
+            for label, after in layouts:
+                srv = R.Server("exp8-slot", "haproxy", None, certs, tmp, spec=dict(R.server_spec("haproxy", None), cfg=cfg(["A1", "A2", "A3"])))
+                if srv.start():
+                    results.append({"layout": label, "rep": rep, "server_start_failed": True})
+                    continue
+                sess = tmp / f"s-{label}-{rep}"
+                sess.mkdir()
+                sess.chmod(0o777)
+                mount = [f"{sess}:/sess"]
+                R.client_run(srv.name, profile.argv(), mounts=mount, extra=["-sess_out", "/sess/s.pem", "-ign_eof"], stdin=R.REQUEST, alpn="http/1.1")
+                srv.cfg_path.write_text(cfg(after))
+                R.docker("restart", "-t", "2", srv.name)
+                wait_ready(srv)
+                res = R.client_run(srv.name, profile.argv(), mounts=mount, extra=["-sess_in", "/sess/s.pem", "-ign_eof"], stdin=R.REQUEST, alpn="http/1.1")
+                info = R.summarise_resumption(res.stdout + res.stderr)
+                results.append({"layout": label, "keys_before": ["A1", "A2", "A3"], "keys_after": after, "rep": rep, "accepted": info["reused"], "session_line": info["session_line"]})
+                srv.stop()
+    (folder / "haproxy-key-slots.json").write_text(json.dumps(results, indent=2) + "\n")
+    for label, _ in layouts:
+        got = [r["accepted"] for r in results if r["layout"] == label]
+        print(label, f"{sum(got)}/{len(got)} accepted")
+
+
+def exp8() -> None:
+    folder = EV / "exp8"
+    folder.mkdir(parents=True, exist_ok=True)
+    raw = folder / "raw"
+    raw.mkdir(exist_ok=True)
+    profile = R.PROFILES["hybrid-eager"]
+    rows: list[dict[str, Any]] = []
+    reps = 3
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        certs = tmp / "certs"
+        certs.mkdir()
+        R.make_certs(certs)
+        for kind, cases in (("nginx", NGINX_CASES), ("haproxy", HAPROXY_CASES)):
+            for case, keys0, action in cases:
+                for rep in range(1, reps + 1):
+                    label = f"{kind}__{case}__{action}__r{rep}"
+                    material = {n: os.urandom(80) for n in ("K1", "K2", "F1", "F2", "F3", "F4")}
+                    write_keys(certs, rep, [["K1"], *[haproxy_keys(k) for k in (["K1"], ["K2", "K1"], ["K2"])]], material)
+                    shared = case == "shared-cache"
+                    cfg0 = ticket_config(kind, shared, ["K1"] if keys0.startswith("K1") else [], rep, raw=keys0 == "K1-raw")
+                    spec = dict(R.server_spec(kind, None), cfg=cfg0)
+                    srv = R.Server(f"exp8-{kind}", kind, None, certs, tmp, spec=spec)
+                    row: dict[str, Any] = {"server": kind, "case": case, "action": action, "rep": rep, "ticket_keys_before": keys0}
+                    problem = srv.start()
+                    if problem:
+                        row["server_start_failed"] = problem
+                        rows.append(row)
+                        continue
+                    sess = tmp / f"sess-{label}"
+                    sess.mkdir()
+                    sess.chmod(0o777)
+                    mount = [f"{sess}:/sess"]
+                    full = R.client_run(srv.name, profile.argv(), mounts=mount, extra=["-sess_out", "/sess/s.pem", "-ign_eof"], stdin=R.REQUEST, alpn="http/1.1")
+                    full_text = full.stdout + full.stderr
+                    row["full"] = R.summarise_resumption(full_text)
+                    row["full"]["session_file_bytes"] = (sess / "s.pem").stat().st_size if (sess / "s.pem").exists() else None
+                    # the action
+                    if action in ("restart", "restart-with-K2,K1", "restart-with-K2"):
+                        if action != "restart":
+                            names = ["K2", "K1"] if action.endswith("K2,K1") else ["K2"]
+                            srv.cfg_path.write_text(ticket_config(kind, shared, names, rep))
+                        R.docker("restart", "-t", "2", srv.name)
+                        row["restart_wait"] = wait_ready(srv)
+                    elif action == "reload":
+                        R.docker("kill", "-s", "HUP" if kind == "nginx" else "USR2", srv.name)
+                        time.sleep(1.5)
+                        row["restart_wait"] = wait_ready(srv)
+                    res = R.client_run(srv.name, profile.argv(), mounts=mount, extra=["-sess_in", "/sess/s.pem", "-ign_eof"], stdin=R.REQUEST, alpn="http/1.1")
+                    res_text = res.stdout + res.stderr
+                    row["resumption_attempt"] = R.summarise_resumption(res_text)
+                    row["resumption_attempt"]["server_hello_has_pre_shared_key"] = any(
+                        m["message"] == "ServerHello" and "psk" in m.get("extensions", []) and not m.get("hello_retry_request")
+                        for m in row["resumption_attempt"]["messages"]
+                    )
+                    row["accepted"] = row["resumption_attempt"]["reused"]
+                    if rep == 1:
+                        (raw / f"{label}.full.client-trace.txt").write_text(full_text)
+                        (raw / f"{label}.resumption.client-trace.txt").write_text(res_text)
+                        (raw / f"{label}.server.log").write_text(srv.logs())
+                        (raw / f"{label}.config.txt").write_text(srv.cfg_path.read_text())
+                    srv.stop()
+                    rows.append(row)
+                    print(f"{label}: accepted={row['accepted']} full_group={row['full']['negotiated_tls13_group_line']} "
+                          f"after_group={row['resumption_attempt']['negotiated_tls13_group_line']} line={row['resumption_attempt']['session_line']}")
+    (folder / "results.json").write_text(json.dumps(rows, indent=2) + "\n")
+    summarize8()
+
+
+def summarize8() -> None:
+    folder = EV / "exp8"
+    rows = json.loads((folder / "results.json").read_text())
+    cells: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    for r in rows:
+        cells.setdefault((r["server"], r["case"], r["action"]), []).append(r)
+    out = ["| gateway | ticket keys | action | resumption accepted | group of the first session | group after the attempt | server hello carried a PSK |",
+           "|---|---|---|---|---|---|---|"]
+    for (server, case, action), rs in cells.items():
+        ok = [r for r in rs if "resumption_attempt" in r]
+        if not ok:
+            why = str(rs[0].get("server_start_failed", "?")).replace("\n", " ")[:90]
+            out.append(f"| {server} | {case} | {action} | server did not start: {why} | | | |")
+            continue
+        acc = sum(1 for r in ok if r["accepted"])
+        g1 = sorted({str(r["full"]["negotiated_tls13_group_line"]) for r in ok})
+        g2 = sorted({str(r["resumption_attempt"]["negotiated_tls13_group_line"]) for r in ok})
+        psk = sum(1 for r in ok if r["resumption_attempt"]["server_hello_has_pre_shared_key"])
+        out.append(f"| {server} | {case} | {action} | {acc}/{len(ok)} | {', '.join(g1)} | {', '.join(g2)} | {psk}/{len(ok)} |")
+    (folder / "summary.md").write_text("\n".join(out) + "\n")
+    print("\n".join(out))
+
+
+COMMANDS = {"exp8-haproxy-slots": exp8_haproxy_slots, "exp8": exp8, "exp8-summary": summarize8, "exp7": exp7, "exp7-summary": summarize7, "exp5": exp5, "exp5-summary": summarize5, "exp6": exp6}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
