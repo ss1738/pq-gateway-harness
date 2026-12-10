@@ -23,7 +23,7 @@ def _keyword(result: dict[str, Any]) -> list[dict[str, Any]]:
     return [f for f in result.get("config_findings", []) if f["id"] == "DEFAULT_KEYWORD_IN_GROUP_LIST"]
 
 
-def _run(tmp: Path, profiles: list[str]) -> dict[str, dict[str, Any]]:
+def _run(tmp: Path, profiles: list[str], tickets: bool = False) -> dict[str, dict[str, Any]]:
     cfg = tmp / "cfg"
     cfg.mkdir()
     (cfg / "nginx-default.conf").write_text(NGINX.replace(NGINX_LIST, "DEFAULT"))
@@ -32,7 +32,7 @@ def _run(tmp: Path, profiles: list[str]) -> dict[str, dict[str, Any]]:
     run_dir = execute_run(
         RunOptions(
             inputs=[cfg], images=["nginx:1.29", "haproxy:3.2"], output_dir=tmp / "out",
-            client_image=DEFAULT_CLIENT_IMAGE, profiles=profiles,
+            client_image=DEFAULT_CLIENT_IMAGE, profiles=profiles, check_ticket_keys=tickets,
         )
     )  # fmt: skip
     doc = json.loads((run_dir / "manifest.json").read_text())
@@ -42,7 +42,9 @@ def _run(tmp: Path, profiles: list[str]) -> dict[str, dict[str, Any]]:
 
 @pytest.fixture(scope="module")
 def with_deferred(tmp_path_factory: pytest.TempPathFactory) -> dict[str, dict[str, Any]]:
-    return _run(tmp_path_factory.mktemp("findings-deferred"), ["browser-like", "hybrid-deferred"])
+    return _run(
+        tmp_path_factory.mktemp("findings-deferred"), ["browser-like", "hybrid-deferred"], tickets=True
+    )
 
 
 @pytest.fixture(scope="module")
@@ -104,3 +106,8 @@ def test_ticket_key_finding_is_recorded_on_a_real_run_and_hello_size_is_measured
     sizes = {p["profile"]: p["client_hello_bytes"] for p in flat["baseline"]["profiles"]}
     assert all(isinstance(v, int) and v > 0 for v in sizes.values())
     assert sizes["hybrid-deferred"] < sizes["browser-like"]
+
+
+def test_ticket_finding_is_absent_unless_asked_for(without_deferred: dict[str, Any]) -> None:
+    for result in without_deferred.values():
+        assert all(f["id"] != "TICKET_KEYS_NOT_PERSISTENT" for f in result.get("config_findings", []))

@@ -58,6 +58,7 @@ class RunOptions:
     pull: bool = False
     verbose: bool = False
     profile_dirs: list[Path] = field(default_factory=list)
+    check_ticket_keys: bool = False  # opt-in: a resumption-performance note, not a PQ result
     command_line: list[str] = field(default_factory=list)
 
 
@@ -238,6 +239,7 @@ def execute_run(opts: RunOptions) -> Path:
                     diagnoser,
                     image_infos[ref],
                     selected_policies,
+                    opts.check_ticket_keys,
                 )
             )
 
@@ -386,6 +388,7 @@ def _run_pair(
     diagnoser: Diagnoser,
     info: ImageInfo,
     policies: list[Policy] | None = None,
+    check_ticket_keys: bool = False,
 ) -> dict[str, Any]:
     gateway = get_gateway(entry.gateway)
     key = f"{entry.id}.{_short_ref(ref)}"
@@ -410,7 +413,7 @@ def _run_pair(
     }
     candidates = [
         default_keyword_finding(gateway, entry.text, info.tls_library, record["baseline"]["profiles"]),
-        ticket_keys_finding(gateway, entry.text, info.tls_library),
+        ticket_keys_finding(gateway, entry.text, info.tls_library) if check_ticket_keys else None,
     ]
     found = [
         c for c in candidates if c

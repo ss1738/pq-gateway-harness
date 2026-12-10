@@ -11,7 +11,7 @@ and `schema_version` is `1.5`. Schema versions:
 | `1.2` | `coverage_state` and `coverage_reason` on every mutation record |
 | `1.3` | `results[].policy` (policy evaluations and obsolete-group flags), top-level `policies`, and `policies.json`; see [policies.md](policies.md) |
 | `1.4` | optional `results[].config_findings` (the `DEFAULT` keyword finding, see [known-issues.md](known-issues.md) section 8), and `hello_retry_request` / `hrr_selected_group` on each handshake observation |
-| `1.5` | `client_hello_bytes` on each handshake observation, and the config finding `TICKET_KEYS_NOT_PERSISTENT` (`cve` is null for it); see [experiment 8](experiments/08-restart-and-ticket-rotation.md) |
+| `1.5` | `client_hello_bytes` on each handshake observation, and the opt-in config finding `TICKET_KEYS_NOT_PERSISTENT` (`--check-ticket-keys`; a resumption-performance note, not a PQ regression; `cve` is null for it); see [experiment 8](experiments/08-restart-and-ticket-rotation.md) |
 
 The schema accepts all six, so bundles written by older versions still load, validate, `report`,
 `diff` and `verify`. Fields they lack are recomputed where possible (coverage) or absent (diagnosis,

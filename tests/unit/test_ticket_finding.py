@@ -57,3 +57,9 @@ def test_client_hello_size_is_length_plus_nine() -> None:
     text = "CONNECTED(00000003)\n>>> TLS 1.3, Handshake [length 05a4], ClientHello, Length=1444\n"
     assert parse_s_client("p", text, True).client_hello_bytes == 1453
     assert parse_s_client("p", "CONNECTED(3)\n", True).client_hello_bytes is None
+
+
+def test_the_message_says_the_group_is_unaffected_and_it_is_not_a_pq_regression() -> None:
+    f = ticket_keys_finding(get_gateway("nginx"), NGINX, LIB)
+    assert f is not None
+    assert "unaffected" in f["reason"] and "not a post-quantum regression" in f["reason"]

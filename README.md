@@ -297,8 +297,10 @@ does not tell you:
 - **What it does record.** `client_hello_bytes` per profile (experiment 7: 260 to 4,406 bytes across five
   profiles) and the key shares offered. That is arithmetic on a measured size, not a prediction of any path.
 - **Reload and restart: not run by `pqgh run`.** Experiments 6 and 8 restarted and reloaded gateways by hand.
-  A config that names no ticket key gets a `POSSIBLE`, low-confidence finding, because a restart made both
-  pinned images reject a saved session. The run itself does not restart anything.
+  With `--check-ticket-keys` (off by default), a config that names no ticket key gets a `POSSIBLE`, low-confidence
+  note, because a restart made both pinned images reject a saved session. That is a resumption-performance note,
+  not a post-quantum regression: the negotiated group was unaffected in every case. The run itself does not
+  restart anything.
 - **One browser capture.** Comparing profiles with a real ClientHello rests on one Chrome capture (experiment 7).
   Firefox and Safari were not captured.
 - **Versions.** Results are for the pinned images and client in the experiment write-ups.

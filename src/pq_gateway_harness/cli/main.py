@@ -149,6 +149,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         pull=args.pull,
         verbose=args.verbose,
         profile_dirs=[Path(p) for p in [*settings.profile_dirs, *(args.profiles_dir or [])]],
+        check_ticket_keys=args.check_ticket_keys,
         command_line=["pq-gateway-harness", *sys.argv[1:]],
     )
     try:
@@ -411,6 +412,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--profiles-dir",
         action="append",
         help="directory of extra client-profile YAML files (repeatable); see docs/client-profiles.md",
+    )
+    s.add_argument(
+        "--check-ticket-keys",
+        action="store_true",
+        help="add a note for configs that terminate TLS with no session ticket key (resumption performance; "
+        "the negotiated group is unaffected, see docs/experiments/08-restart-and-ticket-rotation.md)",
     )
     s.add_argument(
         "--policy",

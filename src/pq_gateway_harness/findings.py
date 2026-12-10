@@ -177,11 +177,12 @@ def ticket_keys_finding(gateway: Gateway, text: str, tls_library: dict[str, Any]
         "confidence": "LOW",
         "reason": (
             "The config terminates TLS and names no session ticket key, so the gateway makes its own. "
-            f"Measured on {measured} with a saved hybrid session (experiment 8): a restart made the "
-            "gateway reject the session (3 of 3), and the client did a full handshake with the same "
-            "group. With an explicit key the session was accepted after a restart (3 of 3). This run "
-            "did not restart the gateway, other versions were not measured, and several gateways "
-            "behind one address would each need the same key for tickets to work across them."
+            "This is a resumption-performance note, not a post-quantum regression: the negotiated group "
+            f"is unaffected (experiment 8). Measured on {measured} with a saved hybrid session: after a "
+            "restart the gateway rejected the session (3 of 3) and the client did a full handshake with "
+            "the same X25519MLKEM768 group; with an explicit key the session was accepted (3 of 3). "
+            "This run did not restart the gateway, other versions were not measured, and several "
+            "gateways behind one address would each need the same key for tickets to work across them."
         ),
         "library": {
             "name": (tls_library or {}).get("name"),

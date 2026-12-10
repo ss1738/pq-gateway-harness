@@ -5,8 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 ## [Unreleased] (v0.3 in progress)
 
 ### Added
-- **Ticket-key finding** `TICKET_KEYS_NOT_PERSISTENT` (POSSIBLE, low confidence, SARIF rule `PQGH103`): a config
-  that terminates TLS and names no session ticket key. Backed by experiment 8 (a restart made nginx 1.29.8 and
+- **Ticket-key finding** `TICKET_KEYS_NOT_PERSISTENT`, opt-in with `--check-ticket-keys` (POSSIBLE, low confidence,
+  SARIF rule `PQGH103`, note): a config that terminates TLS and names no session ticket key. A resumption-performance
+  note; the negotiated group is unaffected. Backed by experiment 8 (a restart made nginx 1.29.8 and
   HAProxy 3.2.28 reject a saved hybrid session, 3 of 3 each). The run itself does not restart the gateway.
 - `client_hello_bytes` on each handshake observation (first ClientHello on the wire; experiment 7). Manifest
   schema `1.5`.
