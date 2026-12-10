@@ -15,6 +15,7 @@ Everything was run on 2026-12-10 on one arm64 Docker Desktop host (28.3.3) with
 | [06-reload-under-load.md](06-reload-under-load.md) | After a group-list change and a graceful reload under load, which group do new connections get? | MEASURED: the new one, no failed connection; nginx overlaps ~90 ms, HAProxy switches cleanly |
 | [07-clienthello-size.md](07-clienthello-size.md) | How big is the hello with 1, 2 and 4 key shares, and does `browser-like` resemble a real browser? | MEASURED; matches one Chrome capture's groups and key shares, 511 bytes smaller |
 | [08-restart-and-ticket-rotation.md](08-restart-and-ticket-rotation.md) | Does a hybrid session resume after a restart or reload, and after ticket-key rotation? | MEASURED: only with explicit ticket keys (and one nginx shared-cache reload) |
+| [09-corpus.md](09-corpus.md) | Of a fixed small set of public nginx and HAProxy configs, how many keep X25519MLKEM768? | Method written; not yet run |
 | [gate-check-demo-and-hybrid-removal.md](gate-check-demo-and-hybrid-removal.md) | Does `pqgh gate` pass the demo bundle and fail a config with the hybrid group removed? | MEASURED: `web-default` 4 of 4 configs separated; other policies exit 2 on the demo bundle |
 
 ## What was recorded before the experiments
