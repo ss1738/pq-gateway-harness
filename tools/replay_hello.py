@@ -32,7 +32,9 @@ def sh(*a: str) -> subprocess.CompletedProcess[str]:
 
 def main() -> int:
     lock = json.loads((ROOT / "images.lock.json").read_text())
-    hellos = sorted((EV / "browsers").glob("chrome-*-conn*.clienthello.bin"))
+    browser = sys.argv[1] if len(sys.argv) > 1 else "chrome"  # one browser per run, results in separate files
+    folder = EV / ("browsers" if browser == "chrome" else f"browsers-{browser}")
+    hellos = sorted(folder.glob(f"{browser}-*-conn*.clienthello.bin"))
     rows = []
     with __import__("tempfile").TemporaryDirectory() as t:
         t = Path(t)
@@ -69,7 +71,8 @@ def main() -> int:
                 rows.append({"config": entry.id, "error": "server not reachable"})
             sh("docker", "rm", "-f", name)
             print(entry.id, [(r.get("group"), r.get("hello_retry_request")) for r in rows if r["config"] == entry.id])
-    (EV / "replay-results.json").write_text(json.dumps({"verdict_source": "replayed Chrome ClientHello bytes, handshake not completed; not a client-profile result", "rows": rows}, indent=2) + "\n")
+    name = "replay-results.json" if browser == "chrome" else f"replay-results-{browser}.json"
+    (EV / name).write_text(json.dumps({"verdict_source": f"replayed {browser} ClientHello bytes, handshake not completed; not a client-profile result", "rows": rows}, indent=2) + "\n")
     return 0
 
 
