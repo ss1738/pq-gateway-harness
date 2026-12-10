@@ -28,3 +28,6 @@ date, commit or version, licence, SHA-256) are in [`INDEX.json`](INDEX.json).
 | `s5-q1-1-nginx-ssl-module` | nginx | S5 | BSD-2-Clause (nginx.org documentation source) | stored | `c6d48ca6db15` |
 | `s5-q2-1-nginx-com-ssl-termination` | nginx | S5 | not stated on the page; treated as unclear | linked | `58d964fcec3f` |
 | `s5-q3-3-gist-haproxy-ssl-termination` | haproxy | S5 | no licence on the gist; unclear | linked | `03271438817c` |
+
+Link-only records contain no source text in this repository, only the one-line edit anchors and error-message quotes described in
+deviation 18 of `docs/experiments/09-corpus.md`.

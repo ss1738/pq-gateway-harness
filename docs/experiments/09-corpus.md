@@ -129,6 +129,21 @@ not of looking at handshake outcomes. Date: 2026-12-10.
 16. **Link-only records and what the evidence contains.** Harness manifests quote gateway log lines and file names
     (for example the gist's `/certs/star_example_com.pem`). No config text of a link-only record was committed; I did
     not edit manifests to remove those quoted names.
+17. **Local paths redacted after the first commit of the evidence (2026-12-10).** A scan of the committed evidence found
+    the author's home directory, per-user macOS temp directories and the scratch directory in 16 files (521
+    occurrences: manifests, run output, the step 4 gate evidence, experiment 3 results, one scorecard). They were
+    replaced textually with `<HOME>`, `<TMPDIR>` and `<SCRATCH>`; nothing else in those files was changed, and no
+    measured value contains such a path. The hostname and IP addresses other than documentation, loopback and
+    Docker-bridge ones (172.17.0.1) did not appear. Evidence files were therefore edited after they were produced;
+    the earlier local commits still contain the unredacted text until their history is rewritten.
+18. **Link-only records: what is and is not in the repository.** `corpus/` holds no file for the six link-only records, only
+    URL, version, licence note and SHA-256 in `INDEX.json`. Searches over every tracked and untracked file found no
+    block of two consecutive lines of any of them. Short single-line fragments do exist: the one-line anchors in
+    `tools/corpus_edits.py` and `edits.json` that say what was replaced (for example `errorfile 400 ...`, `http {`,
+    `www.example.com.crt`), and gateway error output that quotes a directive or a file name (`reqadd`,
+    `/certs/star_example_com.pem`). They are standard directives and names, kept because the edit diff must be
+    reproducible; they are not a copy of the sources.
+
 
 ## Results (sample of 15 configs; not representative of the internet)
 
@@ -209,11 +224,8 @@ handshake of `browser-like` and is not a statement about any standard.
 
 ## Browser ClientHellos
 
-**Chrome: captured. Firefox: not captured, because it is not installed here.** `ls /Applications | grep -i -E
-'firefox|chrome|safari'` lists `Google Chrome.app`, `Microsoft Bing for Safari.app` and `Safari.app`;
-`mdfind "kMDItemCFBundleIdentifier == 'org.mozilla.firefox'"` returned nothing; `which firefox` found nothing
-(`evidence/exp9/browsers/firefox-not-installed.txt`). Nothing about Firefox is inferred from Chrome. Installing it
-would be a download, so I did not do it. Safari is installed but was not asked for and was not captured.
+**Chrome and Firefox are both captured, separately.** Chrome is below. Firefox has its own section after the Chrome replay;
+nothing about one browser is inferred from the other. Safari is installed but was not asked for and was not captured.
 
 Method: the pinned nginx image on a bridge network with its TLS port published on `127.0.0.1:18443` only, a
 `tcpdump` in its network namespace, and Google Chrome 159.0.8154.58 launched headless (`--headless=new --dump-dom`)
@@ -275,6 +287,52 @@ Raw: `evidence/exp9/replay-results.json`. The two TLS 1.2-only configs answer a 
 ServerHello (no hybrid), where the TLS 1.3-only `browser-like` profile gets alert 70. The experiment shows that
 the two differ; it does not say which one users see more often.
 
+## Firefox ClientHellos (separate capture)
+
+Firefox 162.0 was not installed, so it was downloaded on 2026-12-10 from Mozilla's official download
+(`download.mozilla.org` redirects to `download-installer.cdn.mozilla.net/pub/firefox/releases/162.0/mac/en-US/`),
+168,628,735 bytes. MEASURED: the DMG's SHA-256 equals the value in Mozilla's `SHA256SUMS`
+(`5a4df3dc...dd536`); `gpg --verify SHA256SUMS.asc SHA256SUMS` reports a good signature from "Mozilla Software
+Releases" (key `14F26682D0916CDD81E37B6D61B7B526D98F0353`, signing subkey `827E6586...6767AA3`, imported from
+Mozilla's `KEY` file into a temporary keyring); the app is signed `Developer ID Application: Mozilla Corporation
+(43AQ936H96)` and Gatekeeper reports "accepted, Notarized Developer ID". Caveat: the key's own identity was not
+verified against an independent source, so the signature shows the file matches what that key signed, not who holds
+the key. It is installed in `~/Applications/Firefox.app`. Record: `evidence/exp9/browsers-firefox/install-and-verification.txt`.
+
+Capture: same pinned nginx and `tcpdump` setup as Chrome (`tools/browser_capture_firefox.py`), three headless launches
+with a fresh profile each (telemetry, update and captive-portal checks off, see `profile-prefs.txt`), target
+`https://localhost:18443/`. Starting the binary directly failed three ways with "Could not find profile folder" (cause
+not investigated), so it is started with `open -n -W`; the launches ended by the script's 90 s timeout and the
+processes were then killed, so the exit codes in `firefox-decoded.json` say `timeout`. Each launch sent 3 ClientHellos,
+9 in total (why three per launch was not investigated).
+
+Browser: Mozilla Firefox 162.0 (Mozilla's official download), headless, three launches, 9 ClientHellos with SNI `localhost`. Profiles: the `browser-like` and `hybrid-eager` s_client captures from experiment 7.
+
+| | Firefox | `browser-like` | `hybrid-eager` |
+|---|---|---|---|
+| Hello bytes on the wire | [1887] (all 9 hellos) | 1484 | 1480 |
+| Cipher suites offered | [15] | 3 | 3 |
+| supported_groups | ['X25519MLKEM768', 'X25519', 'secp256r1', 'secp384r1', 'secp521r1'] | ['X25519MLKEM768', 'X25519', 'secp256r1', 'secp384r1'] | ['X25519MLKEM768', 'X25519'] |
+| Key shares (bytes) | [('X25519MLKEM768', 1216), ('X25519', 32), ('secp256r1', 65)] | [('X25519MLKEM768', 1216), ('X25519', 32)] | [('X25519MLKEM768', 1216), ('X25519', 32)] |
+| supported_versions | ['0x0304', '0x0303'] | ['0x0304'] | ['0x0304'] |
+| GREASE present | [False] | False | False |
+| Extension count | [17] | 12 | 12 |
+| Distinct extension orders across Firefox's 9 hellos | 1 | 1 (fixed) | 1 (fixed) |
+
+- In Firefox's hellos and not in `browser-like`: ['0x001c', '0x0022', 'encrypted_client_hello', 'renegotiation_info', 'signed_certificate_timestamp', 'status_request']
+- In `browser-like` and not in any Firefox hello: ['0x0016']
+- Firefox extension order: ['server_name', 'extended_master_secret', 'renegotiation_info', 'supported_groups', 'ec_point_formats', 'session_ticket', 'alpn', 'status_request', '0x0022', 'signed_certificate_timestamp', 'key_share', 'supported_versions', 'signature_algorithms', 'psk_key_exchange_modes', '0x001c', 'compress_certificate', 'encrypted_client_hello']
+
+
+Raw: `evidence/exp9/browsers-firefox/` (pcaps, hello bytes, `firefox-decoded.json`).
+
+**Replay (separate verdict source, not a profile result).** The 9 Firefox hellos were sent to the 13 configs that
+started (117 replays, `evidence/exp9/replay-results-firefox.json`): 11 answer with X25519MLKEM768 and no HelloRetryRequest;
+the two TLS 1.2-only configs answer with a TLS 1.2 ServerHello without key_share. Handshakes were not completed.
+
+One Firefox version, headless, one machine, one run of three launches. Firefox was not tested on other versions,
+platforms or in headed mode.
+
 ## Limits
 
 - 15 configs chosen by fixed rules from the sources listed; **not representative of the internet or of any
@@ -284,5 +342,5 @@ the two differ; it does not say which one users see more often.
 - Pinned images only (OpenSSL 3.5.x defaults include the hybrid group); an older or distribution build would behave
   differently on the default-group configs. `provision_certs` and mounts stand in for real certificates and files.
 - Edits were needed for 7 of the 13 configs that run; "keeps X25519MLKEM768" is for the final edited form.
-- Chrome only, headless, one version, one machine; Firefox not captured; the replay does not complete handshakes.
+- Chrome 159 and Firefox 162 only, both headless, one machine; Safari not captured; replays do not complete handshakes.
 - Link-only records need the network to re-fetch (`tools/corpus_fetch.py`); S1 needs the generator recipe.
