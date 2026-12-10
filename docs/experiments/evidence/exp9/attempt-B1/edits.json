@@ -1,0 +1,190 @@
+{
+  "s1-nginx-modern": {
+    "operations": [
+      {
+        "round": 1,
+        "kind": "structure",
+        "old": "http {",
+        "new": "events {}\nhttp {"
+      }
+    ],
+    "edited_sha256": "3a3937350ad93c39aa2aed0b7657b5874ec83f0d842ce7d80f6c1f5665e53985",
+    "diff_sha256": "bfc254232791aa79b52c575cc8a11adb7d131e807375699a554829257632a634",
+    "diff_lines": 10
+  },
+  "s1-nginx-intermediate": {
+    "operations": [
+      {
+        "round": 1,
+        "kind": "structure",
+        "old": "http {",
+        "new": "events {}\nhttp {"
+      }
+    ],
+    "edited_sha256": "5c413ef64121f068e413336e123eb70026210e9535fd2f229d5924223b1c370f",
+    "diff_sha256": "328881885134a16c183b40232585cfa4d34f68fa0234b02f395b6ebc263e219e",
+    "diff_lines": 10
+  },
+  "s3-nginx-docs-https": {
+    "operations": [
+      {
+        "round": 1,
+        "kind": "structure",
+        "old": "...",
+        "new": ""
+      },
+      {
+        "round": 1,
+        "kind": "structure",
+        "old": "server {",
+        "new": "events {}\nhttp {\nserver {"
+      },
+      {
+        "round": 1,
+        "kind": "structure",
+        "old": "}",
+        "new": "}\n}"
+      }
+    ],
+    "edited_sha256": "2dba37f524d98a75e9995861982b00d6293ce6e729f43f1e01ca2edffd732791",
+    "diff_sha256": "a6bbb2deb8266b925848d05b8655879336f2ded27afdbcfffe7360b6c1635dfe",
+    "diff_lines": 15
+  },
+  "s4-haproxy-basic-config-edge": {
+    "operations": [
+      {
+        "round": 1,
+        "kind": "path",
+        "old": "name secure ssl crt pub1.pem",
+        "new": "name secure ssl crt /etc/pqgh/site.pem"
+      },
+      {
+        "round": 1,
+        "kind": "path",
+        "old": "name quic ssl crt pub1.pem",
+        "new": "name quic ssl crt /etc/pqgh/site.pem"
+      }
+    ],
+    "edited_sha256": "a490425e0639de539130b3bbe03102a174aa104b0b6e8f7fc7a28cbb7f7a19d3",
+    "diff_sha256": "72f2cf61621eda879eab47359ad2e3f6abc65b30b44149516efef9e4a0d7df62",
+    "diff_lines": 17
+  },
+  "s4-haproxy-keylog-test": {
+    "operations": [
+      {
+        "round": 1,
+        "kind": "name",
+        "old": "\"${HAPROXY_KEYLOG_FC_LOG_FMT}\"",
+        "new": "\"keylog-fc\""
+      },
+      {
+        "round": 1,
+        "kind": "name",
+        "old": "\"${HAPROXY_KEYLOG_BC_LOG_FMT}\"",
+        "new": "\"keylog-bc\""
+      },
+      {
+        "round": 1,
+        "kind": "path",
+        "old": "crt \"common.pem\"",
+        "new": "crt /etc/pqgh/site.pem"
+      }
+    ],
+    "edited_sha256": "bbf7d6cb08d33326a7be885045b531b23d0bddcf5e7561dad7076161b5738fc7",
+    "diff_sha256": "85f5b37cfdfb6753f3163908a983634aab7bbba1a680e3dea33578910fe58572",
+    "diff_lines": 19
+  },
+  "s5-q1-1-nginx-ssl-module": {
+    "operations": [
+      {
+        "round": 1,
+        "kind": "structure",
+        "old": "...",
+        "new": ""
+      },
+      {
+        "round": 1,
+        "kind": "structure",
+        "old": "...",
+        "new": ""
+      },
+      {
+        "round": 1,
+        "kind": "structure",
+        "old": "}",
+        "new": "}\n}"
+      }
+    ],
+    "edited_sha256": "566cea806eb20a5750d5ee9538ad39cc9ff3972d7b068d1a0352761fb202d833",
+    "diff_sha256": "fc5ee1179fbee54ef70ff81e1f159710b8d50cadf1fe866bd02ec9f9cbb006e2",
+    "diff_lines": 17
+  },
+  "s5-q2-1-nginx-com-ssl-termination": {
+    "operations": [
+      {
+        "round": 1,
+        "kind": "structure",
+        "old": "server {",
+        "new": "events {}\nhttp {\nserver {"
+      },
+      {
+        "round": 1,
+        "kind": "structure",
+        "old": "}",
+        "new": "}\n}"
+      }
+    ],
+    "edited_sha256": "3711e4c97de370320c1db160d81f05fa1c4cb56fe4a1f757bc2660475008f199",
+    "diff_sha256": "53cbe346c7be578ad6f9c056f7ab209d071dbde4a8b0a4aedda1fa14e73664f3",
+    "diff_lines": 13
+  },
+  "s5-q3-3-gist-haproxy-ssl-termination": {
+    "operations": [
+      {
+        "round": 1,
+        "kind": "env",
+        "old": "errorfile 400 /etc/haproxy/errors/400.http",
+        "new": ""
+      },
+      {
+        "round": 1,
+        "kind": "env",
+        "old": "errorfile 403 /etc/haproxy/errors/403.http",
+        "new": ""
+      },
+      {
+        "round": 1,
+        "kind": "env",
+        "old": "errorfile 408 /etc/haproxy/errors/408.http",
+        "new": ""
+      },
+      {
+        "round": 1,
+        "kind": "env",
+        "old": "errorfile 500 /etc/haproxy/errors/500.http",
+        "new": ""
+      },
+      {
+        "round": 1,
+        "kind": "env",
+        "old": "errorfile 502 /etc/haproxy/errors/502.http",
+        "new": ""
+      },
+      {
+        "round": 1,
+        "kind": "env",
+        "old": "errorfile 503 /etc/haproxy/errors/503.http",
+        "new": ""
+      },
+      {
+        "round": 1,
+        "kind": "env",
+        "old": "errorfile 504 /etc/haproxy/errors/504.http",
+        "new": ""
+      }
+    ],
+    "edited_sha256": "eea01eb2357e886130338a50e558d23a2251bb22c25e7ad62cea7aa8856a496d",
+    "diff_sha256": "812c683a6c0510c1410daac9b69225e915a3bb3d948c6a9dadc7b2385539acff",
+    "diff_lines": 16
+  }
+}

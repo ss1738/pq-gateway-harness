@@ -1,0 +1,10 @@
+$ ls /Applications | grep -i -E 'firefox|chrome|safari'
+Google Chrome.app
+Microsoft Bing for Safari.app
+Safari.app
+
+$ mdfind "kMDItemCFBundleIdentifier == 'org.mozilla.firefox'"
+
+$ which firefox
+not found
+

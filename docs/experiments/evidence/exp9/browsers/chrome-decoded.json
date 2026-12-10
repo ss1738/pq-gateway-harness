@@ -1,0 +1,317 @@
+{
+  "chrome_version": "Google Chrome 159.0.8154.58",
+  "launches": {
+    "1": {
+      "chrome_exit_code": 0,
+      "connections_with_a_client_hello": 2,
+      "conn1": {
+        "record_wire_bytes": 1981,
+        "handshake_length": 1972,
+        "cipher_suites": 16,
+        "extensions_in_order": [
+          "GREASE(0xaaaa)",
+          "psk_key_exchange_modes",
+          "supported_groups",
+          "application_settings",
+          "key_share",
+          "extended_master_secret",
+          "signed_certificate_timestamp",
+          "encrypted_client_hello",
+          "ec_point_formats",
+          "0xca34",
+          "session_ticket",
+          "supported_versions",
+          "status_request",
+          "signature_algorithms",
+          "renegotiation_info",
+          "alpn",
+          "compress_certificate",
+          "server_name",
+          "GREASE(0x5a5a)"
+        ],
+        "extension_lengths": {
+          "GREASE(0xaaaa)": 0,
+          "psk_key_exchange_modes": 2,
+          "supported_groups": 12,
+          "application_settings": 5,
+          "key_share": 1263,
+          "extended_master_secret": 0,
+          "signed_certificate_timestamp": 0,
+          "encrypted_client_hello": 250,
+          "ec_point_formats": 2,
+          "0xca34": 186,
+          "session_ticket": 0,
+          "supported_versions": 7,
+          "status_request": 5,
+          "signature_algorithms": 26,
+          "renegotiation_info": 1,
+          "alpn": 14,
+          "compress_certificate": 3,
+          "server_name": 14,
+          "GREASE(0x5a5a)": 1
+        },
+        "supported_groups": [
+          "GREASE(0x3a3a)",
+          "X25519MLKEM768",
+          "X25519",
+          "secp256r1",
+          "secp384r1"
+        ],
+        "key_shares": [
+          {
+            "group": "GREASE(0x3a3a)",
+            "key_exchange_bytes": 1
+          },
+          {
+            "group": "X25519MLKEM768",
+            "key_exchange_bytes": 1216
+          },
+          {
+            "group": "X25519",
+            "key_exchange_bytes": 32
+          }
+        ],
+        "supported_versions": [
+          "GREASE(0x0a0a)",
+          "0x0304",
+          "0x0303"
+        ],
+        "padding_extension_bytes": 0,
+        "has_grease": true
+      },
+      "conn2": {
+        "record_wire_bytes": 2013,
+        "handshake_length": 2004,
+        "cipher_suites": 16,
+        "extensions_in_order": [
+          "GREASE(0x2a2a)",
+          "encrypted_client_hello",
+          "extended_master_secret",
+          "0xca34",
+          "session_ticket",
+          "renegotiation_info",
+          "application_settings",
+          "supported_versions",
+          "signed_certificate_timestamp",
+          "key_share",
+          "supported_groups",
+          "ec_point_formats",
+          "compress_certificate",
+          "signature_algorithms",
+          "psk_key_exchange_modes",
+          "alpn",
+          "server_name",
+          "status_request",
+          "GREASE(0xbaba)"
+        ],
+        "extension_lengths": {
+          "GREASE(0x2a2a)": 0,
+          "encrypted_client_hello": 282,
+          "extended_master_secret": 0,
+          "0xca34": 186,
+          "session_ticket": 0,
+          "renegotiation_info": 1,
+          "application_settings": 5,
+          "supported_versions": 7,
+          "signed_certificate_timestamp": 0,
+          "key_share": 1263,
+          "supported_groups": 12,
+          "ec_point_formats": 2,
+          "compress_certificate": 3,
+          "signature_algorithms": 26,
+          "psk_key_exchange_modes": 2,
+          "alpn": 14,
+          "server_name": 14,
+          "status_request": 5,
+          "GREASE(0xbaba)": 1
+        },
+        "supported_groups": [
+          "GREASE(0x9a9a)",
+          "X25519MLKEM768",
+          "X25519",
+          "secp256r1",
+          "secp384r1"
+        ],
+        "key_shares": [
+          {
+            "group": "GREASE(0x9a9a)",
+            "key_exchange_bytes": 1
+          },
+          {
+            "group": "X25519MLKEM768",
+            "key_exchange_bytes": 1216
+          },
+          {
+            "group": "X25519",
+            "key_exchange_bytes": 32
+          }
+        ],
+        "supported_versions": [
+          "GREASE(0xdada)",
+          "0x0304",
+          "0x0303"
+        ],
+        "padding_extension_bytes": 0,
+        "has_grease": true
+      }
+    },
+    "2": {
+      "chrome_exit_code": 0,
+      "connections_with_a_client_hello": 1,
+      "conn1": {
+        "record_wire_bytes": 2013,
+        "handshake_length": 2004,
+        "cipher_suites": 16,
+        "extensions_in_order": [
+          "GREASE(0xaaaa)",
+          "application_settings",
+          "status_request",
+          "server_name",
+          "supported_versions",
+          "signed_certificate_timestamp",
+          "renegotiation_info",
+          "key_share",
+          "alpn",
+          "encrypted_client_hello",
+          "session_ticket",
+          "ec_point_formats",
+          "0xca34",
+          "supported_groups",
+          "compress_certificate",
+          "extended_master_secret",
+          "psk_key_exchange_modes",
+          "signature_algorithms",
+          "GREASE(0x6a6a)"
+        ],
+        "extension_lengths": {
+          "GREASE(0xaaaa)": 0,
+          "application_settings": 5,
+          "status_request": 5,
+          "server_name": 14,
+          "supported_versions": 7,
+          "signed_certificate_timestamp": 0,
+          "renegotiation_info": 1,
+          "key_share": 1263,
+          "alpn": 14,
+          "encrypted_client_hello": 282,
+          "session_ticket": 0,
+          "ec_point_formats": 2,
+          "0xca34": 186,
+          "supported_groups": 12,
+          "compress_certificate": 3,
+          "extended_master_secret": 0,
+          "psk_key_exchange_modes": 2,
+          "signature_algorithms": 26,
+          "GREASE(0x6a6a)": 1
+        },
+        "supported_groups": [
+          "GREASE(0x6a6a)",
+          "X25519MLKEM768",
+          "X25519",
+          "secp256r1",
+          "secp384r1"
+        ],
+        "key_shares": [
+          {
+            "group": "GREASE(0x6a6a)",
+            "key_exchange_bytes": 1
+          },
+          {
+            "group": "X25519MLKEM768",
+            "key_exchange_bytes": 1216
+          },
+          {
+            "group": "X25519",
+            "key_exchange_bytes": 32
+          }
+        ],
+        "supported_versions": [
+          "GREASE(0x2a2a)",
+          "0x0304",
+          "0x0303"
+        ],
+        "padding_extension_bytes": 0,
+        "has_grease": true
+      }
+    },
+    "3": {
+      "chrome_exit_code": 0,
+      "connections_with_a_client_hello": 1,
+      "conn1": {
+        "record_wire_bytes": 1917,
+        "handshake_length": 1908,
+        "cipher_suites": 16,
+        "extensions_in_order": [
+          "GREASE(0x2a2a)",
+          "encrypted_client_hello",
+          "server_name",
+          "session_ticket",
+          "supported_groups",
+          "renegotiation_info",
+          "ec_point_formats",
+          "signed_certificate_timestamp",
+          "compress_certificate",
+          "key_share",
+          "supported_versions",
+          "signature_algorithms",
+          "extended_master_secret",
+          "alpn",
+          "0xca34",
+          "psk_key_exchange_modes",
+          "status_request",
+          "application_settings",
+          "GREASE(0xeaea)"
+        ],
+        "extension_lengths": {
+          "GREASE(0x2a2a)": 0,
+          "encrypted_client_hello": 186,
+          "server_name": 14,
+          "session_ticket": 0,
+          "supported_groups": 12,
+          "renegotiation_info": 1,
+          "ec_point_formats": 2,
+          "signed_certificate_timestamp": 0,
+          "compress_certificate": 3,
+          "key_share": 1263,
+          "supported_versions": 7,
+          "signature_algorithms": 26,
+          "extended_master_secret": 0,
+          "alpn": 14,
+          "0xca34": 186,
+          "psk_key_exchange_modes": 2,
+          "status_request": 5,
+          "application_settings": 5,
+          "GREASE(0xeaea)": 1
+        },
+        "supported_groups": [
+          "GREASE(0xaaaa)",
+          "X25519MLKEM768",
+          "X25519",
+          "secp256r1",
+          "secp384r1"
+        ],
+        "key_shares": [
+          {
+            "group": "GREASE(0xaaaa)",
+            "key_exchange_bytes": 1
+          },
+          {
+            "group": "X25519MLKEM768",
+            "key_exchange_bytes": 1216
+          },
+          {
+            "group": "X25519",
+            "key_exchange_bytes": 32
+          }
+        ],
+        "supported_versions": [
+          "GREASE(0x3a3a)",
+          "0x0304",
+          "0x0303"
+        ],
+        "padding_extension_bytes": 0,
+        "has_grease": true
+      }
+    }
+  }
+}

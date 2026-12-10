@@ -1,0 +1,19 @@
+--- as-obtained
++++ edited
+@@ -46,13 +46,13 @@
+     timeout connect  5s
+ 
+ log-profile keylog-fc
+-    on any format "${HAPROXY_KEYLOG_FC_LOG_FMT}"
++    on any format "keylog-fc"
+ 
+ log-profile keylog-bc
+-    on any format "${HAPROXY_KEYLOG_BC_LOG_FMT}"
++    on any format "keylog-bc"
+ 
+ frontend https-in
+-    bind :443 ssl crt "common.pem"
++    bind :443 ssl crt /etc/pqgh/site.pem
+ 
+     option httpslog
+ 

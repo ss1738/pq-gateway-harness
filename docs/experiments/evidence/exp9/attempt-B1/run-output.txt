@@ -1,0 +1,77 @@
+CONFIG                                IMAGE                                                                            START                                      PQ / FALLBACK                         MUTATIONS
+s1-nginx-modern                       nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED  hybrid-removal=DETECTED
+s1-nginx-intermediate                 nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED  hybrid-removal=DETECTED
+s3-nginx-docs-https                   nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    VALIDATION_ERROR: missing_certificate      -                                     hybrid-removal=BASELINE_NOT_STARTABLE
+s4-haproxy-basic-config-edge          haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  START_FAILED: unclassified                 -                                     hybrid-removal=BASELINE_NOT_STARTABLE
+s4-haproxy-keylog-test                haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED  hybrid-removal=DETECTED
+s5-q1-1-nginx-ssl-module              nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    VALIDATION_ERROR: unclassified             -                                     hybrid-removal=BASELINE_NOT_STARTABLE
+s5-q2-1-nginx-com-ssl-termination     nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    VALIDATION_ERROR: missing_certificate      -                                     hybrid-removal=BASELINE_NOT_STARTABLE
+s5-q3-3-gist-haproxy-ssl-termination  haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  VALIDATION_ERROR: invalid_directive_usage  -                                     hybrid-removal=BASELINE_NOT_STARTABLE
+
+hybrid-removal detected: 3 of 3 (configs whose baseline negotiated hybrid); not applicable: 0; baseline did not start: 5
+These are test verdicts, not a security assessment.
+
+s3-nginx-docs-https  START_FAILED  missing_certificate  owner=CONFIG  HIGH
+  /etc/nginx/www.example.com.crt
+  Error: 2026/12/10 11:46:59 [emerg] 1#1: cannot load certificate "/etc/nginx/www.example.com.crt": BIO_new_file() failed (SSL: error:80000002:system library::No such file or directory:calling fopen(/etc/nginx/www.example.com.crt, r) error:10000080:BIO routines::no such file)
+  Measured: /etc/nginx/www.example.com.crt is absent in nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea (exit 1)
+  Official image: yes: the official image lacks /etc/nginx/www.example.com.crt too; the target image is the official image, so its behaviour is the official behaviour
+  Why: The config references the certificate or key /etc/nginx/www.example.com.crt, which does not exist in the test container and was not provided.
+  Next: Provide the file: add it under 'mounts:' in the manifest, or for certificates reference /etc/pqgh/site.crt and site.key (haproxy: site.pem) or set 'provision_certs: true'.
+  Evidence: logs/s3-nginx-docs-https.nginx-1881968aff6f.baseline.check.log  (diagnostics/s3-nginx-docs-https.nginx-1881968aff6f.baseline.json)
+
+s4-haproxy-basic-config-edge  START_FAILED  unclassified  owner=UNKNOWN  LOW
+  Error: [ALERT]    (1) : [haproxy.main()] Cannot chroot(/var/empty).
+  Verified: nothing independently verified (not verified)
+  Why: Likely: The failure did not match any known pattern, so no cause is claimed. The gateway's last output is quoted below: [ALERT]    (1) : [haproxy.main()] Cannot chroot(/var/empty).
+  Next: Read the saved gateway output named in the evidence, then consider adding a pattern (docs/diagnostics.md).
+  Evidence: logs/s4-haproxy-basic-config-edge.haproxy-1333a4043a1e.baseline.gateway.log  (diagnostics/s4-haproxy-basic-config-edge.haproxy-1333a4043a1e.baseline.json)
+  Uncertain: LOW confidence; the cause is not established. Treat as a lead, not a finding.
+
+s5-q1-1-nginx-ssl-module  START_FAILED  unclassified  owner=UNKNOWN  LOW
+  Error: 2026/12/10 11:47:02 [emerg] 1#1: no "events" section in configuration
+  Verified: nothing independently verified (not verified)
+  Why: Likely: The failure did not match any known pattern, so no cause is claimed. The gateway's last output is quoted below: nginx: configuration file /etc/nginx/nginx.conf test failed
+  Next: Read the saved gateway output named in the evidence, then consider adding a pattern (docs/diagnostics.md).
+  Evidence: logs/s5-q1-1-nginx-ssl-module.nginx-1881968aff6f.baseline.check.log  (diagnostics/s5-q1-1-nginx-ssl-module.nginx-1881968aff6f.baseline.json)
+  Uncertain: LOW confidence; the cause is not established. Treat as a lead, not a finding.
+
+s5-q2-1-nginx-com-ssl-termination  START_FAILED  missing_certificate  owner=CONFIG  HIGH
+  /etc/nginx/www.example.com.crt
+  Error: 2026/12/10 11:47:02 [emerg] 1#1: cannot load certificate "/etc/nginx/www.example.com.crt": BIO_new_file() failed (SSL: error:80000002:system library::No such file or directory:calling fopen(/etc/nginx/www.example.com.crt, r) error:10000080:BIO routines::no such file)
+  Measured: /etc/nginx/www.example.com.crt is absent in nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea (exit 1)
+  Official image: yes: the official image lacks /etc/nginx/www.example.com.crt too; the target image is the official image, so its behaviour is the official behaviour
+  Why: The config references the certificate or key /etc/nginx/www.example.com.crt, which does not exist in the test container and was not provided.
+  Next: Provide the file: add it under 'mounts:' in the manifest, or for certificates reference /etc/pqgh/site.crt and site.key (haproxy: site.pem) or set 'provision_certs: true'.
+  Evidence: logs/s5-q2-1-nginx-com-ssl-termination.nginx-1881968aff6f.baseline.check.log  (diagnostics/s5-q2-1-nginx-com-ssl-termination.nginx-1881968aff6f.baseline.json)
+
+s5-q3-3-gist-haproxy-ssl-termination  START_FAILED  invalid_directive_usage  owner=CONFIG  HIGH
+  haproxy.cfg:29  reqadd
+  Error: [ALERT]    (1) : config : parsing [/usr/local/etc/haproxy/haproxy.cfg:29] : The 'reqadd' directive is not supported anymore since HAProxy 2.1. Use 'http-request add-header' instead.
+  Official image: yes: the gateway's grammar is the same in the official image
+  Why: The gateway's parser rejected the config: [ALERT]    (1) : config : parsing [/usr/local/etc/haproxy/haproxy.cfg:29] : The 'reqadd' directive is not supported anymore since HAProxy 2.1. Use 'http-request add-header' instead.
+  Next: Compare the directive and its context against the gateway documentation for this version.
+  Evidence: logs/s5-q3-3-gist-haproxy-ssl-termination.haproxy-1333a4043a1e.baseline.check.log  (diagnostics/s5-q3-3-gist-haproxy-ssl-termination.haproxy-1333a4043a1e.baseline.json)
+
+MUTATION COVERAGE (harness-quality metric, not a security score)
+MUTATION        DETECTED/APPLICABLE  NOT DETECTED  NOT APPLICABLE
+hybrid-removal  3/3                  0  5 (5 baseline not started)
+overall: 3 detected of 3 applicable; 0 not detected; 5 not applicable (never counted as a pass or a miss).
+mutations that changed an observed outcome (profiles affected), per config on image:
+  s1-nginx-modern on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: hybrid-removal (2)
+  s1-nginx-intermediate on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: hybrid-removal (2)
+  s4-haproxy-keylog-test on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: hybrid-removal (3)
+  per-profile before/after is in summary.md and coverage.json
+
+POLICY RESULTS (observed key-exchange parameters per policy, not an assessment against any standard)
+POLICY       MATCHES  DOES NOT MATCH  NOT EVALUATED
+web-default  3        0               5
+  s3-nginx-docs-https on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: not evaluated against web-default (the baseline config did not start; nothing was observed)
+  s4-haproxy-basic-config-edge on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: not evaluated against web-default (the baseline config did not start; nothing was observed)
+  s5-q1-1-nginx-ssl-module on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: not evaluated against web-default (the baseline config did not start; nothing was observed)
+  s5-q2-1-nginx-com-ssl-termination on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: not evaluated against web-default (the baseline config did not start; nothing was observed)
+  s5-q3-3-gist-haproxy-ssl-termination on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: not evaluated against web-default (the baseline config did not start; nothing was observed)
+  web-default saw: hybrid X25519 + ML-KEM-768 x3
+These results describe one observed handshake each. They are not an assessment against any standard.
+
+evidence bundle: <HOME>/pq-gateway-harness/corpus/cache/run-B1/out/20261210T114653Z

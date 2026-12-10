@@ -1,0 +1,206 @@
+[
+  {
+    "id": "s1-nginx-modern",
+    "image": "nginx@sha256:1881968",
+    "started": true,
+    "start_phase": null,
+    "start_failure": null,
+    "diagnosis": null,
+    "profiles": {
+      "browser-like": {
+        "ok": true,
+        "tls": "TLSv1.3",
+        "group": "X25519MLKEM768",
+        "hrr": false,
+        "error": null
+      },
+      "pq-only": {
+        "ok": true,
+        "tls": "TLSv1.3",
+        "group": "X25519MLKEM768",
+        "hrr": false,
+        "error": null
+      },
+      "classical-only": {
+        "ok": true,
+        "tls": "TLSv1.3",
+        "group": "X25519",
+        "hrr": false,
+        "error": null
+      },
+      "tls12-only": {
+        "ok": false,
+        "tls": null,
+        "group": null,
+        "hrr": false,
+        "error": "tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c"
+      },
+      "hybrid-deferred": {
+        "ok": true,
+        "tls": "TLSv1.3",
+        "group": "X25519",
+        "hrr": false,
+        "error": null
+      }
+    },
+    "gate_lines": [
+      "PASS    s1-nginx-modern on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=browser-like  observed=X25519MLKEM768  policy=web-default v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)"
+    ]
+  },
+  {
+    "id": "s1-nginx-intermediate",
+    "image": "nginx@sha256:1881968",
+    "started": true,
+    "start_phase": null,
+    "start_failure": null,
+    "diagnosis": null,
+    "profiles": {
+      "browser-like": {
+        "ok": true,
+        "tls": "TLSv1.3",
+        "group": "X25519MLKEM768",
+        "hrr": false,
+        "error": null
+      },
+      "pq-only": {
+        "ok": true,
+        "tls": "TLSv1.3",
+        "group": "X25519MLKEM768",
+        "hrr": false,
+        "error": null
+      },
+      "classical-only": {
+        "ok": true,
+        "tls": "TLSv1.3",
+        "group": "X25519",
+        "hrr": false,
+        "error": null
+      },
+      "tls12-only": {
+        "ok": true,
+        "tls": "TLSv1.2",
+        "group": "X25519",
+        "hrr": false,
+        "error": null
+      },
+      "hybrid-deferred": {
+        "ok": true,
+        "tls": "TLSv1.3",
+        "group": "X25519",
+        "hrr": false,
+        "error": null
+      }
+    },
+    "gate_lines": [
+      "PASS    s1-nginx-intermediate on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=browser-like  observed=X25519MLKEM768  policy=web-default v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)"
+    ]
+  },
+  {
+    "id": "s3-nginx-docs-https",
+    "image": "nginx@sha256:1881968",
+    "started": false,
+    "start_phase": "check",
+    "start_failure": "2026/12/10 11:46:59 [emerg] 1#1: cannot load certificate \"/etc/nginx/www.example.com.crt\": BIO_new_file() failed (SSL: error:80000002:system library::No such file or directory:calling fopen(/etc/nginx/www.example.com.crt, r) error:10000080:BIO routines::no such file)",
+    "diagnosis": "MISSING_CERTIFICATE_OR_KEY",
+    "profiles": {},
+    "gate_lines": [
+      "MISSING s3-nginx-docs-https on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=-  observed=-  policy=web-default v1: BASELINE_NOT_STARTED: the baseline config did not start; nothing was observed"
+    ]
+  },
+  {
+    "id": "s4-haproxy-basic-config-edge",
+    "image": "haproxy@sha256:1333a",
+    "started": false,
+    "start_phase": "start",
+    "start_failure": "[ALERT]    (1) : [haproxy.main()] Cannot chroot(/var/empty).",
+    "diagnosis": "UNKNOWN_STARTUP_FAILURE",
+    "profiles": {},
+    "gate_lines": [
+      "MISSING s4-haproxy-basic-config-edge on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=-  observed=-  policy=web-default v1: BASELINE_NOT_STARTED: the baseline config did not start; nothing was observed"
+    ]
+  },
+  {
+    "id": "s4-haproxy-keylog-test",
+    "image": "haproxy@sha256:1333a",
+    "started": true,
+    "start_phase": null,
+    "start_failure": null,
+    "diagnosis": null,
+    "profiles": {
+      "browser-like": {
+        "ok": true,
+        "tls": "TLSv1.3",
+        "group": "X25519MLKEM768",
+        "hrr": false,
+        "error": null
+      },
+      "pq-only": {
+        "ok": true,
+        "tls": "TLSv1.3",
+        "group": "X25519MLKEM768",
+        "hrr": false,
+        "error": null
+      },
+      "classical-only": {
+        "ok": true,
+        "tls": "TLSv1.3",
+        "group": "X25519",
+        "hrr": false,
+        "error": null
+      },
+      "tls12-only": {
+        "ok": true,
+        "tls": "TLSv1.2",
+        "group": "X25519",
+        "hrr": false,
+        "error": null
+      },
+      "hybrid-deferred": {
+        "ok": true,
+        "tls": "TLSv1.3",
+        "group": "X25519MLKEM768",
+        "hrr": true,
+        "error": null
+      }
+    },
+    "gate_lines": [
+      "PASS    s4-haproxy-keylog-test on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=browser-like  observed=X25519MLKEM768  policy=web-default v1: negotiated X25519MLKEM768 (hybrid X25519 + ML-KEM-768)"
+    ]
+  },
+  {
+    "id": "s5-q1-1-nginx-ssl-module",
+    "image": "nginx@sha256:1881968",
+    "started": false,
+    "start_phase": "check",
+    "start_failure": "nginx: configuration file /etc/nginx/nginx.conf test failed",
+    "diagnosis": "UNKNOWN_STARTUP_FAILURE",
+    "profiles": {},
+    "gate_lines": [
+      "MISSING s5-q1-1-nginx-ssl-module on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=-  observed=-  policy=web-default v1: BASELINE_NOT_STARTED: the baseline config did not start; nothing was observed"
+    ]
+  },
+  {
+    "id": "s5-q2-1-nginx-com-ssl-termination",
+    "image": "nginx@sha256:1881968",
+    "started": false,
+    "start_phase": "check",
+    "start_failure": "2026/12/10 11:47:02 [emerg] 1#1: cannot load certificate \"/etc/nginx/www.example.com.crt\": BIO_new_file() failed (SSL: error:80000002:system library::No such file or directory:calling fopen(/etc/nginx/www.example.com.crt, r) error:10000080:BIO routines::no such file)",
+    "diagnosis": "MISSING_CERTIFICATE_OR_KEY",
+    "profiles": {},
+    "gate_lines": [
+      "MISSING s5-q2-1-nginx-com-ssl-termination on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea  profile=-  observed=-  policy=web-default v1: BASELINE_NOT_STARTED: the baseline config did not start; nothing was observed"
+    ]
+  },
+  {
+    "id": "s5-q3-3-gist-haproxy-ssl-termination",
+    "image": "haproxy@sha256:1333a",
+    "started": false,
+    "start_phase": "check",
+    "start_failure": "[ALERT]    (1) : config : parsing [/usr/local/etc/haproxy/haproxy.cfg:29] : The 'reqadd' directive is not supported anymore since HAProxy 2.1. Use 'http-request add-header' instead.",
+    "diagnosis": "CONFIG_ERROR",
+    "profiles": {},
+    "gate_lines": [
+      "MISSING s5-q3-3-gist-haproxy-ssl-termination on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  profile=-  observed=-  policy=web-default v1: BASELINE_NOT_STARTED: the baseline config did not start; nothing was observed"
+    ]
+  }
+]

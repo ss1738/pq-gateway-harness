@@ -1,0 +1,49 @@
+# 2026-12-10, profile hybrid-deferred (offers X25519MLKEM768 and X25519, sends only an X25519 key share), three repeats F1-F3
+--- s1-nginx-modern repeat F1
+7:    ClientHello, Length=251
+60:            NamedGroup: ecdh_x25519 (29)
+71:    ServerHello, Length=118
+83:            NamedGroup: ecdh_x25519 (29)
+269:Peer Temp Key: X25519, 253 bits
+--- s1-nginx-modern repeat F2
+7:    ClientHello, Length=251
+60:            NamedGroup: ecdh_x25519 (29)
+71:    ServerHello, Length=118
+83:            NamedGroup: ecdh_x25519 (29)
+269:Peer Temp Key: X25519, 253 bits
+--- s1-nginx-modern repeat F3
+7:    ClientHello, Length=251
+60:            NamedGroup: ecdh_x25519 (29)
+71:    ServerHello, Length=118
+83:            NamedGroup: ecdh_x25519 (29)
+269:Peer Temp Key: X25519, 253 bits
+--- s2-certbot-default repeat F1
+7:    ClientHello, Length=251
+60:            NamedGroup: ecdh_x25519 (29)
+71:    ServerHello, Length=84
+83:            NamedGroup: X25519MLKEM768 (4588)
+97:    ClientHello, Length=1435
+150:            NamedGroup: X25519MLKEM768 (4588)
+168:    ServerHello, Length=1206
+180:            NamedGroup: X25519MLKEM768 (4588)
+347:Negotiated TLS1.3 group: X25519MLKEM768
+--- s2-certbot-default repeat F2
+7:    ClientHello, Length=251
+60:            NamedGroup: ecdh_x25519 (29)
+71:    ServerHello, Length=84
+83:            NamedGroup: X25519MLKEM768 (4588)
+97:    ClientHello, Length=1435
+150:            NamedGroup: X25519MLKEM768 (4588)
+168:    ServerHello, Length=1206
+180:            NamedGroup: X25519MLKEM768 (4588)
+347:Negotiated TLS1.3 group: X25519MLKEM768
+--- s2-certbot-default repeat F3
+7:    ClientHello, Length=251
+60:            NamedGroup: ecdh_x25519 (29)
+71:    ServerHello, Length=84
+83:            NamedGroup: X25519MLKEM768 (4588)
+97:    ClientHello, Length=1435
+150:            NamedGroup: X25519MLKEM768 (4588)
+168:    ServerHello, Length=1206
+180:            NamedGroup: X25519MLKEM768 (4588)
+347:Negotiated TLS1.3 group: X25519MLKEM768

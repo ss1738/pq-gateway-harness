@@ -1,0 +1,66 @@
+CONFIG                                IMAGE                                                                            START                                      PQ / FALLBACK                                 MUTATIONS
+s1-nginx-modern                       nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED          hybrid-removal=DETECTED
+s1-nginx-intermediate                 nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED          hybrid-removal=DETECTED
+s1-haproxy-modern                     haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED          hybrid-removal=DETECTED
+s1-haproxy-intermediate               haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED          hybrid-removal=DETECTED
+s2-certbot-old                        nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started                                    HYBRID_NOT_NEGOTIATED FALLBACK_NOT_PRESERVED  hybrid-removal=INVALID
+s2-certbot-tls12-only                 nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started                                    HYBRID_NOT_NEGOTIATED FALLBACK_NOT_PRESERVED  hybrid-removal=INVALID
+s2-certbot-tls13-session-tix-on       nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED          hybrid-removal=DETECTED
+s2-certbot-default                    nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED          hybrid-removal=DETECTED
+s3-nginx-docs-https                   nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED          hybrid-removal=DETECTED
+s4-haproxy-acme-lua                   haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  VALIDATION_ERROR: missing_lua              -                                             hybrid-removal=BASELINE_NOT_STARTABLE
+s4-haproxy-basic-config-edge          haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED          hybrid-removal=DETECTED
+s4-haproxy-keylog-test                haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED          hybrid-removal=DETECTED
+s5-q1-1-nginx-ssl-module              nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED          hybrid-removal=DETECTED
+s5-q2-1-nginx-com-ssl-termination     nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea    started                                    HYBRID_NEGOTIATED FALLBACK_PRESERVED          hybrid-removal=DETECTED
+s5-q3-3-gist-haproxy-ssl-termination  haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f  VALIDATION_ERROR: invalid_directive_usage  -                                             hybrid-removal=BASELINE_NOT_STARTABLE
+
+hybrid-removal detected: 11 of 11 (configs whose baseline negotiated hybrid); not applicable: 2; baseline did not start: 2
+These are test verdicts, not a security assessment.
+
+s4-haproxy-acme-lua  START_FAILED  missing_lua  owner=CONFIG  HIGH
+  haproxy.cfg:21  lua-load
+  Error: [ALERT]    (1) : config : parsing [/usr/local/etc/haproxy/haproxy.cfg:21] : error in Lua file 'examples/lua/acme-gandi-livedns.lua': cannot open examples/lua/acme-gandi-livedns.lua: No such file or directory
+  Measured: challenge-ready is absent in haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f (exit 1)
+  Official image: yes: the official image lacks challenge-ready too; the target image is the official image, so its behaviour is the official behaviour
+  Why: The config references the Lua file challenge-ready, which does not exist in the test container and was not provided.
+  Next: Provide the file: add it under 'mounts:' in the manifest, or for certificates reference /etc/pqgh/site.crt and site.key (haproxy: site.pem) or set 'provision_certs: true'.
+  Evidence: logs/s4-haproxy-acme-lua.haproxy-1333a4043a1e.baseline.check.log  (diagnostics/s4-haproxy-acme-lua.haproxy-1333a4043a1e.baseline.json)
+
+s5-q3-3-gist-haproxy-ssl-termination  START_FAILED  invalid_directive_usage  owner=CONFIG  HIGH
+  haproxy.cfg:24  reqadd
+  Error: [ALERT]    (1) : config : parsing [/usr/local/etc/haproxy/haproxy.cfg:24] : The 'reqadd' directive is not supported anymore since HAProxy 2.1. Use 'http-request add-header' instead.
+  Official image: yes: the gateway's grammar is the same in the official image
+  Why: The gateway's parser rejected the config: [ALERT]    (1) : config : parsing [/usr/local/etc/haproxy/haproxy.cfg:24] : The 'reqadd' directive is not supported anymore since HAProxy 2.1. Use 'http-request add-header' instead.
+  Next: Compare the directive and its context against the gateway documentation for this version.
+  Evidence: logs/s5-q3-3-gist-haproxy-ssl-termination.haproxy-1333a4043a1e.baseline.check.log  (diagnostics/s5-q3-3-gist-haproxy-ssl-termination.haproxy-1333a4043a1e.baseline.json)
+
+MUTATION COVERAGE (harness-quality metric, not a security score)
+MUTATION        DETECTED/APPLICABLE  NOT DETECTED  NOT APPLICABLE
+hybrid-removal  11/11                0  4 (2 baseline not started, 2 no pq to lose)
+overall: 11 detected of 11 applicable; 0 not detected; 4 not applicable (never counted as a pass or a miss).
+mutations that changed an observed outcome (profiles affected), per config on image:
+  s1-nginx-modern on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: hybrid-removal (2)
+  s1-nginx-intermediate on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: hybrid-removal (2)
+  s1-haproxy-modern on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: hybrid-removal (2)
+  s1-haproxy-intermediate on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: hybrid-removal (2)
+  s2-certbot-tls13-session-tix-on on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: hybrid-removal (3)
+  s2-certbot-default on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: hybrid-removal (3)
+  s3-nginx-docs-https on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: hybrid-removal (3)
+  s4-haproxy-basic-config-edge on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: hybrid-removal (3)
+  s4-haproxy-keylog-test on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: hybrid-removal (3)
+  s5-q1-1-nginx-ssl-module on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: hybrid-removal (3)
+  s5-q2-1-nginx-com-ssl-termination on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: hybrid-removal (3)
+  per-profile before/after is in summary.md and coverage.json
+
+POLICY RESULTS (observed key-exchange parameters per policy, not an assessment against any standard)
+POLICY       MATCHES  DOES NOT MATCH  NOT EVALUATED
+web-default  11       2               2
+  s2-certbot-old on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: observed handshake does not match the key-exchange parameters of web-default (browser-like: the handshake failed (alert 70))
+  s2-certbot-tls12-only on nginx@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea: observed handshake does not match the key-exchange parameters of web-default (browser-like: the handshake failed (alert 70))
+  s4-haproxy-acme-lua on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: not evaluated against web-default (the baseline config did not start; nothing was observed)
+  s5-q3-3-gist-haproxy-ssl-termination on haproxy@sha256:1333a4043a1ede2a5573958dc4cd640248c14f67d046b4db25b7d089ab0dc30f: not evaluated against web-default (the baseline config did not start; nothing was observed)
+  web-default saw: hybrid X25519 + ML-KEM-768 x11
+These results describe one observed handshake each. They are not an assessment against any standard.
+
+evidence bundle: <HOME>/pq-gateway-harness/corpus/cache/run-F3/out/20261210T114820Z

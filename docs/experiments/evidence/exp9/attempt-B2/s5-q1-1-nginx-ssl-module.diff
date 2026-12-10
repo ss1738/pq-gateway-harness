@@ -1,0 +1,19 @@
+--- as-obtained
++++ edited
+@@ -1,8 +1,8 @@
+ worker_processes auto;
+ 
++events {}
+ http {
+ 
+-    ...
+ 
+     server {
+         listen              443 ssl;
+@@ -15,5 +15,5 @@
+         ssl_session_cache   shared:SSL:10m;
+         ssl_session_timeout 10m;
+ 
+-        ...
+     }
++}

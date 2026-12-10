@@ -1,0 +1,30 @@
+--- as-obtained
++++ edited
+@@ -15,12 +15,8 @@
+ 	zero-warning
+ 
+ 	# Security hardening: isolate and drop privileges
+-	chroot /var/empty
+-	user haproxy
+-	group haproxy
+ 
+ 	# daemonize
+-	daemon
+ 	pidfile /var/run/haproxy-svc1.pid
+ 
+ 	# do not keep old processes longer than that after a reload
+@@ -67,12 +63,12 @@
+ # name for the stats page.
+ frontend pub1
+ 	bind :80 name clear
+-	bind :443 name secure ssl crt pub1.pem
++	bind :443 name secure ssl crt /etc/pqgh/site.pem
+ 	option socket-stats  # provide per-bind line stats
+ 
+ .if feature(QUIC)
+ 	# indicate QUIC support for 25 hours
+-	bind quic4@:443 name quic ssl crt pub1.pem allow-0rtt
++	bind quic4@:443 name quic ssl crt /etc/pqgh/site.pem allow-0rtt
+ 	http-response add-header alt-svc 'h3=":443"; ma=90000'
+ .endif
+ 

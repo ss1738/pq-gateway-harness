@@ -1,7 +1,8 @@
 # Experiment 9: a corpus of real nginx and HAProxy configs
 
-**Status: method written before any config was fetched or run (2026-12-10).** Results are added below in later
-commits. The method section is not edited after results exist; changes are appended under "Deviations".
+**Status: run on 2026-12-10.** The method (commit `4b7c435`) and deviations 1 to 9 (`740e448`) were committed before any config was
+run. Deviations 10 to 12 were written before attempt A but were committed together with the results, so git does not
+prove their timing; the method text was not changed afterwards.
 
 ## Question
 
@@ -101,3 +102,187 @@ not of looking at handshake outcomes. Date: 2026-12-10.
 9. **Harness features used, not edits.** The manifest options `provision_certs` (mount the throwaway certificate at
    whatever path the config names), `mounts` and `tmpfs` are used to supply files. They are recorded in
    `corpus/manifest.yaml` and are not changes to config text.
+10. **Allowed edit kinds, completed before the first run.** The method listed paths, names, ports, includes and
+    removing container-incompatible lines. Three more are needed for text that is not a whole config file, and are
+    allowed for the same reason: wrapping a bare `server` block in `events {}` and `http {}`; restoring a closing
+    brace that extraction cut off; removing a `...` placeholder line. Still never a TLS directive.
+11. **Link-only records and diffs.** A diff of a link-only config would reproduce its text, so for those records the
+    committed evidence is the list of edit operations (short replace pairs in `tools/corpus_edits.py`), the SHA-256
+    of the edited text and of the diff, and the diff is regenerated into the git-ignored cache.
+12. **How attempt A is defined.** Attempt A runs each config exactly as obtained, except S2 fragments, which get
+    the minimal wrapper the method describes (a server block with `listen`, certificate lines and one `include`
+    of the fragment, mounted by the harness). `provision_certs` is on in every attempt so that certificate paths
+    named in a config resolve to the throwaway certificate.
+
+## After the first run (disclosed, not hidden)
+
+13. **My first execution of the whole procedure was invalid and was redone.** The runner wrote every S2
+    fragment to one file, so all four Certbot configs ran the last fragment written (`default`). I noticed because
+    `s2-certbot-tls12-only` reported TLS 1.3 and `X25519MLKEM768`, which a `ssl_protocols TLSv1.2` config cannot do.
+    The runner now writes one fragment file per config and prints the negotiated TLS version. Every attempt (A, B1,
+    B2, F1 to F3) was then run again from scratch. The first results are not in the evidence.
+14. **Two harness defects were found by the corpus and fixed in their own commits** (below). The final runs use the
+    fixed harness (`d777b71`, `589b606`).
+15. **Attempt rounds.** Edits were applied in rounds (B1, B2) and a config only got the edits it needed; the
+    operations are in `tools/corpus_edits.py`. Attempt A showed that the S1 nginx output also lacks `events {}`, not
+    only bare server blocks; adding it was treated as the same "structure" kind as deviation 10.
+16. **Link-only records and what the evidence contains.** Harness manifests quote gateway log lines and file names
+    (for example the gist's `/certs/star_example_com.pem`). No config text of a link-only record was committed; I did
+    not edit manifests to remove those quoted names.
+
+## Results (sample of 15 configs; not representative of the internet)
+
+MEASURED on one host (arm64 Docker Desktop), pinned images (nginx 1.29.8 / OpenSSL 3.5.5, HAProxy 3.2.28 /
+OpenSSL 3.5.9), client `pqgh-client:0.1`. Driver: `tools/run_corpus.py`; table from `tools/corpus_report.py`;
+raw: [`evidence/exp9/`](evidence/exp9/) (`attempt-A` as obtained, `attempt-B1`/`B2` edit rounds, `attempt-F1` to
+`F3` three repeats of every config in its final form; F2 and F3 keep `results.json`, the gate output and the run
+output, and their identical manifests and config copies were dropped for size, so only F1 has them).
+
+Three repeats of the final pass identical in every profile, group, HRR and gate line: **True**
+
+| Config | Gateway | Starts as obtained | Edits needed | Starts finally | browser-like | HRR (hybrid-deferred) | pq-only | classical-only | tls12-only | web-default gate |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `s1-nginx-modern` | nginx | no | 1 (structure) | yes | TLSv1.3 X25519MLKEM768 | False (X25519) | TLSv1.3 X25519MLKEM768 | TLSv1.3 X25519 | fails (tlsv1 alert protocol version) | PASS |
+| `s1-nginx-intermediate` | nginx | no | 1 (structure) | yes | TLSv1.3 X25519MLKEM768 | False (X25519) | TLSv1.3 X25519MLKEM768 | TLSv1.3 X25519 | TLSv1.2 X25519 | PASS |
+| `s1-haproxy-modern` | haproxy | yes | - | yes | TLSv1.3 X25519MLKEM768 | False (X25519) | TLSv1.3 X25519MLKEM768 | TLSv1.3 X25519 | fails (tlsv1 alert protocol version) | PASS |
+| `s1-haproxy-intermediate` | haproxy | yes | - | yes | TLSv1.3 X25519MLKEM768 | False (X25519) | TLSv1.3 X25519MLKEM768 | TLSv1.3 X25519 | TLSv1.2 X25519 | PASS |
+| `s2-certbot-old` | nginx | yes | - | yes | fails (tlsv1 alert protocol version) | False | fails (tlsv1 alert protocol version) | fails (tlsv1 alert protocol version) | TLSv1.2 X25519 | FAIL |
+| `s2-certbot-tls12-only` | nginx | yes | - | yes | fails (tlsv1 alert protocol version) | False | fails (tlsv1 alert protocol version) | fails (tlsv1 alert protocol version) | TLSv1.2 X25519 | FAIL |
+| `s2-certbot-tls13-session-tix-on` | nginx | yes | - | yes | TLSv1.3 X25519MLKEM768 | True (X25519MLKEM768) | TLSv1.3 X25519MLKEM768 | TLSv1.3 X25519 | TLSv1.2 X25519 | PASS |
+| `s2-certbot-default` | nginx | yes | - | yes | TLSv1.3 X25519MLKEM768 | True (X25519MLKEM768) | TLSv1.3 X25519MLKEM768 | TLSv1.3 X25519 | TLSv1.2 X25519 | PASS |
+| `s3-nginx-docs-https` | nginx | no | 5 (path, structure) | yes | TLSv1.3 X25519MLKEM768 | True (X25519MLKEM768) | TLSv1.3 X25519MLKEM768 | TLSv1.3 X25519 | TLSv1.2 X25519 | PASS |
+| `s4-haproxy-acme-lua` | haproxy | no | - | no | fails to start | - | - | - | - | not evaluated |
+| `s4-haproxy-basic-config-edge` | haproxy | no | 6 (env, path) | yes | TLSv1.3 X25519MLKEM768 | True (X25519MLKEM768) | TLSv1.3 X25519MLKEM768 | TLSv1.3 X25519 | TLSv1.2 X25519 | PASS |
+| `s4-haproxy-keylog-test` | haproxy | no | 3 (name, path) | yes | TLSv1.3 X25519MLKEM768 | True (X25519MLKEM768) | TLSv1.3 X25519MLKEM768 | TLSv1.3 X25519 | TLSv1.2 X25519 | PASS |
+| `s5-q1-1-nginx-ssl-module` | nginx | no | 4 (structure) | yes | TLSv1.3 X25519MLKEM768 | True (X25519MLKEM768) | TLSv1.3 X25519MLKEM768 | TLSv1.3 X25519 | TLSv1.2 None | PASS |
+| `s5-q2-1-nginx-com-ssl-termination` | nginx | no | 4 (path, structure) | yes | TLSv1.3 X25519MLKEM768 | True (X25519MLKEM768) | TLSv1.3 X25519MLKEM768 | TLSv1.3 X25519 | TLSv1.2 X25519 | PASS |
+| `s5-q3-3-gist-haproxy-ssl-termination` | haproxy | no | 12 (env) | no | fails to start | - | - | - | - | not evaluated |
+
+Tally (browser-like, final form, n = 15): keeps X25519MLKEM768 **11**; TLS 1.2 only, so no hybrid is possible **2**; completes on another group (silently drops) **0**; fails to start **2**; other 0.
+
+**How to read the columns.** "browser-like" is the harness's TLS 1.3-only profile offering `X25519MLKEM768` first.
+"HRR" is what the `hybrid-deferred` profile saw (it offers the hybrid group but sends only an X25519 key share).
+The gate column is `pqgh gate --policy web-default` (see [policies.md](../policies.md)); it describes the observed
+handshake of `browser-like` and is not a statement about any standard.
+
+### Counts
+
+| Outcome (browser-like, final form) | Configs |
+|---|---|
+| Keeps `X25519MLKEM768` | 11 |
+| TLS 1.2 only, so no hybrid is possible (the TLS 1.3-only client gets alert 70) | 2 (`s2-certbot-old`, `s2-certbot-tls12-only`) |
+| Completes on another group (silently drops the hybrid group) | **0** |
+| Fails to start | 2 (`s4-haproxy-acme-lua`, `s5-q3-3-gist-haproxy-ssl-termination`) |
+| Sample size | **15** (4 + 4 + 1 + 3 + 3 by source; the target was 20) |
+
+- **Started as obtained:** 6 of 15 (`s1-haproxy-*`, and all four `s2-*` with the wrapper). 7 more started after
+  allowed edits; 2 never started. Edit counts and kinds are in the table. Diffs of stored configs are in
+  `evidence/exp9/attempt-B1/*.diff` and `attempt-B2/*.diff`; for link-only configs only the operation list
+  (`edits.json`) and hashes are committed (deviation 11).
+- **Why the two did not start** (after every allowed edit): `s4-haproxy-acme-lua` uses the `acme` section keyword
+  `challenge-ready`, which HAProxy 3.2.28 does not know, and needs a Lua file that is not in the container (the
+  example comes from the development branch; no allowed edit fixes a keyword). `s5-q3-3` uses `reqadd`, removed in
+  HAProxy 2.1 ("The 'reqadd' directive is not supported anymore since HAProxy 2.1"): a widely copied snippet that no
+  longer starts on a current HAProxy.
+- **Why zero configs drop the hybrid group, and what that does not mean.** The pinned images use OpenSSL 3.5, whose
+  default groups include `X25519MLKEM768`. Only the four S1 configs set a group list, and they list the hybrid group
+  first. None of the 15 sets a classical-only list. So the 0 is a property of this sample and these images, not
+  evidence about configs in the wild. Where `hybrid-removal` is applied to a config that starts, the harness already
+  measures that the group is lost (experiment 1 and the demo).
+- **Gate:** `web-default` PASS 11, FAIL 2 (the two TLS 1.2-only configs: the handshake failed with alert 70), not
+  evaluated 2 (did not start).
+
+### Things I did not expect, each repeated three times
+
+1. **The harness crashed on one config** (`UnicodeDecodeError` on the `tls12-only` profile): nginx with `http2 on`
+   sends a binary HTTP/2 SETTINGS frame that `s_client` prints raw. 3 of 3; the other profiles 3 of 3 fine. Fixed in
+   `d777b71`. Raw bytes: `evidence/exp9/surprise-utf8/` (claims C270, C271).
+2. **The harness reported SSLv3 for a TLS 1.2 handshake** (`New, SSLv3, Cipher is AES256-SHA` next to
+   `Protocol : TLSv1.2`). 3 of 3. Fixed in `589b606`. Raw: `evidence/exp9/surprise-sslv3/` (C272, C273).
+3. **An explicit group list changes what a client that defers its hybrid share gets.** On the S1 configs (explicit
+   `X25519MLKEM768:X25519:...`) the `hybrid-deferred` client got `X25519` in the first ServerHello with no
+   HelloRetryRequest. On the default-group configs the server sent a HelloRetryRequest and the handshake finished on
+   `X25519MLKEM768`. 3 of 3 for `s1-nginx-modern` and `s2-certbot-default`
+   (`evidence/exp9/surprise-deferred-hybrid/three-repeats.txt`). Experiments 1 and 2 measured this on synthetic
+   configs; here it is on public ones. Browsers send a hybrid share first (below), so it matters only for clients
+   that do not (claim C281).
+
+## Browser ClientHellos
+
+**Chrome: captured. Firefox: not captured, because it is not installed here.** `ls /Applications | grep -i -E
+'firefox|chrome|safari'` lists `Google Chrome.app`, `Microsoft Bing for Safari.app` and `Safari.app`;
+`mdfind "kMDItemCFBundleIdentifier == 'org.mozilla.firefox'"` returned nothing; `which firefox` found nothing
+(`evidence/exp9/browsers/firefox-not-installed.txt`). Nothing about Firefox is inferred from Chrome. Installing it
+would be a download, so I did not do it. Safari is installed but was not asked for and was not captured.
+
+Method: the pinned nginx image on a bridge network with its TLS port published on `127.0.0.1:18443` only, a
+`tcpdump` in its network namespace, and Google Chrome 159.0.8154.58 launched headless (`--headless=new --dump-dom`)
+three times with a fresh profile directory each, against `https://localhost:18443/` (so the hello carries an SNI).
+The self-signed certificate is accepted with `--ignore-certificate-errors`. The first launch opened two TLS
+connections, so there are four ClientHellos. Raw captures and hello bytes: `evidence/exp9/browsers/chrome-*.pcap`,
+`chrome-*-conn*.clienthello.bin`; decoded: `chrome-decoded.json`; driver: `tools/browser_capture.py`,
+`tools/browser_compare.py`.
+
+Browser: Google Chrome 159.0.8154.58, headless, three launches, 4 ClientHellos with SNI `localhost`. Profiles: the `browser-like` and `hybrid-eager` s_client captures from experiment 7 (OpenSSL 3.5.10).
+
+| | Chrome (4 hellos) | `browser-like` | `hybrid-eager` |
+|---|---|---|---|
+| Hello bytes on the wire | 1981, 2013, 2013, 1917 | 1484 | 1480 |
+| Cipher suites offered | [16] | 3 | 3 |
+| supported_groups | ['GREASE(0x3a3a)', 'X25519MLKEM768', 'X25519', 'secp256r1', 'secp384r1'] | ['X25519MLKEM768', 'X25519', 'secp256r1', 'secp384r1'] | ['X25519MLKEM768', 'X25519'] |
+| Key shares (bytes) | [('GREASE(0x3a3a)', 1), ('X25519MLKEM768', 1216), ('X25519', 32)] | [('X25519MLKEM768', 1216), ('X25519', 32)] | [('X25519MLKEM768', 1216), ('X25519', 32)] |
+| supported_versions | ['GREASE(0x0a0a)', '0x0304', '0x0303'] | ['0x0304'] | ['0x0304'] |
+| GREASE present | [True, True, True, True] | False | False |
+| Extension count | [19] | 12 | 12 |
+| Distinct extension orders across Chrome's 4 hellos | 4 of 4 (GREASE entries treated as equal) | 1 (fixed) | 1 (fixed) |
+
+- In Chrome's hellos and not in `browser-like`: ['0xca34', 'GREASE', 'application_settings', 'encrypted_client_hello', 'renegotiation_info', 'signed_certificate_timestamp', 'status_request']
+- In `browser-like` and not in any Chrome hello: ['0x0016']
+
+
+**Differences (MEASURED):** Chrome offers TLS 1.3 and 1.2, 16 cipher suites, GREASE, and 7 extensions `browser-like`
+does not send; its extension order differs in each of the four hellos, so no fixed order is "the browser's order";
+its hello is 1,917 to 2,013 bytes, 433 to 529 bytes larger than `browser-like`. The parts that decide the key
+exchange match: the same groups in the same order and the same real key shares (`X25519MLKEM768` 1,216 bytes and
+`X25519` 32 bytes). `browser-like` is TLS 1.3 only, which is why it fails against the two TLS 1.2-only configs where a
+real Chrome would connect (next section). One browser version, headless, on one machine; headed Chrome, other
+versions, Firefox and Safari were not compared.
+
+### Replay of the captured hello (a separate verdict source)
+
+**This is not a client-profile result and is not part of the tables above.** The four recorded Chrome ClientHello
+byte strings were sent unchanged to each config that started, in its final form (`tools/replay_hello.py`,
+`tools/netlab/replay.py`), and the server's first message was decoded. The handshake is not completed (the browser's
+key material is not available), so this shows only what the server chose.
+
+| Config | Hellos replayed | Server's first message |
+|---|---|---|
+| `s1-nginx-modern` | 4 | X25519MLKEM768, HRR False |
+| `s1-nginx-intermediate` | 4 | X25519MLKEM768, HRR False |
+| `s1-haproxy-modern` | 4 | X25519MLKEM768, HRR False |
+| `s1-haproxy-intermediate` | 4 | X25519MLKEM768, HRR False |
+| `s2-certbot-old` | 4 | TLS 1.2 ServerHello without key_share (suite 0xc02f), HRR False |
+| `s2-certbot-tls12-only` | 4 | TLS 1.2 ServerHello without key_share (suite 0xc02f), HRR False |
+| `s2-certbot-tls13-session-tix-on` | 4 | X25519MLKEM768, HRR False |
+| `s2-certbot-default` | 4 | X25519MLKEM768, HRR False |
+| `s3-nginx-docs-https` | 4 | X25519MLKEM768, HRR False |
+| `s4-haproxy-basic-config-edge` | 4 | X25519MLKEM768, HRR False |
+| `s4-haproxy-keylog-test` | 4 | X25519MLKEM768, HRR False |
+| `s5-q1-1-nginx-ssl-module` | 4 | X25519MLKEM768, HRR False |
+| `s5-q2-1-nginx-com-ssl-termination` | 4 | X25519MLKEM768, HRR False |
+
+Raw: `evidence/exp9/replay-results.json`. The two TLS 1.2-only configs answer a real Chrome hello with a TLS 1.2
+ServerHello (no hybrid), where the TLS 1.3-only `browser-like` profile gets alert 70. The experiment shows that
+the two differ; it does not say which one users see more often.
+
+## Limits
+
+- 15 configs chosen by fixed rules from the sources listed; **not representative of the internet or of any
+  population of deployments**. Nothing here estimates how many real configs keep or drop a hybrid group.
+- Two S1 profiles no longer exist, and every config the rules did not select is absent. Tutorials found by four
+  searches on one day are an arbitrary slice.
+- Pinned images only (OpenSSL 3.5.x defaults include the hybrid group); an older or distribution build would behave
+  differently on the default-group configs. `provision_certs` and mounts stand in for real certificates and files.
+- Edits were needed for 7 of the 13 configs that run; "keeps X25519MLKEM768" is for the final edited form.
+- Chrome only, headless, one version, one machine; Firefox not captured; the replay does not complete handshakes.
+- Link-only records need the network to re-fetch (`tools/corpus_fetch.py`); S1 needs the generator recipe.
