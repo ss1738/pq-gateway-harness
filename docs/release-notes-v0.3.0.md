@@ -117,7 +117,7 @@ Run on the tree that carries version `0.3.0`, at the commit before the one that 
 
 These ran on one machine.
 
-## Checks after origin-leg TLS (MEASURED, 2026-12-17, macOS arm64, local Docker, this working tree)
+## Checks after origin-leg TLS (MEASURED, 2026-12-16 UTC, macOS arm64, local Docker, this working tree)
 
 These ran on the untagged `0.3.0` tree after origin-leg TLS, the `report` schema check, and the origin-log delta fix were added. Nothing was tagged, pushed, or released.
 

@@ -73,7 +73,7 @@ Nothing is deprecated at the moment. One field has a documented preferred altern
 ## What the harness does today
 
 Measured on 2026-12-10, see `docs/evidence/environment-and-unknown-schema.txt`. The `report` row was
-re-measured on 2026-12-17 by `tests/unit/test_results.py::test_report_refuses_an_unknown_schema`. The
+re-measured on 2026-12-16 (UTC) by `tests/unit/test_results.py::test_report_refuses_an_unknown_schema`. The
 saved verify transcript is from before schema `1.6`; the schema list in that file is historical.
 
 | Situation | Behaviour |
