@@ -100,6 +100,7 @@ def cmd_validate(args: argparse.Namespace) -> int:
             f"{e.id}  [{e.gateway}]  sha256={e.sha256[:12]}  tls_port={ports[0] if ports else '-'}  "
             f"explicit_groups={':'.join(refs) or 'none (gateway defaults)'}  "
             f"pq_named={'yes' if pq else 'no'}"
+            + (f"  origin={e.origin.gateway}:{e.origin.path.name}" if e.origin is not None else "")
         )
         for issue in issues:
             problems += 1
@@ -150,6 +151,8 @@ def cmd_run(args: argparse.Namespace) -> int:
         verbose=args.verbose,
         profile_dirs=[Path(p) for p in [*settings.profile_dirs, *(args.profiles_dir or [])]],
         check_ticket_keys=args.check_ticket_keys,
+        origin_config=Path(args.origin_config) if args.origin_config else None,
+        origin_image=args.origin_image,
         command_line=["pq-gateway-harness", *sys.argv[1:]],
     )
     try:
@@ -284,6 +287,14 @@ def _emit(text: str, output: str | None) -> None:
 
 def cmd_report(args: argparse.Namespace) -> int:
     manifest = _load_manifest(Path(args.run))
+    try:
+        validate_manifest(manifest)
+    except jsonschema.ValidationError as exc:
+        print(
+            f"error: {args.run}: bundle schema is not one this harness reads: {exc.message[:160]}",
+            file=sys.stderr,
+        )
+        return 2
     if args.format == "sarif":
         run_dir = Path(args.run)
         try:
@@ -434,6 +445,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--client-image")
     s.add_argument("--timeout", type=int)
     s.add_argument("--pull", action="store_true", help="pull missing gateway images (never implicit)")
+    s.add_argument(
+        "--origin-config",
+        help="TLS origin config behind each edge config; origin group is read from the origin log",
+    )
+    s.add_argument(
+        "--origin-image",
+        help="image for --origin-config (default: the run image for that gateway)",
+    )
     s.add_argument(
         "--fail-on",
         action="append",

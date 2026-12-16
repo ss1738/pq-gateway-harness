@@ -29,6 +29,11 @@ with these client profiles. They are not a security assessment.
 - `MUTATION_NOT_DETECTED` can mean a real blind spot, or that no client had PQ protection to lose.
 - `IMAGE_CAPABILITY_MISSING` means the gateway image itself cannot negotiate X25519MLKEM768
   (measured by a probe), so no config can make it do so.
+- Origin-leg verdicts appear only when an origin was named. The origin group comes from the
+  origin log after a request through the edge. A missing group is `ORIGIN_LEG_NOT_OBSERVED`,
+  never inferred from the origin config. A hybrid client handshake with a classical origin
+  handshake is `CLIENT_HYBRID_ORIGIN_NOT_HYBRID`. That split is an observation, not a
+  statement about any CDN or Cloudflare Tunnel.
 - Nothing here certifies a system as secure or "quantum-proof".
 """
 
@@ -136,6 +141,34 @@ def render_markdown(manifest: dict[str, Any]) -> str:
             f"{', '.join(r['baseline']['verdicts'])} | {_group(r, 'browser-like')} | "
             f"{_group(r, 'classical-only')} | {hr['verdict'] if hr else '-'} |"
         )
+    origin_rows = [r for r in manifest["results"] if r["baseline"].get("origin_leg")]
+    if origin_rows:
+        lines += [
+            "",
+            "## Origin-leg TLS",
+            "",
+            "The origin group is read from the origin gateway's log after an HTTP request through the edge.",
+            "It is not inferred from the origin config, and a direct handshake to the origin is not the",
+            "edge-to-origin ClientHello.",
+            "",
+            "| Config | Image | Client group | Origin group | "
+            "Origin hybrid? | HTTP through edge | Verdicts |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for r in origin_rows:
+            leg = r["baseline"]["origin_leg"]
+            origin_verdicts = [
+                v
+                for v in r["baseline"]["verdicts"]
+                if v.startswith("ORIGIN_") or v == "CLIENT_HYBRID_ORIGIN_NOT_HYBRID"
+            ]
+            hybrid = {True: "yes", False: "NO", None: "not observed"}[leg.get("origin_hybrid")]
+            lines.append(
+                f"| {r['config_id']} | `{r['image_ref']}` | {leg.get('client_group') or '-'} | "
+                f"{leg.get('origin_group') or '-'} | {hybrid} | "
+                f"{'yes' if leg.get('http_through_edge') else 'NO'} | "
+                f"{', '.join(origin_verdicts) or '-'} |"
+            )
     lines += _handshake_sections(manifest)
     coverage = compute_coverage(manifest)
     if coverage["mutations"]:

@@ -14,7 +14,9 @@ from pq_gateway_harness.reporting.gate import policy_changes
 
 HYBRID = "PQ_HYBRID_NEGOTIATED"
 FALLBACK = "CLASSICAL_FALLBACK_PRESERVED"
-FAILED = {"CONFIG_VALIDATION_ERROR", "CONFIG_START_FAILED", "TEST_ENVIRONMENT_ERROR"}
+FAILED = {"CONFIG_VALIDATION_ERROR", "CONFIG_START_FAILED", "TEST_ENVIRONMENT_ERROR", "ORIGIN_START_FAILED"}
+ORIGIN_HYBRID = "ORIGIN_LEG_HYBRID"
+SPLIT = "CLIENT_HYBRID_ORIGIN_NOT_HYBRID"
 
 
 @dataclass
@@ -91,6 +93,12 @@ def _compare_result(out: Comparison, subject: str, a: dict[str, Any], b: dict[st
         return
     if va & FAILED and not vb & FAILED:
         out.findings.append(Finding("improvement", subject, "did not start in the baseline, now starts"))
+    if ORIGIN_HYBRID in va and ORIGIN_HYBRID not in vb:
+        out.findings.append(Finding("regression", subject, "lost: origin-leg hybrid key exchange"))
+    if SPLIT in vb and SPLIT not in va:
+        out.findings.append(
+            Finding("regression", subject, "client hybrid with a classical origin leg (split)")
+        )
     for verdict, what in ((HYBRID, "hybrid key exchange negotiated"), (FALLBACK, "classical fallback")):
         if verdict == FALLBACK and verdict in va and "CLASSICAL_FALLBACK_NOT_TESTED" in vb:
             msg = "classical fallback is no longer tested (client matrix or client changed)"

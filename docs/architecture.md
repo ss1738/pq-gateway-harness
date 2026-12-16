@@ -59,10 +59,12 @@ incapable image the verdict is `IMAGE_CAPABILITY_MISSING` rather than `PQ_HYBRID
 
 ## Direct container exposure vs a reverse-proxy path
 
-v0.1 tests the gateway directly: the client talks to the TLS listener. A realistic reverse-proxy
-path (gateway in front of an upstream) is partly supported by mapping upstream names to 127.0.0.1 with
-`add_hosts:`, which lets a config start, but nothing listens upstream, so only the TLS handshake is
-verified. Testing a full proxy path is on the [roadmap](roadmap.md).
+By default the client talks to the TLS listener of the config under test. When a manifest or
+`--origin-config` names an origin, the origin starts with `--network none` and the edge joins that
+namespace. The origin-leg group is read from the origin log after a request through the edge; it is
+not inferred from the origin config. See [origin-leg.md](origin-leg.md). Without an origin, mapping
+upstream names with `add_hosts:` lets a config start, but nothing listens upstream, so only the
+client handshake is verified.
 
 ## TLS backends
 
@@ -78,7 +80,7 @@ but only OpenSSL images have been exercised so far. Directive spelling for non-O
 | `config/` | Discovery, manifest, project file. |
 | `gateways/` | Per-gateway knowledge: paths, check and run commands, port and certificate parsing. |
 | `docker/` | CLI wrapper (records every command), failure classifier, image inspection, session. |
-| `tls/`, `clients/` | Output parser and client profiles. |
+| `tls/`, `clients/` | Output parser, origin-log parser, and client profiles. |
 | `mutations/` | Text transformations and detection rules. |
 | `results/` | Verdict logic and the JSON Schema. |
 | `diagnostics/`, `knowledge/` | Evidence-backed startup-failure diagnosis; recorded official-image facts. |

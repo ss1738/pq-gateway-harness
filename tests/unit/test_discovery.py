@@ -67,6 +67,29 @@ def test_duplicate_ids_are_rejected(tmp_path: Path) -> None:
         discover([tmp_path])
 
 
+def test_manifest_attaches_an_origin_and_does_not_also_run_it_as_an_edge(tmp_path: Path) -> None:
+    (tmp_path / "edge.conf").write_text(NGINX)
+    (tmp_path / "origin.conf").write_text(NGINX.replace("8443", "9443"))
+    (tmp_path / "manifest.yaml").write_text(
+        "configs:\n  - id: split\n    path: edge.conf\n    gateway: nginx\n"
+        "    origin: {path: origin.conf, gateway: nginx, port: 9443}\n"
+    )
+    [entry] = discover([tmp_path])
+    assert entry.id == "split"
+    assert entry.origin is not None
+    assert entry.origin.gateway == "nginx" and entry.origin.port == 9443
+    assert entry.origin.path.name == "origin.conf"
+
+
+def test_origin_without_a_path_is_an_error(tmp_path: Path) -> None:
+    (tmp_path / "edge.conf").write_text(NGINX)
+    (tmp_path / "manifest.yaml").write_text(
+        "configs:\n  - path: edge.conf\n    gateway: nginx\n    origin: {gateway: nginx}\n"
+    )
+    with pytest.raises(DiscoveryError, match="origin needs a mapping with a 'path'"):
+        discover([tmp_path])
+
+
 def test_missing_input_is_an_error(tmp_path: Path) -> None:
     with pytest.raises(DiscoveryError):
         discover([tmp_path / "nope"])

@@ -10,14 +10,22 @@ from pathlib import Path
 from typing import Any
 
 from pq_gateway_harness.clients.spec import ClientProfile
-from pq_gateway_harness.config.model import ConfigEntry
+from pq_gateway_harness.config.model import ConfigEntry, OriginTarget
 from pq_gateway_harness.docker.classify import FailureInfo, classify_failure
 from pq_gateway_harness.docker.runner import Docker
 from pq_gateway_harness.gateways.base import Gateway, template_marker
+from pq_gateway_harness.gateways.registry import get_gateway
+from pq_gateway_harness.tls.origin_log import (
+    http_reached_client,
+    origin_hybrid,
+    origin_log_delta,
+    parse_origin_log,
+)
 from pq_gateway_harness.tls.parse import ProbeOutcome, parse_s_client
 
 SNI = "app.test"
 CERT_FILES = {"crt": "site.crt", "key": "site.key", "pem": "site.pem"}
+HTTP_GET = "GET / HTTP/1.1\r\nHost: app.test\r\nConnection: close\r\n\r\n"
 
 
 @dataclass
@@ -53,6 +61,7 @@ class ConfigRun:
     profile_commands: dict[str, list[str]] = field(default_factory=dict)
     profile_exit_codes: dict[str, int] = field(default_factory=dict)
     profile_defs: dict[str, ClientProfile] = field(default_factory=dict)
+    origin_leg: dict[str, Any] | None = None
 
 
 def slug(text: str) -> str:
@@ -132,11 +141,19 @@ class Harness:
             paths += [ref.path for ref in gateway.cert_refs(entry.text)]
         return paths
 
-    def _client_probe(self, container: str, port: int, profile_args: list[str]) -> Any:
+    def _client_probe(
+        self,
+        container: str,
+        port: int,
+        profile_args: list[str],
+        request: str | None = None,
+    ) -> Any:
+        extra = ["-ign_eof"] if request else []
         return self.docker.run(
             [
                 "run",
                 "--rm",
+                "-i",
                 "--network",
                 f"container:{container}",
                 self.client_image,
@@ -148,10 +165,11 @@ class Harness:
                 "-alpn",
                 "h2,http/1.1",
                 "-trace",
+                *extra,
                 *profile_args,
             ],
             timeout=45,
-            input_text="",
+            input_text=request or "",
         )
 
     # ---- the run ------------------------------------------------------------------------
@@ -305,6 +323,310 @@ class Harness:
         logs = self.docker.run(["logs", name])
         self._write("logs", f"{key}.gateway.log", logs.stdout + logs.stderr)
         return run
+
+    def run_with_origin(
+        self,
+        key: str,
+        edge_gateway: Gateway,
+        edge_image: str,
+        edge_entry: ConfigEntry,
+        edge_text: str,
+        origin: OriginTarget,
+        origin_image: str,
+        profiles: list[ClientProfile],
+        edge_port: int | None = None,
+    ) -> ConfigRun:
+        """Start an origin, then the edge in the origin's network namespace, then probe the edge.
+
+        Both containers use --network none / a shared namespace with no route out. The origin-leg
+        group is read from the origin's log after an HTTP request through the edge. A missing
+        group in that log is ORIGIN_LEG_NOT_OBSERVED, never inferred from the origin config.
+        """
+        started = time.monotonic()
+        origin_gateway = get_gateway(origin.gateway)
+        origin_entry = ConfigEntry(
+            id=f"{edge_entry.id}-origin",
+            content_id=f"{origin.gateway}-{origin.sha256[:12]}",
+            path=origin.path,
+            gateway=origin.gateway,
+            sha256=origin.sha256,
+            text=origin.text,
+            port=origin.port,
+        )
+
+        def fail(phase: str, info: FailureInfo, **kw: Any) -> ConfigRun:
+            start = StartInfo(
+                False, phase, failure=info, duration_s=round(time.monotonic() - started, 3), **kw
+            )
+            return ConfigRun(key, start)
+
+        origin_started = self._start_checked(
+            f"{key}.origin", origin_gateway, origin_image, origin_entry, origin.text
+        )
+        if isinstance(origin_started, ConfigRun):
+            origin_started.key = key
+            origin_started.origin_leg = {
+                "enabled": True,
+                "origin_started": False,
+                "reason": "the origin config did not start, so the origin leg was not tested",
+            }
+            return origin_started
+        origin_name, origin_port, origin_check = origin_started
+
+        try:
+            ready, origin_log = self._wait_ready(origin_name, origin_port)
+            origin_log_path = self._write("logs", f"{key}.origin.log", origin_log)
+            if not ready:
+                run = fail(
+                    "start",
+                    _simple("port_not_listening", f"origin port {origin_port} never answered"),
+                    check_log=origin_check,
+                    gateway_log=origin_log_path,
+                    port=origin_port,
+                )
+                run.origin_leg = {
+                    "enabled": True,
+                    "origin_started": False,
+                    "origin_log": origin_log_path,
+                    "reason": "the origin port never answered, so the origin leg was not tested",
+                }
+                return run
+
+            edge_started = self._start_checked(
+                f"{key}.edge",
+                edge_gateway,
+                edge_image,
+                edge_entry,
+                edge_text,
+                network=f"container:{origin_name}",
+                port=edge_port,
+            )
+            if isinstance(edge_started, ConfigRun):
+                edge_started.key = key
+                edge_started.origin_leg = {
+                    "enabled": True,
+                    "origin_started": True,
+                    "origin_log": origin_log_path,
+                    "reason": "the edge config did not start, so both legs were not tested",
+                }
+                return edge_started
+            edge_name, chosen_edge_port, edge_check = edge_started
+            try:
+                run = self._probe_started(
+                    key, edge_gateway, edge_name, chosen_edge_port, profiles, edge_check, started
+                )
+                if run.start.started:
+                    run.origin_leg = self._observe_origin_leg(
+                        key, edge_name, origin_name, chosen_edge_port, origin_port, profiles, run
+                    )
+                return run
+            finally:
+                self.docker.run(["rm", "-f", edge_name])
+        finally:
+            self.docker.run(["rm", "-f", origin_name])
+
+    def _start_checked(
+        self,
+        key: str,
+        gateway: Gateway,
+        image: str,
+        entry: ConfigEntry,
+        text: str,
+        network: str = "none",
+        port: int | None = None,
+    ) -> tuple[str, int, str] | ConfigRun:
+        started = time.monotonic()
+
+        def fail(phase: str, info: FailureInfo, **kw: Any) -> ConfigRun:
+            start = StartInfo(
+                False, phase, failure=info, duration_s=round(time.monotonic() - started, 3), **kw
+            )
+            return ConfigRun(key, start)
+
+        marker = template_marker(text)
+        if marker:
+            return fail("precheck", classify_marker(marker))
+        chosen = port or entry.port
+        ports = [chosen] if chosen else gateway.tls_ports(text)
+        if not ports:
+            return fail("precheck", _simple("no_tls_listener", "no TLS listener found in the config"))
+        if len(set(ports)) > 1:
+            return fail("precheck", _simple("ambiguous_tls_port", f"TLS ports found: {sorted(set(ports))}"))
+        port = ports[0]
+
+        cfg_dir = self.work / key
+        cfg_dir.mkdir(parents=True, exist_ok=True)
+        cfg_file = cfg_dir / ("config" + entry.path.suffix)
+        cfg_file.write_text(text, encoding="utf-8")
+        base = self._container_args(gateway, entry, cfg_file)
+        binary, *check_rest = gateway.check_cmd()
+        check = self.docker.run(
+            [
+                "run",
+                "--rm",
+                "--network",
+                "none",
+                "--user",
+                "root",
+                *base,
+                "--entrypoint",
+                binary,
+                image,
+                *check_rest,
+            ]
+        )
+        check_text = check.stdout + check.stderr
+        check_log = self._write("logs", f"{key}.check.log", check_text)
+        if check.returncode != 0:
+            return fail(
+                "check",
+                classify_failure(gateway.name, check_text),
+                check_exit_code=check.returncode,
+                check_log=check_log,
+                port=port,
+            )
+
+        name = f"pqgh-{uuid.uuid4().hex[:10]}"
+        run_binary, *run_rest = gateway.run_cmd(text)
+        created = self.docker.run(
+            [
+                "run",
+                "-d",
+                "--name",
+                name,
+                "--network",
+                network,
+                "--user",
+                "root",
+                *base,
+                "--entrypoint",
+                run_binary,
+                image,
+                *run_rest,
+            ]
+        )
+        if created.returncode != 0:
+            return fail(
+                "environment",
+                _simple("unclassified", (created.stderr or created.stdout).strip()[:300]),
+                check_exit_code=0,
+                check_log=check_log,
+                port=port,
+            )
+        return name, port, check_log
+
+    def _wait_ready(self, name: str, port: int) -> tuple[bool, str]:
+        deadline = time.monotonic() + self.timeout
+        ready = False
+        while time.monotonic() < deadline:
+            state = self.docker.run(
+                ["inspect", "-f", "{{.State.Status}} {{.State.ExitCode}}", name]
+            ).stdout.split()
+            if not state or state[0] != "running":
+                break
+            probe = self._client_probe(name, port, [])
+            if "CONNECTED(" in probe.stdout + probe.stderr:
+                ready = True
+                break
+            time.sleep(0.3)
+        logs = self.docker.run(["logs", name])
+        return ready, logs.stdout + logs.stderr
+
+    def _observe_origin_leg(
+        self,
+        key: str,
+        edge_name: str,
+        origin_name: str,
+        edge_port: int,
+        origin_port: int,
+        profiles: list[ClientProfile],
+        run: ConfigRun,
+    ) -> dict[str, Any]:
+        talker = next((p for p in profiles if p.name == "browser-like"), profiles[0] if profiles else None)
+        http_ok = False
+        http_log = None
+        before = self.docker.run(["logs", origin_name])
+        before_out, before_err = before.stdout, before.stderr
+        before_text = before_out + before_err
+        before_group = parse_origin_log(before_text)["group"]
+        if talker is not None:
+            done = self._client_probe(edge_name, edge_port, talker.argv(), request=HTTP_GET)
+            http_text = done.stdout + done.stderr
+            http_log = self._write("clients", f"{key}.origin-http.txt", http_text)
+            http_ok = http_reached_client(http_text)
+
+        origin_text = before_text
+        parsed: dict[str, str | None] = {"protocol": None, "group": None}
+        deadline = time.monotonic() + min(self.timeout, 5)
+        while True:
+            origin_logs = self.docker.run(["logs", origin_name])
+            origin_text = origin_logs.stdout + origin_logs.stderr
+            # stdout and stderr are snapshotted separately: docker logs can interleave them
+            # differently between two reads, so a concatenated prefix is not reliable.
+            delta = origin_log_delta(before_out, origin_logs.stdout) + origin_log_delta(
+                before_err, origin_logs.stderr
+            )
+            parsed = parse_origin_log(delta)
+            if parsed["group"] is None and before_group is None:
+                # nginx writes the first group line only after the proxied request. If that
+                # first line is visible now, it was not a readiness leftover.
+                appeared = parse_origin_log(origin_text)
+                if appeared["group"] is not None:
+                    parsed = appeared
+            if parsed["group"] is not None or time.monotonic() >= deadline:
+                break
+            time.sleep(0.2)
+        origin_log = self._write("logs", f"{key}.origin.log", origin_text)
+
+        direct = None
+        if talker is not None:
+            probe = self._client_probe(origin_name, origin_port, talker.argv())
+            direct_text = probe.stdout + probe.stderr
+            direct_path = self._write("clients", f"{key}.origin-direct.txt", direct_text)
+            outcome = parse_s_client("origin-direct", direct_text, talker.offers_pq)
+            direct = {
+                "handshake_ok": outcome.handshake_ok,
+                "negotiated_group": outcome.negotiated_group,
+                "tls_version": outcome.tls_version,
+                "client_log": direct_path,
+                "note": (
+                    "direct handshake from the shared namespace to the origin with the same client "
+                    "profile; this is not the edge-to-origin ClientHello"
+                ),
+            }
+
+        client = next((p for p in run.profiles if p.profile == "browser-like"), None)
+        if client is None and run.profiles:
+            client = run.profiles[0]
+        client_group = client.negotiated_group if client and client.handshake_ok else None
+        client_hybrid = bool(client and client.hybrid_used)
+        origin_group = parsed["group"]
+        observed = origin_group is not None
+        return {
+            "enabled": True,
+            "origin_started": True,
+            "origin_port": origin_port,
+            "origin_log": origin_log,
+            "http_log": http_log,
+            "http_through_edge": http_ok,
+            "source": "origin_access_log" if observed else None,
+            "origin_protocol": parsed["protocol"],
+            "origin_group": origin_group,
+            "origin_hybrid": origin_hybrid(origin_group) if observed else None,
+            "client_profile": client.profile if client else None,
+            "client_group": client_group,
+            "client_hybrid": client_hybrid,
+            "split": bool(client_hybrid and observed and not origin_hybrid(origin_group)),
+            "direct_origin_probe": direct,
+            "reason": (
+                f"origin log reported {parsed['protocol']} {origin_group} after the request through the edge"
+                if observed
+                else (
+                    "the origin log gained no negotiated group after the request through the edge; "
+                    "earlier readiness lines were ignored; the origin config was not used as a substitute"
+                )
+            ),
+        }
 
 
 def _simple(category: str, summary: str) -> FailureInfo:

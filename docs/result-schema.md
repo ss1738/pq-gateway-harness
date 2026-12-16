@@ -2,7 +2,7 @@
 
 Every run writes `results/<run-id>/`. `manifest.json` is validated against
 [`manifest.schema.json`](../src/pq_gateway_harness/results/manifest.schema.json) before it is written,
-and `schema_version` is `1.5`. Schema versions:
+and `schema_version` is `1.6`. Schema versions:
 
 | Version | Added |
 |---|---|
@@ -12,10 +12,11 @@ and `schema_version` is `1.5`. Schema versions:
 | `1.3` | `results[].policy` (policy evaluations and obsolete-group flags), top-level `policies`, and `policies.json`; see [policies.md](policies.md) |
 | `1.4` | optional `results[].config_findings` (the `DEFAULT` keyword finding, see [known-issues.md](known-issues.md) section 8), and `hello_retry_request` / `hrr_selected_group` on each handshake observation |
 | `1.5` | `client_hello_bytes` on each handshake observation, and the opt-in config finding `TICKET_KEYS_NOT_PERSISTENT` (`--check-ticket-keys`; a resumption-performance note, not a PQ regression; `cve` is null for it); see [experiment 8](experiments/08-restart-and-ticket-rotation.md) |
+| `1.6` | optional `baseline.origin_leg` (origin-leg TLS when an origin is named) and origin-leg verdicts; see [origin-leg.md](origin-leg.md) |
 
-The schema accepts all six, so bundles written by older versions still load, validate, `report`,
+The schema accepts all seven, so bundles written by older versions still load, validate, `report`,
 `diff` and `verify`. Fields they lack are recomputed where possible (coverage) or absent (diagnosis,
-environment).
+environment). `report` now refuses a bundle whose schema version is not in this list.
 
 ```text
 results/<run-id>/
@@ -43,7 +44,7 @@ results/<run-id>/
 | `host`, `docker` | OS, architecture, Python, Docker client and server versions |
 | `client_image` | reference, id, digests, OpenSSL version of the TLS client |
 | `images[]` | `ref`, `gateway`, `id`, `repo_digests`, `architecture`, `gateway_version`, `tls_library` `{name, version, evidence}`, `pq_capability` `{capable, evidence, log}` |
-| `configs[]` | `id`, `content_id`, `path`, `sha256`, `gateway`, and manifest metadata (`label`, `source`, `license`, `notes`, `port`) |
+| `configs[]` | `id`, `content_id`, `path`, `sha256`, `gateway`, and manifest metadata (`label`, `source`, `license`, `notes`, `port`); optional `origin` `{path, sha256, gateway, port, image}` |
 | `results[]` | one per config and image: `baseline` and `mutations` (below) |
 | `summary` | counts and the hybrid-removal metric |
 | `commands[]` | every `docker` command run: `argv`, `exit_code`, `duration_s` |
@@ -61,6 +62,8 @@ baseline.profiles[]  (per handshake; also in handshakes/*.json)
                      server_hello_group, hybrid_used, classical_fallback, alert, error, alpn,
                      client_offered_groups, client_key_shares, certificate_chain, client_log,
                      command, exit_code
+baseline.origin_leg  only when an origin was named: origin log path, origin_group, client_group,
+                     split, http_through_edge, and the direct origin probe note
 baseline.verdicts    list of verdicts
 mutations[]          mutation, description, applied, note, verdict, reason, detected_via,
                      diff_path, config_path, start, profiles
@@ -102,6 +105,18 @@ Judged on the `classical-only` profile alone.
 | `CLASSICAL_FALLBACK_PRESERVED` | `classical-only` completed a handshake. |
 | `CLASSICAL_FALLBACK_NOT_PRESERVED` | `classical-only` reached the gateway and its handshake failed (alert, or closed without completing). An observed failure. |
 | `CLASSICAL_FALLBACK_NOT_TESTED` | There was no `classical-only` profile in the client matrix, or that client never reached the gateway so no TLS exchange occurred. Never used merely because a classical handshake was not seen. `verdict_details.classical_fallback_reason` says which. |
+
+### Origin leg
+
+Issued only when an origin was configured. See [origin-leg.md](origin-leg.md).
+
+| Verdict | Means |
+|---|---|
+| `ORIGIN_START_FAILED` | The origin did not start, so the origin leg was not tested. |
+| `ORIGIN_LEG_HYBRID` | The origin log reported a hybrid group. |
+| `ORIGIN_LEG_NOT_HYBRID` | The origin log reported a classical group. |
+| `ORIGIN_LEG_NOT_OBSERVED` | The origin started, but its log had no negotiated group. The origin config was not used as a substitute. |
+| `CLIENT_HYBRID_ORIGIN_NOT_HYBRID` | The client handshake was hybrid and the origin log reported a classical group. |
 
 ### Mutations
 

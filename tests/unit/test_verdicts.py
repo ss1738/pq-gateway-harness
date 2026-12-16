@@ -128,6 +128,38 @@ def test_a_shadowed_mutation_with_no_effect_is_invalid_not_a_miss() -> None:
     assert mutation_verdict(m, base, base, True, "", None)["verdict"] == "MUTATION_NOT_DETECTED"
 
 
+def test_origin_leg_verdicts_come_from_the_origin_log_not_the_config() -> None:
+    run = started(*HYBRID)
+    run.origin_leg = {
+        "enabled": True,
+        "origin_started": True,
+        "origin_group": "X25519",
+        "client_hybrid": True,
+        "split": True,
+        "reason": "origin log reported TLSv1.3 X25519",
+    }
+    v, d = baseline_verdicts(run, {"capable": True})
+    assert "ORIGIN_LEG_NOT_HYBRID" in v and "CLIENT_HYBRID_ORIGIN_NOT_HYBRID" in v
+    assert "ORIGIN_LEG_HYBRID" not in v
+    assert d["origin_group"] == "X25519"
+
+
+def test_a_missing_origin_group_is_not_observed() -> None:
+    run = started(*HYBRID)
+    run.origin_leg = {"enabled": True, "origin_started": True, "origin_group": None, "split": False}
+    v, _ = baseline_verdicts(run, {"capable": True})
+    assert "ORIGIN_LEG_NOT_OBSERVED" in v
+    assert "ORIGIN_LEG_NOT_HYBRID" not in v
+
+
+def test_origin_start_failure_is_named_even_when_the_run_did_not_start() -> None:
+    run = failed("check", "missing_certificate")
+    run.origin_leg = {"enabled": True, "origin_started": False, "reason": "origin did not start"}
+    v, _ = baseline_verdicts(run, None)
+    assert v[0] == "CONFIG_VALIDATION_ERROR"
+    assert "ORIGIN_START_FAILED" in v
+
+
 def test_a_shadowed_mutation_that_was_detected_anyway_stays_detected() -> None:
     m = MUTATIONS["hybrid-removal"]
     base = started(*HYBRID)

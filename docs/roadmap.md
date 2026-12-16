@@ -42,9 +42,15 @@ separate, clearly labelled source, never mixed with generated profiles in one ve
 (`tools/replay_hello.py`, experiment 9) already sends recorded hellos and reports the server's first message; it is
 not part of the harness and completes no handshake.
 
+## Origin-leg TLS (in the tree, 0.3.0 not tagged)
+
+Done locally: when a manifest or `--origin-config` names an origin, the harness starts that origin
+offline, joins the edge to its network namespace, sends a request through the edge, and records the
+origin-leg group from the origin log. A missing log group is `ORIGIN_LEG_NOT_OBSERVED`. See
+[origin-leg.md](origin-leg.md).
+
 ## Later: topology
 
-- A reverse-proxy path: gateway in front of a real upstream container, to test origin-leg TLS.
 - Other TLS clients (Go `crypto/tls`, Java, a recorded browser ClientHello) for client-library effects.
 - Other TLS backends in images (AWS-LC, BoringSSL builds) with their own group naming.
 

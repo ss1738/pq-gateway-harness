@@ -1,0 +1,54 @@
+# Synthetic origin-leg corpus, CC0-1.0. Not a recommendation for production.
+# The origin group is read from the origin log after a request through the edge.
+# A missing log group is ORIGIN_LEG_NOT_OBSERVED; it is not inferred from these files.
+configs:
+  - id: nginx-hybrid-edge-classical-origin
+    path: nginx-edge-hybrid.conf
+    gateway: nginx
+    source: synthetic
+    license: CC0-1.0
+    notes: Hybrid edge in front of a classical origin. The HTTP response can succeed while the origin leg is classical.
+    origin:
+      path: nginx-origin-classical.conf
+      gateway: nginx
+      port: 9443
+  - id: nginx-hybrid-edge-hybrid-origin
+    path: nginx-edge-hybrid.conf
+    gateway: nginx
+    source: synthetic
+    license: CC0-1.0
+    notes: Control. Both legs can negotiate X25519MLKEM768 when the origin allows that group.
+    origin:
+      path: nginx-origin-hybrid.conf
+      gateway: nginx
+      port: 9443
+  - id: haproxy-hybrid-edge-classical-origin
+    path: haproxy-edge-hybrid.cfg
+    gateway: haproxy
+    source: synthetic
+    license: CC0-1.0
+    notes: Same split as experiment 4, HAProxy edge and nginx classical origin.
+    origin:
+      path: nginx-origin-classical.conf
+      gateway: nginx
+      port: 9443
+  - id: haproxy-hybrid-edge-haproxy-classical-origin
+    path: haproxy-edge-hybrid.cfg
+    gateway: haproxy
+    source: synthetic
+    license: CC0-1.0
+    notes: HAProxy edge and HAProxy classical origin. Origin group is read from the HAProxy origin log.
+    origin:
+      path: haproxy-origin-classical.cfg
+      gateway: haproxy
+      port: 9443
+  - id: haproxy-hybrid-edge-haproxy-hybrid-origin
+    path: haproxy-edge-hybrid.cfg
+    gateway: haproxy
+    source: synthetic
+    license: CC0-1.0
+    notes: Control for a HAProxy origin that allows X25519MLKEM768.
+    origin:
+      path: haproxy-origin-hybrid.cfg
+      gateway: haproxy
+      port: 9443

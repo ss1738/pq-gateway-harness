@@ -32,6 +32,9 @@ Labels: **MEASURED** means a command was run and its output is saved; **INFERRED
 - **Two harness defects found by the corpus, fixed:** a TLS 1.2 handshake was reported as SSLv3 (the harness read a
   cipher's introduction version), and a binary HTTP/2 frame in client output aborted a run with a decode error.
 - `tools/fresh_clone_check.sh`, and README sections on the limits of loopback and on related tools.
+- **Origin-leg TLS** (`docs/origin-leg.md`). When an origin config is named, the harness records the
+  origin-leg group from that origin's log. The client handshake and the origin hop are separate facts.
+  Cloudflare Tunnel is not this measurement.
 
 ## Manifest schema
 
@@ -42,6 +45,7 @@ Every change since v0.2.0 is additive; bundles written by older versions still l
 | 1.3 | `results[].policy`, top-level `policies`, `policies.json` |
 | 1.4 | optional `results[].config_findings`; `hello_retry_request` and `hrr_selected_group` on each handshake |
 | 1.5 | `client_hello_bytes` on each handshake; the `TICKET_KEYS_NOT_PERSISTENT` finding, whose `cve` is null |
+| 1.6 | optional `baseline.origin_leg` and origin-leg verdicts |
 
 v0.2.0 wrote schema 1.2. See [result-schema.md](result-schema.md) and [schema-policy.md](schema-policy.md). A consumer
 should treat an unknown enumeration value as "unknown", not as an error.
@@ -112,6 +116,18 @@ Run on the tree that carries version `0.3.0`, at the commit before the one that 
 - `shellcheck tools/fresh_clone_check.sh`: no findings.
 
 These ran on one machine.
+
+## Checks after origin-leg TLS (MEASURED, 2026-12-17, macOS arm64, local Docker, this working tree)
+
+These ran on the untagged `0.3.0` tree after origin-leg TLS, the `report` schema check, and the origin-log delta fix were added. Nothing was tagged, pushed, or released.
+
+- `make test`: 517 passed.
+- `make lint`: ruff check passed, ruff format reported 104 files already formatted, mypy found no issues in 62 source files.
+- `make claims`: 189 claims (148 measured, 13 inferred, 28 unverified), all 5 checks PASS.
+- `make demo`: all 23 checks passed.
+- Origin-leg integration tests: `tests/integration/test_origin_leg.py` passed against `nginx:1.29` and `haproxy:3.2`, including the non-proxying-edge regression.
+
+The 2026-12-10 GitHub CI results above were not re-run after this work.
 
 ## Checks on GitHub (MEASURED, 2026-12-10, after the push of `e98c634`)
 

@@ -6,6 +6,7 @@ from typing import Any
 
 from pq_gateway_harness.docker.session import ConfigRun
 from pq_gateway_harness.mutations.base import Mutation
+from pq_gateway_harness.tls.origin_log import origin_hybrid
 from pq_gateway_harness.tls.parse import ProbeOutcome
 
 VERDICTS = [
@@ -22,6 +23,11 @@ VERDICTS = [
     "MUTATION_NOT_DETECTED",
     "MUTATION_INVALID",
     "BASELINE_NOT_STARTABLE",
+    "ORIGIN_START_FAILED",
+    "ORIGIN_LEG_HYBRID",
+    "ORIGIN_LEG_NOT_HYBRID",
+    "ORIGIN_LEG_NOT_OBSERVED",
+    "CLIENT_HYBRID_ORIGIN_NOT_HYBRID",
 ]
 
 
@@ -92,6 +98,9 @@ def baseline_verdicts(
             if category == "tls_library_limitation" and capable is False:
                 verdicts.append("IMAGE_CAPABILITY_MISSING")
                 details["capability_evidence"] = capability.get("evidence") if capability else None
+        extra, extra_details = origin_leg_verdicts(run.origin_leg)
+        verdicts.extend(extra)
+        details.update(extra_details)
         return verdicts, details
     outcomes = run.profiles
     verdicts = []
@@ -116,6 +125,34 @@ def baseline_verdicts(
     fallback, fallback_reason = fallback_verdict(outcomes)
     verdicts.append(fallback)
     details["classical_fallback_reason"] = fallback_reason
+    extra, extra_details = origin_leg_verdicts(run.origin_leg)
+    verdicts.extend(extra)
+    details.update(extra_details)
+    return verdicts, details
+
+
+def origin_leg_verdicts(leg: dict[str, Any] | None) -> tuple[list[str], dict[str, Any]]:
+    """Judge the origin hop only when an origin was configured. Never infer from config text."""
+    if not leg or not leg.get("enabled"):
+        return [], {}
+    details: dict[str, Any] = {
+        "origin_leg_reason": leg.get("reason"),
+        "origin_group": leg.get("origin_group"),
+        "client_group": leg.get("client_group"),
+        "origin_log": leg.get("origin_log"),
+    }
+    if not leg.get("origin_started"):
+        return ["ORIGIN_START_FAILED"], details
+    group = leg.get("origin_group")
+    verdicts: list[str] = []
+    if not group:
+        verdicts.append("ORIGIN_LEG_NOT_OBSERVED")
+    elif origin_hybrid(str(group)):
+        verdicts.append("ORIGIN_LEG_HYBRID")
+    else:
+        verdicts.append("ORIGIN_LEG_NOT_HYBRID")
+    if leg.get("split"):
+        verdicts.append("CLIENT_HYBRID_ORIGIN_NOT_HYBRID")
     return verdicts, details
 
 

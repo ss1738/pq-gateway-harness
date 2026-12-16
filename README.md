@@ -20,8 +20,10 @@ Status: **v0.3, early.** nginx and HAProxy only. Local only.
   never connects to anything except the containers it started itself. (Fetching images and building
   the client image use the network through Docker, and only when you ask: `init`, `--pull`, `make demo`.)
 - It does **not** certify "quantum-proof". A passing run says what happened in one offline test.
-- It does **not** test CDNs, cloud load balancers, upstream hops, QUIC, certificates or client
-  authentication. A handshake that completes is not production safety.
+- It does **not** test CDNs, cloud load balancers, Cloudflare Tunnel, QUIC, certificates or client
+  authentication. A handshake that completes is not production safety. When you name an origin
+  config, it can record the origin-leg group from that origin's log; see
+  [docs/origin-leg.md](docs/origin-leg.md). That is still a local container pair, not a production path.
 - It does **not** upload anything. No telemetry, no accounts. See [docs/privacy.md](docs/privacy.md).
 
 ## Mutation coverage
@@ -172,6 +174,8 @@ Read: results/20261209T201426Z/summary.md
 ```
 
 For a broader run over all 13 synthetic configs, including deliberately broken ones, use `make run-demo`.
+`make run-origin` starts the synthetic hybrid-edge plus named-origin cases; the origin-leg group is
+read from the origin log. See [docs/origin-leg.md](docs/origin-leg.md).
 
 Your own configs:
 
@@ -182,6 +186,7 @@ pq-gateway-harness run ./my-configs --image nginx:1.29 --image haproxy:3.2 \
 pq-gateway-harness report results/<run-id> --markdown report.md
 pq-gateway-harness diff results/<run-a> results/<run-b>   # what changed between two runs
 pq-gateway-harness run ./my-configs --baseline results/<known-good-run>   # exit 1 if anything got worse
+pq-gateway-harness run configs/origin --image nginx:1.29 --image haproxy:3.2   # origin-leg TLS
 pq-gateway-harness run ./my-configs --policy web-default   # judge the observed handshake against a named policy
 pq-gateway-harness verify results/<run-id>                # check the bundle is internally consistent
 pq-gateway-harness redact results/<run-id>                # best-effort copy for sharing
@@ -208,6 +213,8 @@ Commands: `init`, `validate`, `run`, `demo`, `profiles`, `policies`, `report`, `
 | `MUTATION_NOT_DETECTED` | No profile behaved differently. | A blind spot, necessarily: it can also mean no client had PQ protection to lose, or that the gateway ignores the change (for example, nginx and group order). |
 | `MUTATION_INVALID` | The mutation did not apply, or produced an unstartable config. | |
 | `BASELINE_NOT_STARTABLE` | There is nothing to compare against. | |
+| `ORIGIN_LEG_NOT_HYBRID` | An origin was named and its log reported a classical group. | That the client leg failed. The client handshake can still be hybrid. |
+| `CLIENT_HYBRID_ORIGIN_NOT_HYBRID` | The client handshake was hybrid and the origin log reported a classical group. | That a CDN, Cloudflare Tunnel or production origin did the same. |
 
 The key metric is **hybrid-removal mutations detected, among configs whose baseline negotiated
 hybrid**. Configs that never had PQ protection are excluded from that denominator on purpose.

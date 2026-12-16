@@ -6,7 +6,7 @@ import json
 import platform
 import shutil
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -15,7 +15,7 @@ from pq_gateway_harness import __version__
 from pq_gateway_harness.clients.profiles import DEFAULT_PROFILES, get_profile, load_profiles
 from pq_gateway_harness.clients.spec import ProfileError
 from pq_gateway_harness.config.discovery import discover
-from pq_gateway_harness.config.model import ConfigEntry
+from pq_gateway_harness.config.model import ConfigEntry, OriginTarget
 from pq_gateway_harness.diagnostics import FailureContext, diagnose_failure
 from pq_gateway_harness.diagnostics.probe import ImageProbe
 from pq_gateway_harness.docker.client_image import client_openssl_version
@@ -23,7 +23,7 @@ from pq_gateway_harness.docker.images import ImageInfo, inspect_image
 from pq_gateway_harness.docker.runner import Docker
 from pq_gateway_harness.docker.session import ConfigRun, Harness, slug
 from pq_gateway_harness.findings import default_keyword_finding, ticket_keys_finding
-from pq_gateway_harness.gateways.registry import gateway_of_image, get_gateway
+from pq_gateway_harness.gateways.registry import gateway_of_image, get_gateway, infer_gateway
 from pq_gateway_harness.knowledge import load_knowledge
 from pq_gateway_harness.mutations.catalog import get_mutations
 from pq_gateway_harness.policies.evaluate import evaluate_result
@@ -36,6 +36,7 @@ from pq_gateway_harness.reporting.summary import write_summary
 from pq_gateway_harness.results.schema import validate_coverage, validate_manifest, validate_policies
 from pq_gateway_harness.results.verdicts import baseline_verdicts, mutation_verdict
 from pq_gateway_harness.tls.evidence import handshake_record
+from pq_gateway_harness.utils.hashing import sha256_file
 from pq_gateway_harness.utils.log import RunLog
 
 
@@ -59,6 +60,8 @@ class RunOptions:
     verbose: bool = False
     profile_dirs: list[Path] = field(default_factory=list)
     check_ticket_keys: bool = False  # opt-in: a resumption-performance note, not a PQ result
+    origin_config: Path | None = None
+    origin_image: str | None = None
     command_line: list[str] = field(default_factory=list)
 
 
@@ -144,6 +147,8 @@ def execute_run(opts: RunOptions) -> Path:
     entries = discover(opts.inputs, opts.manifest)
     if not entries:
         raise RunError("no gateway configs found in the given paths (see 'pq-gateway-harness validate')")
+    if opts.origin_config is not None:
+        entries = _attach_cli_origin(entries, opts.origin_config, opts.origin_image)
     try:
         registry = load_profiles(opts.profile_dirs)
     except ProfileError as exc:
@@ -176,7 +181,18 @@ def execute_run(opts: RunOptions) -> Path:
     for ref in opts.images:
         gateway, image = gateway_of_image(ref)
         images_by_gateway.setdefault(gateway, []).append(image)
+    for entry in entries:
+        if entry.origin is not None and entry.origin.image:
+            gateway, image = gateway_of_image(
+                entry.origin.image
+                if "=" in entry.origin.image or entry.origin.gateway in entry.origin.image
+                else f"{entry.origin.gateway}={entry.origin.image}"
+            )
+            images_by_gateway.setdefault(gateway, [])
+            if image not in images_by_gateway[gateway]:
+                images_by_gateway[gateway].append(image)
     needed = {e.gateway for e in entries}
+    needed |= {e.origin.gateway for e in entries if e.origin is not None}
     missing = sorted(needed - set(images_by_gateway))
     if missing:
         raise RunError(f"no image given for: {', '.join(missing)}. Pass --image nginx:1.29 / haproxy:3.2")
@@ -226,7 +242,15 @@ def execute_run(opts: RunOptions) -> Path:
     results: list[dict[str, Any]] = []
     for entry in entries:
         shutil.copyfile(entry.path, run_dir / "configs" / f"{entry.id}{entry.path.suffix}")
+        if entry.origin is not None:
+            shutil.copyfile(
+                entry.origin.path,
+                run_dir / "configs" / f"{entry.id}.origin{entry.origin.path.suffix}",
+            )
         for ref in images_by_gateway[entry.gateway]:
+            origin_image = None
+            if entry.origin is not None:
+                origin_image = _origin_image(entry.origin, images_by_gateway, image_infos)
             results.append(
                 _run_pair(
                     harness,
@@ -240,6 +264,7 @@ def execute_run(opts: RunOptions) -> Path:
                     image_infos[ref],
                     selected_policies,
                     opts.check_ticket_keys,
+                    origin_image,
                 )
             )
 
@@ -389,10 +414,11 @@ def _run_pair(
     info: ImageInfo,
     policies: list[Policy] | None = None,
     check_ticket_keys: bool = False,
+    origin_image: str | None = None,
 ) -> dict[str, Any]:
     gateway = get_gateway(entry.gateway)
     key = f"{entry.id}.{_short_ref(ref)}"
-    base = harness.run_config(f"{key}.baseline", gateway, ref, entry, entry.text, profiles)
+    base = _run_one(harness, f"{key}.baseline", gateway, ref, entry, entry.text, profiles, origin_image)
     base_diagnosis = diagnoser.diagnose(
         base, entry, info, gateway, entry.text, f"configs/{entry.id}{entry.path.suffix}", capability
     )
@@ -408,6 +434,7 @@ def _run_pair(
             "profiles": _profile_dicts(base, run_dir),
             "verdicts": verdicts,
             "verdict_details": details,
+            **({"origin_leg": dict(base.origin_leg)} if base.origin_leg else {}),
         },
         "mutations": [],
     }
@@ -435,8 +462,8 @@ def _run_pair(
             conf_file.write_text(outcome.text, "utf-8")
             mutated_path = str(conf_file.relative_to(run_dir))
             if base.start.started:
-                mutated = harness.run_config(
-                    f"{key}.{mutation.id}", gateway, ref, entry, outcome.text, profiles
+                mutated = _run_one(
+                    harness, f"{key}.{mutation.id}", gateway, ref, entry, outcome.text, profiles, origin_image
                 )
         shadowed = (
             mutation.shadow_reason(gateway, entry.text, outcome.text)
@@ -455,6 +482,7 @@ def _run_pair(
             config_path=mutated_path,
             start=mutated_start,
             profiles=_profile_dicts(mutated, run_dir) if mutated else [],
+            **({"origin_leg": dict(mutated.origin_leg)} if mutated and mutated.origin_leg else {}),
         )
         # The verdict says what was observed; coverage_state says whether it counts toward the metric.
         state, reason, _ = classify_cell(record, verdict)
@@ -504,7 +532,7 @@ def build_manifest(
         "hybrid_removal": hr,
     }
     return {
-        "schema_version": "1.5",
+        "schema_version": "1.6",
         "tool": {"name": "pq-gateway-harness", "version": __version__},
         "run": {
             "id": run_id,
@@ -542,6 +570,19 @@ def build_manifest(
                 "license": e.license,
                 "notes": e.notes,
                 "port": e.port,
+                **(
+                    {
+                        "origin": {
+                            "path": str(e.origin.path),
+                            "sha256": e.origin.sha256,
+                            "gateway": e.origin.gateway,
+                            "port": e.origin.port,
+                            "image": e.origin.image,
+                        }
+                    }
+                    if e.origin is not None
+                    else {}
+                ),
             }
             for e in entries
         ],
@@ -551,3 +592,60 @@ def build_manifest(
             {"argv": c.argv, "exit_code": c.exit_code, "duration_s": c.duration_s} for c in docker.commands
         ],
     }
+
+
+def _attach_cli_origin(entries: list[ConfigEntry], path: Path, image: str | None) -> list[ConfigEntry]:
+    if not path.is_file():
+        raise RunError(f"--origin-config {path}: no such file")
+    text = path.read_text("utf-8", "replace")
+    gateway = infer_gateway(path, text)
+    if gateway is None:
+        raise RunError(f"--origin-config {path}: cannot tell whether this is nginx or HAProxy")
+    origin = OriginTarget(
+        path=path.resolve(),
+        gateway=gateway,
+        sha256=sha256_file(path),
+        text=text,
+        image=image,
+    )
+    attached: list[ConfigEntry] = []
+    for entry in entries:
+        attached.append(entry if entry.origin is not None else replace(entry, origin=origin))
+    return attached
+
+
+def _origin_image(
+    origin: OriginTarget, images_by_gateway: dict[str, list[str]], image_infos: dict[str, ImageInfo]
+) -> str:
+    if origin.image:
+        _, image = gateway_of_image(
+            origin.image
+            if "=" in origin.image or origin.gateway in origin.image
+            else f"{origin.gateway}={origin.image}"
+        )
+        if image not in image_infos and origin.image not in image_infos:
+            raise RunError(f"origin image {origin.image!r} was not inspected")
+        return image if image in image_infos else origin.image
+    refs = images_by_gateway.get(origin.gateway) or []
+    if not refs:
+        raise RunError(f"no image given for origin gateway {origin.gateway}")
+    return refs[0]
+
+
+def _run_one(
+    harness: Harness,
+    key: str,
+    gateway: Any,
+    ref: str,
+    entry: ConfigEntry,
+    text: str,
+    profiles: list[Any],
+    origin_image: str | None,
+) -> ConfigRun:
+    if entry.origin is None:
+        return harness.run_config(key, gateway, ref, entry, text, profiles)
+    if not origin_image:
+        raise RunError(f"{entry.id}: origin is configured but no origin image was resolved")
+    return harness.run_with_origin(
+        key, gateway, ref, entry, text, entry.origin, origin_image, profiles, edge_port=entry.port
+    )

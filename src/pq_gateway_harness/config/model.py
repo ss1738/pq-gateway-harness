@@ -7,6 +7,18 @@ from pathlib import Path
 
 
 @dataclass(frozen=True)
+class OriginTarget:
+    """The upstream TLS listener an edge config proxies to. Tested only when named."""
+
+    path: Path
+    gateway: str
+    sha256: str
+    text: str
+    port: int | None = None
+    image: str | None = None
+
+
+@dataclass(frozen=True)
 class ConfigEntry:
     id: str  # manifest id, or "<gateway>-<sha256[:12]>"
     content_id: str  # always "<gateway>-<sha256[:12]>"
@@ -23,4 +35,5 @@ class ConfigEntry:
     mounts: tuple[str, ...] = ()  # "host_path:container_path[:ro]", host path relative to manifest
     tmpfs: tuple[str, ...] = ()  # container paths to mount as tmpfs (e.g. /run/haproxy)
     provision_certs: bool = False  # mount the throwaway certificate at every referenced path
+    origin: OriginTarget | None = None
     discovery_notes: tuple[str, ...] = field(default=())

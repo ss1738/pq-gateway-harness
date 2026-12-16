@@ -91,6 +91,34 @@ def test_redact_removes_configs_and_marks_the_manifest(tmp_path: Path) -> None:
     assert (run / "configs" / "a.conf").exists()  # the original bundle is untouched
 
 
+def test_report_refuses_an_unknown_schema(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from pq_gateway_harness.cli.main import main
+
+    doc = manifest()
+    doc["schema_version"] = "9.9"
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
+    (bundle / "manifest.json").write_text(json.dumps(doc))
+    assert main(["report", str(bundle)]) == 2
+    err = capsys.readouterr().err
+    assert "not one this harness reads" in err
+
+
+def test_schema_accepts_origin_leg_fields() -> None:
+    doc = manifest()
+    doc["schema_version"] = "1.6"
+    doc["results"][0]["baseline"]["origin_leg"] = {
+        "enabled": True,
+        "origin_started": True,
+        "origin_group": "X25519",
+        "split": True,
+    }
+    doc["results"][0]["baseline"]["verdicts"].extend(
+        ["ORIGIN_LEG_NOT_HYBRID", "CLIENT_HYBRID_ORIGIN_NOT_HYBRID"]
+    )
+    validate_manifest(doc)
+
+
 def test_schema_1_0_bundle_without_diagnosis_still_loads_and_renders() -> None:
     from pq_gateway_harness.reporting.summary import render_terminal
 

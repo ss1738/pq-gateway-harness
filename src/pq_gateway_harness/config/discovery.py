@@ -7,7 +7,7 @@ from typing import Any
 
 import yaml
 
-from pq_gateway_harness.config.model import ConfigEntry
+from pq_gateway_harness.config.model import ConfigEntry, OriginTarget
 from pq_gateway_harness.gateways.registry import GATEWAYS, infer_gateway
 from pq_gateway_harness.utils.hashing import sha256_bytes
 
@@ -47,7 +47,34 @@ def _entry(
         mounts=tuple(resolve_mount(m) for m in raw.get("mounts", ())),
         tmpfs=tuple(raw.get("tmpfs", ())),
         provision_certs=bool(raw.get("provision_certs", False)),
+        origin=_origin(raw.get("origin"), base, path),
         discovery_notes=notes,
+    )
+
+
+def _origin(raw: Any, base: Path, owner: Path) -> OriginTarget | None:
+    if raw in (None, False, ""):
+        return None
+    if not isinstance(raw, dict) or "path" not in raw:
+        raise DiscoveryError(f"{owner}: origin needs a mapping with a 'path'")
+    origin_path = (base / str(raw["path"])).resolve()
+    if not origin_path.is_file():
+        raise DiscoveryError(f"{owner}: origin path not found: {raw['path']}")
+    text = origin_path.read_text("utf-8", "replace")
+    gateway = raw.get("gateway") or infer_gateway(origin_path, text)
+    if gateway not in GATEWAYS:
+        raise DiscoveryError(
+            f"{owner}: origin ({raw['path']}): cannot tell the gateway; "
+            "set origin.gateway to nginx or haproxy"
+        )
+    data = origin_path.read_bytes()
+    return OriginTarget(
+        path=origin_path,
+        gateway=str(gateway),
+        sha256=sha256_bytes(data),
+        text=text,
+        port=int(raw["port"]) if raw.get("port") else None,
+        image=str(raw["image"]) if raw.get("image") else None,
     )
 
 
@@ -71,6 +98,10 @@ def _load_manifest(path: Path) -> list[ConfigEntry]:
             )
         entries.append(_entry(cfg_path, gateway, item, path.parent, ()))
     return entries
+
+
+def origin_paths(entries: list[ConfigEntry]) -> set[Path]:
+    return {e.origin.path for e in entries if e.origin is not None}
 
 
 def discover(inputs: list[Path], manifest: Path | None = None) -> list[ConfigEntry]:
@@ -99,6 +130,8 @@ def discover(inputs: list[Path], manifest: Path | None = None) -> list[ConfigEnt
         for entry in _load_manifest(m.resolve()):
             entries.append(entry)
             seen.add(entry.path)
+            if entry.origin is not None:
+                seen.add(entry.origin.path)
 
     for file in files:
         file = file.resolve()

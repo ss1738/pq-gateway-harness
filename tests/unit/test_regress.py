@@ -26,6 +26,24 @@ def test_identical_runs_have_no_findings() -> None:
     assert cmp.findings == [] and "no differences" in render(cmp, "base")
 
 
+def test_losing_origin_hybrid_or_gaining_a_split_is_a_regression() -> None:
+    old, new = load(), load()
+    result(old)["baseline"]["verdicts"] = [
+        "PQ_HYBRID_NEGOTIATED",
+        "CLASSICAL_FALLBACK_PRESERVED",
+        "ORIGIN_LEG_HYBRID",
+    ]
+    result(new)["baseline"]["verdicts"] = [
+        "PQ_HYBRID_NEGOTIATED",
+        "CLASSICAL_FALLBACK_PRESERVED",
+        "ORIGIN_LEG_NOT_HYBRID",
+        "CLIENT_HYBRID_ORIGIN_NOT_HYBRID",
+    ]
+    found = kinds(old, new)
+    assert ("regression", "lost: origin-leg hybrid key exchange") in found
+    assert ("regression", "client hybrid with a classical origin leg (split)") in found
+
+
 def test_lost_hybrid_is_a_regression() -> None:
     new = load()
     r = result(new)

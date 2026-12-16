@@ -2,7 +2,7 @@ VENV ?= .venv
 PY := $(VENV)/bin/python
 BIN := $(VENV)/bin
 
-.PHONY: setup test lint demo run-demo claims lock clean
+.PHONY: setup test lint demo run-demo run-origin claims lock clean
 
 setup:
 	python3 -m venv $(VENV)
@@ -38,6 +38,12 @@ run-demo:
 	$(BIN)/pq-gateway-harness run configs/synthetic \
 	  --image nginx:1.29 --image haproxy:3.2 \
 	  --mutation hybrid-removal --output results/
+
+# Hybrid edge in front of a named origin; origin group comes from the origin log.
+run-origin:
+	$(BIN)/pq-gateway-harness run configs/origin \
+	  --image nginx:1.29 --image haproxy:3.2 \
+	  --output results/
 
 clean:
 	rm -rf $(VENV) build dist *.egg-info .pytest_cache .mypy_cache .ruff_cache
