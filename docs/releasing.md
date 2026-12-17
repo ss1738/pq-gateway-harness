@@ -87,7 +87,7 @@ dependency; it is a decision for the maintainer.
 | Release-tool and cosign flags | **Tested** by the `v0.3.0` run and by verifying its files with `cosign` v3.1.5 and `slsa-verifier` 2.7.1. |
 | Keyless signing in GitHub Actions | **Tested.** The `sign` job signed three files and `cosign verify-blob` reported `Verified OK` for each ([transcript](evidence/release-v0.3.0/verify.log)). A changed file or wrong identity was not tried. |
 | SLSA provenance generation and `slsa-verifier verify-artifact` | **Tested.** `slsa-verifier` passed for the wheel, the sdist and the SBOM at commit `bbfde0f` ([transcript](evidence/release-v0.3.0/verify.log)). |
-| `gh release create --draft --verify-tag` | **Tested.** The run created a draft with seven files. The draft notes text is fixed in the workflow and stays after publishing unless edited. |
+| `gh release create --draft --verify-tag` | **Tested.** The run created a draft with seven files. The workflow still writes the draft sentence as the notes. The published `v0.3.0` notes were edited on 2026-12-17 UTC to the text now on the release page. |
 | Artifact up/download between jobs (`upload-artifact` v7, `download-artifact` v8) | **Tested** by the `v0.3.0` run: the `release` job received the files of the three earlier jobs. |
 | Dependabot updating `requirements*.txt` while keeping hashes | **Not tested.** It may open pull requests that do not carry hashes; `make lock` regenerates them. |
 
