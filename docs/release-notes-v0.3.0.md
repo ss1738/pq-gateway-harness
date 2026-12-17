@@ -1,8 +1,9 @@
 # PQ Gateway Harness v0.3.0: release notes (prepared, not released)
 
 **Status.** These notes were written on 2026-12-10 for a release that has not happened: no `v0.3.0` tag exists and no
-GitHub release exists. The commits up to `e98c634` were pushed to `main` on 2026-12-10. Origin-leg TLS is on `main` at `e8d8901`: pushed on
-2026-12-16 UTC, not tagged.
+GitHub release exists. The commits up to `e98c634` were pushed to `main` on 2026-12-10. Origin-leg TLS was pushed to `main` on
+2026-12-16 UTC. On 2026-12-17 UTC `main` was at `943ef08`, before the commit that corrected this paragraph; not tagged,
+no GitHub release.
 The version string in the tree is `0.3.0`. The only tagged release is `v0.2.0`.
 
 Labels: **MEASURED** means a command was run and its output is saved; **INFERRED** means read or derived, not run;
@@ -16,7 +17,8 @@ Labels: **MEASURED** means a command was run and its output is saved; **INFERRED
   compliance. See [policies.md](policies.md).
 - **SARIF 2.1.0 output** for `gate` and `report` (rules `PQGH001`, `PQGH002`, `PQGH101`, `PQGH102`, `PQGH103`),
   validated in the tests against the official schema. One repository-relative location per result.
-- **A composite GitHub Action** (`action.yml`) and a test workflow. UNVERIFIED on GitHub (below).
+- **A composite GitHub Action** (`action.yml`) and a test workflow. The test workflow has run on GitHub and succeeded;
+  the Security tab page and alert closing are UNVERIFIED (C298, below).
 - **Client profiles** `hybrid-deferred`, one profile per hybrid group, and the policy offer profiles. HelloRetryRequest
   is recorded per handshake, and so is the size of the first ClientHello.
 - **Config findings.** `DEFAULT_KEYWORD_IN_GROUP_LIST`, and an opt-in `TICKET_KEYS_NOT_PERSISTENT`
@@ -66,7 +68,8 @@ CDN or path MTU below the bridge. Consequences, from experiments 5 to 8:
 
 ## What is UNVERIFIED
 
-26 claims in [claims.md](claims.md) are UNVERIFIED at preparation. The release-relevant ones:
+28 claims in [claims.md](claims.md) are UNVERIFIED in the current register (2026-12-17 UTC); at preparation on
+2026-12-10 the count was 26. The release-relevant ones:
 
 - **The Security tab and alert closing** (C298): Code Scanning accepted the SARIF and the alerts API listed the results
   (C194, C203, C204 are now MEASURED, from the 2026-12-10 runs), but the page was not opened and no changed upload was made.
@@ -88,7 +91,7 @@ The full list, generated from the register:
 | C138 | The `cosign verify-blob` and `slsa-verifier verify-artifact` commands in docs/releasing.md verify a real release. | Flags exist (C135, and the v2.7.1 README for slsa-verifier); no real signed release exists to run them on. |
 | C144 | The deprecation window (two minor releases and six months) and the acknowledgement and update times in SECURITY.md are the maintainer's commitments. | They are promises, not facts about the code. Nothing can measure them yet. |
 | C148 | The Docker version and architecture on GitHub Actions runners. | Never recorded; CI results are known only to pass. |
-| C152 | The score of the repository on GitHub after these commits are pushed. | Not measured: nothing is pushed. Pinned actions, Dependabot, CodeQL and SECURITY.md should raise four checks, but that is a prediction. |
+| C152 | The score of the repository on GitHub after these commits are pushed. | Not measured: commits have been pushed, but the repository score has not been checked. Pinned actions, Dependabot, CodeQL and SECURITY.md should raise four checks, but that is a prediction. |
 | C165 | The symptom also occurs in nginx or HAProxy built on an unpatched OpenSSL 3.5.5. | Not tested; measured on `openssl s_server` only. |
 | C172 | The OBSERVED state is reachable on a pinned gateway image. | No pinned image reproduces it; tested only on the saved upstream s_server trace. |
 | C214 | Real middleboxes, firewalls or load balancers fail or succeed on a split ClientHello. | Not tested: loopback only, no real device in the path. Cloudflare reports ~0.34% of scanned origins failing; that figure was not reproduced. |
@@ -105,6 +108,8 @@ The full list, generated from the register:
 | C297 | Nobody uses the old repository's Action or `ghcr.io` image, the image is published, and an archived repository still works as an Action. | Usage is not visible through the public API; the image and the Action were not run; archiving was not tested. |
 | C298 | The alerts render on the repository's Security tab as the alerts API describes, and an alert closes when a later upload no longer contains its result. | Only the REST API and job logs were read; the web page was not opened and no second, different upload was made. |
 | C304 | On GitHub, two different policies failing on one config stay two separate alerts. | Every upload so far had one policy (`cnsa-kex`) per config. C302 only shows that GitHub's own line hash would not separate them, using a port of its algorithm. |
+| C310 | The origin-leg result generalises to CDNs, Cloudflare Tunnel, browsers, or a production path. | Not tested. The measurement is two local containers, generated OpenSSL clients, and the origin's own log. |
+| C311 | The edge-to-origin ClientHello is captured and compared with the origin log. | Not implemented. The saved direct origin probe is labelled as not that ClientHello. |
 
 ## Checks at preparation (MEASURED, 2026-12-10, macOS arm64, Docker 28.3.3, Python 3.15.0)
 
@@ -124,7 +129,8 @@ These ran on the untagged `0.3.0` tree after origin-leg TLS, the `report` schema
 
 - `make test`: 517 passed.
 - `make lint`: ruff check passed, ruff format reported 104 files already formatted, mypy found no issues in 62 source files.
-- `make claims`: 189 claims (148 measured, 13 inferred, 28 unverified), all 5 checks PASS.
+- `make claims`: 189 claims (148 measured, 13 inferred, 28 unverified), all 5 checks PASS. This local run was before
+  C314 was added; the current register has 190 claims (149 measured, 13 inferred, 28 unverified).
 - `make demo`: all 23 checks passed.
 - Origin-leg integration tests: `tests/integration/test_origin_leg.py` passed against `nginx:1.29` and `haproxy:3.2`, including the non-proxying-edge regression.
 
@@ -171,4 +177,5 @@ Nothing below has been run against a published v0.3.0, because none exists.
 
 - GitHub private vulnerability reporting was measured as disabled on 2026-12-10 (C120); [SECURITY.md](../SECURITY.md)
   says how to report instead.
-- The Action pins the actions it uses by hash, but its own run on GitHub is the part that is untested.
+- The Action pins the actions it uses by hash. The Action test has run on GitHub; the Security tab page was not opened
+  and alert closing was not checked (C298, UNVERIFIED).

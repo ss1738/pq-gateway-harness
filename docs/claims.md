@@ -159,7 +159,7 @@ two gateway images; they ran in the full suite on that date and in CI.
 |---|---|---|---|---|---|
 | C150 | OpenSSF Scorecard v5.7.0 scores the pushed repository (origin/main at bcc8b3f) 4.1 / 10. | docs/evidence/README.md | MEASURED | `docs/evidence/scorecard-remote-pushed-bcc8b3f.txt` | 2026-12-10 |
 | C151 | In local mode, a clean export of the current commit scores 9.1 / 10 over the 9 checks that mode runs, and does not run the repository-settings checks. | docs/evidence/README.md | MEASURED | `docs/evidence/scorecard-local-4d1f606.txt` | 2026-12-10 |
-| C152 | The score of the repository on GitHub after these commits are pushed. | none | UNVERIFIED | Not measured: nothing is pushed. Pinned actions, Dependabot, CodeQL and SECURITY.md should raise four checks, but that is a prediction. | 2026-12-10 |
+| C152 | The score of the repository on GitHub after these commits are pushed. | none | UNVERIFIED | Not measured: commits have been pushed, but the repository score has not been checked. Pinned actions, Dependabot, CodeQL and SECURITY.md should raise four checks, but that is a prediction. | 2026-12-17 |
 
 ## Experiments (docs/experiments/)
 
