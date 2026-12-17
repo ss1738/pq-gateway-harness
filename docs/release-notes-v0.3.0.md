@@ -1,7 +1,8 @@
 # PQ Gateway Harness v0.3.0: release notes (prepared, not released)
 
 **Status.** These notes were written on 2026-12-10 for a release that has not happened: no `v0.3.0` tag exists and no
-GitHub release exists. The commits up to `e98c634` were pushed to `main` on 2026-12-10; later commits may be local.
+GitHub release exists. The commits up to `e98c634` were pushed to `main` on 2026-12-10. Origin-leg TLS is on `main` at `e8d8901`: pushed on
+2026-12-16 UTC, not tagged.
 The version string in the tree is `0.3.0`. The only tagged release is `v0.2.0`.
 
 Labels: **MEASURED** means a command was run and its output is saved; **INFERRED** means read or derived, not run;
@@ -119,7 +120,7 @@ These ran on one machine.
 
 ## Checks after origin-leg TLS (MEASURED, 2026-12-16 UTC, macOS arm64, local Docker, this working tree)
 
-These ran on the untagged `0.3.0` tree after origin-leg TLS, the `report` schema check, and the origin-log delta fix were added. Nothing was tagged, pushed, or released.
+These ran on the untagged `0.3.0` tree after origin-leg TLS, the `report` schema check, and the origin-log delta fix were added. Nothing was tagged or released.
 
 - `make test`: 517 passed.
 - `make lint`: ruff check passed, ruff format reported 104 files already formatted, mypy found no issues in 62 source files.
@@ -127,9 +128,20 @@ These ran on the untagged `0.3.0` tree after origin-leg TLS, the `report` schema
 - `make demo`: all 23 checks passed.
 - Origin-leg integration tests: `tests/integration/test_origin_leg.py` passed against `nginx:1.29` and `haproxy:3.2`, including the non-proxying-edge regression.
 
-The 2026-12-10 GitHub CI results above were not re-run after this work.
+## Checks on GitHub after origin-leg TLS (MEASURED, 2026-12-16 UTC)
 
-## Checks on GitHub (MEASURED, 2026-12-10, after the push of `e98c634`)
+These are GitHub Actions results, not a `v0.3.0` release (C314).
+
+- **First CI run**, on `695e55c` ([run 49889177674](https://github.com/ss1738/pq-gateway-harness/actions/runs/49889177674)):
+  failure. `lint-and-unit` failed and `integration` was skipped.
+- The cause was claims dated 2026-12-17 while the runner was still on 2026-12-16 UTC; `e8d8901` changed the dates.
+- **CI** on `e8d8901` ([run 49891173912](https://github.com/ss1738/pq-gateway-harness/actions/runs/49891173912)): success,
+  `lint-and-unit` and `integration` both passed.
+- **CodeQL** on `e8d8901` ([run 49891173876](https://github.com/ss1738/pq-gateway-harness/actions/runs/49891173876)): success.
+- **Action test** on `e8d8901` ([run 49891173835](https://github.com/ss1738/pq-gateway-harness/actions/runs/49891173835)):
+  success.
+
+## Earlier checks on GitHub (MEASURED, 2026-12-10, after the push of `e98c634`)
 
 - **CI** ([run 48548705520](https://github.com/ss1738/pq-gateway-harness/actions/runs/48548705520)): success,
   `lint-and-unit` and `integration` both passed.
