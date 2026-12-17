@@ -103,5 +103,5 @@ under the category `pqgh-action-test`, located on `configs/synthetic/nginx/nginx
 generated client negotiated a hybrid group, not that those configs are wrong. Dismiss them as "used in tests".
 Uploads happen on pushes to `main` and manual runs only.
 
-Until that run is green and the alerts page has been read, the correct summary is: **schema-valid SARIF
-produced and gated locally; GitHub display unverified.**
+The action test has run on GitHub and succeeded. The alerts page on the Security tab has not been read, so
+**display on the Security tab remains unverified** (C298).

@@ -2,8 +2,7 @@
 
 **Status.** These notes were written on 2026-12-10 for a release that has not happened: no `v0.3.0` tag exists and no
 GitHub release exists. The commits up to `e98c634` were pushed to `main` on 2026-12-10. Origin-leg TLS was pushed to `main` on
-2026-12-16 UTC. On 2026-12-17 UTC `main` was at `943ef08`, before the commit that corrected this paragraph; not tagged,
-no GitHub release.
+2026-12-16 UTC. These notes were corrected on 2026-12-17 UTC; `v0.3.0` is still not tagged and there is no GitHub release.
 The version string in the tree is `0.3.0`. The only tagged release is `v0.2.0`.
 
 Labels: **MEASURED** means a command was run and its output is saved; **INFERRED** means read or derived, not run;

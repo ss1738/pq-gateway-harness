@@ -19,7 +19,8 @@ Evidence quality. Done:
   image; named key-exchange policies (`web-default`, `fips-hybrid`, `cnsa-kex`) with the observed-handshake
   wording; obsolete 0x6399 flag; schema 1.3. See [policies.md](policies.md).
 - Done (step 2, local): policy gate in `run --baseline`, `diff` and `--fail-on policy:<id>:<state>`.
-- Done (local): the `gate` command, SARIF output, a composite GitHub Action (not yet run on GitHub), experiments 1 to 9
+- Done (local): the `gate` command, SARIF output, a composite GitHub Action (its test workflow has since run on GitHub and succeeded; the Security tab page
+  and alert closing are unverified, C298), experiments 1 to 9
   including a 15-config corpus study and Chrome and Firefox ClientHello captures, a fresh-clone check script. See
   [release-notes-v0.3.0.md](release-notes-v0.3.0.md).
 

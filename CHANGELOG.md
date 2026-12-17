@@ -4,20 +4,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-10 (prepared; not tagged, no GitHub release)
+
 ### Added
 - **Origin-leg TLS.** A manifest `origin:` block or `run --origin-config` starts a named origin
   offline, joins the edge to its network namespace, and records the origin-leg group from the origin
   log. New verdicts: `ORIGIN_START_FAILED`, `ORIGIN_LEG_HYBRID`, `ORIGIN_LEG_NOT_HYBRID`,
   `ORIGIN_LEG_NOT_OBSERVED`, `CLIENT_HYBRID_ORIGIN_NOT_HYBRID`. Manifest schema `1.6`. See
   [docs/origin-leg.md](docs/origin-leg.md).
-
-### Fixed
-- `report` now refuses a bundle whose schema version is not one this harness reads (exit 2), instead of
-  rendering it as if every field were understood.
-
-## [0.3.0] - 2026-12-10 (prepared; not tagged, no GitHub release)
-
-### Added
 - **Experiments 5 to 9** (`docs/experiments/`): ClientHello split across TCP segments, group-list change and
   reload under load, ClientHello size with 1, 2 and 4 key shares plus one Chrome capture, restart and ticket-key
   rotation, and a corpus study of 15 public nginx and HAProxy configs (selection method written before the run;
@@ -83,6 +77,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
   gate flags it (23 checks).
 
 ### Fixed
+- `report` now refuses a bundle whose schema version is not one this harness reads (exit 2), instead of
+  rendering it as if every field were understood.
 - The negotiated protocol is read from the `Protocol :` line of `s_client`, not from the `New, <version>,` field,
   which is the protocol a cipher was introduced in. A TLS 1.2 handshake on `AES256-SHA` was reported as `SSLv3`
   (3 of 3 runs). Found by the experiment 9 corpus.

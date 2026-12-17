@@ -143,7 +143,7 @@ two gateway images; they ran in the full suite on that date and in CI.
 | ID | Claim | Source | Label | Evidence | Last verified |
 |---|---|---|---|---|---|
 | C140 | The manifest schema accepts 1.0 to 1.4, the documented table lists the same versions, and the harness writes the newest. | docs/schema-policy.md; docs/result-schema.md | MEASURED | `tests/unit/test_schema_policy.py::test_the_documented_version_table_lists_exactly_the_accepted_versions` | 2026-12-10 |
-| C141 | `verify` refuses a bundle with an unlisted schema version (exit 1); `report` does not check the version (exit 0). | docs/schema-policy.md | MEASURED | `docs/evidence/environment-and-unknown-schema.txt` | 2026-12-10 |
+| C141 | `verify` refuses a bundle with an unlisted schema version (exit 1); `report` refuses it too (exit 2). | docs/schema-policy.md | MEASURED | `docs/evidence/environment-and-unknown-schema.txt`, `tests/unit/test_results.py::test_report_refuses_an_unknown_schema` | 2026-12-17 |
 | C142 | A 1.0 bundle loads; an old bundle without `coverage.json` verifies with a warning; old manifests have coverage recomputed. | docs/schema-policy.md | MEASURED | `tests/unit/test_verify.py::test_an_old_bundle_without_coverage_json_still_verifies_with_a_warning` | 2026-12-10 |
 | C143 | Bundles of schema 1.1 and 1.2 load. | docs/schema-policy.md | INFERRED | The schema lists them and the code handles the missing fields, but no frozen 1.1 or 1.2 bundle exists to load. | 2026-12-10 |
 | C144 | The deprecation window (two minor releases and six months) and the acknowledgement and update times in SECURITY.md are the maintainer's commitments. | docs/schema-policy.md; SECURITY.md | UNVERIFIED | They are promises, not facts about the code. Nothing can measure them yet. | 2026-12-10 |

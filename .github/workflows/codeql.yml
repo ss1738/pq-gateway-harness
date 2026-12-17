@@ -1,4 +1,4 @@
-# Static analysis (SAST) of the Python source. Not run on GitHub yet; actionlint is the only check so far.
+# Static analysis (SAST) of the Python source. Runs on GitHub: pushes to main, pull requests and weekly.
 name: CodeQL
 on:
   push:
