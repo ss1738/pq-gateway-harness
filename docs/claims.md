@@ -122,7 +122,7 @@ two gateway images; they ran in the full suite on that date and in CI.
 
 | ID | Claim | Source | Label | Evidence | Last verified |
 |---|---|---|---|---|---|
-| C120 | GitHub private vulnerability reporting is available on the repository. | SECURITY.md | UNVERIFIED | Measured as **disabled** on 2026-12-10 (`gh api repos/ss1738/pq-gateway-harness/private-vulnerability-reporting` returned `{"enabled":false}`). The maintainer has to enable it; SECURITY.md states a fallback. | 2026-12-10 |
+| C120 | GitHub private vulnerability reporting is available on the repository. | SECURITY.md | MEASURED | `docs/evidence/private-vulnerability-reporting.txt` | 2026-12-17 |
 
 ## Release and supply chain
 

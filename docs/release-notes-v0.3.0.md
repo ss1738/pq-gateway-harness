@@ -65,8 +65,8 @@ CDN or path MTU below the bridge. Consequences, from experiments 5 to 8:
 
 ## What is UNVERIFIED
 
-26 claims in [claims.md](claims.md) are UNVERIFIED in the current register (2026-12-17 UTC), after C137 and C138
-became MEASURED. The release-relevant ones:
+25 claims in [claims.md](claims.md) are UNVERIFIED in the current register (2026-12-17 UTC), after C120, C137 and
+C138 became MEASURED. The release-relevant ones:
 
 - **The Security tab and alert closing** (C298): Code Scanning accepted the SARIF and the alerts API listed the results
   (C194, C203, C204 are now MEASURED, from the 2026-12-10 runs), but the page was not opened and no changed upload was made.
@@ -82,7 +82,6 @@ The full list, generated from the register:
 | C109 | The draft is an individual Internet-Draft. | Stated by the maintainer; the draft's own header says "Network Working Group" and its name is `draft-becker-...` (not `draft-ietf-...`), which suggests but does not prove it. |
 | C110 | The NSA CNSA 2.0 FAQ says the two quoted sentences, and names IKEv2 as the exception. | Quoted as supplied by the maintainer. The NSA host answered "Access Denied" to an automated download on 2026-12-10, so the FAQ was not read here. Source: `https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF` |
 | C111 | The December advisory's RFC 10024 hybrid wording. | Not read; the docs make no claim about it. |
-| C120 | GitHub private vulnerability reporting is available on the repository. | Measured as **disabled** on 2026-12-10 (`gh api repos/ss1738/pq-gateway-harness/private-vulnerability-reporting` returned `{"enabled":false}`). The maintainer has to enable it; SECURITY.md states a fallback. |
 | C144 | The deprecation window (two minor releases and six months) and the acknowledgement and update times in SECURITY.md are the maintainer's commitments. | They are promises, not facts about the code. Nothing can measure them yet. |
 | C148 | The Docker version and architecture on GitHub Actions runners. | Never recorded; CI results are known only to pass. |
 | C152 | The score of the repository on GitHub after these commits are pushed. | Not measured: commits have been pushed, but the repository score has not been checked. Pinned actions, Dependabot, CodeQL and SECURITY.md should raise four checks, but that is a prediction. |
@@ -124,7 +123,7 @@ These ran on the untagged `0.3.0` tree after origin-leg TLS, the `report` schema
 - `make test`: 517 passed.
 - `make lint`: ruff check passed, ruff format reported 104 files already formatted, mypy found no issues in 62 source files.
 - `make claims`: 189 claims (148 measured, 13 inferred, 28 unverified), all 5 checks PASS. This local run was before
-  C314 was added; after the release the register has 190 claims (151 measured, 13 inferred, 26 unverified).
+  C314 was added; after the release the register has 190 claims (152 measured, 13 inferred, 25 unverified).
 - `make demo`: all 23 checks passed.
 - Origin-leg integration tests: `tests/integration/test_origin_leg.py` passed against `nginx:1.29` and `haproxy:3.2`, including the non-proxying-edge regression.
 
@@ -176,7 +175,7 @@ Item 4 was run on the files of this release while it was a draft. Items 1 to 3 w
 
 ## Known gaps worth knowing before use
 
-- GitHub private vulnerability reporting was measured as disabled on 2026-12-10 (C120); [SECURITY.md](../SECURITY.md)
-  says how to report instead.
+- GitHub private vulnerability reporting was off on 2026-12-10 and on when read on 2026-12-17 UTC (C120);
+  [SECURITY.md](../SECURITY.md) says how to report.
 - The Action pins the actions it uses by hash. The Action test has run on GitHub; the Security tab page was not opened
   and alert closing was not checked (C298, UNVERIFIED).

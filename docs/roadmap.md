@@ -24,7 +24,7 @@ Evidence quality. Done:
   including a 15-config corpus study and Chrome and Firefox ClientHello captures, a fresh-clone check script. See
   [release-notes-v0.3.0.md](release-notes-v0.3.0.md).
 
-## Later in v0.3
+## Later, after v0.3.0
 
 - A packet capture per probe (a `pcap` of the ClientHello and ServerHello) alongside the transcript.
 - More failure classes seen in real configs; a larger regression corpus for the classifier.

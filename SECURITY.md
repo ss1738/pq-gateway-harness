@@ -14,10 +14,7 @@ Not vulnerabilities: a gateway config that is weak or misconfigured, or a verdic
 
 1. Use GitHub's private vulnerability reporting: the **Security** tab of this repository, then
    **Report a vulnerability** (<https://github.com/ss1738/pq-gateway-harness/security/advisories/new>). Do not open a public issue with details of a suspected vulnerability.
-2. If the **Report a vulnerability** button is not there, private reporting is switched off for the
-   repository. Open a public issue titled "Security contact request" with **no details**, and the maintainer
-   will arrange a private channel. (Measured on 2026-12-10: private reporting was off. Delete this step once
-   it is on.)
+   (Measured on 2026-12-17 UTC: private reporting is on.)
 
 Include the harness version (`pq-gateway-harness --version`), what you did, what you expected and what
 happened. A bundle from `pq-gateway-harness redact` is fine to attach; check it first, because redaction is
@@ -42,7 +39,7 @@ below 1.0.
 
 | Version | Supported |
 |---|---|
-| Latest release (0.2.x at the time of writing) | Yes |
+| 0.3.x, the current latest release line | Yes |
 | Anything older, and unreleased commits on `main` | No |
 
 Which gateway, OpenSSL client and Docker versions the tests cover is a separate question; see

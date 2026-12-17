@@ -1,6 +1,7 @@
 # Architecture
 
-Design note, current as of v0.2. The harness is a Python CLI that drives the `docker` command. It has no
+Design note, last checked against v0.3.0 on 2026-12-17 UTC; it does not describe the policy gate, SARIF
+output or the GitHub Action (see [policies.md](policies.md) and [github-action.md](github-action.md)). The harness is a Python CLI that drives the `docker` command. It has no
 daemon, database or service.
 
 ## One config, one image: what happens
