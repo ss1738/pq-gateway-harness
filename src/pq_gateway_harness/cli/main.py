@@ -409,7 +409,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument(
         "--client-profile",
         action="append",
-        help="client profile id (repeatable; default: the five built-in profiles; see 'profiles')",
+        help="client profile id (repeatable; default: the five default profiles; see 'profiles')",
     )
     s.add_argument(
         "--mutation",

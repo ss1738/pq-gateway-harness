@@ -1,8 +1,7 @@
 # Architecture
 
-Design note, last checked against v0.3.0 on 2026-12-17 UTC; it does not describe the policy gate, SARIF
-output or the GitHub Action (see [policies.md](policies.md) and [github-action.md](github-action.md)). The harness is a Python CLI that drives the `docker` command. It has no
-daemon, database or service.
+Design note, last checked against v0.3.0 on 2026-12-17 UTC. The harness is a Python CLI that drives the
+`docker` command. It has no daemon, database or service.
 
 ## One config, one image: what happens
 
@@ -47,8 +46,9 @@ which is OpenSSL 3.5 and so can offer `X25519MLKEM768`. Its version is recorded 
 
 Profiles are declarative YAML files (schema version 1), generated into `openssl s_client` commands, and
 verified against the ClientHello that was actually sent. They are deterministic generated profiles, not
-recordings of real clients. See [client-profiles.md](client-profiles.md) for the five built-in profiles,
-the format, how to add one, and the per-handshake evidence.
+recordings of real clients. The default matrix is five profiles: `pq-only`, `browser-like`, `classical-only`,
+`tls12-only` and `legacy`. Seven more are built in (12 in total) and run when named or when a policy needs one.
+See [client-profiles.md](client-profiles.md) for them, the format, how to add one, and the per-handshake evidence.
 
 ## PQ capability probe
 
@@ -67,6 +67,26 @@ not inferred from the origin config. See [origin-leg.md](origin-leg.md). Without
 upstream names with `add_hosts:` lets a config start, but nothing listens upstream, so only the
 client handshake is verified.
 
+## Policy gate
+
+A policy names the key-exchange group that a given client profile must have negotiated. `run --policy`
+evaluates it against the observed baseline handshakes only (`policies/`). `run --fail-on policy:<id>:<state>`
+and baseline comparison act on those states (`reporting/gate.py`). The `gate` command, also installed as
+`pqgh`, judges a saved bundle and starts nothing: exit 0 pass, 1 policy mismatch, 2 evidence missing or
+invalid (`reporting/policy_gate.py`). A result is not a compliance statement. See [policies.md](policies.md).
+
+## SARIF output
+
+`gate` and `report` can write SARIF 2.1.0 with `--format sarif` (`reporting/sarif.py`). Each result needs a
+repository-relative location; if none can be resolved, no SARIF is written. See [policies.md](policies.md).
+
+## GitHub Action
+
+The composite action (`action.yml`, `scripts/action-gate.sh`) installs the harness and runs `pqgh gate` on a
+bundle that an earlier step produced. It starts no containers itself, and can upload the SARIF to code
+scanning. Its test workflow has run on GitHub; how the results display on the Security tab is unverified. See
+[github-action.md](github-action.md).
+
 ## TLS backends
 
 The probe works for any backend the gateway is built with (OpenSSL, AWS-LC, BoringSSL, LibreSSL).
@@ -83,9 +103,16 @@ but only OpenSSL images have been exercised so far. Directive spelling for non-O
 | `docker/` | CLI wrapper (records every command), failure classifier, image inspection, session. |
 | `tls/`, `clients/` | Output parser, origin-log parser, and client profiles. |
 | `mutations/` | Text transformations and detection rules. |
+| `policies/` | Policy files, their evaluation against observed handshakes, and obsolete-group flags. |
+| `findings.py` | Config findings, such as the `DEFAULT` keyword and ticket keys. |
 | `results/` | Verdict logic and the JSON Schema. |
 | `diagnostics/`, `knowledge/` | Evidence-backed startup-failure diagnosis; recorded official-image facts. |
 | `provenance.py` | Run environment record. |
 | `reporting/coverage.py`, `reporting/verify.py` | Mutation coverage; bundle consistency check. |
-| `reporting/` | Markdown and terminal reports, `diff`, `redact`. |
-| `orchestrate.py`, `cli/` | The run loop and the command line. |
+| `reporting/gate.py`, `reporting/policy_gate.py` | `--fail-on` policy states and baseline policy changes; the `gate` command. |
+| `reporting/sarif.py` | SARIF 2.1.0 output. |
+| `reporting/policies.py` | `policies.json` and policy result wording. |
+| `reporting/` | Markdown and terminal reports, `diff`, baseline regression (`regress.py`), `redact`. |
+| `demo.py`, `diagnose.py` | The `demo` and `diagnose` commands. |
+| `utils/` | Hashing and the run log. |
+| `orchestrate.py`, `cli/`, `__main__.py` | The run loop and the command line. |
