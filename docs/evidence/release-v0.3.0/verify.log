@@ -1,0 +1,25 @@
+# Run on the files downloaded from the v0.3.0 draft release, 2026-12-17 UTC, macOS arm64.
+# Script: the bash block under 'Verifying a release' in docs/releasing.md with V=0.3.0 and 'set -eu', run with bash -x.
++ set -eu
++ V=0.3.0
++ for f in 'pq_gateway_harness-$V-py3-none-any.whl' 'pq_gateway_harness-$V.tar.gz' sbom.cdx.json
++ cosign verify-blob --bundle pq_gateway_harness-0.3.0-py3-none-any.whl.sigstore.json --certificate-identity https://github.com/ss1738/pq-gateway-harness/.github/workflows/release.yml@refs/tags/v0.3.0 --certificate-oidc-issuer https://token.actions.githubusercontent.com pq_gateway_harness-0.3.0-py3-none-any.whl
+Verified OK
++ for f in 'pq_gateway_harness-$V-py3-none-any.whl' 'pq_gateway_harness-$V.tar.gz' sbom.cdx.json
++ cosign verify-blob --bundle pq_gateway_harness-0.3.0.tar.gz.sigstore.json --certificate-identity https://github.com/ss1738/pq-gateway-harness/.github/workflows/release.yml@refs/tags/v0.3.0 --certificate-oidc-issuer https://token.actions.githubusercontent.com pq_gateway_harness-0.3.0.tar.gz
+Verified OK
++ for f in 'pq_gateway_harness-$V-py3-none-any.whl' 'pq_gateway_harness-$V.tar.gz' sbom.cdx.json
++ cosign verify-blob --bundle sbom.cdx.json.sigstore.json --certificate-identity https://github.com/ss1738/pq-gateway-harness/.github/workflows/release.yml@refs/tags/v0.3.0 --certificate-oidc-issuer https://token.actions.githubusercontent.com sbom.cdx.json
+Verified OK
++ slsa-verifier verify-artifact pq_gateway_harness-0.3.0-py3-none-any.whl pq_gateway_harness-0.3.0.tar.gz sbom.cdx.json --provenance-path pq-gateway-harness.intoto.jsonl --source-uri github.com/ss1738/pq-gateway-harness --source-tag v0.3.0
+Verified build using builder "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v2.1.0" at commit bbfde0f83a9b0f544da84d61f13acb9139df958b
+Verifying artifact pq_gateway_harness-0.3.0-py3-none-any.whl: PASSED
+
+Verified build using builder "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v2.1.0" at commit bbfde0f83a9b0f544da84d61f13acb9139df958b
+Verifying artifact pq_gateway_harness-0.3.0.tar.gz: PASSED
+
+Verified build using builder "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v2.1.0" at commit bbfde0f83a9b0f544da84d61f13acb9139df958b
+Verifying artifact sbom.cdx.json: PASSED
+
+PASSED: SLSA verification passed
+exit 0

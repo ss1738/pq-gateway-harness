@@ -135,8 +135,8 @@ two gateway images; they ran in the full suite on that date and in CI.
 | C134 | Both workflows pass `actionlint` 1.7.12. | docs/releasing.md | MEASURED | `docs/evidence/actionlint.txt` | 2026-12-10 |
 | C135 | cosign v3.1.5 accepts `--bundle` on `sign-blob` and `verify-blob`, and `--certificate-identity` and `--certificate-oidc-issuer` on `verify-blob`. | docs/releasing.md | MEASURED | `docs/evidence/cosign-flags.txt` | 2026-12-10 |
 | C136 | The build, SBOM and hashing steps of the release workflow run on Linux with Python 3.12 and produce a wheel, an sdist and a CycloneDX 1.6 SBOM. | docs/releasing.md | MEASURED | `docs/evidence/release-build-dry-run.txt` | 2026-12-10 |
-| C137 | The release workflow signs, attests and creates a draft release on a real tag push. | docs/releasing.md | UNVERIFIED | Never run on GitHub. Keyless signing needs a real OIDC token; the SLSA generator and `gh release create` ran nowhere. | 2026-12-10 |
-| C138 | The `cosign verify-blob` and `slsa-verifier verify-artifact` commands in docs/releasing.md verify a real release. | docs/releasing.md | UNVERIFIED | Flags exist (C135, and the v2.7.1 README for slsa-verifier); no real signed release exists to run them on. | 2026-12-10 |
+| C137 | The release workflow signs, attests and creates a draft release on a real tag push. | docs/releasing.md | MEASURED | `https://github.com/ss1738/pq-gateway-harness/actions/runs/50015084591`, `docs/evidence/release-v0.3.0/release-run.txt`, `https://github.com/ss1738/pq-gateway-harness/releases/tag/v0.3.0` | 2026-12-17 |
+| C138 | The `cosign verify-blob` and `slsa-verifier verify-artifact` commands in docs/releasing.md verify a real release. | docs/releasing.md | MEASURED | `docs/evidence/release-v0.3.0/verify.log`, `docs/evidence/release-v0.3.0/tools.txt`, `docs/evidence/release-v0.3.0/SHA256SUMS.txt` | 2026-12-17 |
 
 ## Policies and supported versions
 

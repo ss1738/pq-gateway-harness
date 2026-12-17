@@ -1,9 +1,7 @@
-# PQ Gateway Harness v0.3.0: release notes (prepared, not released)
+# PQ Gateway Harness v0.3.0: release notes
 
-**Status.** These notes were written on 2026-12-10 for a release that has not happened: no `v0.3.0` tag exists and no
-GitHub release exists. The commits up to `e98c634` were pushed to `main` on 2026-12-10. Origin-leg TLS was pushed to `main` on
-2026-12-16 UTC. These notes were corrected on 2026-12-17 UTC; `v0.3.0` is still not tagged and there is no GitHub release.
-The version string in the tree is `0.3.0`. The only tagged release is `v0.2.0`.
+**Status.** `v0.3.0` is tagged at `bbfde0f` and [published on GitHub](https://github.com/ss1738/pq-gateway-harness/releases/tag/v0.3.0) on 2026-12-17 UTC
+(C137, C138). These notes were first written on 2026-12-10, before the release. The earlier tagged release is `v0.2.0`.
 
 Labels: **MEASURED** means a command was run and its output is saved; **INFERRED** means read or derived, not run;
 **UNVERIFIED** means not tested.
@@ -67,14 +65,13 @@ CDN or path MTU below the bridge. Consequences, from experiments 5 to 8:
 
 ## What is UNVERIFIED
 
-28 claims in [claims.md](claims.md) are UNVERIFIED in the current register (2026-12-17 UTC); at preparation on
-2026-12-10 the count was 26. The release-relevant ones:
+26 claims in [claims.md](claims.md) are UNVERIFIED in the current register (2026-12-17 UTC), after C137 and C138
+became MEASURED. The release-relevant ones:
 
 - **The Security tab and alert closing** (C298): Code Scanning accepted the SARIF and the alerts API listed the results
   (C194, C203, C204 are now MEASURED, from the 2026-12-10 runs), but the page was not opened and no changed upload was made.
 - **A second-machine fresh-clone run** (C292): one run passed from a local path on the author's machine.
 - **Safari and other browser versions** (C234, C288), and **any claim beyond the 15 corpus configs** (C287).
-- **The release workflow itself** (C137, C138): it has never run, so no signed artifact or provenance file exists.
 - **Real middleboxes** (C214, C215, C252).
 
 The full list, generated from the register:
@@ -86,8 +83,6 @@ The full list, generated from the register:
 | C110 | The NSA CNSA 2.0 FAQ says the two quoted sentences, and names IKEv2 as the exception. | Quoted as supplied by the maintainer. The NSA host answered "Access Denied" to an automated download on 2026-12-10, so the FAQ was not read here. Source: `https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF` |
 | C111 | The December advisory's RFC 10024 hybrid wording. | Not read; the docs make no claim about it. |
 | C120 | GitHub private vulnerability reporting is available on the repository. | Measured as **disabled** on 2026-12-10 (`gh api repos/ss1738/pq-gateway-harness/private-vulnerability-reporting` returned `{"enabled":false}`). The maintainer has to enable it; SECURITY.md states a fallback. |
-| C137 | The release workflow signs, attests and creates a draft release on a real tag push. | Never run on GitHub. Keyless signing needs a real OIDC token; the SLSA generator and `gh release create` ran nowhere. |
-| C138 | The `cosign verify-blob` and `slsa-verifier verify-artifact` commands in docs/releasing.md verify a real release. | Flags exist (C135, and the v2.7.1 README for slsa-verifier); no real signed release exists to run them on. |
 | C144 | The deprecation window (two minor releases and six months) and the acknowledgement and update times in SECURITY.md are the maintainer's commitments. | They are promises, not facts about the code. Nothing can measure them yet. |
 | C148 | The Docker version and architecture on GitHub Actions runners. | Never recorded; CI results are known only to pass. |
 | C152 | The score of the repository on GitHub after these commits are pushed. | Not measured: commits have been pushed, but the repository score has not been checked. Pinned actions, Dependabot, CodeQL and SECURITY.md should raise four checks, but that is a prediction. |
@@ -124,12 +119,12 @@ These ran on one machine.
 
 ## Checks after origin-leg TLS (MEASURED, 2026-12-16 UTC, macOS arm64, local Docker, this working tree)
 
-These ran on the untagged `0.3.0` tree after origin-leg TLS, the `report` schema check, and the origin-log delta fix were added. Nothing was tagged or released.
+These ran on the untagged `0.3.0` tree after origin-leg TLS, the `report` schema check, and the origin-log delta fix were added. Nothing had been tagged or released at that time.
 
 - `make test`: 517 passed.
 - `make lint`: ruff check passed, ruff format reported 104 files already formatted, mypy found no issues in 62 source files.
 - `make claims`: 189 claims (148 measured, 13 inferred, 28 unverified), all 5 checks PASS. This local run was before
-  C314 was added; the current register has 190 claims (149 measured, 13 inferred, 28 unverified).
+  C314 was added; after the release the register has 190 claims (151 measured, 13 inferred, 26 unverified).
 - `make demo`: all 23 checks passed.
 - Origin-leg integration tests: `tests/integration/test_origin_leg.py` passed against `nginx:1.29` and `haproxy:3.2`, including the non-proxying-edge regression.
 
@@ -158,19 +153,26 @@ These are GitHub Actions results, not a `v0.3.0` release (C314).
 - **CodeQL** reported 2 alerts in `tools/corpus_fetch.py` (`py/incomplete-url-substring-sanitization`, lines 26 and 31) on
   `e98c634`. Both were fixed by `170ef91` and the alerts API lists them as `fixed` (C301).
 
+## The v0.3.0 release on GitHub (MEASURED, 2026-12-17 UTC)
+
+- **Release** ([run 50015084591](https://github.com/ss1738/pq-gateway-harness/actions/runs/50015084591)), on the tag at `bbfde0f`: success. `build`, `sign`, the `provenance` jobs and
+  `release` succeeded; the generator's `upload-assets` job was skipped. It created a draft with seven files.
+- The three signatures and the SLSA provenance verified on the draft's files, and the draft was then published.
+  Transcript and file hashes: [evidence/release-v0.3.0/](evidence/release-v0.3.0/).
+
 ## How to verify this release
 
-Nothing below has been run against a published v0.3.0, because none exists.
+Item 4 was run on the files of this release while it was a draft. Items 1 to 3 were not run against the published release.
 
 1. **From source, on any machine with Docker and Python 3.11+** (MEASURED once, on the author's machine, from a local path):
    `tools/fresh_clone_check.sh <repository path or URL>`. It clones into a temporary directory, runs `make setup`,
    `make demo` (23 checks) and `pqgh gate`, and prints timings and versions. It uses no file from your working tree.
 2. **The checks CI runs:** `make test lint demo claims`. `make claims` fails when the docs drift from the repository.
 3. **A bundle:** `pq-gateway-harness verify <bundle>` re-reads a saved bundle and checks schemas, hashes and files.
-4. **Signed artifacts, after the maintainer tags and the Release workflow runs** (UNVERIFIED: the workflow has never
-   run): the `cosign verify-blob` and `slsa-verifier verify-artifact` commands in [releasing.md](releasing.md). The
-   SLSA generator and verifier are archived upstream; that page says so and records the decision it leaves open.
-   `v0.2.0` has no signatures and its tag must not move.
+4. **Signed artifacts** (MEASURED 2026-12-17 UTC, one machine): the `cosign verify-blob` and
+   `slsa-verifier verify-artifact` commands in [releasing.md](releasing.md). The SLSA generator and verifier are
+   archived upstream; that page says so and records the decision it leaves open. `v0.2.0` has no signatures and its
+   tag must not move.
 
 ## Known gaps worth knowing before use
 

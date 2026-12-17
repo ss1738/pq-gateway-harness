@@ -1,0 +1,7 @@
+666abfbbed39fe6162682041c36cf29765aa3100daf3bec9d214c88f62583476  pq_gateway_harness-0.3.0-py3-none-any.whl
+3e2cbd1a54730e3e51c17776d7270a4f1484b59ec4a281c52880e943d4166406  pq_gateway_harness-0.3.0-py3-none-any.whl.sigstore.json
+e8e20384775e8c4947e22586f3af7d12c09b8de1ef51f17953c892dee924291f  pq_gateway_harness-0.3.0.tar.gz
+5c0d5e9864aafe562c298eea90cf913aeb2a22a3e7d22ae50a65a0b7e46adfac  pq_gateway_harness-0.3.0.tar.gz.sigstore.json
+728c5a4935b6933d89801885d36ca8741a2e740479a6300abb63925f24e999d7  pq-gateway-harness.intoto.jsonl
+4819f58890a8da907d75e413c13ff35f5386bff8d060ee3cc1e77c8b6a2548f2  sbom.cdx.json
+b1130697cf0f2a127006896d9622ed23eb5200777065bbfdc0373c9efad8ff6a  sbom.cdx.json.sigstore.json

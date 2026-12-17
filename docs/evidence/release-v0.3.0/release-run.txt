@@ -1,0 +1,9 @@
+# gh run view 50015084591 (origin Release run), read 2026-12-17 UTC
+{"conclusion":"success","event":"push","headBranch":"v0.3.0","headSha":"bbfde0f83a9b0f544da84d61f13acb9139df958b","jobs":[{"conclusion":"success","name":"build"},{"conclusion":"success","name":"sign"},{"conclusion":"success","name":"provenance / detect-env"},{"conclusion":"success","name":"provenance / generator"},{"conclusion":"success","name":"provenance / final"},{"conclusion":"skipped","name":"provenance / upload-assets"},{"conclusion":"success","name":"release"}],"status":"completed","url":"https://github.com/ss1738/pq-gateway-harness/actions/runs/50015084591"}
+# gh release view v0.3.0, after publishing. Before publishing the same command reported isDraft true.
+{"assets":["pq-gateway-harness.intoto.jsonl","pq_gateway_harness-0.3.0-py3-none-any.whl","pq_gateway_harness-0.3.0-py3-none-any.whl.sigstore.json","pq_gateway_harness-0.3.0.tar.gz","pq_gateway_harness-0.3.0.tar.gz.sigstore.json","sbom.cdx.json","sbom.cdx.json.sigstore.json"],"isDraft":false,"isPrerelease":false,"publishedAt":"2026-12-17T08:58:15Z","tagName":"v0.3.0","url":"https://github.com/ss1738/pq-gateway-harness/releases/tag/v0.3.0"}
+# git ls-remote --tags origin v0.3.0
+ee833f0c9b528cf2230b517a7ab23b4558954dab	refs/tags/v0.3.0
+bbfde0f83a9b0f544da84d61f13acb9139df958b	refs/tags/v0.3.0^{}
+# Rehearsal Release run on the same commit (throwaway repository, draft left unpublished)
+{"conclusion":"success","headSha":"bbfde0f83a9b0f544da84d61f13acb9139df958b","url":"https://github.com/ss1738/pq-gateway-harness-rehearsal/actions/runs/50014412113"}

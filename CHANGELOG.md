@@ -4,7 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](ht
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-10 (prepared; not tagged, no GitHub release)
+## [0.3.0] - 2026-12-17 (tagged `v0.3.0`; GitHub release published)
 
 ### Added
 - **Origin-leg TLS.** A manifest `origin:` block or `run --origin-config` starts a named origin

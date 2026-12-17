@@ -1,7 +1,7 @@
 # Releasing
 
-How a release is cut and how anyone can check it. The workflow is `.github/workflows/release.yml`. It has
-**not been run on GitHub**: no tag has been pushed since it was written. See
+How a release is cut and how anyone can check it. The workflow is `.github/workflows/release.yml`. It ran
+on GitHub for `v0.3.0` on 2026-12-17 UTC and every job that ran succeeded (C137). See
 [What was and was not tested](#what-was-and-was-not-tested).
 
 ## What a release contains
@@ -31,7 +31,7 @@ Each step needs the maintainer; the workflow does not do them.
 5. Open the draft release, download the files and run the checks below. Publish only when they pass.
 
 `v0.2.0` was tagged before this workflow existed, so it has no signatures or provenance. Do not move that
-tag. The first release made by this workflow is the next one.
+tag. The first release made by this workflow is `v0.3.0`.
 
 ## Verifying a release
 
@@ -82,13 +82,15 @@ dependency; it is a decision for the maintainer.
 | Part | Status |
 |---|---|
 | Workflow syntax and expressions | **Tested.** `actionlint` 1.7.12 reports no findings on both workflows. |
-| Tag equals `pyproject.toml` version check | **Tested** in a `python:3.12-bookworm` container: matches `v0.2.0`, refuses `v9.9.9`. |
+| Tag equals `pyproject.toml` version check | **Tested** in a `python:3.12-bookworm` container: matches `v0.2.0`, refuses `v9.9.9`. It also passed for `v0.3.0` on GitHub. |
 | Hashed install of the build tools, `python -m build`, runtime-lockfile install, CycloneDX SBOM, `sha256sum` plus `base64 -w0` | **Tested** in that container (Linux, Python 3.12); the SBOM lists the 7 runtime dependencies from the lockfile. |
-| Release-tool and cosign flags | **Partly tested.** `cosign` v3.1.5 `--help` shows `--bundle`, `--certificate-identity` and `--certificate-oidc-issuer` on `verify-blob`, and `--bundle` and `--yes` on `sign-blob`. `slsa-verifier verify-artifact` flags were read from its v2.7.1 README. |
-| Keyless signing in GitHub Actions | **Not tested.** It needs a real OIDC token from a GitHub run. The `cosign sign-blob` and `cosign verify-blob` commands above have never been run against a real bundle. |
-| SLSA provenance generation and `slsa-verifier verify-artifact` | **Not tested.** The generator runs only on GitHub. The input and output names come from its README, not from a run. |
-| `gh release create --draft --verify-tag` | **Not tested.** |
-| Artifact up/download between jobs (`upload-artifact` v7, `download-artifact` v8) | **Not tested.** Their behaviour with the names used here is unconfirmed. |
+| Release-tool and cosign flags | **Tested** by the `v0.3.0` run and by verifying its files with `cosign` v3.1.5 and `slsa-verifier` 2.7.1. |
+| Keyless signing in GitHub Actions | **Tested.** The `sign` job signed three files and `cosign verify-blob` reported `Verified OK` for each ([transcript](evidence/release-v0.3.0/verify.log)). A changed file or wrong identity was not tried. |
+| SLSA provenance generation and `slsa-verifier verify-artifact` | **Tested.** `slsa-verifier` passed for the wheel, the sdist and the SBOM at commit `bbfde0f` ([transcript](evidence/release-v0.3.0/verify.log)). |
+| `gh release create --draft --verify-tag` | **Tested.** The run created a draft with seven files. The draft notes text is fixed in the workflow and stays after publishing unless edited. |
+| Artifact up/download between jobs (`upload-artifact` v7, `download-artifact` v8) | **Tested** by the `v0.3.0` run: the `release` job received the files of the three earlier jobs. |
 | Dependabot updating `requirements*.txt` while keeping hashes | **Not tested.** It may open pull requests that do not carry hashes; `make lock` regenerates them. |
 
-Expect to fix things on the first real run. Do it on a throwaway tag in a fork before the first real tag.
+The first tag push, on a separate rehearsal repository on 2026-12-10, did not start (`startup_failure`, no jobs);
+the `provenance` job needed `contents: write`. With that change the [rehearsal run](https://github.com/ss1738/pq-gateway-harness-rehearsal/actions/runs/50014412113)
+succeeded, and so did the `v0.3.0` run. Rehearse a changed workflow on a throwaway tag before a real one.

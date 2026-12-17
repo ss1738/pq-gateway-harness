@@ -1,0 +1,2 @@
+cosign v3.1.5 (darwin-arm64): checked against cosign_checksums.txt of that release
+slsa-verifier 2.7.1 (darwin-arm64): sha256 39abfcf5f1d690c3e889ce3d2d6a8b87711424d83368511868d414e8f8bcb05c, equal to the value in the upstream SHA256SUM.md

@@ -13,7 +13,7 @@ Evidence quality. Done:
 - Mutation coverage, with explicit not-applicable reasons, shadow detection and `coverage_state` in the manifest.
 - `verify`: re-reads a bundle and checks schemas, hashes, referenced files and manifest/coverage agreement.
 
-## v0.3 (prepared 2026-12-10, not tagged)
+## v0.3 (tagged `v0.3.0`, 2026-12-17)
 
 - Done (step 1, local): one-group client profiles for the four hybrid groups, measured on the client
   image; named key-exchange policies (`web-default`, `fips-hybrid`, `cnsa-kex`) with the observed-handshake
@@ -43,7 +43,7 @@ separate, clearly labelled source, never mixed with generated profiles in one ve
 (`tools/replay_hello.py`, experiment 9) already sends recorded hellos and reports the server's first message; it is
 not part of the harness and completes no handshake.
 
-## Origin-leg TLS (in the tree, 0.3.0 not tagged)
+## Origin-leg TLS (in v0.3.0)
 
 Done locally: when a manifest or `--origin-config` names an origin, the harness starts that origin
 offline, joins the edge to its network namespace, sends a request through the edge, and records the

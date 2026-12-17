@@ -1,5 +1,5 @@
 # Cuts a release from a version tag. See docs/releasing.md for how to run it and how to verify the result.
-# Nothing here has been run on GitHub yet; docs/releasing.md lists what was and was not tested.
+# docs/releasing.md lists what was and was not tested.
 name: Release
 on:
   push:
